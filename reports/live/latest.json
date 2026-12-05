@@ -1,16 +1,16 @@
 {
   "record": {
-    "recorded_at_utc": "2026-12-05T18:57:53Z",
-    "sitoshi_commit": "d70afb46be80f7f026aea53e8ddb4453896ec83d",
-    "sitoshi_commit_time_utc": "2026-12-05T18:57:18Z",
-    "sitoshi_turn": "Turn #1061",
+    "recorded_at_utc": "2026-12-05T19:01:05Z",
+    "sitoshi_commit": "8a799480f52a5df3adc1a3d933e8900587a0bb80",
+    "sitoshi_commit_time_utc": "2026-12-05T19:00:11Z",
+    "sitoshi_turn": "Turn #1064",
     "previous_commit_in_history": true,
     "catalog_entries": 21,
     "checks_total": 44,
     "counts": {
-      "holds": 27,
+      "holds": 28,
       "breaks": 3,
-      "unverifiable": 14
+      "unverifiable": 13
     },
     "verdicts": {
       "sit-bip-0002-committed-key-pq-tapleaf | 50-unit repeat count": "holds",
@@ -56,20 +56,20 @@
       "sit-bip-0413-position-free-ots-sighash | one-time signature restoration": "unverifiable",
       "sit-bip-0501-scalar-public-seed-recovery | proof size against the 30 KB target": "holds",
       "sit-bip-0501-scalar-public-seed-recovery | secret SHA-512 compressions at r=0": "holds",
-      "sit-bip-0501-scalar-public-seed-recovery | reference-record secp256k1 work per charged WU": "unverifiable"
+      "sit-bip-0501-scalar-public-seed-recovery | reference-record secp256k1 work per charged WU": "holds"
     },
     "unchecked_catalog_ids": [],
-    "inputs_sha256": "5ca923701a34846a7284ac33bf180c85dfb6e7957da021cd3826cdada2acfeb0",
-    "catalog_sha256": "bd0fde56564e9d8ac76510d6e427f498215b713d819ad4ef86ada20d531f3bc9",
+    "inputs_sha256": "21c47ea74bcea4ff4e2917f27de47af13f8d6ef1313b1a9aaebbc6d6655c12e7",
+    "catalog_sha256": "021dafbc8e6d4da490523abdd339e1738b74e0475ee637a28ed1f97ad1f3e067",
     "change_summary": {
-      "verdict_changes": 0,
+      "verdict_changes": 1,
       "text_changes": 0,
-      "checks_added": 1,
-      "checks_removed": 1,
+      "checks_added": 0,
+      "checks_removed": 0,
       "catalog_ids_added": 0,
       "catalog_ids_removed": 0,
       "catalog_field_changes": 0,
-      "inputs_changed": 3
+      "inputs_changed": 5
     }
   },
   "changes": {
@@ -82,7 +82,17 @@
       },
       {
         "side": "sitoshi",
+        "file": "specs/drafts/sit_bip_0501_r3_charged_reference_records.py",
+        "state": "newly tracked"
+      },
+      {
+        "side": "sitoshi",
         "file": "specs/proposals/catalog.json",
+        "state": "changed"
+      },
+      {
+        "side": "pq-witness",
+        "file": "auditor/compare_sitoshi.py",
         "state": "changed"
       },
       {
@@ -91,13 +101,21 @@
         "state": "changed"
       }
     ],
-    "verdict_changes": [],
-    "checks_added": [
-      "sit-bip-0501-scalar-public-seed-recovery | reference-record secp256k1 work per charged WU"
+    "verdict_changes": [
+      {
+        "check": "sit-bip-0501-scalar-public-seed-recovery | reference-record secp256k1 work per charged WU",
+        "verdict_before": "unverifiable",
+        "verdict_after": "holds",
+        "catalog_text_changed": true,
+        "our_result_changed": true,
+        "catalog_before": "catalog no longer states the reference-record cost (neither the R2 B3 figures nor the R3 charge constants)",
+        "catalog_after": "119 WU per cache miss, 68 WU per non-hardened step, 742 WU primary floor; baseline 1.2x of 2 multiplications / 178 WU (specs/drafts/sit_bip_0501_r3_charged_reference_records.py (read as text))",
+        "ours_before": "nothing to compare in this catalog revision",
+        "ours_after": "First-principles count (scalar-side BIP-32: a non-hardened step needs one public-key multiplication, the output key and tweak one each). A 12-byte record input weighs 4 x 41 + 1 + 13 = 178 WU and costs 2 multiplications on a cache hit, the stated baseline; a miss adds point(account) and point(chain node), 4 in all. Limit 1.2 x 2/178 = 0.013483 per WU gives: miss debit >= 119 WU; per-step debit >= 68 WU (binding at 8 non-hardened steps: 10 multiplications, record 36 bytes); primary floor >= 742 WU (10 multiplications with a zero-byte proof). One less on any constant exceeds the bound. This reproduces the constants without running sitoshi's Z3 file; it uses R3's record layouts and its zero-byte-proof assumption for primaries."
+      }
     ],
-    "checks_removed": [
-      "sit-bip-0501-scalar-public-seed-recovery | reference-record work ratio (blocker B3)"
-    ],
+    "checks_added": [],
+    "checks_removed": [],
     "catalog_ids_added": [],
     "catalog_ids_removed": [],
     "catalog_field_changes": []
@@ -274,12 +292,13 @@
   },
   "digests": {
     "sitoshi_inputs": {
-      "specs/proposals/catalog.json": "bd0fde56564e9d8ac76510d6e427f498215b713d819ad4ef86ada20d531f3bc9",
+      "specs/proposals/catalog.json": "021dafbc8e6d4da490523abdd339e1738b74e0475ee637a28ed1f97ad1f3e067",
       "implementation/formal/migration_race_z3.py": "5cacec438b4ed038bd2f524a5938330862eb7bd9788d813eda8dbdaf45281e2c",
       "benchmarks/block_weight_baseline.json": "58b3a9d6e4cd366fc724a0aa8944a04f6bc841239649baffbc534aa70df3f37c",
       "specs/drafts/sit_bip_0002_r68_static_charge.py": "35933b644812b22f67d71103566b7ffc4939b3c381f3ca798da5e0e47639f3c1",
       "specs/drafts/sit_bip_0413_r3_truc_bound_hashtype.py": "7f869c46b44501c2b52f7c22dcc9eb711b8812fb5a781d31438b4636c0fd1439",
-      "specs/drafts/ (file names)": "11eb18469ea9579509850acf880879caf910cea95475a7beb506b70d8c0701b5"
+      "specs/drafts/sit_bip_0501_r3_charged_reference_records.py": "208bddf2589a8e81117b986ad0be0270972913e8189b48120fafb6363799999b",
+      "specs/drafts/ (file names)": "286d1c0d37096954b5ae781b28be790795255f3f60d103389f9cf183c43c61ec"
     },
     "our_inputs": {
       "measurements/liboqs.json": "fd6868073901ef575561fecbdf644f3cb179fc0a7ca2074aa3cc3d1cc76b7100",
@@ -295,11 +314,11 @@
       "sources/upstream/bitcoin-core/v32.1/policy.h": "5603c99225831190eb87b15aff2206629550e58b9d7d13f24e722a2d3923aa3b",
       "sources/upstream/bitcoin-core/v32.1/truc_policy.h": "aa7e555c575baad07c219b933352f13ffb466e2080e0dd137364cde64a24497c",
       "sources/upstream/liboqs/0.16.0/sig.h": "9d0117a246f97f79e3d76c5d6527a2a560c65addb8b82cd3712687db7717b8b9",
-      "auditor/compare_sitoshi.py": "bd36632f1de5fc218aa6c00769fc498af8fe054388705dfe356b9a7544ae59cd",
-      "auditor/sitoshi_new.py": "458503e57969b8097b27281c4f51f08deaad2c1b7bdd9cb035f52a8c2aaf5c04",
+      "auditor/compare_sitoshi.py": "fdbd0b853b0f35b938f4614152794c063ff07e080eda6f88b22b95c98e1076d1",
+      "auditor/sitoshi_new.py": "dad278929ae420afe72185d63184be924e939eb6095160a9b3be829065ead868",
       "auditor/proxy_label.py": "f0edd739b1863091a4cca6bb24262a87854f9778ed98d82affebaee74cd63828"
     },
-    "combined": "5ca923701a34846a7284ac33bf180c85dfb6e7957da021cd3826cdada2acfeb0"
+    "combined": "21c47ea74bcea4ff4e2917f27de47af13f8d6ef1313b1a9aaebbc6d6655c12e7"
   },
   "checks": [
     {
@@ -606,9 +625,9 @@
     {
       "proposal_id": "sit-bip-0501-scalar-public-seed-recovery",
       "check": "reference-record secp256k1 work per charged WU",
-      "their_statement": "catalog no longer states the reference-record cost (neither the R2 B3 figures nor the R3 charge constants)",
-      "our_result": "nothing to compare in this catalog revision",
-      "verdict": "unverifiable"
+      "their_statement": "119 WU per cache miss, 68 WU per non-hardened step, 742 WU primary floor; baseline 1.2x of 2 multiplications / 178 WU (specs/drafts/sit_bip_0501_r3_charged_reference_records.py (read as text))",
+      "our_result": "First-principles count (scalar-side BIP-32: a non-hardened step needs one public-key multiplication, the output key and tweak one each). A 12-byte record input weighs 4 x 41 + 1 + 13 = 178 WU and costs 2 multiplications on a cache hit, the stated baseline; a miss adds point(account) and point(chain node), 4 in all. Limit 1.2 x 2/178 = 0.013483 per WU gives: miss debit >= 119 WU; per-step debit >= 68 WU (binding at 8 non-hardened steps: 10 multiplications, record 36 bytes); primary floor >= 742 WU (10 multiplications with a zero-byte proof). One less on any constant exceeds the bound. This reproduces the constants without running sitoshi's Z3 file; it uses R3's record layouts and its zero-byte-proof assumption for primaries.",
+      "verdict": "holds"
     }
   ]
 }

@@ -1,8 +1,8 @@
 # Live sitoshi scorecard
 
-sitoshi commit [`d70afb46be80`](https://github.com/legendarymath/sitoshi/tree/d70afb46be80f7f026aea53e8ddb4453896ec83d) (2026-12-05T18:57:18Z, Turn #1061). Recorded 2026-12-05T18:57:53Z by `.github/workflows/live-scorecard.yml`.
+sitoshi commit [`8a799480f52a`](https://github.com/legendarymath/sitoshi/tree/8a799480f52a5df3adc1a3d933e8900587a0bb80) (2026-12-05T19:00:11Z, Turn #1064). Recorded 2026-12-05T19:01:05Z by `.github/workflows/live-scorecard.yml`.
 
-**27 hold, 3 break, 14 unverifiable** (44 checks over 21 of 21 catalog entries).
+**28 hold, 3 break, 13 unverifiable** (44 checks over 21 of 21 catalog entries).
 
 A check holds when the catalog statement and a measurement in this repository agree, breaks when they disagree, and is unverifiable when this repository did not measure that statement. The checks and their wording are the ones in `auditor/compare_sitoshi.py`; this page reruns them on sitoshi's latest `main`. Our measurements do not change between runs unless this repository commits new ones.
 
@@ -10,11 +10,16 @@ A check holds when the catalog statement and a measurement in this repository ag
 
 Why this record exists: sitoshi's tree and this repository both changed.
 - sitoshi `specs/drafts/ (file names)`: changed
+- sitoshi `specs/drafts/sit_bip_0501_r3_charged_reference_records.py`: newly tracked
 - sitoshi `specs/proposals/catalog.json`: changed
+- pq-witness `auditor/compare_sitoshi.py`: changed
 - pq-witness `auditor/sitoshi_new.py`: changed
 
-- check added: `sit-bip-0501-scalar-public-seed-recovery | reference-record secp256k1 work per charged WU`
-- check removed: `sit-bip-0501-scalar-public-seed-recovery | reference-record work ratio (blocker B3)`
+- `sit-bip-0501-scalar-public-seed-recovery | reference-record secp256k1 work per charged WU`: unverifiable → holds
+  - catalog before: catalog no longer states the reference-record cost (neither the R2 B3 figures nor the R3 charge constants)
+  - catalog after: 119 WU per cache miss, 68 WU per non-hardened step, 742 WU primary floor; baseline 1.2x of 2 multiplications / 178 WU (specs/drafts/sit_bip_0501_r3_charged_reference_records.py (read as text))
+  - this repository before: nothing to compare in this catalog revision
+  - this repository after: First-principles count (scalar-side BIP-32: a non-hardened step needs one public-key multiplication, the output key and tweak one each). A 12-byte record input weighs 4 x 41 + 1 + 13 = 178 WU and costs 2 multiplications on a cache hit, the stated baseline; a miss adds point(account) and point(chain node), 4 in all. Limit 1.2 x 2/178 = 0.013483 per WU gives: miss debit >= 119 WU; per-step debit >= 68 WU (binding at 8 non-hardened steps: 10 multiplications, record 36 bytes); primary floor >= 742 WU (10 multiplications with a zero-byte proof). One less on any constant exceeds the bound. This reproduces the constants without running sitoshi's Z3 file; it uses R3's record layouts and its zero-byte-proof assumption for primaries.
 
 ## Checks
 
@@ -63,7 +68,7 @@ Why this record exists: sitoshi's tree and this repository both changed.
 | `sit-bip-0413-position-free-ots-sighash` | one-time signature restoration | unverifiable |
 | `sit-bip-0501-scalar-public-seed-recovery` | proof size against the 30 KB target | holds |
 | `sit-bip-0501-scalar-public-seed-recovery` | secret SHA-512 compressions at r=0 | holds |
-| `sit-bip-0501-scalar-public-seed-recovery` | reference-record secp256k1 work per charged WU | unverifiable |
+| `sit-bip-0501-scalar-public-seed-recovery` | reference-record secp256k1 work per charged WU | holds |
 
 ## Catalog entries without a check here
 
@@ -419,11 +424,11 @@ Verdict: holds.
 
 ### `sit-bip-0501-scalar-public-seed-recovery` — reference-record secp256k1 work per charged WU
 
-Catalog: catalog no longer states the reference-record cost (neither the R2 B3 figures nor the R3 charge constants)
+Catalog: 119 WU per cache miss, 68 WU per non-hardened step, 742 WU primary floor; baseline 1.2x of 2 multiplications / 178 WU (specs/drafts/sit_bip_0501_r3_charged_reference_records.py (read as text))
 
-This repository: nothing to compare in this catalog revision
+This repository: First-principles count (scalar-side BIP-32: a non-hardened step needs one public-key multiplication, the output key and tweak one each). A 12-byte record input weighs 4 x 41 + 1 + 13 = 178 WU and costs 2 multiplications on a cache hit, the stated baseline; a miss adds point(account) and point(chain node), 4 in all. Limit 1.2 x 2/178 = 0.013483 per WU gives: miss debit >= 119 WU; per-step debit >= 68 WU (binding at 8 non-hardened steps: 10 multiplications, record 36 bytes); primary floor >= 742 WU (10 multiplications with a zero-byte proof). One less on any constant exceeds the bound. This reproduces the constants without running sitoshi's Z3 file; it uses R3's record layouts and its zero-byte-proof assumption for primaries.
 
-Verdict: unverifiable.
+Verdict: holds.
 
 ## Files
 
