@@ -37,3 +37,10 @@ def test_boundary_cases():
     for name in ("bare script 9,987 bytes, 199 ops (PQSB legacy size)", "bare script 10,001 bytes (over MAX_SCRIPT_SIZE)"):
         f = got[name]["funding"]
         assert (f["allowed"], f["reject_reason"], f["mined"]) == (False, "scriptpubkey", True)
+
+
+def test_anchor_package_needs_a_standard_parent():
+    out = regtest.run_cases(BIN)
+    pk = {("nonstandard" in p["case"]): p for p in out["packages"]}
+    assert pk[False]["package_accepted"] and pk[False]["parent_alone"]["reject_reason"] == "min relay fee not met"
+    assert not pk[True]["package_accepted"] and pk[True]["parent_alone"]["reject_reason"] == "bad-txns-nonstandard-inputs"

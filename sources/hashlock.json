@@ -1,0 +1,212 @@
+{
+ "description": "Pins for the hash-lock audit (auditor hashlock). `python -m auditor.hashlock.sources` checks every local file pin; the upstream repositories are not vendored (PQSB has no licence file at the pinned commit), so their pins are commit hashes and paper SHA-256s to check against a fresh clone.",
+ "retrieved": "2026-12-05",
+ "repositories": {
+  "qsb": {
+   "url": "https://github.com/avihu28/Quantum-Safe-Bitcoin-Transactions",
+   "commit": "b22f81c093488d09b9cd59c171c79b6c40812cf1",
+   "commit_date": "2026-10-07",
+   "licence": "MIT",
+   "paper": {
+    "path": "paper/QSB.pdf",
+    "title": "Quantum-Safe Bitcoin Transactions Without Softforks",
+    "sha256": "37bcec4564e4950967803b7482e28614de4acbfbacd5e6de4ad0341b13fac6ba"
+   }
+  },
+  "pqsb": {
+   "url": "https://github.com/EspressoSystems/PQSB",
+   "commit": "944bc932151ea61bfd4774b6855a36a2b96b62bb",
+   "commit_date": "2026-12-04",
+   "licence": "none at this commit (not vendored)",
+   "paper": {
+    "path": "Paper/introspection-pqsb.pdf",
+    "title": "PQSB (introspection signatures) paper",
+    "sha256": "f2afb45f2e2952322f19303d01f58135c19465a8cddf98edb6e2ef77d74a607a"
+   },
+   "code_run": "pqai-btc-everything/implementation-app (qsb2 CLI, solver/search_shani_cpu)"
+  }
+ },
+ "bitcoin_core": {
+  "version": "32.1",
+  "url": "https://bitcoincore.org/bin/bitcoin-core-32.1/bitcoin-32.1-x86_64-linux-gnu.tar.gz",
+  "sha256": "61545c17c3120fb7412f896d248b11993af04ec8817aad3649c55b2afb044963",
+  "checked_against": "https://bitcoincore.org/bin/bitcoin-core-32.1/SHA256SUMS (sha256sum -c); the SHA256SUMS.asc signatures were not verified",
+  "vendored_sources": "sources/upstream/bitcoin-core/v32.1 (pinned in sources/registry.json)"
+ },
+ "web": {
+  "starkware_page": "https://quantum.starkware.co/research/quantum-safe-bitcoin",
+  "espresso_statement_bitcoin_magazine": "https://bitcoinmagazine.com/news/espresso-systems-quantum-safe-bitcoin-pqsb",
+  "espresso_statement_the_block": "https://www.theblock.co/news/ecosystems/2026-12-04-espresso-reveals-quantum-safe-bitcoin-method-behind-unusual-mainnet-transaction-450625",
+  "bunz_post": "https://x.com/benediktbuenz/status/2128888046779277503"
+ },
+ "mainnet": {
+  "qsb-spend": {
+   "file": "sources/upstream/hashlock/mainnet/qsb-spend.hex",
+   "txid": "305a24ffea912b9cf428f29ebf952321c96dab5bab284fc0d0801562f5abab07",
+   "block_height": 964199,
+   "block_hash": "00000000000000000001a6e1437fb135437beb6544cce31872cf883a2ab5bbcf",
+   "bytes": 1403,
+   "sha256_hex_file": "37276d3f430d99588c4a68079b3a0f7c5a2e196882cc5ac865a585c3a4b074c6",
+   "explorers": [
+    "mempool.space",
+    "blockstream.info"
+   ]
+  },
+  "pqsb-legacy124-funding": {
+   "file": "sources/upstream/hashlock/mainnet/pqsb-legacy124-funding.hex",
+   "txid": "7a7d29122b77a77e42b7f3f2f371ceb9d34dfcf071fdf61e899c2568793c1f21",
+   "block_height": 978535,
+   "block_hash": "000000000000000000005d6c9a568046892ce156042ffcf3c9b21dbff433aad9",
+   "bytes": 10158,
+   "sha256_hex_file": "e2275b6e91f506400193616d1d14921d942c6ac45c86bd315d114c4376b88760",
+   "explorers": [
+    "mempool.space",
+    "blockstream.info"
+   ]
+  },
+  "pqsb-legacy124-spend": {
+   "file": "sources/upstream/hashlock/mainnet/pqsb-legacy124-spend.hex",
+   "txid": "ec6e77343c41b96a5bd141687aabf792ef4d2dd151bb6d439701372249b445f2",
+   "block_height": 978560,
+   "block_hash": "000000000000000000011bb1245498d911003e0cfc542920cb3b267d4ef6d58f",
+   "bytes": 1749,
+   "sha256_hex_file": "c8be42b775272b32a49f0c86cee9c9460f95187d492d9e1647b452b3e144dcc6",
+   "explorers": [
+    "mempool.space",
+    "blockstream.info"
+   ]
+  },
+  "pqsb-p2wsh-v1-funding": {
+   "file": "sources/upstream/hashlock/mainnet/pqsb-p2wsh-v1-funding.hex",
+   "txid": "eba4784c157f531ea4152defaaef7fbe6ec4aba9b136c256c39709f1612eea9d",
+   "block_height": 978243,
+   "block_hash": "00000000000000000001b1317d4572e920f4074e4b044727d6931310f49d9778",
+   "bytes": 933,
+   "sha256_hex_file": "a74cd0d16612eb071206e3511b4e03ebff8104a9ac3c60fae6e8d4668b1394ff",
+   "explorers": [
+    "mempool.space",
+    "blockstream.info"
+   ]
+  },
+  "pqsb-p2wsh-v1-spend": {
+   "file": "sources/upstream/hashlock/mainnet/pqsb-p2wsh-v1-spend.hex",
+   "txid": "9e663c2323a03d2f1aa9580739eeb1b0401c2fd8ee7ba8a5fefe806e8d478448",
+   "block_height": 978245,
+   "block_hash": "000000000000000000004cfcabd08f6485d010da7ee9caafca95c7b303e445b6",
+   "bytes": 4231,
+   "sha256_hex_file": "8b4a977eb8efbbfc2cc32bc10a429f797d73de6429f79bc94cee905fb8e2d011",
+   "explorers": [
+    "mempool.space",
+    "blockstream.info"
+   ]
+  },
+  "pqsb-p2wsh-v1b-funding": {
+   "file": "sources/upstream/hashlock/mainnet/pqsb-p2wsh-v1b-funding.hex",
+   "txid": "792a34aeb26ba66e170aef3d6289a0f28cc614500b680b41e650f682e125cd67",
+   "block_height": 978320,
+   "block_hash": "00000000000000000000bd370a4d17d8f2f22a3af51fedf45a2d9578d751c3e8",
+   "bytes": 784,
+   "sha256_hex_file": "48f919e5c77b0307c3221bced3c12fa01d674fa93c33d04b58000030e64d422e",
+   "explorers": [
+    "mempool.space",
+    "blockstream.info"
+   ]
+  },
+  "pqsb-p2wsh-v1b-spend": {
+   "file": "sources/upstream/hashlock/mainnet/pqsb-p2wsh-v1b-spend.hex",
+   "txid": "664cbbc55362fcd6bd5dda5ae4dea346a09c911b27593a64a68f9b925e8f01ac",
+   "block_height": 978324,
+   "block_hash": "00000000000000000001d81260b383b23ddd1a387f237fdcdb41644dceb96d8a",
+   "bytes": 4231,
+   "sha256_hex_file": "2c2e1eb691ec129b2044af200d436ab76b6254f7fdc0692e25a8bd078c334185",
+   "explorers": [
+    "mempool.space",
+    "blockstream.info"
+   ]
+  },
+  "pqsb-p2wsh-L80-spend": {
+   "file": "sources/upstream/hashlock/mainnet/pqsb-p2wsh-L80-spend.hex",
+   "txid": "aa73b4816285c47069c989753a756c0afe24924a7140fd4456d8c1459e3bc8b7",
+   "block_height": 978456,
+   "block_hash": "00000000000000000001703e9fd91b8c0bc1afffbc7796b447a372140fd6cf7a",
+   "bytes": 4272,
+   "sha256_hex_file": "e4129e6e62a80cd514c5dfe36ef0b5dd35077e929b73bbf505b5102ebc059426",
+   "explorers": [
+    "mempool.space",
+    "blockstream.info"
+   ]
+  },
+  "pqsb-pins88-funding": {
+   "file": "sources/upstream/hashlock/mainnet/pqsb-pins88-funding.hex",
+   "txid": "0f48e4ae9a71dc1848fe33c69057a09d33b640bb22e38e91bcf74565cc14266a",
+   "block_height": 978540,
+   "block_hash": "00000000000000000001cdda6273440f467a8fc3fbe9a5814afee01fef88899f",
+   "bytes": 719,
+   "sha256_hex_file": "d21f4600fa5d185ed34871c9cc9a281cb82aed88c861ebfe09ea0386702c0b45",
+   "explorers": [
+    "mempool.space",
+    "blockstream.info"
+   ]
+  },
+  "pqsb-pins88-spend": {
+   "file": "sources/upstream/hashlock/mainnet/pqsb-pins88-spend.hex",
+   "txid": "fa160ab0659890d7d6945f63fd84448b074f1592d476b4fed931254778cd57b4",
+   "block_height": 978542,
+   "block_hash": "000000000000000000006a16625e9520c986ef0457054da33c4df50ca71becdc",
+   "bytes": 3992,
+   "sha256_hex_file": "fc204294a7653aad1d2bd8cb5e8bc98a3c9b518c3bbd0a99343489cfc2a0a656",
+   "explorers": [
+    "mempool.space",
+    "blockstream.info"
+   ]
+  },
+  "qsb-funding": {
+   "file": "sources/upstream/hashlock/mainnet/qsb-funding.hex",
+   "txid": "43d8d42e3c2b986cd3791eae6ee09775eab2b16b78705305ded2e7b45a23c8b4",
+   "block_height": 958306,
+   "block_hash": "00000000000000000001526fc301bdef4af73f42fd4043cc0ae28b34c972ed47",
+   "bytes": 10125,
+   "sha256_hex_file": "5ef3b75f0d06f89fb081ce182ae712631a821f5b581f8cfb276c613e5659c0e1",
+   "explorers": [
+    "mempool.space",
+    "blockstream.info"
+   ]
+  },
+  "pqsb-p2wsh-L80-funding": {
+   "file": "sources/upstream/hashlock/mainnet/pqsb-p2wsh-L80-funding.hex",
+   "txid": "287ee9f21a63c07d6f924ef5753461d276c02cce8fb9ee6f26e6499c193e2ad3",
+   "block_height": 978454,
+   "block_hash": "000000000000000000018bddad0fb97e40cdaebee8455a1413f0b77727b6b745",
+   "bytes": 421,
+   "sha256_hex_file": "386d8e12e19ee785ae706fff0e0969c5d0d21332c594dfe1e11e4c2d14dc2203",
+   "explorers": [
+    "mempool.space",
+    "blockstream.info"
+   ]
+  },
+  "pqsb-pins91-funding": {
+   "file": "sources/upstream/hashlock/mainnet/pqsb-pins91-funding.hex",
+   "txid": "6c987f304f1650a87de79eee4e804c4d9b62b0848605951bfaabd1ae01ded962",
+   "block_height": 978646,
+   "block_hash": "00000000000000000000424dd5245c98d4582b85002d283f8bd8a515fb95acfe",
+   "bytes": 957,
+   "sha256_hex_file": "268ae6efe34f1a3b1486bc76d3785e24947a79f4121bd8fa3a07daba14ac249d",
+   "explorers": [
+    "mempool.space",
+    "blockstream.info"
+   ]
+  },
+  "pqsb-pins91-spend": {
+   "file": "sources/upstream/hashlock/mainnet/pqsb-pins91-spend.hex",
+   "txid": "d3bbe6673309c8ab83bd88efaa1fb1752227e9c2c39e7dfbff68839a0a295840",
+   "block_height": 978653,
+   "block_hash": "000000000000000000015e8bc785c2725dccfa15aaefab337d086a407346d803",
+   "bytes": 4444,
+   "sha256_hex_file": "cdcabcef7933ffd9843253b4581c04c8d0041864e29534e4e4161d6549f660f4",
+   "explorers": [
+    "mempool.space",
+    "blockstream.info"
+   ]
+  }
+ }
+}

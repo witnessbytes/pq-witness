@@ -1,0 +1,287 @@
+{
+ "status": "measured",
+ "generated_at_utc": "2026-12-05T16:34:19Z",
+ "policy": "default relay policy; mining with generateblock (consensus checks only)",
+ "bitcoind": "/Satoshi:32.1.0/",
+ "binary": ".deps/hashlock/bitcoin-32.1/bin/bitcoind",
+ "cases": [
+  {
+   "case": "P2WSH script 3,600 bytes, 201 ops",
+   "lock": "P2WSH",
+   "script_bytes": 3600,
+   "witness_items": 0,
+   "max_item": 0,
+   "funding": {
+    "allowed": true,
+    "reject_reason": null,
+    "mined": true,
+    "vsize": 153
+   },
+   "spend": {
+    "allowed": true,
+    "reject_reason": null,
+    "mined_by_generateblock": true,
+    "generateblock_error": null,
+    "vsize": 984,
+    "weight": 3934
+   }
+  },
+  {
+   "case": "P2WSH script 3,601 bytes, 201 ops",
+   "lock": "P2WSH",
+   "script_bytes": 3601,
+   "witness_items": 0,
+   "max_item": 0,
+   "funding": {
+    "allowed": true,
+    "reject_reason": null,
+    "mined": true,
+    "vsize": 153
+   },
+   "spend": {
+    "allowed": false,
+    "reject_reason": "bad-witness-nonstandard",
+    "mined_by_generateblock": true,
+    "generateblock_error": null,
+    "vsize": 984,
+    "weight": 3935
+   }
+  },
+  {
+   "case": "P2WSH script 2,205 bytes, 202 ops",
+   "lock": "P2WSH",
+   "script_bytes": 2205,
+   "witness_items": 0,
+   "max_item": 0,
+   "funding": {
+    "allowed": true,
+    "reject_reason": null,
+    "mined": true,
+    "vsize": 153
+   },
+   "spend": {
+    "allowed": false,
+    "reject_reason": "mempool-script-verify-flag-failed (Operation limit exceeded)",
+    "mined_by_generateblock": false,
+    "generateblock_error": "generateblock: {'code': -25, 'message': 'TestBlockValidity failed: block-script-verify-flag-failed (Operation limit exceeded), input 0 of 0566e141f6e8837f867104ecb09ea0bad57fe9563ccac0ec5ce05267d0ef78",
+    "vsize": 635,
+    "weight": 2539
+   }
+  },
+  {
+   "case": "P2WSH 100 items of 80 bytes",
+   "lock": "P2WSH",
+   "script_bytes": 101,
+   "witness_items": 100,
+   "max_item": 80,
+   "funding": {
+    "allowed": true,
+    "reject_reason": null,
+    "mined": true,
+    "vsize": 153
+   },
+   "spend": {
+    "allowed": true,
+    "reject_reason": null,
+    "mined_by_generateblock": true,
+    "generateblock_error": null,
+    "vsize": 2134,
+    "weight": 8533
+   }
+  },
+  {
+   "case": "P2WSH 101 items of 80 bytes",
+   "lock": "P2WSH",
+   "script_bytes": 102,
+   "witness_items": 101,
+   "max_item": 80,
+   "funding": {
+    "allowed": true,
+    "reject_reason": null,
+    "mined": true,
+    "vsize": 153
+   },
+   "spend": {
+    "allowed": false,
+    "reject_reason": "bad-witness-nonstandard",
+    "mined_by_generateblock": true,
+    "generateblock_error": null,
+    "vsize": 2154,
+    "weight": 8615
+   }
+  },
+  {
+   "case": "P2WSH one item of 81 bytes",
+   "lock": "P2WSH",
+   "script_bytes": 2,
+   "witness_items": 1,
+   "max_item": 81,
+   "funding": {
+    "allowed": true,
+    "reject_reason": null,
+    "mined": true,
+    "vsize": 153
+   },
+   "spend": {
+    "allowed": false,
+    "reject_reason": "bad-witness-nonstandard",
+    "mined_by_generateblock": true,
+    "generateblock_error": null,
+    "vsize": 104,
+    "weight": 416
+   }
+  },
+  {
+   "case": "bare script 9,987 bytes, 199 ops (PQSB legacy size)",
+   "lock": "bare scriptPubKey",
+   "script_bytes": 9987,
+   "scriptsig_bytes": 0,
+   "funding": {
+    "allowed": false,
+    "reject_reason": "scriptpubkey",
+    "mined": true,
+    "vsize": 10108
+   },
+   "spend": {
+    "allowed": false,
+    "reject_reason": "bad-txns-nonstandard-inputs",
+    "mined_by_generateblock": true,
+    "generateblock_error": null,
+    "vsize": 82,
+    "weight": 328
+   }
+  },
+  {
+   "case": "bare script 10,001 bytes (over MAX_SCRIPT_SIZE)",
+   "lock": "bare scriptPubKey",
+   "script_bytes": 10001,
+   "scriptsig_bytes": 0,
+   "funding": {
+    "allowed": false,
+    "reject_reason": "scriptpubkey",
+    "mined": true,
+    "vsize": 10122
+   },
+   "spend": {
+    "allowed": false,
+    "reject_reason": "missing-inputs",
+    "mined_by_generateblock": false,
+    "generateblock_error": "generateblock: {'code': -25, 'message': 'TestBlockValidity failed: bad-txns-inputs-missingorspent, CheckTxInputs: inputs missing/spent in transaction 5e4f9e9227657ac87e73ec965c47de19cfb21b147ebbd8c9fd",
+    "vsize": 82,
+    "weight": 328
+   }
+  },
+  {
+   "case": "P2SH scriptSig 1650 bytes",
+   "lock": "P2SH",
+   "redeem_bytes": 3,
+   "scriptsig_bytes": 1650,
+   "funding": {
+    "allowed": true,
+    "reject_reason": null,
+    "mined": true,
+    "vsize": 142
+   },
+   "spend": {
+    "allowed": true,
+    "reject_reason": null,
+    "mined_by_generateblock": true,
+    "generateblock_error": null,
+    "vsize": 1734,
+    "weight": 6936
+   }
+  },
+  {
+   "case": "P2SH scriptSig 1651 bytes",
+   "lock": "P2SH",
+   "redeem_bytes": 3,
+   "scriptsig_bytes": 1651,
+   "funding": {
+    "allowed": true,
+    "reject_reason": null,
+    "mined": true,
+    "vsize": 142
+   },
+   "spend": {
+    "allowed": false,
+    "reject_reason": "scriptsig-size",
+    "mined_by_generateblock": true,
+    "generateblock_error": null,
+    "vsize": 1735,
+    "weight": 6940
+   }
+  },
+  {
+   "case": "P2SH redeem with OP_CODESEPARATOR (PQSB legacy uses 4)",
+   "lock": "P2SH",
+   "redeem_bytes": 2,
+   "scriptsig_bytes": 3,
+   "funding": {
+    "allowed": true,
+    "reject_reason": null,
+    "mined": true,
+    "vsize": 142
+   },
+   "spend": {
+    "allowed": false,
+    "reject_reason": "mempool-script-verify-flag-failed (Using OP_CODESEPARATOR in non-witness script)",
+    "mined_by_generateblock": true,
+    "generateblock_error": null,
+    "vsize": 85,
+    "weight": 340
+   }
+  },
+  {
+   "case": "FindAndDelete removes a signature pushed by the script (QSB's sig_nonce pattern)",
+   "lock": "P2SH",
+   "redeem_bytes": 74,
+   "funding": {
+    "allowed": true,
+    "reject_reason": null,
+    "mined": true,
+    "vsize": 142
+   },
+   "spend": {
+    "allowed": false,
+    "reject_reason": "mempool-script-verify-flag-failed (Signature is found in scriptCode)",
+    "mined_by_generateblock": true,
+    "generateblock_error": null,
+    "vsize": 191,
+    "weight": 764
+   }
+  }
+ ],
+ "packages": [
+  {
+   "case": "CPFP through a pay-to-anchor output, parent spends a standard P2WSH output",
+   "parent_alone": {
+    "allowed": false,
+    "reject_reason": "min relay fee not met"
+   },
+   "package_msg": "success",
+   "package_tx_results": {
+    "ca0042175d5c5fc1c773608dfa1a911e9e4a2992ac30788433d469bade754c92": "accepted",
+    "beae844f7eeb2fec97f8e41b791371fb9d0fea8937b3cb53f1284f329127dc33": "accepted"
+   },
+   "package_accepted": true,
+   "parent_vsize": 97,
+   "child_vsize": 125
+  },
+  {
+   "case": "CPFP through a pay-to-anchor output, parent spends a bare nonstandard script",
+   "parent_alone": {
+    "allowed": false,
+    "reject_reason": "bad-txns-nonstandard-inputs"
+   },
+   "package_msg": "transaction failed",
+   "package_tx_results": {
+    "0c2207047b9b8c7e7ccc4345c8d53734bbf4843a744a1d9a1e1c15349ec3d717": "bad-txns-nonstandard-inputs, input 0 script unknown",
+    "cf68bb0342301bfcb45773c3d158cae44fcc38c2474bdbb07c1910f4f6896aed": "bad-txns-inputs-missingorspent"
+   },
+   "package_accepted": false,
+   "parent_vsize": 95,
+   "child_vsize": 125
+  }
+ ],
+ "binary_sha256": "580ac61190154da31aac3f82d13c4254ef453d70e1bf2c39d338dac5129c92ac"
+}

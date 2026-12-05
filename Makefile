@@ -1,7 +1,7 @@
 PYTHON ?= python3
 export PYTHONPATH := $(CURDIR)
 
-.PHONY: test report bench bench-ci regtest registry exposure stark
+.PHONY: test report bench bench-ci regtest registry exposure stark hashlock
 
 test:
 	$(PYTHON) -m pytest -q
@@ -27,3 +27,6 @@ stark:
 
 exposure:
 	$(PYTHON) -m auditor.exposure
+
+hashlock:
+	scripts/hashlock.sh

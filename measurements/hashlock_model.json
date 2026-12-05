@@ -1,0 +1,685 @@
+{
+ "status": "computed",
+ "generated_at_utc": "2026-12-05T16:34:18Z",
+ "short_r_hex": "3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63",
+ "short_r_bytes": 21,
+ "der_puzzle_log2": {
+  "20_bytes": -46.425,
+  "32_bytes": -45.426
+ },
+ "pqsb_segwit_levels": {
+  "64": {
+   "lengths": [
+    58,
+    59,
+    59,
+    59,
+    59,
+    59,
+    59,
+    59,
+    59
+   ],
+   "commitments": 79,
+   "positions": 9,
+   "pins": 4,
+   "signer_log2_tries": 15.788,
+   "forgery_target_bits": 64.093,
+   "kept_fraction": 0.952
+  },
+  "72": {
+   "lengths": [
+    57,
+    59,
+    59,
+    59,
+    59,
+    59,
+    59,
+    59,
+    59
+   ],
+   "commitments": 79,
+   "positions": 9,
+   "pins": 4,
+   "signer_log2_tries": 23.788,
+   "forgery_target_bits": 72.093,
+   "kept_fraction": 0.952
+  },
+  "80": {
+   "lengths": [
+    56,
+    59,
+    59,
+    59,
+    59,
+    59,
+    59,
+    59,
+    59
+   ],
+   "commitments": 79,
+   "positions": 9,
+   "pins": 4,
+   "signer_log2_tries": 31.788,
+   "forgery_target_bits": 80.093,
+   "kept_fraction": 0.952
+  },
+  "87": {
+   "lengths": [
+    55,
+    59,
+    59,
+    59,
+    59,
+    59,
+    59,
+    59
+   ],
+   "commitments": 88,
+   "positions": 8,
+   "pins": 6,
+   "signer_log2_tries": 37.788,
+   "forgery_target_bits": 87.0,
+   "kept_fraction": 0.947
+  },
+  "88": {
+   "lengths": [
+    55,
+    59,
+    59,
+    59,
+    59,
+    59,
+    59,
+    59,
+    59
+   ],
+   "commitments": 79,
+   "positions": 9,
+   "pins": 4,
+   "signer_log2_tries": 39.788,
+   "forgery_target_bits": 88.093,
+   "kept_fraction": 0.952
+  },
+  "91": {
+   "lengths": [
+    54,
+    59,
+    59,
+    59,
+    59,
+    59,
+    59,
+    59
+   ],
+   "commitments": 110,
+   "positions": 8,
+   "pins": 4,
+   "signer_log2_tries": 42.644,
+   "forgery_target_bits": 91.415,
+   "kept_fraction": 0.98
+  },
+  "95": {
+   "lengths": [
+    55,
+    58,
+    59,
+    59,
+    59,
+    59,
+    59,
+    59
+   ],
+   "commitments": 88,
+   "positions": 8,
+   "pins": 6,
+   "signer_log2_tries": 45.788,
+   "forgery_target_bits": 95.0,
+   "kept_fraction": 0.947
+  }
+ },
+ "pqsb_legacy_levels": {
+  "92": {
+   "lengths": [
+    57,
+    57,
+    57,
+    57
+   ],
+   "subset_sizes": [
+    4,
+    4,
+    4
+   ],
+   "list_entries": 206,
+   "vectors": [
+    30,
+    37,
+    40,
+    43
+   ],
+   "signer_log2_tries": 19.803,
+   "forgery_target_bits": 92.0
+  },
+  "100": {
+   "lengths": [
+    56,
+    57,
+    57,
+    57
+   ],
+   "subset_sizes": [
+    4,
+    4,
+    4
+   ],
+   "list_entries": 206,
+   "vectors": [
+    30,
+    37,
+    40,
+    43
+   ],
+   "signer_log2_tries": 26.111,
+   "forgery_target_bits": 100.0
+  },
+  "108": {
+   "lengths": [
+    56,
+    56,
+    57,
+    57
+   ],
+   "subset_sizes": [
+    4,
+    4,
+    4
+   ],
+   "list_entries": 206,
+   "vectors": [
+    30,
+    37,
+    40,
+    43
+   ],
+   "signer_log2_tries": 27.248,
+   "forgery_target_bits": 108.0
+  },
+  "116": {
+   "lengths": [
+    56,
+    56,
+    56,
+    57
+   ],
+   "subset_sizes": [
+    4,
+    4,
+    4
+   ],
+   "list_entries": 206,
+   "vectors": [
+    30,
+    37,
+    40,
+    43
+   ],
+   "signer_log2_tries": 28.045,
+   "forgery_target_bits": 116.0
+  },
+  "124": {
+   "lengths": [
+    56,
+    56,
+    56,
+    56
+   ],
+   "subset_sizes": [
+    4,
+    4,
+    4
+   ],
+   "list_entries": 206,
+   "vectors": [
+    30,
+    37,
+    40,
+    43
+   ],
+   "signer_log2_tries": 28.712,
+   "forgery_target_bits": 124.0
+  },
+  "132": {
+   "lengths": [
+    55,
+    56,
+    56,
+    56
+   ],
+   "subset_sizes": [
+    4,
+    4,
+    4
+   ],
+   "list_entries": 222,
+   "vectors": [
+    48,
+    26,
+    26,
+    27
+   ],
+   "signer_log2_tries": 35.152,
+   "forgery_target_bits": 132.0
+  },
+  "140": {
+   "lengths": [
+    56,
+    56,
+    55,
+    55
+   ],
+   "subset_sizes": [
+    3,
+    4,
+    5
+   ],
+   "list_entries": 230,
+   "vectors": [
+    28,
+    29,
+    30,
+    28
+   ],
+   "signer_log2_tries": 41.275,
+   "forgery_target_bits": 140.0
+  }
+ },
+ "qsb_configs": {
+  "baseline@puzzle46.0": {
+   "digest_bits": 84.515,
+   "ops": 197,
+   "second_preimage_bits": 138.0,
+   "collision_bits": 88.257,
+   "bytes_estimate_dominant_term": 9300,
+   "rounds": [
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     0
+    ]
+   ],
+   "n": 150
+  },
+  "baseline@puzzle46.4": {
+   "digest_bits": 84.515,
+   "ops": 197,
+   "second_preimage_bits": 139.2,
+   "collision_bits": 88.657,
+   "bytes_estimate_dominant_term": 9300,
+   "rounds": [
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     0
+    ]
+   ],
+   "n": 150
+  },
+  "B@puzzle46.0": {
+   "digest_bits": 84.515,
+   "ops": 202,
+   "second_preimage_bits": 130.85,
+   "collision_bits": 85.088,
+   "bytes_estimate_dominant_term": 9300,
+   "rounds": [
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     0
+    ]
+   ],
+   "n": 150
+  },
+  "B@puzzle46.4": {
+   "digest_bits": 84.515,
+   "ops": 202,
+   "second_preimage_bits": 132.05,
+   "collision_bits": 85.488,
+   "bytes_estimate_dominant_term": 9300,
+   "rounds": [
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     0
+    ]
+   ],
+   "n": 150
+  },
+  "A@puzzle46.0": {
+   "digest_bits": 80.355,
+   "ops": 201,
+   "second_preimage_bits": 117.541,
+   "collision_bits": 77.838,
+   "bytes_estimate_dominant_term": 9300,
+   "rounds": [
+    [
+     8,
+     1
+    ],
+    [
+     7,
+     2
+    ]
+   ],
+   "n": 150
+  },
+  "A@puzzle46.4": {
+   "digest_bits": 80.355,
+   "ops": 201,
+   "second_preimage_bits": 118.741,
+   "collision_bits": 78.238,
+   "bytes_estimate_dominant_term": 9300,
+   "rounds": [
+    [
+     8,
+     1
+    ],
+    [
+     7,
+     2
+    ]
+   ],
+   "n": 150
+  }
+ },
+ "p2wsh_capacity_no_pins": [
+  {
+   "h": 4,
+   "n": 161,
+   "ops": 144,
+   "bytes": 3599,
+   "witness_items": 22,
+   "free_bits": 24.685,
+   "binding": "bytes"
+  },
+  {
+   "h": 5,
+   "n": 159,
+   "ops": 158,
+   "bytes": 3581,
+   "witness_items": 27,
+   "free_bits": 29.566,
+   "binding": "bytes"
+  },
+  {
+   "h": 6,
+   "n": 158,
+   "ops": 173,
+   "bytes": 3585,
+   "witness_items": 32,
+   "free_bits": 34.192,
+   "binding": "bytes"
+  },
+  {
+   "h": 7,
+   "n": 157,
+   "ops": 188,
+   "bytes": 3589,
+   "witness_items": 37,
+   "free_bits": 38.567,
+   "binding": "bytes"
+  },
+  {
+   "h": 8,
+   "n": 152,
+   "ops": 201,
+   "bytes": 3507,
+   "witness_items": 42,
+   "free_bits": 42.414,
+   "binding": "ops"
+  },
+  {
+   "h": 9,
+   "n": 121,
+   "ops": 201,
+   "bytes": 2861,
+   "witness_items": 47,
+   "free_bits": 43.361,
+   "binding": "ops"
+  },
+  {
+   "h": 10,
+   "n": 90,
+   "ops": 201,
+   "bytes": 2205,
+   "witness_items": 52,
+   "free_bits": 42.379,
+   "binding": "ops"
+  },
+  {
+   "h": 11,
+   "n": 59,
+   "ops": 201,
+   "bytes": 1562,
+   "witness_items": 57,
+   "free_bits": 38.026,
+   "binding": "ops"
+  },
+  {
+   "h": 12,
+   "n": 28,
+   "ops": 201,
+   "bytes": 919,
+   "witness_items": 62,
+   "free_bits": 24.859,
+   "binding": "ops"
+  }
+ ],
+ "capacity_note": "Free bits = forger bits minus signer bits = log2 C(n, h) for the no-pins layout. The 201-op limit binds from h = 8; the 3,600-byte policy limit binds only for h <= 7. Pins raise the factor to about 2^48.3 (79/9/4) and 2^48.8 (110/8/4), per the PQSB paper \u00a76.4.",
+ "limits": {
+  "release": "v32.1",
+  "constants": {
+   "MAX_SCRIPT_SIZE": {
+    "value": 10000,
+    "file": "sources/upstream/bitcoin-core/v32.1/script.h",
+    "line": 41,
+    "text": "inline constexpr int MAX_SCRIPT_SIZE{10'000};"
+   },
+   "MAX_OPS_PER_SCRIPT": {
+    "value": 201,
+    "file": "sources/upstream/bitcoin-core/v32.1/script.h",
+    "line": 32,
+    "text": "inline constexpr int MAX_OPS_PER_SCRIPT = 201;"
+   },
+   "MAX_SCRIPT_ELEMENT_SIZE": {
+    "value": 520,
+    "file": "sources/upstream/bitcoin-core/v32.1/script.h",
+    "line": 29,
+    "text": "inline constexpr unsigned int MAX_SCRIPT_ELEMENT_SIZE = 520;"
+   },
+   "MAX_PUBKEYS_PER_MULTISIG": {
+    "value": 20,
+    "file": "sources/upstream/bitcoin-core/v32.1/script.h",
+    "line": 35,
+    "text": "inline constexpr int MAX_PUBKEYS_PER_MULTISIG = 20;"
+   },
+   "MAX_STACK_SIZE": {
+    "value": 1000,
+    "file": "sources/upstream/bitcoin-core/v32.1/script.h",
+    "line": 44,
+    "text": "inline constexpr int MAX_STACK_SIZE = 1000;"
+   },
+   "MAX_STANDARD_TX_WEIGHT": {
+    "value": 400000,
+    "file": "sources/upstream/bitcoin-core/v32.1/policy.h",
+    "line": 38,
+    "text": "inline constexpr int32_t MAX_STANDARD_TX_WEIGHT{400'000};"
+   },
+   "MAX_STANDARD_SCRIPTSIG_SIZE": {
+    "value": 1650,
+    "file": "sources/upstream/bitcoin-core/v32.1/policy.h",
+    "line": 62,
+    "text": "inline constexpr unsigned int MAX_STANDARD_SCRIPTSIG_SIZE{1650};"
+   },
+   "MAX_STANDARD_P2WSH_SCRIPT_SIZE": {
+    "value": 3600,
+    "file": "sources/upstream/bitcoin-core/v32.1/policy.h",
+    "line": 60,
+    "text": "inline constexpr unsigned int MAX_STANDARD_P2WSH_SCRIPT_SIZE{3600};"
+   },
+   "MAX_STANDARD_P2WSH_STACK_ITEMS": {
+    "value": 100,
+    "file": "sources/upstream/bitcoin-core/v32.1/policy.h",
+    "line": 54,
+    "text": "inline constexpr unsigned int MAX_STANDARD_P2WSH_STACK_ITEMS{100};"
+   },
+   "MAX_STANDARD_P2WSH_STACK_ITEM_SIZE": {
+    "value": 80,
+    "file": "sources/upstream/bitcoin-core/v32.1/policy.h",
+    "line": 56,
+    "text": "inline constexpr unsigned int MAX_STANDARD_P2WSH_STACK_ITEM_SIZE{80};"
+   },
+   "MAX_STANDARD_TAPSCRIPT_STACK_ITEM_SIZE": {
+    "value": 80,
+    "file": "sources/upstream/bitcoin-core/v32.1/policy.h",
+    "line": 58,
+    "text": "inline constexpr unsigned int MAX_STANDARD_TAPSCRIPT_STACK_ITEM_SIZE{80};"
+   },
+   "MAX_P2SH_SIGOPS": {
+    "value": 15,
+    "file": "sources/upstream/bitcoin-core/v32.1/policy.h",
+    "line": 42,
+    "text": "inline constexpr unsigned int MAX_P2SH_SIGOPS{15};"
+   },
+   "MAX_TX_LEGACY_SIGOPS": {
+    "value": 2500,
+    "file": "sources/upstream/bitcoin-core/v32.1/policy.h",
+    "line": 46,
+    "text": "inline constexpr unsigned int MAX_TX_LEGACY_SIGOPS{2'500};"
+   },
+   "MAX_BLOCK_SIGOPS_COST": {
+    "value": 80000,
+    "file": "sources/upstream/bitcoin-core/v32.1/consensus.h",
+    "line": 17,
+    "text": "inline constexpr int64_t MAX_BLOCK_SIGOPS_COST{80'000};"
+   },
+   "MAX_BLOCK_WEIGHT": {
+    "value": 4000000,
+    "file": "sources/upstream/bitcoin-core/v32.1/consensus.h",
+    "line": 15,
+    "text": "inline constexpr unsigned int MAX_BLOCK_WEIGHT{4'000'000};"
+   }
+  },
+  "code": {
+   "opcount": {
+    "file": "sources/upstream/bitcoin-core/v32.1/interpreter.cpp",
+    "line": 462,
+    "text": "if (opcode > OP_16 && ++nOpCount > MAX_OPS_PER_SCRIPT) {",
+    "meaning": "every opcode above OP_16 counts toward 201, in legacy and P2WSH scripts (consensus)"
+   },
+   "multisig_keys": {
+    "file": "sources/upstream/bitcoin-core/v32.1/interpreter.cpp",
+    "line": 1130,
+    "text": "if (nOpCount > MAX_OPS_PER_SCRIPT)",
+    "meaning": "CHECKMULTISIG adds its key count to the same counter (consensus)"
+   },
+   "script_size": {
+    "file": "sources/upstream/bitcoin-core/v32.1/interpreter.cpp",
+    "line": 438,
+    "text": "if ((sigversion == SigVersion::BASE || sigversion == SigVersion::WITNESS_V0) && script.size() > MAX_SCRIPT_SIZE) {",
+    "meaning": "10,000-byte limit for BASE and WITNESS_V0 scripts (consensus)"
+   },
+   "codesep_const": {
+    "file": "sources/upstream/bitcoin-core/v32.1/interpreter.cpp",
+    "line": 485,
+    "text": "if (opcode == OP_CODESEPARATOR && sigversion == SigVersion::BASE && (flags & SCRIPT_VERIFY_CONST_SCRIPTCODE))",
+    "meaning": "OP_CODESEPARATOR in a non-segwit script fails under standard flags (policy)"
+   },
+   "findanddelete_const": {
+    "file": "sources/upstream/bitcoin-core/v32.1/interpreter.cpp",
+    "line": 341,
+    "text": "if (found > 0 && (flags & SCRIPT_VERIFY_CONST_SCRIPTCODE))",
+    "meaning": "a FindAndDelete that removes bytes fails under standard flags (policy)"
+   },
+   "const_scriptcode_standard": {
+    "file": "sources/upstream/bitcoin-core/v32.1/policy.h",
+    "line": 128,
+    "text": "SCRIPT_VERIFY_CONST_SCRIPTCODE |",
+    "meaning": "CONST_SCRIPTCODE is in the standard verify flags"
+   },
+   "scriptsig_size": {
+    "file": "sources/upstream/bitcoin-core/v32.1/policy.cpp",
+    "line": 127,
+    "text": "if (txin.scriptSig.size() > MAX_STANDARD_SCRIPTSIG_SIZE) {",
+    "meaning": "IsStandardTx: scriptSig over 1,650 bytes is 'scriptsig-size'"
+   },
+   "tx_weight": {
+    "file": "sources/upstream/bitcoin-core/v32.1/policy.cpp",
+    "line": 112,
+    "text": "if (sz > MAX_STANDARD_TX_WEIGHT) {",
+    "meaning": "IsStandardTx: weight over 400,000 is 'tx-size'"
+   },
+   "p2wsh_script": {
+    "file": "sources/upstream/bitcoin-core/v32.1/policy.cpp",
+    "line": 310,
+    "text": "if (tx.vin[i].scriptWitness.stack.back().size() > MAX_STANDARD_P2WSH_SCRIPT_SIZE)",
+    "meaning": "IsWitnessStandard: witness script over 3,600 bytes"
+   },
+   "p2wsh_items": {
+    "file": "sources/upstream/bitcoin-core/v32.1/policy.cpp",
+    "line": 313,
+    "text": "if (sizeWitnessStack > MAX_STANDARD_P2WSH_STACK_ITEMS)",
+    "meaning": "IsWitnessStandard: more than 100 items"
+   },
+   "p2wsh_item_size": {
+    "file": "sources/upstream/bitcoin-core/v32.1/policy.cpp",
+    "line": 316,
+    "text": "if (tx.vin[i].scriptWitness.stack[j].size() > MAX_STANDARD_P2WSH_STACK_ITEM_SIZE)",
+    "meaning": "IsWitnessStandard: an item over 80 bytes"
+   },
+   "unspendable_size": {
+    "file": "sources/upstream/bitcoin-core/v32.1/script.h",
+    "line": 566,
+    "text": "return (size() > 0 && *begin() == OP_RETURN) || (size() > MAX_SCRIPT_SIZE);",
+    "meaning": "IsUnspendable: an output script over 10,000 bytes is never added to the UTXO set"
+   },
+   "output_nonstandard": {
+    "file": "sources/upstream/bitcoin-core/v32.1/policy.cpp",
+    "line": 141,
+    "text": "reason = \"scriptpubkey\";",
+    "meaning": "IsStandardTx: an output whose template is TxoutType::NONSTANDARD is 'scriptpubkey'"
+   },
+   "scriptsig_pushonly": {
+    "file": "sources/upstream/bitcoin-core/v32.1/policy.cpp",
+    "line": 132,
+    "text": "reason = \"scriptsig-not-pushonly\";",
+    "meaning": "IsStandardTx: scriptSig must be push-only"
+   },
+   "inputs_nonstandard": {
+    "file": "sources/upstream/bitcoin-core/v32.1/policy.cpp",
+    "line": 232,
+    "text": "state.Invalid(TxValidationResult::TX_INPUTS_NOT_STANDARD, \"bad-txns-nonstandard-inputs\", strprintf(\"input %u script unknown\", i));",
+    "meaning": "AreInputsStandard: spending a NONSTANDARD output is 'bad-txns-nonstandard-inputs'"
+   },
+   "witness_element": {
+    "file": "sources/upstream/bitcoin-core/v32.1/interpreter.cpp",
+    "line": 1870,
+    "text": "if (elem.size() > MAX_SCRIPT_ELEMENT_SIZE) return set_error(serror, SCRIPT_ERR_PUSH_SIZE);",
+    "meaning": "initial witness items over 520 bytes (consensus)"
+   }
+  }
+ }
+}

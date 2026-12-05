@@ -1,0 +1,11 @@
+lock: level 80, 79 commitments, 9 positions, 4 pinned, lengths [56, 59, 59, 59, 59, 59, 59, 59, 59], 1,985 bytes, 201 operations
+node: /Satoshi:32.1.0/
+  536,870,912 tries in 7 s, sequence numbers to 1
+  1,073,741,824 tries in 14 s, sequence numbers to 2
+  1,610,612,736 tries in 21 s, sequence numbers to 3
+  found by search_shani_cpu: 2,047,868,928 tries in 27 s
+  the spend leaves a forger 120 arrangements of its openings; the bound for it 2^-80.09
+spend: 51 witness items, vsize 1,060; model: accepted; consensus library: accepted
+mempool under default relay rules: accepted
+mined: True
+the same witness paying one satoshi less: model OP_CHECKSIGVERIFY at byte 1818; consensus library REFUSED

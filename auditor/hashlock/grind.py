@@ -100,8 +100,15 @@ def measure(seconds_per_step: float = 2.0, workers: int | None = None) -> dict:
                 return int(n * seconds_per_step / dt)
             n *= 4
 
+    long_msg = b"\x00" * (102 * 64)
+
+    def sha_blocks(n):
+        for _ in range(n):
+            hashlib.sha256(long_msg).digest()
+
     single = {}
-    for name, fn in (("ecdsa_recover", recover), ("ripemd160_33B", ripemd), ("sighash_tail_sha256d", sighash_tail)):
+    for name, fn in (("ecdsa_recover", recover), ("ripemd160_33B", ripemd), ("sighash_tail_sha256d", sighash_tail),
+                     ("sha256_6528B", sha_blocks)):
         n = calibrate(fn)
         single[name] = {"ops": n, "per_s": round(_rate(fn, n))}
 
@@ -122,6 +129,22 @@ def measure(seconds_per_step: float = 2.0, workers: int | None = None) -> dict:
             "candidates": total, "wall_s": round(wall, 3), "per_s_all_cores": round(rate_all), "per_s_one_core": round(rate_one),
             "der_hits_observed": hits,
         },
+    }
+    # Per-candidate cost of each QSB phase on one core, from the measured parts and the SHA-256 block counts of QSB
+    # paper §4.6 (pinning 1 block, round 1 about 102, round 2 about 27, each plus one recovery and one RIPEMD-160).
+    us_recover = 1e6 / single["ecdsa_recover"]["per_s"]
+    us_ripemd = 1e6 / single["ripemd160_33B"]["per_s"]
+    us_block = 1e6 / (single["sha256_6528B"]["per_s"] * 102)
+    phases = {}
+    for phase, blocks in (("pinning", 1), ("round1", 102), ("round2", 27)):
+        us = us_recover + us_ripemd + (blocks + 1) * us_block
+        phases[phase] = {"sha256_blocks": blocks, "us_per_candidate_one_core": round(us, 2),
+                         "expected_candidates_log2": 46.4,
+                         "core_years_estimate": round(2 ** 46.4 * us / 1e6 / 3.156e7, 1)}
+    out["qsb_phases_one_core"] = {
+        "phases": phases,
+        "total_core_years_estimate": round(sum(v["core_years_estimate"] for v in phases.values()), 1),
+        "note": "estimate: 2^46.4 expected candidates per phase (QSB paper: about 2^47.7 in total) times the per-candidate time built from parts measured here; the paper's own figure is about 10 us per recovery on CPU",
     }
     for label, bits in (("qsb_puzzle_20B_paper_2^46.4", 46.4), ("pinning_plus_two_rounds_3x2^46.4", 46.4 + math.log2(3))):
         exp = 2.0 ** bits

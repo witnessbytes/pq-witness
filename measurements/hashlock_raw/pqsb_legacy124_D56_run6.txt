@@ -1,0 +1,11 @@
+lock: D = (56, 56, 56, 56), four components: scalar vectors of 30, 37, 40, 43, a list of 206 entries opening 4, 4, 4, 9,987 bytes, 199 operations; 2^28.7 signing trials, 2^124.0 classical forgery work
+node: /Satoshi:32.1.0/
+funding, mempool under default relay rules: refused, scriptpubkey
+search: search_shani_cpu
+  component 2 has no passing subset at this nonce: the next one
+  found by search_shani_cpu in 19.4 s (1.7 s nonce, 5.8, 9.0, 2.8 s subsets, in the solver): 105,040,499 nonce tries, 85,755,178, 133,567,655, 39,440,066 subset tries, each up to its hit; 2 nonce(s) that passed component 0; scalars [9, 9, 32, 18]
+spend: 1,745 bytes, 57 items; model: accepted, peak stack 617; consensus library: accepted
+spend, mempool under default relay rules: refused, scriptsig-size
+the same scriptSig paying one satoshi less: model OP_CHECKSIGVERIFY at byte 38; consensus library REFUSED
+spend mined with generateblock: True
+txid de59d907e94808ef2c7db7a7248d9f55c2c18daf82c981a59e87eda81fed47f9; sequence 84157120, locktime 500000000; search 19.4 s, 363,803,398 tries

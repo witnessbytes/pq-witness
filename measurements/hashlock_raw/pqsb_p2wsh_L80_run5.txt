@@ -1,0 +1,16 @@
+lock: level 80, 79 commitments, 9 positions, 4 pinned, lengths [56, 59, 59, 59, 59, 59, 59, 59, 59], 1,985 bytes, 201 operations
+node: /Satoshi:32.1.0/
+  a report at sequence 1, locktime 770651552 that does not pass in Python: skipped
+  271,581,184 tries in 3 s, sequence numbers to 1
+  808,452,096 tries in 10 s, sequence numbers to 2
+  1,345,323,008 tries in 16 s, sequence numbers to 3
+  1,882,193,920 tries in 22 s, sequence numbers to 4
+  2,419,064,832 tries in 29 s, sequence numbers to 5
+  2,955,935,744 tries in 35 s, sequence numbers to 6
+  3,492,806,656 tries in 41 s, sequence numbers to 7
+  found by search_shani_cpu: 3,686,793,216 tries in 44 s
+  the spend leaves a forger 120 arrangements of its openings; the bound for it 2^-80.09
+spend: 51 witness items, vsize 1,060; model: accepted; consensus library: accepted
+mempool under default relay rules: accepted
+mined: True
+the same witness paying one satoshi less: model OP_CHECKSIGVERIFY at byte 1818; consensus library REFUSED

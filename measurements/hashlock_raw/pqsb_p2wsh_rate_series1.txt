@@ -1,0 +1,9 @@
+search_shani_cpu: the search of SegWit PQSB on this machine [measured, on the lock of level 80]
+      78,015,420 tries a second (291,777,669 tries in 3.74 s in the solver)
+Expected time to sign on this machine with search_shani_cpu [estimate: the expected tries at this rate]
+  level 64   2^15.79 tries: under a second
+  level 72   2^23.79 tries: under a second
+  level 80   2^31.79 tries: 48 s
+  level 87   2^37.79 tries: 51 min
+  level 88   2^39.79 tries: 3.4 h
+  level 95   2^45.79 tries: 9 days

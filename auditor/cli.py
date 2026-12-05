@@ -128,6 +128,18 @@ def _slh_stark(args: argparse.Namespace) -> None:
     record(Path(args.host_json), Path(args.out), args.segment_po2)
 
 
+def _hashlock(args: argparse.Namespace) -> None:
+    from auditor.hashlock.run import main as hashlock_main
+
+    hashlock_main(
+        bitcoin_bin=args.bitcoind,
+        pqsb=Path(args.pqsb) if args.pqsb else None,
+        skip_regtest=args.skip_regtest,
+        skip_grind=args.skip_grind,
+        grind_seconds=args.grind_seconds,
+    )
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="auditor", description="Post-quantum Bitcoin proposal auditor")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -185,6 +197,17 @@ def main(argv: list[str] | None = None) -> None:
     slh.add_argument("--out", default=str(ROOT / "measurements" / "slh_stark.json"))
     slh.add_argument("--segment-po2", type=int, default=19)
     slh.set_defaults(func=_slh_stark)
+
+    hashlock = sub.add_parser(
+        "hashlock",
+        help="Audit the no-soft-fork hash-locked spends (QSB, PQSB): model, mainnet scan, regtest limits, grind rate, claims scorecard",
+    )
+    hashlock.add_argument("--bitcoind", default=None, help="Path to bitcoind 32.1 (default: $BITCOIN_BIN/bitcoind or PATH); regtest is skipped if absent")
+    hashlock.add_argument("--pqsb", default=None, help="Clone of EspressoSystems/PQSB at the pinned commit, solver built: re-run its regtest demos")
+    hashlock.add_argument("--skip-regtest", action="store_true")
+    hashlock.add_argument("--skip-grind", action="store_true")
+    hashlock.add_argument("--grind-seconds", type=float, default=2.0)
+    hashlock.set_defaults(func=_hashlock)
 
     args = parser.parse_args(argv)
     args.func(args)

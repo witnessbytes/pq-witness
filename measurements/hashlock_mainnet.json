@@ -1,0 +1,944 @@
+{
+ "status": "measured",
+ "generated_at_utc": "2026-12-05T16:34:18Z",
+ "method": "Static policy and consensus checks of the pinned raw transactions against the v32.1 limits; prevouts are taken from the pinned funding transactions.",
+ "transactions": {
+  "qsb-spend": {
+   "txid": "305a24ffea912b9cf428f29ebf952321c96dab5bab284fc0d0801562f5abab07",
+   "block_height": 964199,
+   "block_hash": "00000000000000000001a6e1437fb135437beb6544cce31872cf883a2ab5bbcf",
+   "file_sha256": "37276d3f430d99588c4a68079b3a0f7c5a2e196882cc5ac865a585c3a4b074c6",
+   "weight": 5282,
+   "vsize": 1321,
+   "inputs": [
+    {
+     "index": 0,
+     "scriptsig_bytes": 0,
+     "witness_items": 2,
+     "prevout_type": "witness_v0_keyhash"
+    },
+    {
+     "index": 1,
+     "scriptsig_bytes": 1168,
+     "witness_items": 0,
+     "prevout_type": "nonstandard",
+     "executed_script": {
+      "bytes": 9923,
+      "non_push_ops": 181,
+      "multisig_keys_static": 20,
+      "op_count_consensus": 201,
+      "codeseparators": 0,
+      "max_push": 56,
+      "legacy_sigops": 44,
+      "push_only": false
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "value": 44000,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    }
+   ],
+   "violations": [
+    {
+     "rule": "AreInputsStandard",
+     "kind": "policy",
+     "detail": "input 1: spends a NONSTANDARD output (reject reason 'bad-txns-nonstandard-inputs')"
+    }
+   ],
+   "standard": false,
+   "consensus_ok_static": true
+  },
+  "pqsb-legacy124-funding": {
+   "txid": "7a7d29122b77a77e42b7f3f2f371ceb9d34dfcf071fdf61e899c2568793c1f21",
+   "block_height": 978535,
+   "block_hash": "000000000000000000005d6c9a568046892ce156042ffcf3c9b21dbff433aad9",
+   "file_sha256": "e2275b6e91f506400193616d1d14921d942c6ac45c86bd315d114c4376b88760",
+   "weight": 40305,
+   "vsize": 10077,
+   "inputs": [
+    {
+     "index": 0,
+     "scriptsig_bytes": 0,
+     "witness_items": 2
+    }
+   ],
+   "outputs": [
+    {
+     "value": 66428,
+     "bytes": 9987,
+     "type": "nonstandard",
+     "script": {
+      "bytes": 9987,
+      "non_push_ops": 181,
+      "multisig_keys_static": 18,
+      "op_count_consensus": 199,
+      "codeseparators": 4,
+      "max_push": 33,
+      "legacy_sigops": 71,
+      "push_only": false
+     }
+    }
+   ],
+   "violations": [
+    {
+     "rule": "IsStandard output type",
+     "kind": "policy",
+     "detail": "output 0: 9987-byte script is TxoutType::NONSTANDARD (reject reason 'scriptpubkey')"
+    }
+   ],
+   "standard": false,
+   "consensus_ok_static": true
+  },
+  "pqsb-legacy124-spend": {
+   "txid": "ec6e77343c41b96a5bd141687aabf792ef4d2dd151bb6d439701372249b445f2",
+   "block_height": 978560,
+   "block_hash": "000000000000000000011bb1245498d911003e0cfc542920cb3b267d4ef6d58f",
+   "file_sha256": "c8be42b775272b32a49f0c86cee9c9460f95187d492d9e1647b452b3e144dcc6",
+   "weight": 6996,
+   "vsize": 1749,
+   "inputs": [
+    {
+     "index": 0,
+     "scriptsig_bytes": 1665,
+     "witness_items": 0,
+     "prevout_type": "nonstandard",
+     "executed_script": {
+      "bytes": 9987,
+      "non_push_ops": 181,
+      "multisig_keys_static": 18,
+      "op_count_consensus": 199,
+      "codeseparators": 4,
+      "max_push": 33,
+      "legacy_sigops": 71,
+      "push_only": false
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "value": 61178,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    }
+   ],
+   "violations": [
+    {
+     "rule": "MAX_STANDARD_SCRIPTSIG_SIZE",
+     "kind": "policy",
+     "detail": "input 0: scriptSig 1665 bytes (reject reason 'scriptsig-size')"
+    },
+    {
+     "rule": "AreInputsStandard",
+     "kind": "policy",
+     "detail": "input 0: spends a NONSTANDARD output (reject reason 'bad-txns-nonstandard-inputs')"
+    },
+    {
+     "rule": "SCRIPT_VERIFY_CONST_SCRIPTCODE",
+     "kind": "policy",
+     "detail": "input 0: 4 OP_CODESEPARATOR in a non-segwit script"
+    }
+   ],
+   "standard": false,
+   "consensus_ok_static": true
+  },
+  "pqsb-p2wsh-v1-funding": {
+   "txid": "eba4784c157f531ea4152defaaef7fbe6ec4aba9b136c256c39709f1612eea9d",
+   "block_height": 978243,
+   "block_hash": "00000000000000000001b1317d4572e920f4074e4b044727d6931310f49d9778",
+   "file_sha256": "a74cd0d16612eb071206e3511b4e03ebff8104a9ac3c60fae6e8d4668b1394ff",
+   "weight": 3402,
+   "vsize": 851,
+   "inputs": [
+    {
+     "index": 0,
+     "scriptsig_bytes": 0,
+     "witness_items": 2
+    }
+   ],
+   "outputs": [
+    {
+     "value": 109495,
+     "bytes": 34,
+     "type": "witness_v0_scripthash"
+    },
+    {
+     "value": 46935,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 2368828,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 338935,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 307501,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 445211,
+     "bytes": 25,
+     "type": "pubkeyhash"
+    },
+    {
+     "value": 40000,
+     "bytes": 34,
+     "type": "witness_v0_scripthash"
+    },
+    {
+     "value": 83760,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 42349,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 432000,
+     "bytes": 23,
+     "type": "scripthash"
+    },
+    {
+     "value": 117093,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 1555252,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 60000,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 18800000,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 21706,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 27894074,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 128605,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 77175,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 600000,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 30000,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 52837,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 1695557,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 857982,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 11999807349,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    }
+   ],
+   "violations": [],
+   "standard": true,
+   "consensus_ok_static": true
+  },
+  "pqsb-p2wsh-v1-spend": {
+   "txid": "9e663c2323a03d2f1aa9580739eeb1b0401c2fd8ee7ba8a5fefe806e8d478448",
+   "block_height": 978245,
+   "block_hash": "000000000000000000004cfcabd08f6485d010da7ee9caafca95c7b303e445b6",
+   "file_sha256": "8b4a977eb8efbbfc2cc32bc10a429f797d73de6429f79bc94cee905fb8e2d011",
+   "weight": 4477,
+   "vsize": 1120,
+   "inputs": [
+    {
+     "index": 0,
+     "scriptsig_bytes": 0,
+     "witness_items": 52,
+     "prevout_type": "witness_v0_scripthash",
+     "executed_script": {
+      "bytes": 2165,
+      "non_push_ops": 201,
+      "multisig_keys_static": 0,
+      "op_count_consensus": 201,
+      "codeseparators": 10,
+      "max_push": 33,
+      "legacy_sigops": 41,
+      "push_only": false
+     },
+     "witness_item_max": 71
+    }
+   ],
+   "outputs": [
+    {
+     "value": 35512,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    }
+   ],
+   "violations": [],
+   "standard": true,
+   "consensus_ok_static": true
+  },
+  "pqsb-p2wsh-v1b-funding": {
+   "txid": "792a34aeb26ba66e170aef3d6289a0f28cc614500b680b41e650f682e125cd67",
+   "block_height": 978320,
+   "block_hash": "00000000000000000000bd370a4d17d8f2f22a3af51fedf45a2d9578d751c3e8",
+   "file_sha256": "48f919e5c77b0307c3221bced3c12fa01d674fa93c33d04b58000030e64d422e",
+   "weight": 2806,
+   "vsize": 702,
+   "inputs": [
+    {
+     "index": 0,
+     "scriptsig_bytes": 0,
+     "witness_items": 2
+    }
+   ],
+   "outputs": [
+    {
+     "value": 36247,
+     "bytes": 23,
+     "type": "scripthash"
+    },
+    {
+     "value": 169199,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 1773053,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 1349059,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 89139,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 238467,
+     "bytes": 25,
+     "type": "pubkeyhash"
+    },
+    {
+     "value": 516671,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 641000,
+     "bytes": 25,
+     "type": "pubkeyhash"
+    },
+    {
+     "value": 95557,
+     "bytes": 34,
+     "type": "witness_v0_scripthash"
+    },
+    {
+     "value": 267397,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 947544,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 253198,
+     "bytes": 25,
+     "type": "pubkeyhash"
+    },
+    {
+     "value": 1693788,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 49148974,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 921803,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 288548,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 20300,
+     "bytes": 34,
+     "type": "witness_v0_scripthash"
+    },
+    {
+     "value": 395451,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 7678900950,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    }
+   ],
+   "violations": [],
+   "standard": true,
+   "consensus_ok_static": true
+  },
+  "pqsb-p2wsh-v1b-spend": {
+   "txid": "664cbbc55362fcd6bd5dda5ae4dea346a09c911b27593a64a68f9b925e8f01ac",
+   "block_height": 978324,
+   "block_hash": "00000000000000000001d81260b383b23ddd1a387f237fdcdb41644dceb96d8a",
+   "file_sha256": "2c2e1eb691ec129b2044af200d436ab76b6254f7fdc0692e25a8bd078c334185",
+   "weight": 4477,
+   "vsize": 1120,
+   "inputs": [
+    {
+     "index": 0,
+     "scriptsig_bytes": 0,
+     "witness_items": 52,
+     "prevout_type": "witness_v0_scripthash",
+     "executed_script": {
+      "bytes": 2165,
+      "non_push_ops": 201,
+      "multisig_keys_static": 0,
+      "op_count_consensus": 201,
+      "codeseparators": 10,
+      "max_push": 33,
+      "legacy_sigops": 41,
+      "push_only": false
+     },
+     "witness_item_max": 71
+    }
+   ],
+   "outputs": [
+    {
+     "value": 13580,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    }
+   ],
+   "violations": [],
+   "standard": true,
+   "consensus_ok_static": true
+  },
+  "pqsb-p2wsh-L80-spend": {
+   "txid": "aa73b4816285c47069c989753a756c0afe24924a7140fd4456d8c1459e3bc8b7",
+   "block_height": 978456,
+   "block_hash": "00000000000000000001703e9fd91b8c0bc1afffbc7796b447a372140fd6cf7a",
+   "file_sha256": "e4129e6e62a80cd514c5dfe36ef0b5dd35077e929b73bbf505b5102ebc059426",
+   "weight": 4518,
+   "vsize": 1130,
+   "inputs": [
+    {
+     "index": 0,
+     "scriptsig_bytes": 0,
+     "witness_items": 52,
+     "prevout_type": "witness_v0_scripthash",
+     "executed_script": {
+      "bytes": 2205,
+      "non_push_ops": 201,
+      "multisig_keys_static": 0,
+      "op_count_consensus": 201,
+      "codeseparators": 10,
+      "max_push": 33,
+      "legacy_sigops": 41,
+      "push_only": false
+     },
+     "witness_item_max": 72
+    }
+   ],
+   "outputs": [
+    {
+     "value": 28159,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    }
+   ],
+   "violations": [],
+   "standard": true,
+   "consensus_ok_static": true
+  },
+  "pqsb-pins88-funding": {
+   "txid": "0f48e4ae9a71dc1848fe33c69057a09d33b640bb22e38e91bcf74565cc14266a",
+   "block_height": 978540,
+   "block_hash": "00000000000000000001cdda6273440f467a8fc3fbe9a5814afee01fef88899f",
+   "file_sha256": "d21f4600fa5d185ed34871c9cc9a281cb82aed88c861ebfe09ea0386702c0b45",
+   "weight": 2549,
+   "vsize": 638,
+   "inputs": [
+    {
+     "index": 0,
+     "scriptsig_bytes": 0,
+     "witness_items": 2
+    }
+   ],
+   "outputs": [
+    {
+     "value": 105969,
+     "bytes": 25,
+     "type": "pubkeyhash"
+    },
+    {
+     "value": 5328956,
+     "bytes": 23,
+     "type": "scripthash"
+    },
+    {
+     "value": 6691823,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 30208,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 291971,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 561953,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 35445,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 8047087,
+     "bytes": 34,
+     "type": "witness_v0_scripthash"
+    },
+    {
+     "value": 1587931,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 1650920,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 234918,
+     "bytes": 25,
+     "type": "pubkeyhash"
+    },
+    {
+     "value": 31614,
+     "bytes": 34,
+     "type": "witness_v0_scripthash"
+    },
+    {
+     "value": 56341,
+     "bytes": 23,
+     "type": "scripthash"
+    },
+    {
+     "value": 1499703,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 59481,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 125446,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 5116306496,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    }
+   ],
+   "violations": [],
+   "standard": true,
+   "consensus_ok_static": true
+  },
+  "pqsb-pins88-spend": {
+   "txid": "fa160ab0659890d7d6945f63fd84448b074f1592d476b4fed931254778cd57b4",
+   "block_height": 978542,
+   "block_hash": "000000000000000000006a16625e9520c986ef0457054da33c4df50ca71becdc",
+   "file_sha256": "fc204294a7653aad1d2bd8cb5e8bc98a3c9b518c3bbd0a99343489cfc2a0a656",
+   "weight": 4238,
+   "vsize": 1060,
+   "inputs": [
+    {
+     "index": 0,
+     "scriptsig_bytes": 0,
+     "witness_items": 51,
+     "prevout_type": "witness_v0_scripthash",
+     "executed_script": {
+      "bytes": 1985,
+      "non_push_ops": 201,
+      "multisig_keys_static": 0,
+      "op_count_consensus": 201,
+      "codeseparators": 9,
+      "max_push": 33,
+      "legacy_sigops": 37,
+      "push_only": false
+     },
+     "witness_item_max": 71
+    }
+   ],
+   "outputs": [
+    {
+     "value": 29494,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    }
+   ],
+   "violations": [],
+   "standard": true,
+   "consensus_ok_static": true
+  },
+  "qsb-funding": {
+   "txid": "43d8d42e3c2b986cd3791eae6ee09775eab2b16b78705305ded2e7b45a23c8b4",
+   "block_height": 958306,
+   "block_hash": "00000000000000000001526fc301bdef4af73f42fd4043cc0ae28b34c972ed47",
+   "file_sha256": "5ef3b75f0d06f89fb081ce182ae712631a821f5b581f8cfb276c613e5659c0e1",
+   "weight": 40173,
+   "vsize": 10044,
+   "inputs": [
+    {
+     "index": 0,
+     "scriptsig_bytes": 0,
+     "witness_items": 2
+    }
+   ],
+   "outputs": [
+    {
+     "value": 10000,
+     "bytes": 9923,
+     "type": "nonstandard",
+     "script": {
+      "bytes": 9923,
+      "non_push_ops": 181,
+      "multisig_keys_static": 20,
+      "op_count_consensus": 201,
+      "codeseparators": 0,
+      "max_push": 56,
+      "legacy_sigops": 44,
+      "push_only": false
+     }
+    },
+    {
+     "value": 39179,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    }
+   ],
+   "violations": [
+    {
+     "rule": "IsStandard output type",
+     "kind": "policy",
+     "detail": "output 0: 9923-byte script is TxoutType::NONSTANDARD (reject reason 'scriptpubkey')"
+    }
+   ],
+   "standard": false,
+   "consensus_ok_static": true
+  },
+  "pqsb-p2wsh-L80-funding": {
+   "txid": "287ee9f21a63c07d6f924ef5753461d276c02cce8fb9ee6f26e6499c193e2ad3",
+   "block_height": 978454,
+   "block_hash": "000000000000000000018bddad0fb97e40cdaebee8455a1413f0b77727b6b745",
+   "file_sha256": "386d8e12e19ee785ae706fff0e0969c5d0d21332c594dfe1e11e4c2d14dc2203",
+   "weight": 1357,
+   "vsize": 340,
+   "inputs": [
+    {
+     "index": 0,
+     "scriptsig_bytes": 0,
+     "witness_items": 2
+    }
+   ],
+   "outputs": [
+    {
+     "value": 24237,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 1343935,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 265430794,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 370976,
+     "bytes": 23,
+     "type": "scripthash"
+    },
+    {
+     "value": 31559,
+     "bytes": 34,
+     "type": "witness_v0_scripthash"
+    },
+    {
+     "value": 10000000,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 1073800,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 7050544790,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    }
+   ],
+   "violations": [],
+   "standard": true,
+   "consensus_ok_static": true
+  },
+  "pqsb-pins91-funding": {
+   "txid": "6c987f304f1650a87de79eee4e804c4d9b62b0848605951bfaabd1ae01ded962",
+   "block_height": 978646,
+   "block_hash": "00000000000000000000424dd5245c98d4582b85002d283f8bd8a515fb95acfe",
+   "file_sha256": "268ae6efe34f1a3b1486bc76d3785e24947a79f4121bd8fa3a07daba14ac249d",
+   "weight": 3498,
+   "vsize": 875,
+   "inputs": [
+    {
+     "index": 0,
+     "scriptsig_bytes": 0,
+     "witness_items": 2
+    }
+   ],
+   "outputs": [
+    {
+     "value": 992001,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 729550,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 2098310,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 3672099,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 108902,
+     "bytes": 25,
+     "type": "pubkeyhash"
+    },
+    {
+     "value": 689539,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 248000,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 79818,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 912693,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 30000,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 890899,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 66107,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 48672,
+     "bytes": 34,
+     "type": "witness_v0_scripthash"
+    },
+    {
+     "value": 1900309,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 10000000,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 4490652,
+     "bytes": 25,
+     "type": "pubkeyhash"
+    },
+    {
+     "value": 123293,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 9150104,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 42350,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 60000,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 13978000,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 1086264,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 962414,
+     "bytes": 25,
+     "type": "pubkeyhash"
+    },
+    {
+     "value": 93680,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    },
+    {
+     "value": 5003315361,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    }
+   ],
+   "violations": [],
+   "standard": true,
+   "consensus_ok_static": true
+  },
+  "pqsb-pins91-spend": {
+   "txid": "d3bbe6673309c8ab83bd88efaa1fb1752227e9c2c39e7dfbff68839a0a295840",
+   "block_height": 978653,
+   "block_hash": "000000000000000000015e8bc785c2725dccfa15aaefab337d086a407346d803",
+   "file_sha256": "cdcabcef7933ffd9843253b4581c04c8d0041864e29534e4e4161d6549f660f4",
+   "weight": 4690,
+   "vsize": 1173,
+   "inputs": [
+    {
+     "index": 0,
+     "scriptsig_bytes": 0,
+     "witness_items": 46,
+     "prevout_type": "witness_v0_scripthash",
+     "executed_script": {
+      "bytes": 2629,
+      "non_push_ops": 201,
+      "multisig_keys_static": 0,
+      "op_count_consensus": 201,
+      "codeseparators": 8,
+      "max_push": 33,
+      "legacy_sigops": 33,
+      "push_only": false
+     },
+     "witness_item_max": 71
+    }
+   ],
+   "outputs": [
+    {
+     "value": 45153,
+     "bytes": 22,
+     "type": "witness_v0_keyhash"
+    }
+   ],
+   "violations": [],
+   "standard": true,
+   "consensus_ok_static": true
+  }
+ }
+}

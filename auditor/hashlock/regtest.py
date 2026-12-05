@@ -273,6 +273,42 @@ def findanddelete_case(node) -> dict:
             "redeem_bytes": len(redeem), "funding": fund, "spend": _verdict(node, raw)}
 
 
+P2A = bytes([OP_1, 0x02, 0x4E, 0x73])  # pay-to-anchor, standard since Core 28
+
+
+def anchor_package_case(node, parent_nonstandard: bool) -> dict:
+    """A zero-fee version-3 parent with a pay-to-anchor output, and a child that spends the anchor and pays the fee
+    (CPFP), sent with submitpackage. The parent spends either a bare 9,987-byte script (the shape of a legacy hash-lock
+    spend) or a standard P2WSH output; nothing else differs."""
+    true_script = bytes([OP_1])
+    fee_txid, fee_vout, fee_sats, _ = _fund(node, p2wsh(true_script))
+    pay = bytes.fromhex(node.call("getaddressinfo", node.addr)["scriptPubKey"])
+    if parent_nonstandard:
+        lock = ops_script(199, 9987)
+        txid, vout, sats, fund = _fund(node, lock)
+        parent = serialize([(txid, vout, b"", 0xFFFFFFFF)], [(sats - 330, pay), (330, P2A)], version=3)
+    else:
+        txid, vout, sats, fund = _fund(node, p2wsh(true_script))
+        parent = serialize([(txid, vout, b"", 0xFFFFFFFF)], [(sats - 330, pay), (330, P2A)], version=3, witness=[[true_script]])
+    ptx = parse_tx(parent)
+    child = serialize([(ptx.txid, 1, b"", 0xFFFFFFFF), (fee_txid, fee_vout, b"", 0xFFFFFFFF)], [(fee_sats - 50_000, pay)], version=3,
+                      witness=[[], [true_script]])
+    alone = node.call("testmempoolaccept", [parent.hex()])[0]
+    try:
+        res = node.call("submitpackage", [parent.hex(), child.hex()])
+        msg = res.get("package_msg")
+        per = {k: (v.get("error") or "accepted") for k, v in res.get("tx-results", {}).items()}
+    except RuntimeError as e:
+        msg, per = str(e)[:200], {}
+    accepted = msg == "success"
+    return {
+        "case": f"CPFP through a pay-to-anchor output, parent {'spends a bare nonstandard script' if parent_nonstandard else 'spends a standard P2WSH output'}",
+        "parent_alone": {"allowed": alone["allowed"], "reject_reason": alone.get("reject-reason")},
+        "package_msg": msg, "package_tx_results": per, "package_accepted": accepted,
+        "parent_vsize": ptx.vsize, "child_vsize": parse_tx(child).vsize,
+    }
+
+
 def run_cases(binary: str) -> dict:
     node = Node(binary)
     try:
@@ -301,6 +337,7 @@ def run_cases(binary: str) -> dict:
             cases.append(case)
         cases.append(_p2sh_case(node, "P2SH redeem with OP_CODESEPARATOR (PQSB legacy uses 4)", bytes([OP_CODESEPARATOR, OP_1]), []))
         cases.append(findanddelete_case(node))
-        return {"bitcoind": version, "binary": binary, "cases": cases}
+        packages = [anchor_package_case(node, False), anchor_package_case(node, True)]
+        return {"bitcoind": version, "binary": binary, "cases": cases, "packages": packages}
     finally:
         node.stop()

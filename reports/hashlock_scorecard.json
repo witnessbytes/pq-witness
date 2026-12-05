@@ -1,0 +1,207 @@
+{
+ "title": "Hash-locked spends without a soft fork: claims scorecard",
+ "rows": [
+  {
+   "id": "A1",
+   "source": "@profimoto",
+   "claim": "Coins that are not moved into the script get zero protection.",
+   "verdict": "holds",
+   "key_number": "1,936,177 BTC sat in P2PK, bare multisig and P2TR outputs at height 965,000 (this repo's census); none of it is covered by either scheme until it is moved",
+   "reasoning": "Both schemes are output scripts: protection exists only for an output locked to the hash script. StarkWare's page says QSB 'does not make Bitcoin as a whole quantum-safe or rescue coins whose public keys are already exposed'; the PQSB paper's 'about 150 bits' at rest applies to coins in a PQSB lock. Moving coins in is itself an ordinary ECDSA/Schnorr spend (the funding transactions pinned here are signed that way), so it must happen before a key-recovering attacker exists. Accurate as stated.",
+   "sources": [
+    "https://quantum.starkware.co/research/quantum-safe-bitcoin",
+    "https://github.com/avihu28/Quantum-Safe-Bitcoin-Transactions/blob/b22f81c093488d09b9cd59c171c79b6c40812cf1/paper/QSB.pdf \u00a71.3",
+    "https://github.com/EspressoSystems/PQSB/blob/944bc932151ea61bfd4774b6855a36a2b96b62bb/Paper/introspection-pqsb.pdf \u00a78.3",
+    "measurements/exposure.json"
+   ],
+   "reproduce": "auditor hashlock && jq .transactions[].violations measurements/hashlock_mainnet.json"
+  },
+  {
+   "id": "A2",
+   "source": "@profimoto",
+   "claim": "The mempool-relayed version is about 88-91 bits; the 124-bit version is nonstandard and needs a direct path to a miner.",
+   "verdict": "holds",
+   "key_number": "standard: 80.09 / 88.09 / 91.42 bits on mainnet; legacy 124 bits refused (scriptSig 1,665 > 1,650 B)",
+   "reasoning": "Mempool-relayable PQSB-segwit spends on mainnet: 80.09, 88.09 and 91.42 bits (blocks 978,456, 978,542, 978,653); all 10 pinned P2WSH transactions pass every standardness rule in the static scan. The 124-bit PQSB-legacy lock is a 9,987-byte bare script: its funding output is TxoutType::NONSTANDARD ('scriptpubkey', policy.cpp:141), its spend has a 1,665-byte scriptSig over MAX_STANDARD_SCRIPTSIG_SIZE = 1,650 (policy.h:62, policy.cpp:127), spends a nonstandard output (policy.cpp:232) and runs OP_CODESEPARATOR in a non-segwit script (policy flag SCRIPT_VERIFY_CONST_SCRIPTCODE, interpreter.cpp:485). Stock v32.1 regtest agrees: funding refused 'scriptpubkey', a 1,651-byte scriptSig refused 'scriptsig-size', and both mine with generateblock. One refinement: 88-91 bits is a signer-cost choice, not a ceiling. The builder's 95-bit standard level costs 2^45.79 tries; what the 201-op consensus limit (script.h:32) caps is the gap between forger and signer work, at about 43.4 bits without pins (h = 9, n = 121) and about 48.8 with pins. The lower level applies only while a spend is unconfirmed; locked coins at rest sit at about 150 bits by the PQSB paper's estimate. QSB itself has no standard variant: its mainnet funding output is a 9,923-byte bare script.",
+   "sources": [
+    "https://github.com/EspressoSystems/PQSB/blob/944bc932151ea61bfd4774b6855a36a2b96b62bb/Paper/introspection-pqsb.pdf Table 1, \u00a77, \u00a78.1",
+    "https://github.com/EspressoSystems/PQSB/blob/944bc932151ea61bfd4774b6855a36a2b96b62bb/README.md",
+    "sources/upstream/bitcoin-core/v32.1 (pinned in sources/registry.json)",
+    "sources/upstream/hashlock/mainnet/index.json"
+   ],
+   "reproduce": "auditor hashlock; pytest tests/test_hashlock_model.py tests/test_hashlock_regtest.py"
+  },
+  {
+   "id": "A3a",
+   "source": "@profimoto",
+   "claim": "The researchers call it unaudited.",
+   "verdict": "holds",
+   "key_number": "PQSB README: 'Nothing here has been audited.'",
+   "reasoning": "The PQSB README states 'Nothing here has been audited' and 'Do not trust it with coins you cannot afford to lose'; its paper says the scripts' acceptance argument is not machine-checked and 'the construction has not been reviewed independently'. The QSB repository and paper do not mention an audit either way, so for QSB the word is a fair description but not a quotation.",
+   "sources": [
+    "https://github.com/EspressoSystems/PQSB/blob/944bc932151ea61bfd4774b6855a36a2b96b62bb/README.md",
+    "https://github.com/EspressoSystems/PQSB/blob/944bc932151ea61bfd4774b6855a36a2b96b62bb/Paper/introspection-pqsb.pdf \u00a76.4",
+    "https://github.com/avihu28/Quantum-Safe-Bitcoin-Transactions/blob/b22f81c093488d09b9cd59c171c79b6c40812cf1/README.md"
+   ],
+   "reproduce": "grep -n 'audited' in the PQSB README at the pinned commit (sources/hashlock.json)"
+  },
+  {
+   "id": "A3b",
+   "source": "@profimoto",
+   "claim": "The researchers call it an emergency bridge, not a replacement for a soft fork.",
+   "verdict": "holds",
+   "qualifier": "in substance for QSB/StarkWare; not Espresso's framing",
+   "key_number": "QSB paper \u00a71.3: 'should be treated as a last-resort measure'",
+   "reasoning": "StarkWare's side matches: the QSB paper calls itself 'a last-resort measure' (cost, user experience, nonstandard transactions, missing use cases), and StarkWare's page lists a soft fork as 'the better long-term answer'. Neither uses the words 'emergency bridge'. Espresso's public statements frame PQSB as practical for everyday users today ('people don't need to wait for a Bitcoin protocol upgrade'); its README warns the code is experimental, and neither its paper nor README claims PQSB replaces a soft fork. The description fits QSB closely and Espresso's caution, not its tone.",
+   "sources": [
+    "https://github.com/avihu28/Quantum-Safe-Bitcoin-Transactions/blob/b22f81c093488d09b9cd59c171c79b6c40812cf1/paper/QSB.pdf \u00a71.3",
+    "https://quantum.starkware.co/research/quantum-safe-bitcoin",
+    "https://github.com/EspressoSystems/PQSB/blob/944bc932151ea61bfd4774b6855a36a2b96b62bb/README.md",
+    "https://bitcoinmagazine.com/news/espresso-systems-quantum-safe-bitcoin-pqsb"
+   ],
+   "reproduce": "pdftotext the pinned QSB paper and read \u00a71.3; compare with the PQSB README 'Experimental software' section"
+  },
+  {
+   "id": "B1",
+   "source": "viral post",
+   "claim": "A quantum-safe transaction is on Bitcoin mainnet.",
+   "verdict": "holds",
+   "key_number": "QSB spend 305a24ffea912b9c... block 964,199; PQSB spends in blocks 978,245 to 978,653",
+   "reasoning": "Raw transactions fetched from two explorers agree byte for byte and are pinned by SHA-256; the parser recomputes every txid. 'Quantum-safe' here means hash-based security under the papers' models: QSB claims about 2^118 second-preimage work (Config A) under a Shor-only threat model; PQSB quotes classical forgery bits (80-124 while in flight). Neither paper claims a machine-checked proof of its scripts.",
+   "sources": [
+    "sources/upstream/hashlock/mainnet/index.json",
+    "https://github.com/avihu28/Quantum-Safe-Bitcoin-Transactions/blob/b22f81c093488d09b9cd59c171c79b6c40812cf1/paper/QSB.pdf \u00a74.5",
+    "https://github.com/EspressoSystems/PQSB/blob/944bc932151ea61bfd4774b6855a36a2b96b62bb/Paper/introspection-pqsb.pdf"
+   ],
+   "reproduce": "pytest tests/test_hashlock_model.py::test_mainnet_files_match_their_pins"
+  },
+  {
+   "id": "B2",
+   "source": "viral post",
+   "claim": "No soft fork was needed.",
+   "verdict": "holds",
+   "key_number": "QSB input script: 201 counted ops of the 201 allowed; PQSB-segwit: 201 of 201",
+   "reasoning": "Every pinned spend is consensus-valid under today's rules: they are in the chain, and the static scan finds no consensus violation. QSB fits exactly at the limit: 181 non-push opcodes plus 20 keys counted by OP_CHECKMULTISIG (interpreter.cpp:1130) = 201 = MAX_OPS_PER_SCRIPT. A stock v32.1 regtest node mines both a 9,987-byte bare-script spend and P2WSH spends at 201 ops, and rejects 202 ops in a block ('Operation limit exceeded'). ",
+   "sources": [
+    "sources/upstream/bitcoin-core/v32.1 (pinned in sources/registry.json)",
+    "sources/upstream/hashlock/mainnet/index.json"
+   ],
+   "reproduce": "auditor hashlock (regtest section needs bitcoind 32.1)"
+  },
+  {
+   "id": "B3",
+   "source": "viral post",
+   "claim": "It signs in under 20 seconds on a laptop.",
+   "verdict": "unverifiable",
+   "key_number": "this host: 18.35 s mean (124-bit legacy, nonstandard); authors: 17.1 s on an M3",
+   "reasoning": "Not reproducible here: no Apple M3 laptop. The authors report a 17.1 s mean over five regtest runs on an M3 MacBook Pro, solver step only, for PQSB-legacy at 124 bits. The same command on this host (8-core Xeon, CPU solver with SHA-NI) took 18.35 s mean over 10 runs (min 4.6, max 31.5 s), so the order of magnitude reproduces. That figure belongs to the nonstandard variant, which needs a direct path to a miner. The relayable variant is slower: 80-bit PQSB-segwit took 38, 116, 27, 17, 44, 37 s here; the paper's Table 1 expects 5.1 h on the M3's GPU at 88 bits and 36.9 h at 91 bits. No single variant is laptop-fast, mempool-relayable and at 124 bits at once.",
+   "sources": [
+    "https://github.com/EspressoSystems/PQSB/blob/944bc932151ea61bfd4774b6855a36a2b96b62bb/Paper/introspection-pqsb.pdf \u00a78.1, Table 1",
+    "https://github.com/EspressoSystems/PQSB/blob/944bc932151ea61bfd4774b6855a36a2b96b62bb/README.md",
+    "measurements/hashlock_pqsb_runs.json"
+   ],
+   "reproduce": "auditor hashlock --pqsb /path/to/PQSB (re-runs the authors' demos against bitcoind 32.1)"
+  },
+  {
+   "id": "C1",
+   "source": "@Sercan0x",
+   "claim": "Withdrawals can be pre-solved in tranches.",
+   "verdict": "holds",
+   "qualifier": "fixed destination, amount, fee and timelocks per tranche",
+   "key_number": "the QSB search binds the whole sighash (SIGHASH_ALL over outputs) plus locktime/sequence",
+   "reasoning": "QSB's puzzles are evaluated over the transaction's legacy sighash; pinning grinds nLocktime/nSequence and the digest rounds sign the result. A pre-solved withdrawal is therefore a complete transaction fixed at solve time: its destination, amount and fee cannot change without a new search (about 2^47.7 candidates per the QSB paper). Tranches work only if the user commits to destinations in advance.",
+   "sources": [
+    "https://github.com/avihu28/Quantum-Safe-Bitcoin-Transactions/blob/b22f81c093488d09b9cd59c171c79b6c40812cf1/paper/QSB.pdf \u00a73.2, \u00a73.5, \u00a74.6"
+   ],
+   "reproduce": "logical; per-candidate costs in measurements/hashlock_grind.json"
+  },
+  {
+   "id": "C2",
+   "source": "@Sercan0x",
+   "claim": "Untrusted GPUs can do the search safely.",
+   "verdict": "holds",
+   "qualifier": "for QSB's search; not for its polyglot optimization, and not for PQSB",
+   "key_number": "QSB \u00a73.5: the search uses only public data (sighash, key recovery, RIPEMD-160)",
+   "reasoning": "The QSB paper designs for this: HORS secrets stay on the spender's device and the search is public computation. A rented GPU can withhold or delay a result (liveness), but cannot steal without the preimages. Two limits: the paper declines its polyglot optimization because that grinding would reveal HORS keys to the farm, and PQSB's search depends on the signer's one-time keys (PQSB paper \u00a73, \u00a74.6), so a PQSB-based variant could not outsource it.",
+   "sources": [
+    "https://github.com/avihu28/Quantum-Safe-Bitcoin-Transactions/blob/b22f81c093488d09b9cd59c171c79b6c40812cf1/paper/QSB.pdf \u00a73.5",
+    "https://github.com/EspressoSystems/PQSB/blob/944bc932151ea61bfd4774b6855a36a2b96b62bb/Paper/introspection-pqsb.pdf \u00a73, \u00a74.6"
+   ],
+   "reproduce": "logical"
+  },
+  {
+   "id": "C3",
+   "source": "@Sercan0x",
+   "claim": "An anchor output lets fees be added later (CPFP).",
+   "verdict": "breaks",
+   "qualifier": "through public relay; whether a private miner channel accepts the package is unverifiable",
+   "key_number": "regtest: standard parent + P2A child accepted ('success'); nonstandard parent + P2A child refused ('bad-txns-nonstandard-inputs')",
+   "reasoning": "CPFP works when the parent can enter a mempool. A QSB spend's input is a bare script of about 9.9 kB, which AreInputsStandard rejects (policy.cpp:232), so the parent never enters a default node's mempool and the child is orphaned ('bad-txns-inputs-missingorspent'). The control run with a standard parent and the same zero-fee version-3 shape is accepted as a package. Adding fees through an anchor therefore depends on the receiving pool evaluating the package itself, which no public source documents for Slipstream.",
+   "sources": [
+    "sources/upstream/bitcoin-core/v32.1 (pinned in sources/registry.json)",
+    "measurements/hashlock_regtest.json (packages)"
+   ],
+   "reproduce": "auditor hashlock (needs bitcoind 32.1)"
+  },
+  {
+   "id": "C4",
+   "source": "@Sercan0x",
+   "claim": "Spends go via MARA Slipstream.",
+   "verdict": "holds",
+   "qualifier": "as the only documented path; availability is a dependency, not a guarantee",
+   "key_number": "QSB spend block 964,199 and PQSB-legacy spend block 978,560: both coinbase tags read 'MARA'",
+   "reasoning": "Nonstandard transactions do not relay, so they must reach a pool that accepts them; the QSB paper names Slipstream. Both nonstandard mainnet spends pinned here were mined by MARA Pool (coinbase tag). A wallet whose every withdrawal depends on one pool's service inherits that pool's policy, uptime and pricing.",
+   "sources": [
+    "https://github.com/avihu28/Quantum-Safe-Bitcoin-Transactions/blob/b22f81c093488d09b9cd59c171c79b6c40812cf1/paper/QSB.pdf \u00a73.5",
+    "https://mempool.space/block/964199"
+   ],
+   "reproduce": "coinbase scriptSig of blocks 964,199 and 978,560 (mempool.space API)"
+  },
+  {
+   "id": "C5",
+   "source": "@Sercan0x (implicit premise)",
+   "claim": "Pre-solved tranches stay usable as fee rates change over the years they are held.",
+   "verdict": "breaks",
+   "qualifier": "risk analysis of an unstated premise; fee rates below are scenarios, not forecasts",
+   "key_number": "QSB spend vsize 1,321 vB: 2 sat/vB = 2,642 sats, 10 sat/vB = 13,210 sats, 50 sat/vB = 66,050 sats, 200 sat/vB = 264,200 sats",
+   "reasoning": "The design does not state this, but it depends on it: a pre-solved tranche fixes its fee when solved. If fee rates rise, the transaction underpays; replacing it means a new search, and adding fees via CPFP fails through public relay (C3). If rates fall, the user overpays. Over multi-year horizons this is a standing risk that only a cooperating miner can relieve.",
+   "sources": [
+    "measurements/hashlock_mainnet.json",
+    "measurements/hashlock_regtest.json"
+   ],
+   "reproduce": "logical; vsize from the pinned QSB spend"
+  },
+  {
+   "id": "C6",
+   "source": "@Sercan0x",
+   "claim": "After that, moving your BTC needs no computation and no trust in ECDSA.",
+   "verdict": "breaks",
+   "qualifier": "true for the withdrawal step; not end to end",
+   "key_number": "each tranche pays a fixed address; if that is an everyday ECDSA/Schnorr wallet, coins return to ECDSA security on arrival",
+   "reasoning": "No computation: true for broadcasting a pre-solved tranche. No trust in ECDSA: QSB uses ECDSA key recovery only as a public puzzle, so the withdrawal itself rests on hash assumptions. But the destination is fixed in advance, and in the described wallet the coins land in an ECDSA wallet for everyday use, where they are exposed once that wallet spends. Anyone holding a stored pre-solved transaction can also broadcast it (to its fixed destination).",
+   "sources": [
+    "https://github.com/avihu28/Quantum-Safe-Bitcoin-Transactions/blob/b22f81c093488d09b9cd59c171c79b6c40812cf1/paper/QSB.pdf \u00a73.1.5, \u00a73.5"
+   ],
+   "reproduce": "logical"
+  },
+  {
+   "id": "C7",
+   "source": "@Sercan0x",
+   "claim": "14 RTX 4090s solve one withdrawal.",
+   "verdict": "unverifiable",
+   "key_number": "this CPU: 190,097 candidates/s on 8 cores (about 300.2 core-years for one spend, estimate)",
+   "reasoning": "No GPU here, and the QSB README gives no RTX 4090 rate (it lists 88 M/s for an RTX 4070 SUPER and 238 M/s for an RTX PRO 6000). Estimate: 3 x 2^46.4 candidates at 238 M/s per GPU on 14 GPUs is about 23 h of wall time; the claim does not state a time, so it is neither confirmed nor refuted. StarkWare's page puts one spend at about $59 of modelled GPU time.",
+   "sources": [
+    "https://github.com/avihu28/Quantum-Safe-Bitcoin-Transactions/blob/b22f81c093488d09b9cd59c171c79b6c40812cf1/README.md",
+    "https://quantum.starkware.co/research/quantum-safe-bitcoin",
+    "measurements/hashlock_grind.json"
+   ],
+   "reproduce": "python -m auditor.hashlock.grind"
+  }
+ ],
+ "counts": {
+  "holds": 9,
+  "breaks": 3,
+  "unverifiable": 2
+ }
+}
