@@ -31,7 +31,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from auditor import math_lab
+from auditor import bip360_sitoshi, math_lab
 from auditor.compare_sitoshi import build_checks
 from auditor.sitoshi_pin import SITOSHI_URL
 from auditor.util import ROOT
@@ -106,6 +106,11 @@ OUR_FILES = (
     "auditor/lattice/claims.py",
     "reports/additional_sigs.json",
     "reports/lattice_estimates.json",
+    # BIP-360 conformance section: the extractor, the vendored spec and the measurements it quotes.
+    "auditor/bip360.py",
+    "auditor/bip360_sitoshi.py",
+    "reports/bip360.json",
+    "measurements/bip360_regtest.json",
 )
 MATH_LAB_INPUT = "math lab scan (Lean files, lattice claims, candidate mechanism names)"
 _MATH_LAB_CACHE: dict[str, dict] = {}
@@ -120,6 +125,21 @@ def math_lab_scan(repo: Path) -> dict:
         except Exception as exc:  # noqa: BLE001 - the main scorecard must not depend on this section
             _MATH_LAB_CACHE[key] = {"error": f"{type(exc).__name__}: {exc}"}
     return _MATH_LAB_CACHE[key]
+
+
+BIP360_INPUT = "BIP-360 conformance scan (catalog, carrier, R6.14, receive policy, classifier, leaf drafts)"
+_BIP360_CACHE: dict[str, dict] = {}
+
+
+def bip360_scan(repo: Path) -> dict:
+    """Text-only BIP-360 conformance scan of sitoshi's tree; never raises (an error is reported in the section)."""
+    key = f"{repo.resolve()}@{_git(repo, 'rev-parse', 'HEAD')}"
+    if key not in _BIP360_CACHE:
+        try:
+            _BIP360_CACHE[key] = bip360_sitoshi.scan(repo)
+        except Exception as exc:  # noqa: BLE001 - the main scorecard must not depend on this section
+            _BIP360_CACHE[key] = {"error": f"{type(exc).__name__}: {exc}"}
+    return _BIP360_CACHE[key]
 
 
 class ExtractionError(Exception):
@@ -192,6 +212,7 @@ def input_digests(repo: Path) -> dict:
     drafts = sorted(p.name for p in (repo / "specs" / "drafts").glob("*") if p.is_file()) if (repo / "specs" / "drafts").is_dir() else []
     sitoshi["specs/drafts/ (file names)"] = _sha256("\n".join(drafts).encode())
     sitoshi[MATH_LAB_INPUT] = math_lab.digest(math_lab_scan(repo))
+    sitoshi[BIP360_INPUT] = bip360_sitoshi.digest(bip360_scan(repo))
     ours = {}
     for rel in OUR_FILES:
         p = ROOT / rel
@@ -330,7 +351,15 @@ def render_math_lab(lab: dict | None) -> list[str]:
     return math_lab.render(lab)
 
 
-def render_latest(rec: dict, checks: list[dict], d: dict, unchecked: list[str], lab: dict | None = None) -> str:
+def render_bip360(doc: dict | None) -> list[str]:
+    if not doc:
+        return []
+    if "error" in doc:
+        return ["## BIP-360 conformance", "", f"The text scan failed: {doc['error']}. The checks above are unaffected.", ""]
+    return bip360_sitoshi.render(doc)
+
+
+def render_latest(rec: dict, checks: list[dict], d: dict, unchecked: list[str], lab: dict | None = None, b360: dict | None = None) -> str:
     L = [
         "# Live sitoshi scorecard",
         "",
@@ -359,6 +388,7 @@ def render_latest(rec: dict, checks: list[dict], d: dict, unchecked: list[str], 
         *([f"- `{pid}`" for pid in unchecked] or ["None."]),
         "",
         *render_math_lab(lab),
+        *render_bip360(b360),
         "## Details",
         "",
     ]
@@ -418,6 +448,7 @@ def run(repo: Path, out_dir: Path = LIVE_DIR, now: str | None = None, commit_mes
 
     digests = input_digests(repo)
     lab = math_lab_scan(repo)
+    b360 = bip360_scan(repo)
     counts = {k: sum(1 for r in checks if r["verdict"] == k) for k in ("holds", "breaks", "unverifiable")}
     ids = [row["id"] for row in catalog]
     unchecked = sorted(set(ids) - {r["proposal_id"] for r in checks})
@@ -445,6 +476,7 @@ def run(repo: Path, out_dir: Path = LIVE_DIR, now: str | None = None, commit_mes
         "inputs_sha256": digests["combined"],
         "catalog_sha256": digests["sitoshi_inputs"][str(CATALOG)],
         "math_lab": math_lab.summary(lab) if "error" not in lab else {"error": lab["error"]},
+        "bip360": bip360_sitoshi.summary(b360) if "error" not in b360 else {"error": b360["error"]},
         "change_summary": {
             "verdict_changes": sum(1 for c in d["verdict_changes"] if c["verdict_before"] != c["verdict_after"]),
             "text_changes": sum(1 for c in d["verdict_changes"] if c["verdict_before"] == c["verdict_after"]),
@@ -479,8 +511,8 @@ def run(repo: Path, out_dir: Path = LIVE_DIR, now: str | None = None, commit_mes
     (out_dir / "history").mkdir(parents=True, exist_ok=True)
     (out_dir / "history" / hist_name).write_text("\n".join(hist), encoding="utf-8")
     _write_json(series_path, series)
-    _write_json(latest_json, {"record": rec, "changes": d, "catalog_fields": _catalog_fields(catalog), "digests": digests, "checks": checks, "math_lab": lab})
-    (out_dir / "latest.md").write_text(render_latest(rec, checks, d, unchecked, lab), encoding="utf-8")
+    _write_json(latest_json, {"record": rec, "changes": d, "catalog_fields": _catalog_fields(catalog), "digests": digests, "checks": checks, "math_lab": lab, "bip360": b360})
+    (out_dir / "latest.md").write_text(render_latest(rec, checks, d, unchecked, lab, b360), encoding="utf-8")
     _write_json(status_path, {"state": "ok", "sitoshi_commit": sha, "sitoshi_commit_time_utc": commit_time, "recorded_at_utc": now, "counts": counts})
     _write_json(out_dir / "badge.json", _badge("ok", counts, sha))
     msg = f"Live scorecard: sitoshi {sha[:12]}, {_counts_text(counts)}"
