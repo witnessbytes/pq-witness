@@ -142,6 +142,12 @@ def _slh_stark(args: argparse.Namespace) -> None:
     record(Path(args.host_json), Path(args.out), args.segment_po2)
 
 
+def _slh_stark_multi(args: argparse.Namespace) -> None:
+    from auditor.bench.slh_risc0_multi import record
+
+    record(Path(args.run_dir), Path(args.out), args.segment_po2)
+
+
 def _hashlock(args: argparse.Namespace) -> None:
     from auditor.hashlock.run import main as hashlock_main
 
@@ -246,6 +252,15 @@ def main(argv: list[str] | None = None) -> None:
     slh.add_argument("--out", default=str(ROOT / "measurements" / "slh_stark.json"))
     slh.add_argument("--segment-po2", type=int, default=19)
     slh.set_defaults(func=_slh_stark)
+
+    slhm = sub.add_parser(
+        "slh-stark-multi",
+        help="Record N SLH-DSA-SHA2-128s verifications proved in one RISC Zero receipt (composite and succinct; docs/slh-dsa-stark-aggregation.md)",
+    )
+    slhm.add_argument("--run-dir", required=True, help="Directory with exec_*.json, n<N>.json and n<N>.rss from zkvm/slh-dsa-risc0-multi")
+    slhm.add_argument("--out", default=str(ROOT / "measurements" / "slh_stark_multi.json"))
+    slhm.add_argument("--segment-po2", type=int, default=19)
+    slhm.set_defaults(func=_slh_stark_multi)
 
     hashlock = sub.add_parser(
         "hashlock",
