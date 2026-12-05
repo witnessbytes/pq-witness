@@ -114,6 +114,14 @@ def _compare(args: argparse.Namespace) -> None:
     print(payload["proxy_notice"])
 
 
+def _live(args: argparse.Namespace) -> None:
+    from auditor.live_scorecard import run
+
+    code = run(Path(args.repo), Path(args.out_dir), commit_message_file=Path(args.commit_message_file) if args.commit_message_file else None)
+    if code:
+        raise SystemExit(code)
+
+
 def _stark(args: argparse.Namespace) -> None:
     from auditor.bench.stark_run import run_winterfell
     from auditor.proxy_label import PROXY_LABEL
@@ -182,6 +190,12 @@ def main(argv: list[str] | None = None) -> None:
     compare.add_argument("--out-dir", default="", help="Directory for sitoshi_scorecard.md and .json")
     compare.add_argument("--allow-other-commit", action="store_true")
     compare.set_defaults(func=_compare)
+
+    live = sub.add_parser("live-scorecard", help="Rerun the sitoshi checks on any sitoshi commit and update reports/live")
+    live.add_argument("--repo", required=True, help="Clone of legendarymath/sitoshi with the commit to read checked out")
+    live.add_argument("--out-dir", default=str(ROOT / "reports" / "live"))
+    live.add_argument("--commit-message-file", default="")
+    live.set_defaults(func=_live)
 
     stark = sub.add_parser("stark", help="PROXY (Lamport+ hash-based, NOT an SLH-DSA STARK): run a Winterfell Lamport+ aggregation and record it")
     stark.add_argument("--bin", required=True, help="Path to the winterfell example binary")

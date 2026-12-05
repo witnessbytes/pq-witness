@@ -1,7 +1,7 @@
 PYTHON ?= python3
 export PYTHONPATH := $(CURDIR)
 
-.PHONY: test report bench bench-ci regtest registry exposure stark hashlock repro repro-timing repro-risc0
+.PHONY: live test report bench bench-ci regtest registry exposure stark hashlock repro repro-timing repro-risc0
 
 test:
 	$(PYTHON) -m pytest -q
@@ -40,3 +40,7 @@ repro-timing:
 
 repro-risc0:
 	scripts/repro.sh --risc0
+
+# Rerun the sitoshi checks on a local clone: make live SITOSHI=/path/to/sitoshi
+live:
+	$(PYTHON) -m auditor.live_scorecard --repo $(SITOSHI) --out-dir reports/live

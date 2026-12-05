@@ -2,6 +2,8 @@
 
 [![repro](https://github.com/witnessbytes/pq-witness/actions/workflows/repro.yml/badge.svg)](https://github.com/witnessbytes/pq-witness/actions/workflows/repro.yml)
 [![tests](https://github.com/witnessbytes/pq-witness/actions/workflows/ci.yml/badge.svg)](https://github.com/witnessbytes/pq-witness/actions/workflows/ci.yml)
+[![live-scorecard](https://github.com/witnessbytes/pq-witness/actions/workflows/live-scorecard.yml/badge.svg)](reports/live/latest.md)
+[![sitoshi live](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwitnessbytes%2Fpq-witness%2Fmain%2Freports%2Flive%2Fbadge.json)](reports/live/latest.md)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 > **PROXY NOTICE: the STARK row in this repository is a Lamport+ hash-based proxy, NOT an SLH-DSA STARK.**
@@ -28,11 +30,33 @@ the network disabled, and compares each result with the committed files. See [do
 | --- | --- | --- |
 | Hash-locked spends without a soft fork (QSB, PQSB) | 14 claims: 9 hold, 3 break, 2 unverifiable | [`reports/hashlock_scorecard.md`](reports/hashlock_scorecard.md), [`docs/hashlock-audit.md`](docs/hashlock-audit.md) |
 | sitoshi catalog at pinned commit `d61d1df` | 25 checks: 12 hold, 3 break, 10 unverifiable | [`reports/sitoshi_scorecard.md`](reports/sitoshi_scorecard.md) |
+| sitoshi catalog at its latest `main`, rerun every 6 hours | see the badge above and the dated record | [`reports/live/latest.md`](reports/live/latest.md), [series](reports/live/series.json), [history](reports/live/history/) |
 | Proposal scorecard (Z3 migration model, sizes, timings) | recomputed from `measurements/` | [`report/SCORECARD.md`](report/SCORECARD.md) |
 | Independent rerun in the pinned container | 18 of 18 exact items match; 61 tests pass; timings reported against a band, not gated | [`reports/repro_report.md`](reports/repro_report.md), [`measurements/repro_run_2026-12-05.json`](measurements/repro_run_2026-12-05.json) |
 | SLH-DSA-SHA2-128s verified in the RISC Zero zkVM (N = 1) | proof 2,681,836 bytes; prove 993.9 s, one CPU run | [`measurements/slh_stark.json`](measurements/slh_stark.json) |
 
 Measured on one 8-core Intel Xeon VM. Timings depend on the host; sizes, counts, verdicts and cycle counts do not.
+
+## Live scorecard
+
+[`.github/workflows/live-scorecard.yml`](.github/workflows/live-scorecard.yml) clones sitoshi's public `main` every 6 hours
+(read-only), reruns the same checks as `auditor compare-sitoshi`, and commits `reports/live/` only when an input to those
+checks changed: sitoshi's catalog, the sitoshi files the checks read, or this repository's measurement files.
+
+- Each record in [`series.json`](reports/live/series.json) names the exact sitoshi commit SHA, its commit time, the
+  hold/break/unverifiable counts, every verdict, and SHA-256 digests of the inputs.
+- [`history/`](reports/live/history/) has one file per record saying which verdicts changed and the catalog text or
+  measurement behind each change, plus catalog entries added or removed and tracked fields (sizes, verify time, status)
+  that changed.
+- sitoshi commits every few minutes and has rewritten its history before. Records are compared by content, so a commit
+  that changes no input adds nothing, and a record whose predecessor is no longer in sitoshi's history says so.
+- If the catalog is no longer in the shape the checks read (missing file, not a list, no known ids, a size that is not a
+  number), the run fails with the reason in [`status.json`](reports/live/status.json), the badge turns red, and
+  `latest.*` keeps the last good result.
+- Catalog entries that no check here reads are listed as such and are not counted.
+
+Run it yourself on any sitoshi commit: `auditor live-scorecard --repo <sitoshi clone> --out-dir /tmp/live`.
+The first record is the pinned commit `d61d1df` used by `reports/sitoshi_scorecard.md`.
 
 ## Quickstart
 

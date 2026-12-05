@@ -1,0 +1,149 @@
+import json
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from auditor.live_scorecard import ExtractionError, read_catalog, run
+
+ENTRY = {
+    "id": "ml-dsa-44",
+    "name": "ML-DSA-44",
+    "pubkey_bytes": 1312,
+    "sig_bytes": 2420,
+    "verify_ms_est": 0.05,
+    "soft_fork": True,
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "fixture",
+}
+
+
+def _git(repo: Path, *args: str) -> str:
+    return subprocess.check_output(["git", "-C", str(repo), *args], text=True).strip()
+
+
+def _commit(repo: Path, msg: str) -> str:
+    subprocess.check_call(["git", "-C", str(repo), "add", "-A"])
+    subprocess.check_call(["git", "-C", str(repo), "-c", "user.email=t@example.com", "-c", "user.name=t", "commit", "-q", "--allow-empty", "-m", msg])
+    return _git(repo, "rev-parse", "HEAD")
+
+
+def _write_catalog(repo: Path, catalog) -> None:
+    p = repo / "specs" / "proposals" / "catalog.json"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(catalog), encoding="utf-8")
+
+
+@pytest.fixture()
+def sitoshi(tmp_path: Path) -> Path:
+    repo = tmp_path / "sitoshi"
+    repo.mkdir()
+    subprocess.check_call(["git", "init", "-q", str(repo)])
+    (repo / "specs" / "drafts").mkdir(parents=True)
+    (repo / "specs" / "drafts" / "SIT-BIP-0001.typ").write_text("draft", encoding="utf-8")
+    _write_catalog(repo, [ENTRY, {"id": "other-entry", "name": "x"}])
+    _commit(repo, "Turn #1 (Fixture): start")
+    return repo
+
+
+def _files(out: Path) -> dict:
+    return {str(p.relative_to(out)): p.read_bytes() for p in sorted(out.rglob("*")) if p.is_file()}
+
+
+def test_first_record_then_unchanged(sitoshi: Path, tmp_path: Path):
+    out = tmp_path / "live"
+    assert run(sitoshi, out, now="2026-12-05T00:00:00Z") == 0
+    series = json.loads((out / "series.json").read_text())
+    rec = series["records"][0]
+    assert rec["sitoshi_commit"] == _git(sitoshi, "rev-parse", "HEAD")
+    assert rec["sitoshi_turn"] == "Turn #1"
+    assert rec["counts"]["holds"] >= 1
+    assert rec["unchecked_catalog_ids"] == ["other-entry"]
+    assert json.loads((out / "status.json").read_text())["state"] == "ok"
+    before = _files(out)
+    # Same commit again: nothing written.
+    assert run(sitoshi, out, now="2026-12-05T06:00:00Z") == 0
+    assert _files(out) == before
+    # A new upstream commit that touches no input: still nothing written.
+    (sitoshi / "README.md").write_text("unrelated", encoding="utf-8")
+    _commit(sitoshi, "Turn #2 (Fixture): unrelated")
+    assert run(sitoshi, out, now="2026-12-05T12:00:00Z") == 0
+    assert _files(out) == before
+
+
+def test_changed_field_flips_a_verdict_and_says_why(sitoshi: Path, tmp_path: Path):
+    out = tmp_path / "live"
+    run(sitoshi, out, now="2026-12-05T00:00:00Z")
+    changed = dict(ENTRY, sig_bytes=2421)
+    _write_catalog(sitoshi, [changed, {"id": "other-entry", "name": "x"}])
+    sha = _commit(sitoshi, "Turn #3 (Fixture): new size")
+    assert run(sitoshi, out, now="2026-12-05T06:00:00Z") == 0
+    latest = json.loads((out / "latest.json").read_text())
+    assert latest["record"]["sitoshi_commit"] == sha
+    flips = [c for c in latest["changes"]["verdict_changes"] if c["verdict_before"] != c["verdict_after"]]
+    assert any(c["check"] == "ml-dsa-44 | public key and signature length" and c["verdict_after"] == "breaks" and c["catalog_text_changed"] for c in flips)
+    assert {"id": "ml-dsa-44", "field": "sig_bytes", "before": 2420, "after": 2421} in latest["changes"]["catalog_field_changes"]
+    assert latest["record"]["previous_commit_in_history"] is True
+    assert len(json.loads((out / "series.json").read_text())["records"]) == 2
+    assert len(list((out / "history").glob("*.md"))) == 2
+    assert "2420 → 2421" in (out / "latest.md").read_text() or "2420 \u2192 2421" in (out / "latest.md").read_text()
+
+
+@pytest.mark.parametrize(
+    "catalog,code",
+    [
+        ({"proposals": [ENTRY]}, "catalog_shape"),
+        ([{"name": "no id"}], "catalog_shape"),
+        ([{"id": "renamed-scheme"}], "catalog_no_known_ids"),
+        ([dict(ENTRY, sig_bytes="2420 B")], "catalog_field_type"),
+        ([ENTRY, ENTRY], "catalog_duplicate_ids"),
+    ],
+)
+def test_format_change_fails_loudly_and_keeps_last_good(sitoshi: Path, tmp_path: Path, catalog, code):
+    out = tmp_path / "live"
+    run(sitoshi, out, now="2026-12-05T00:00:00Z")
+    good_latest = (out / "latest.json").read_bytes()
+    good_series = (out / "series.json").read_bytes()
+    _write_catalog(sitoshi, catalog)
+    sha = _commit(sitoshi, "Turn #4 (Fixture): new format")
+    assert run(sitoshi, out, now="2026-12-05T06:00:00Z") == 2
+    status = json.loads((out / "status.json").read_text())
+    assert status["state"] == "error" and status["code"] == code and status["sitoshi_commit"] == sha
+    assert status["last_good"]["counts"] == json.loads(good_latest)["record"]["counts"]
+    assert json.loads((out / "badge.json").read_text())["color"] == "red"
+    assert (out / "latest.json").read_bytes() == good_latest
+    assert (out / "series.json").read_bytes() == good_series
+    # The same failure on a later run does not rewrite anything.
+    snapshot = _files(out)
+    (sitoshi / "README.md").write_text("later", encoding="utf-8")
+    _commit(sitoshi, "Turn #5 (Fixture): later")
+    assert run(sitoshi, out, now="2026-12-05T12:00:00Z") == 2
+    assert _files(out) == snapshot
+
+
+def test_missing_catalog_is_an_error(tmp_path: Path):
+    repo = tmp_path / "empty"
+    repo.mkdir()
+    with pytest.raises(ExtractionError) as err:
+        read_catalog(repo)
+    assert err.value.code == "catalog_missing"
+
+
+def test_recovery_after_error_and_history_rewrite(sitoshi: Path, tmp_path: Path):
+    out = tmp_path / "live"
+    run(sitoshi, out, now="2026-12-05T00:00:00Z")
+    first = _git(sitoshi, "rev-parse", "HEAD")
+    _write_catalog(sitoshi, {"bad": True})
+    _commit(sitoshi, "Turn #6 (Fixture): bad")
+    assert run(sitoshi, out, now="2026-12-05T06:00:00Z") == 2
+    # Rewrite history: a new root commit with a valid catalog, unrelated to the recorded one.
+    subprocess.check_call(["git", "-C", str(sitoshi), "checkout", "-q", "--orphan", "rewritten"])
+    _write_catalog(sitoshi, [dict(ENTRY, status="ADOPTED"), {"id": "other-entry", "name": "x"}])
+    sha = _commit(sitoshi, "Turn #7 (Fixture): rewritten root")
+    assert run(sitoshi, out, now="2026-12-05T12:00:00Z") == 0
+    status = json.loads((out / "status.json").read_text())
+    assert status["state"] == "ok" and status["sitoshi_commit"] == sha
+    latest = json.loads((out / "latest.json").read_text())
+    assert latest["record"]["previous_commit_in_history"] is False
+    assert {"id": "ml-dsa-44", "field": "status", "before": "UNDER_REVIEW", "after": "ADOPTED"} in latest["changes"]["catalog_field_changes"]
+    assert first != sha
