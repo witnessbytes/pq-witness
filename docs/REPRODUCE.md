@@ -132,6 +132,16 @@ The exit status is 0 only when every exact item matches.
 - CI: `.github/workflows/repro.yml` runs the fast path on every push to main with Docker on a GitHub-hosted
   runner and attaches the report to the run.
 
+## Recorded runs
+
+- This repository's host (8 logical CPUs, 16 GB, podman 5.4.2, rootless), commit `bf3c62f`, target `risc0`,
+  `--timing --risc0-prove`: 18 of 18 exact items match, 5 timing items reported, all timing ratios inside
+  [0.5, 2.0]; 61 tests passed, 0 skipped; composite proof 2,681,836 bytes, 5,242,880 padded cycles in 10
+  segments, as committed. Run time 1,039 s, of which the proof took 932 s. Record:
+  `measurements/repro_run_2026-12-05.json`, summary `reports/repro_report.md`.
+- GitHub-hosted `ubuntu-24.04` runner, Docker, fast path, cold build: 15 of 15 exact items match on every push
+  so far (for example run 47547835727: 2 min 47 s including the build).
+
 ## Limits
 
 - The image id depends on the build (file times in layers), so two builders get different ids from the same

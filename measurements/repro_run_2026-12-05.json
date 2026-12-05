@@ -1,0 +1,735 @@
+{
+ "schema": "pq-witness/repro-report/1",
+ "repo_commit": "bf3c62f32cdf3603507671c112d0110fb14d5930",
+ "mode": "fast+timing+risc0",
+ "started_utc": "2026-12-05T17:17:19Z",
+ "seconds": 1039.4,
+ "image": {
+  "tag": "localhost/pq-witness-repro:bf3c62f32cdf-risc0",
+  "id": "sha256:e3d7936a1413679878cee57f12a5dfe07f6d8de8c37894248356b0bf36de96d3",
+  "digest": "sha256:2396342acead78a71d8d1989bd4be8cd1109705a73d1f83a2438e00f95cf1e61",
+  "runtime": "podman version 5.4.2",
+  "base": "docker.io/library/python:3.12-slim-trixie@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217",
+  "target": "risc0",
+  "network": "none (--network=none)"
+ },
+ "host": {
+  "cpu_model": "Intel(R) Xeon(R) Processor",
+  "isa_flags": [
+   "sha_ni",
+   "avx2",
+   "avx512f",
+   "bmi2",
+   "adx",
+   "aes"
+  ],
+  "logical_cpus": 8,
+  "mem_total_mib": 16002,
+  "kernel": "6.12.113+",
+  "machine": "x86_64",
+  "python": "3.12.16"
+ },
+ "pins": {
+  "bitcoin_verification": {
+   "bitcoin_core": "32.1",
+   "tarball": "bitcoin-32.1-x86_64-linux-gnu.tar.gz",
+   "tarball_sha256": "61545c17c3120fb7412f896d248b11993af04ec8817aad3649c55b2afb044963",
+   "sha256sums_sha256": "8efe242e99fe85d96f6a564a14e41eae6ab903736f0732af4d6c00bf1d92534d",
+   "sha256sums_matches_vendored_copy": true,
+   "sha256sums_asc_sha256": "a69d28b40056971b7b4e5aa02a1511edde2e12887961f02f86bd197f5f9c6baf",
+   "guix_sigs_commit": "15aa366609653998c5254acc697cf04c373ed8c5",
+   "builder_keys_tree": "c8cf32590d9c8fbb085c49b8076b1c72ec19ca0d",
+   "builder_keys_imported": 41,
+   "valid_signatures": 8,
+   "signatures_from_keys_not_in_set": 0,
+   "min_required": 5,
+   "valid_signer_fingerprints": [
+    "0AD83877C1F0CD1EE9BD660AD7CC770B81FD22A8",
+    "152812300785C96444D3334D17565732E08E5E41",
+    "67AA5B46E7AF78053167FE343B8F814A784218F8",
+    "A8FC55F3B04BA3146F3492E79303B33A305224CB",
+    "E61773CD6E01040E2F1BD78CE7E2984B6289C93A",
+    "E777299FC265DD04793070EB944D35F9AC3DB76A",
+    "ED9BDF7AD6A55E232E84524257FF9BDBCC301009",
+    "F4FC70F07310028424EFC20A8E4256593F177720"
+   ]
+  },
+  "liboqs_build": {
+   "liboqs_tag": "0.16.0",
+   "liboqs_commit": "5a1a854b0dc9f2141bdc771c555ee60c37950183"
+  },
+  "pip_freeze_sha256": "f4c6c3eeffe4916a67a697e3ba3c7daf06a1cf9bab9e565603703413cc5dcf34",
+  "pip_freeze": [
+   "annotated-doc==0.0.7",
+   "annotated-types==0.8.0",
+   "anyio==4.16.0",
+   "certifi==2026.11.20",
+   "click==8.5.1",
+   "coincurve==21.0.0",
+   "fastapi==0.165.2",
+   "h11==0.16.0",
+   "httpcore==1.0.9",
+   "httpx==0.29.0",
+   "idna==3.21",
+   "iniconfig==2.3.1",
+   "opentelemetry-api==1.46.1",
+   "packaging==26.4",
+   "pip==25.0.1",
+   "pluggy==1.7.0",
+   "pydantic==2.14.4",
+   "pydantic_core==2.50.5",
+   "Pygments==2.21.0",
+   "pytest==9.2.0",
+   "starlette==1.10.0",
+   "typing-inspection==0.4.5",
+   "typing_extensions==4.16.0",
+   "uvicorn==0.55.0",
+   "z3-solver==5.5.0.0"
+  ],
+  "dpkg_list_sha256": "f85693ff5c6c0a33f343a541b34e99a56b90f8f50d6e29f11f4039a62807153a",
+  "sitoshi_commit": "d61d1df22dcef117698560ae2cfe000a470995b3"
+ },
+ "tolerance_policy": {
+  "exact": "equal after dropping time stamps, host records, absolute paths and proof-of-work nonces",
+  "band": [
+   0.5,
+   2.0
+  ],
+  "band_gated": false
+ },
+ "summary": {
+  "exact_total": 18,
+  "exact_match": 18,
+  "exact_mismatch": 0,
+  "skipped": 0,
+  "band_items": 5,
+  "overall": "PASS"
+ },
+ "items": [
+  {
+   "id": "registry",
+   "title": "Vendored upstream bytes match sources/registry.json",
+   "policy": "exact",
+   "status": "match",
+   "output_tail": "registry ok (/tmp/work/sources/registry.json)\n",
+   "seconds": 0.0
+  },
+  {
+   "id": "hashlock_pins",
+   "title": "Mainnet transaction files match sources/hashlock.json",
+   "policy": "exact",
+   "status": "match",
+   "output_tail": "ok\n",
+   "seconds": 0.0
+  },
+  {
+   "id": "pytest",
+   "title": "Full test suite (no skips allowed: every dependency is in the image)",
+   "policy": "exact",
+   "status": "match",
+   "counts": {
+    "collected": 61,
+    "passed": 61,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "output_tail": ".............................................................            [100%]\n=============================== warnings summary ===============================\n../../usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1\n  /usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n61 passed, 1 warning in 4.87s\n",
+   "seconds": 5.3
+  },
+  {
+   "id": "z3_results",
+   "title": "Z3 migration model results (auditor prove)",
+   "policy": "exact",
+   "status": "match",
+   "files": [
+    "report/z3-results.json"
+   ],
+   "differences": [],
+   "exit_code": 0,
+   "seconds": 0.3
+  },
+  {
+   "id": "scorecard",
+   "title": "report/SCORECARD.md regenerated from the committed measurements",
+   "policy": "exact",
+   "status": "match",
+   "files": [
+    "report/SCORECARD.md"
+   ],
+   "exit_code": 0,
+   "sha256": {
+    "committed": "809f8de6cf91e7a62bba2e9829aea7800bb888383c889e7371ea79e1113dce23",
+    "fresh": "809f8de6cf91e7a62bba2e9829aea7800bb888383c889e7371ea79e1113dce23"
+   },
+   "seconds": 0.6
+  },
+  {
+   "id": "sitoshi",
+   "title": "sitoshi comparison scorecard at the pinned commit",
+   "policy": "exact",
+   "status": "match",
+   "files": [
+    "reports/sitoshi_scorecard.md",
+    "reports/sitoshi_scorecard.json"
+   ],
+   "exit_code": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "census",
+   "title": "Census-derived figures recomputed from the committed counts (snapshot not re-read)",
+   "policy": "exact",
+   "status": "match",
+   "checks": 25,
+   "failed_checks": [],
+   "note": "Re-reading the 9.5 GB snapshot is optional: scripts/repro.sh --snapshot FILE mounts it and runs auditor scan.",
+   "seconds": 0.0
+  },
+  {
+   "id": "hashlock_model",
+   "title": "Hash-lock security model (QSB, PQSB tables, capacity)",
+   "policy": "exact",
+   "status": "match",
+   "files": [
+    "measurements/hashlock_model.json"
+   ],
+   "differences": [],
+   "seconds": 0.8
+  },
+  {
+   "id": "hashlock_mainnet",
+   "title": "Static policy scan of the 14 pinned mainnet transactions",
+   "policy": "exact",
+   "status": "match",
+   "files": [
+    "measurements/hashlock_mainnet.json"
+   ],
+   "differences": [],
+   "seconds": 0.8
+  },
+  {
+   "id": "hashlock_regtest",
+   "title": "Stock bitcoind 32.1 at each limit the hash locks sit on (cases and anchor packages)",
+   "policy": "exact",
+   "status": "match",
+   "files": [
+    "measurements/hashlock_regtest.json"
+   ],
+   "differences": [],
+   "not_compared": {
+    "funding_vsize": {
+     "committed": [
+      153,
+      153,
+      153,
+      153,
+      153,
+      153,
+      10108,
+      10122,
+      142,
+      142,
+      142,
+      142
+     ],
+     "fresh": [
+      153,
+      153,
+      153,
+      153,
+      153,
+      153,
+      10108,
+      10122,
+      142,
+      142,
+      142,
+      142
+     ],
+     "reason": "wallet-signed funding transactions; ECDSA signature length varies by run"
+    }
+   },
+   "seconds": 0.8
+  },
+  {
+   "id": "hashlock_scorecard",
+   "title": "Hash-lock claims scorecard (14 verdicts and key numbers)",
+   "policy": "exact",
+   "status": "match",
+   "files": [
+    "reports/hashlock_scorecard.json"
+   ],
+   "differences": [],
+   "seconds": 0.8
+  },
+  {
+   "id": "regtest",
+   "title": "Stock bitcoind 32.1: testmempoolaccept verdicts and reject reasons for PQ-sized witnesses",
+   "policy": "exact",
+   "status": "match",
+   "files": [
+    "measurements/regtest.json"
+   ],
+   "differences": [],
+   "exit_code": 0,
+   "seconds": 2.2
+  },
+  {
+   "id": "liboqs_sizes",
+   "title": "liboqs 0.16.0 key and signature sizes, 11 schemes",
+   "policy": "exact",
+   "status": "match",
+   "files": [
+    "measurements/liboqs.json"
+   ],
+   "differences": [],
+   "oqs_version": {
+    "committed": "0.16.0",
+    "fresh": "0.16.0"
+   },
+   "seconds": 24.0
+  },
+  {
+   "id": "liboqs_timing",
+   "title": "liboqs median keygen/sign/verify (ns)",
+   "policy": "band",
+   "status": "reported",
+   "bands": {
+    "ML-DSA-44": {
+     "keygen": {
+      "committed": 15359.0,
+      "fresh": 14871.0,
+      "ratio": 0.968,
+      "within_band": true
+     },
+     "sign": {
+      "committed": 40265.0,
+      "fresh": 40625.0,
+      "ratio": 1.009,
+      "within_band": true
+     },
+     "verify": {
+      "committed": 16464.0,
+      "fresh": 16632.0,
+      "ratio": 1.01,
+      "within_band": true
+     }
+    },
+    "ML-DSA-65": {
+     "keygen": {
+      "committed": 28764.0,
+      "fresh": 26116.0,
+      "ratio": 0.908,
+      "within_band": true
+     },
+     "sign": {
+      "committed": 55528.0,
+      "fresh": 69504.0,
+      "ratio": 1.252,
+      "within_band": true
+     },
+     "verify": {
+      "committed": 27168.0,
+      "fresh": 26860.0,
+      "ratio": 0.989,
+      "within_band": true
+     }
+    },
+    "ML-DSA-87": {
+     "keygen": {
+      "committed": 39372.0,
+      "fresh": 38010.0,
+      "ratio": 0.965,
+      "within_band": true
+     },
+     "sign": {
+      "committed": 75000.0,
+      "fresh": 88819.0,
+      "ratio": 1.184,
+      "within_band": true
+     },
+     "verify": {
+      "committed": 40417.0,
+      "fresh": 38678.0,
+      "ratio": 0.957,
+      "within_band": true
+     }
+    },
+    "Falcon-512": {
+     "keygen": {
+      "committed": 4346642.0,
+      "fresh": 4269936.0,
+      "ratio": 0.982,
+      "within_band": true
+     },
+     "sign": {
+      "committed": 162999.0,
+      "fresh": 165558.0,
+      "ratio": 1.016,
+      "within_band": true
+     },
+     "verify": {
+      "committed": 35332.0,
+      "fresh": 33640.0,
+      "ratio": 0.952,
+      "within_band": true
+     }
+    },
+    "Falcon-1024": {
+     "keygen": {
+      "committed": 12306597.0,
+      "fresh": 14877257.0,
+      "ratio": 1.209,
+      "within_band": true
+     },
+     "sign": {
+      "committed": 318754.0,
+      "fresh": 328862.0,
+      "ratio": 1.032,
+      "within_band": true
+     },
+     "verify": {
+      "committed": 68687.0,
+      "fresh": 64652.0,
+      "ratio": 0.941,
+      "within_band": true
+     }
+    },
+    "Falcon-padded-512": {
+     "keygen": {
+      "committed": 4216366.0,
+      "fresh": 4491741.0,
+      "ratio": 1.065,
+      "within_band": true
+     },
+     "sign": {
+      "committed": 160797.0,
+      "fresh": 163173.0,
+      "ratio": 1.015,
+      "within_band": true
+     },
+     "verify": {
+      "committed": 35429.0,
+      "fresh": 33402.0,
+      "ratio": 0.943,
+      "within_band": true
+     }
+    },
+    "Falcon-padded-1024": {
+     "keygen": {
+      "committed": 12414593.0,
+      "fresh": 13776055.0,
+      "ratio": 1.11,
+      "within_band": true
+     },
+     "sign": {
+      "committed": 321952.0,
+      "fresh": 323722.0,
+      "ratio": 1.005,
+      "within_band": true
+     },
+     "verify": {
+      "committed": 67110.0,
+      "fresh": 64747.0,
+      "ratio": 0.965,
+      "within_band": true
+     }
+    },
+    "SLH_DSA_PURE_SHA2_128F": {
+     "keygen": {
+      "committed": 806138.0,
+      "fresh": 784537.0,
+      "ratio": 0.973,
+      "within_band": true
+     },
+     "sign": {
+      "committed": 19448113.0,
+      "fresh": 18633731.0,
+      "ratio": 0.958,
+      "within_band": true
+     },
+     "verify": {
+      "committed": 1146958.0,
+      "fresh": 1116145.0,
+      "ratio": 0.973,
+      "within_band": true
+     }
+    },
+    "SLH_DSA_PURE_SHA2_128S": {
+     "keygen": {
+      "committed": 54258160.0,
+      "fresh": 50941264.0,
+      "ratio": 0.939,
+      "within_band": true
+     },
+     "sign": {
+      "committed": 407933768.0,
+      "fresh": 391015837.0,
+      "ratio": 0.959,
+      "within_band": true
+     },
+     "verify": {
+      "committed": 410963.0,
+      "fresh": 395046.0,
+      "ratio": 0.961,
+      "within_band": true
+     }
+    },
+    "SLH_DSA_PURE_SHA2_192S": {
+     "keygen": {
+      "committed": 76641759.0,
+      "fresh": 75408507.0,
+      "ratio": 0.984,
+      "within_band": true
+     },
+     "sign": {
+      "committed": 706609624.0,
+      "fresh": 699043464.0,
+      "ratio": 0.989,
+      "within_band": true
+     },
+     "verify": {
+      "committed": 599419.0,
+      "fresh": 579372.0,
+      "ratio": 0.967,
+      "within_band": true
+     }
+    },
+    "SLH_DSA_PURE_SHA2_256S": {
+     "keygen": {
+      "committed": 49767355.0,
+      "fresh": 48599459.0,
+      "ratio": 0.977,
+      "within_band": true
+     },
+     "sign": {
+      "committed": 617841227.0,
+      "fresh": 605281505.0,
+      "ratio": 0.98,
+      "within_band": true
+     },
+     "verify": {
+      "committed": 843942.0,
+      "fresh": 817992.0,
+      "ratio": 0.969,
+      "within_band": true
+     }
+    }
+   },
+   "seconds": 24.0
+  },
+  {
+   "id": "budget_ratios",
+   "title": "Validation-budget plans: repeats per input, witness bytes, inputs and verifies per block",
+   "policy": "exact",
+   "status": "match",
+   "files": [
+    "measurements/validation_budget.json"
+   ],
+   "differences": [],
+   "randomized_not_compared": {
+    "Falcon-512": {
+     "signature_bytes": {
+      "committed": 652,
+      "fresh": 657,
+      "registered_max": 752
+     },
+     "fresh_inputs_per_block_length_priced": 2268
+    }
+   },
+   "seconds": 34.5
+  },
+  {
+   "id": "falcon_strip",
+   "title": "Falcon-padded-512 trailing-zero strip: accept counts and classification",
+   "policy": "exact",
+   "status": "match",
+   "files": [
+    "measurements/falcon_length.json"
+   ],
+   "differences": [],
+   "headline": "64/64 stripped signatures accepted",
+   "randomized_not_compared": {
+    "partial_strip_tried": {
+     "committed": 605,
+     "fresh": 636
+    },
+    "max_trailing_zero_bytes": {
+     "committed": 16,
+     "fresh": 15
+    }
+   },
+   "seconds": 34.5
+  },
+  {
+   "id": "budget_timing",
+   "title": "Validation loops: attack/honest time ratio and verify median",
+   "policy": "band",
+   "status": "reported",
+   "bands": {
+    "ML-DSA-44": {
+     "ratio_schnorr_priced_over_length_priced": {
+      "committed": 77.6419163948255,
+      "fresh": 76.85810235127958,
+      "ratio": 0.99,
+      "within_band": true
+     },
+     "verify_ns_median": {
+      "committed": 25118,
+      "fresh": 18974,
+      "ratio": 0.755,
+      "within_band": true
+     }
+    },
+    "Falcon-512": {
+     "ratio_schnorr_priced_over_length_priced": {
+      "committed": 34.11411593273527,
+      "fresh": 34.5787316206889,
+      "ratio": 1.014,
+      "within_band": true
+     },
+     "verify_ns_median": {
+      "committed": 35022,
+      "fresh": 29272,
+      "ratio": 0.836,
+      "within_band": true
+     }
+    },
+    "SLH-DSA-SHA2-128s": {
+     "ratio_schnorr_priced_over_length_priced": {
+      "committed": 151.92392492135187,
+      "fresh": 147.69999470042785,
+      "ratio": 0.972,
+      "within_band": true
+     },
+     "verify_ns_median": {
+      "committed": 406694,
+      "fresh": 375918,
+      "ratio": 0.924,
+      "within_band": true
+     }
+    }
+   },
+   "seconds": 34.5
+  },
+  {
+   "id": "schnorr_sizes",
+   "title": "BIP-340 Schnorr key and signature sizes",
+   "policy": "exact",
+   "status": "match",
+   "files": [
+    "measurements/schnorr.json"
+   ],
+   "differences": [],
+   "seconds": 0.1
+  },
+  {
+   "id": "schnorr_timing",
+   "title": "Schnorr sign/verify medians (ns)",
+   "policy": "band",
+   "status": "reported",
+   "bands": {
+    "sign": {
+     "committed": 66403.0,
+     "fresh": 63108.0,
+     "ratio": 0.95,
+     "within_band": true
+    },
+    "verify": {
+     "committed": 24480.0,
+     "fresh": 24457.0,
+     "ratio": 0.999,
+     "within_band": true
+    }
+   },
+   "seconds": 0.1
+  },
+  {
+   "id": "hashlock_grind_timing",
+   "title": "QSB inner loop on this CPU (candidates per second, all cores)",
+   "policy": "band",
+   "status": "reported",
+   "bands": {
+    "candidates_per_s_all_cores": {
+     "committed": 190097,
+     "fresh": 199254,
+     "ratio": 1.048,
+     "within_band": true
+    },
+    "ecdsa_recover_per_s_one_core": {
+     "committed": 31794,
+     "fresh": 32834,
+     "ratio": 1.033,
+     "within_band": true
+    }
+   },
+   "workers": {
+    "committed": 8,
+    "fresh": 8
+   },
+   "seconds": 10.6
+  },
+  {
+   "id": "risc0_cycles",
+   "title": "RISC Zero zkVM executor: one SLH-DSA-SHA2-128s verification and the tampered-message run (segment po2 19)",
+   "policy": "exact",
+   "status": "match",
+   "files": [
+    "measurements/slh_stark.json"
+   ],
+   "differences": [],
+   "seconds": 960.9
+  },
+  {
+   "id": "risc0_exec_timing",
+   "title": "RISC Zero executor wall time (not in the committed record)",
+   "policy": "info",
+   "status": "reported",
+   "value_ms": 131.042122,
+   "seconds": 960.9
+  },
+  {
+   "id": "risc0_proof",
+   "title": "RISC Zero composite receipt: size, seal, journal and cycles",
+   "policy": "exact",
+   "status": "match",
+   "files": [
+    "measurements/slh_stark.json"
+   ],
+   "differences": [],
+   "seconds": 960.9
+  },
+  {
+   "id": "risc0_image_id",
+   "title": "RISC Zero guest image id (depends on the guest build environment)",
+   "policy": "info",
+   "status": "reported",
+   "committed": "aa2a74e9ece28877e25523b139ebb08b6a25eb3b57e1d0ed39c367fbdf2d4047",
+   "fresh": "48e47dd9a4f491292212d2ff19b7acd4e93d0046e555ad0683a5dd2125b04ff3",
+   "equal": false,
+   "seconds": 960.9
+  },
+  {
+   "id": "risc0_prove_timing",
+   "title": "RISC Zero prove and verify time",
+   "policy": "band",
+   "status": "reported",
+   "bands": {
+    "prove_time_ms": {
+     "committed": 993933.2895810001,
+     "fresh": 932354.4356879999,
+     "ratio": 0.938,
+     "within_band": true
+    },
+    "verify_ms_median": {
+     "committed": 168.629054,
+     "fresh": 151.172902,
+     "ratio": 0.896,
+     "within_band": true
+    }
+   },
+   "seconds": 960.9
+  }
+ ]
+}
