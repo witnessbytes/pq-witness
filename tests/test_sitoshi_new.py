@@ -166,3 +166,44 @@ def test_0501_constants_with_baseline_only_in_the_draft(tmp_path: Path):
         "BASE_PMUL, BASE_WU = 2, 178\n", encoding="utf-8")
     v = _verdicts(sn.checks_0501(entry, _check, 400_000, tmp_path))
     assert v["reference-record secp256k1 work per charged WU"] == "holds"
+
+
+T0304 = {
+    "id": "sit-bip-0304-falcon-evaluation-committed-key",
+    "pubkey_bytes": 32, "sig_bytes": 666, "verify_ms_est": 0.024, "soft_fork": True,
+    "verdict_summary": "Keep the Turn 1085 compatibility veto open. Across 4,368 modeled transactions, the naive shared reference table admitted 26 transactions rejected by the older validator. The typed and commitment-recomputing models each had zero violations.",
+    "pros": ["~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×"],
+    "risks": ["Worst-case CPU for adversarially generated keys and signatures has not been measured (only honest samples)"],
+}
+
+
+def test_0304_weight_formula():
+    assert sn.FE1_MIN_OPERAND_B == 577
+    assert sn.tapscript_first_disclosure_wu(sn.FD1_FRAME_B) == 1780
+    assert sn.tapscript_first_disclosure_wu(577) == 1483
+    assert sn.tapscript_first_disclosure_wu(615) == 1521  # 259 WU smaller than 1780
+
+
+def test_0304_rows_use_measurements():
+    import json
+    from auditor.util import ROOT
+
+    liboqs = json.loads((ROOT / "measurements" / "liboqs.json").read_text())
+    falcon = json.loads((ROOT / "measurements" / "falcon_length.json").read_text())
+    reg = json.loads((ROOT / "measurements" / "sitoshi_regtest.json").read_text())
+    rows = {r["check"]: r for r in sn.checks_0304(T0304, _check, liboqs, falcon, reg)}
+    assert rows["evaluation-commitment length"]["verdict"] == "holds"
+    assert rows["signature width"]["verdict"] == "holds" and "666" in rows["signature width"]["our_result"]
+    assert rows["0xc4 is a soft fork"]["verdict"] == "holds"
+    assert rows["first-disclosure weight vs FD-1"]["verdict"] == "unverifiable"
+    assert "1,483" in rows["first-disclosure weight vs FD-1"]["our_result"] and "615-byte" in rows["first-disclosure weight vs FD-1"]["our_result"]
+    assert rows["CPU ratio below 1×"]["verdict"] == "unverifiable"
+    assert rows["verify time"]["verdict"] == "unverifiable"
+    assert rows["Turn 1085 compatibility model (4,368 transactions)"]["verdict"] == "unverifiable"
+    assert "4,368" in rows["Turn 1085 compatibility model (4,368 transactions)"]["their_statement"]
+    # A catalog that drops the free-text claims stays unverifiable, and a wrong commitment size breaks.
+    empty = sn.checks_0304({"id": T0304["id"], "soft_fork": True}, _check, liboqs, falcon, reg)
+    ev = _verdicts(empty)
+    assert ev["evaluation-commitment length"] == "unverifiable" and ev["first-disclosure weight vs FD-1"] == "unverifiable"
+    bad = _verdicts(sn.checks_0304(dict(T0304, pubkey_bytes=897, sig_bytes=665), _check, liboqs, falcon, reg))
+    assert bad["evaluation-commitment length"] == "breaks" and bad["signature width"] == "breaks"

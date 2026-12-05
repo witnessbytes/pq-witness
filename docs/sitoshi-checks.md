@@ -3,7 +3,7 @@
 sitoshi's catalog had 21 entries at commit
 [`6d577cd`](https://github.com/legendarymath/sitoshi/tree/6d577cd8009700a21d9f827daafdd187883554f5)
 (2026-12-05 18:41:40 UTC). Fifteen of them already had checks in `auditor/compare_sitoshi.py`. This page covers the other six:
-SIT-BIP-0103, -0303, -0401, -0412, -0413 and -0501. The code is in
+SIT-BIP-0103, -0303, -0304, -0401, -0412, -0413 and -0501. The code is in
 [`auditor/sitoshi_new.py`](../auditor/sitoshi_new.py) and
 [`auditor/sitoshi_regtest.py`](../auditor/sitoshi_regtest.py). The tests are in
 [`tests/test_sitoshi_new.py`](../tests/test_sitoshi_new.py).
@@ -149,6 +149,44 @@ wallet test vector in the tests.
 - Later turns restate the three constants in other words and drop the baseline. The check finds each constant on its
   own, and it reads the baseline (`BASE_PMUL, BASE_WU = 2, 178`, ≤ 1.2×) from the R3 draft as text. If neither the
   catalog nor the draft states it, the row is unverifiable.
+- From sitoshi `e79173ff` (Turn 1089) on, the catalog's assumption, verdict, pros and risks no longer state the R2 B3
+  figures or the R3 constants (119 / 68 / 742 WU), in those words or in a rewording. The R3 draft still contains them,
+  but this check only compares what the catalog states, so the row stays **unverifiable**.
+
+## SIT-BIP-0304: Falcon evaluation-committed key (FE-1, tapleaf 0xc4, UNDER_REVIEW)
+
+The catalog lists `pubkey_bytes` 32, `sig_bytes` 666, `verify_ms_est` 0.024 and `soft_fork` true, and says a first
+disclosure is "~259 WU smaller than FD-1 ... with a CPU ratio below 1×". Turn 1085's compatibility model (4,368
+transactions) is in the verdict text.
+
+**Evaluation-commitment length.** **Holds.** The 32-byte catalog field is K_E = SHA256(0xe1 || pack14(E)), a SHA-256
+digest, not the 897-byte Falcon-padded-512 public key.
+
+**Signature width.** **Holds.** liboqs 0.16.0 Falcon-padded-512 signatures are 666 bytes (a padded width:
+measurements/falcon_length.json, 64 of 64 accepted after trailing zeros were removed). FE-1 keeps that signature and
+puts recovered s1 in a separate witness item.
+
+**First-disclosure weight vs FD-1.** **Unverifiable** as a median. Rebuilt from the shared layout (41 stripped bytes,
+666-byte signature, 34-byte script, 33-byte one-leaf control block):
+
+- FD-1 with the proposal's 874-byte frame is 1,780 WU.
+- FE-1's shortest legal operand (1 tag byte plus 512 coefficients at 9 bits each = 577 bytes) is 1,483 WU, 297 WU
+  smaller.
+- A 259 WU saving is a 1,521 WU input, which is a 615-byte operand.
+
+The ~259 WU figure is a median over sitoshi's own operand sample. This repository did not re-encode Falcon signatures.
+
+**CPU ratio below 1×.** **Unverifiable.** FE-1 verification is not stock Falcon verify, and this repository has no
+paired timing.
+
+**Verify time (0.024 ms).** **Unverifiable.** Same reason, and a different host.
+
+**0xc4 is a soft fork.** **Holds.** On stock bitcoind 32.1, a spend under unknown leaf version 0xc2 (same script, no
+signature) was mined by generateblock and refused only by relay policy ("Taproot version reserved for soft-fork
+upgrades"). BIP-341 applies that path to every unknown leaf version, including 0xc4.
+
+**Turn 1085 compatibility model (4,368 transactions).** **Unverifiable.** The 26 vs 0 violation counts are sitoshi's
+model; this repository did not rebuild it and does not run sitoshi code.
 
 ## Existing rows reviewed against the newer catalog
 

@@ -1,6 +1,6 @@
 """Checks for the sitoshi catalog entries added after the pinned commit.
 
-SIT-BIP-0103, -0303, -0401, -0412, -0413 and -0501. Each function returns
+SIT-BIP-0103, -0303, -0304, -0401, -0412, -0413 and -0501. Each function returns
 check rows in the same shape as `auditor.compare_sitoshi`. Nothing here runs
 code from the sitoshi tree: catalog text is read as data, and the sitoshi
 draft files are read as text only (they are never imported or executed),
@@ -454,7 +454,8 @@ def _reference_work_check(pid: str, text: str, check: CheckFn, repo: Path | None
                 "This reproduces the constants without running sitoshi's Z3 file; it uses R3's record layouts and its zero-byte-proof assumption for primaries.")
         ok = (base_m, base_w) == (c["hit_pmul"], c["hit_wu"]) and (D, S, F) == (c["D"], c["S"], c["F"]) and c["one_less_breaks"]
         return check(pid, name, theirs, ours, "holds" if ok else "breaks")
-    return check(pid, name, "catalog no longer states the reference-record cost (neither the R2 B3 figures nor the R3 charge constants)", "nothing to compare in this catalog revision", "unverifiable")
+    return check(pid, name, "catalog no longer states the reference-record cost (neither the R2 B3 figures nor the R3 charge constants)",
+                 "Searched the catalog assumption, verdict, pros and risks for the R2 B3 figures and the R3 constants (119 WU per cache miss, 68 WU per non-hardened step, 742 WU primary floor). None of those numbers, and no rewording of them, is in this revision. The R3 draft still contains the constants, but this check only compares what the catalog states.", "unverifiable")
 
 
 R3_DRAFT = Path("specs/drafts/sit_bip_0501_r3_charged_reference_records.py")
@@ -470,3 +471,100 @@ def _r3_baseline_from_draft(repo: Path | None) -> tuple[Fraction, int, int] | No
     if not m or not b:
         return None
     return Fraction(b.group(1)), int(m.group(1)), int(m.group(2))
+
+
+# ------------------------------------------------------------------------------------------------ SIT-BIP-0304
+# Witness layout used for the first-disclosure weight comparison (the same 34-byte script and 33-byte control
+# placeholders FD-1 and FE-1 both use: a 32-byte commitment or key hash plus a 1-byte opcode, and a one-leaf
+# control block). The 874-byte FD-1 frame width is the proposal's; it was not re-derived here.
+FD1_FRAME_B = 874
+FALCON_PADDED_SIG_B = 666
+FE1_TAG_B = 1  # 0xd1
+# FE-1.2 V2: each of 512 coefficients is 1 sign bit, 7 low bits and a stop bit (9 bits) when |s1_i| < 128, plus the tag.
+FE1_MIN_OPERAND_B = FE1_TAG_B + (512 * 9 + 7) // 8  # 577
+SCRIPT_B, CONTROL_B = 34, 33
+
+
+def tapscript_first_disclosure_wu(key_item: int, sig: int = FALCON_PADDED_SIG_B, script: int = SCRIPT_B, control: int = CONTROL_B) -> int:
+    """Input weight of a one-leaf tapscript spend: <sig> <key item> <script> <control>, 41 stripped bytes."""
+    return NON_WITNESS_INPUT_WU + 1 + item(sig) + item(key_item) + item(script) + item(control)
+
+
+def checks_0304(entry: dict, check: CheckFn, liboqs: dict, falcon_length: dict, regtest: dict) -> list[dict]:
+    """SIT-BIP-0304 (FE-1): Falcon evaluation-committed key, tapleaf 0xc4. Nothing from the sitoshi tree is executed."""
+    pid = entry["id"]
+    text = _text(entry)
+    rows = []
+
+    pk, sig = entry.get("pubkey_bytes"), entry.get("sig_bytes")
+    row = next((r for r in (liboqs.get("results") or []) if r.get("algorithm") == "Falcon-padded-512"), None)
+    sigs = sorted(set(row.get("signature_bytes") or [])) if row else []
+    ours_pk = ("FE-1's public key in the catalog is the evaluation commitment K_E = SHA256(0xe1 || pack14(E)), a SHA-256 digest, so it is 32 bytes. "
+               "It is not the 897-byte Falcon-padded-512 public key (liboqs 0.16.0 measures 897).")
+    if pk == 32:
+        rows.append(check(pid, "evaluation-commitment length", f"catalog pubkey_bytes {pk}", ours_pk, "holds"))
+    elif pk is None:
+        rows.append(check(pid, "evaluation-commitment length", "catalog has no pubkey_bytes", ours_pk, "unverifiable"))
+    else:
+        rows.append(check(pid, "evaluation-commitment length", f"catalog pubkey_bytes {pk}", ours_pk + f" The catalog field is {pk}, not 32.", "breaks"))
+
+    if row and sigs and isinstance(sig, (int, float)):
+        ours = (f"liboqs {liboqs.get('oqs_version')} Falcon-padded-512 signatures {sigs} bytes; public key {row.get('length_public_key')}. "
+                "FE-1 keeps the 666-byte padded signature (FE-1.2 V1) and puts the recovered s1 in a separate witness item, not in sig_bytes.")
+        if falcon_length.get("accepted_stripped"):
+            ours += " measurements/falcon_length.json: 64 of 64 padded signatures were still accepted after trailing zeros were removed, so 666 is a padded width."
+        rows.append(check(pid, "signature width", f"catalog sig_bytes {int(sig)}", ours, "holds" if sigs == [666] and int(sig) == 666 else "breaks"))
+    else:
+        rows.append(check(pid, "signature width", f"catalog sig_bytes {sig}", "no Falcon-padded-512 row in measurements/liboqs.json", "unverifiable"))
+
+    fd1 = tapscript_first_disclosure_wu(FD1_FRAME_B)
+    fe_min = tapscript_first_disclosure_wu(FE1_MIN_OPERAND_B)
+    # invert: find operand length that yields fd1-259
+    implied = None
+    for n in range(1, FD1_FRAME_B):
+        if tapscript_first_disclosure_wu(n) == fd1 - 259:
+            implied = n
+            break
+    ours_w = (f"Same first-disclosure layout for both: 41 stripped bytes (164 WU), a 666-byte signature, a key item, a 34-byte script "
+              f"(32-byte commitment plus a 1-byte opcode) and a 33-byte one-leaf control block. With the proposal's 874-byte FD-1 frame "
+              f"the input is {fd1:,} WU. FE-1's shortest legal operand under the V2 coding (tag byte plus 512 coefficients at 9 bits each) "
+              f"is {FE1_MIN_OPERAND_B} bytes and {fe_min:,} WU, which is {fd1 - fe_min} WU smaller. A 259 WU saving is an input of {fd1 - 259:,} WU, "
+              f"which is a {implied}-byte operand if the compact-size prefix is 3 bytes. The catalog's ~259 WU figure is a median over sitoshi's "
+              "own operand sample (variable enc(s1) || tail lengths). This repository did not re-encode Falcon signatures, so the median itself is unverifiable.")
+    claim = re.search(r"~?\s*259\s*WU smaller than FD-1[^\n]*", text)
+    theirs = claim.group(0).strip() if claim else "catalog no longer states a 259 WU saving against FD-1"
+    rows.append(check(pid, "first-disclosure weight vs FD-1", theirs, ours_w, "unverifiable"))
+
+    cpu = re.search(r"CPU ratio below 1\s*×", text, re.I)
+    ours_cpu = (f"Stock liboqs 0.16.0 Falcon-padded-512 median verify is in measurements/liboqs.json; FE-1 verification is a different algorithm "
+                f"(recovers E from s1, s2 and HashToPoint, then checks SHA256(0xe1 || pack14(E))). This repository has no paired FE-1 vs stock timing, "
+                "so a ratio below 1× is unverifiable here.")
+    rows.append(check(pid, "CPU ratio below 1×", cpu.group(0) if cpu else "catalog no longer states a CPU ratio below 1×", ours_cpu, "unverifiable"))
+
+    their_ms = entry.get("verify_ms_est")
+    ours_ms = ("catalog verify_ms_est is a single number for FE-1 verification. This repository timed stock Falcon-padded-512 verify, not FE-1, and on a different host, "
+               "so the 0.024 ms figure is unverifiable here.")
+    rows.append(check(pid, "verify time", f"catalog verify_ms_est {their_ms}" if their_ms is not None else "catalog has no verify_ms_est", ours_ms, "unverifiable"))
+
+    cases = {c["case"]: c for c in (regtest.get("cases") or [])}
+    leaf = next((c for k, c in cases.items() if "unknown leaf version" in k), None)
+    if leaf and entry.get("soft_fork") is True:
+        spend = leaf["spend"]
+        ours = (f"{regtest.get('bitcoind')} regtest: a spend under unknown leaf version {leaf.get('leaf_version')} (same script, no signature) was mined by generateblock "
+                f"and refused only by relay policy ('{(spend.get('reject_reason') or '').split('(')[-1].rstrip(')')}'). "
+                "BIP-341 applies that path to every unknown leaf version, including 0xc4, so giving 0xc4 FE-1 semantics is a soft fork: unupgraded nodes already accept such spends by the commitment alone.")
+        ok = spend.get("mined_by_generateblock") and spend.get("allowed") is False
+        rows.append(check(pid, "0xc4 is a soft fork", "catalog soft_fork true; FE-1 uses a new leaf version 0xc4, an unknown leaf version under BIP-341", ours, "holds" if ok else "breaks"))
+    else:
+        rows.append(check(pid, "0xc4 is a soft fork", "catalog soft_fork true; new leaf version 0xc4", "measurements/sitoshi_regtest.json has no unknown-leaf case" if not leaf else "catalog soft_fork is not true", "unverifiable"))
+
+    vs = entry.get("verdict_summary") or ""
+    if re.search(r"4[\s,]?368", vs) or re.search(r"4[\s,]?368", text):
+        theirs = re.sub(r"\s+", " ", (vs if re.search(r"4[\s,]?368", vs) else re.search(r".{0,80}4[\s,]?368.{0,200}", text).group(0)).strip())
+        rows.append(check(pid, "Turn 1085 compatibility model (4,368 transactions)", theirs,
+                          "The 4,368-transaction comparison, and the 26 vs 0 violation counts, are sitoshi's model of a reference-table rule. This repository did not rebuild that model, and it does not run sitoshi code, so the counts are unverifiable.",
+                          "unverifiable"))
+    else:
+        rows.append(check(pid, "Turn 1085 compatibility model (4,368 transactions)", "catalog no longer states the 4,368-transaction compatibility result",
+                          "nothing to compare in this catalog revision", "unverifiable"))
+    return rows

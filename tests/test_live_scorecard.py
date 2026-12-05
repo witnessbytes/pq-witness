@@ -174,7 +174,8 @@ def test_new_catalog_ids_are_checked():
     from auditor.live_scorecard import CHECKED_IDS
 
     for pid in ("sit-bip-0103-distinct-schnorr-shared-mldsa", "sit-bip-0303-floored-reference-debit", "sit-bip-0401-exposed-key-rate-limit",
-                "sit-bip-0412-witness-backed-reserve-ladder", "sit-bip-0413-position-free-ots-sighash", "sit-bip-0501-scalar-public-seed-recovery"):
+                "sit-bip-0412-witness-backed-reserve-ladder", "sit-bip-0413-position-free-ots-sighash", "sit-bip-0501-scalar-public-seed-recovery",
+                "sit-bip-0304-falcon-evaluation-committed-key"):
         assert pid in CHECKED_IDS
 
 
@@ -211,3 +212,4 @@ def test_math_lab_never_runs_sitoshi_code(sitoshi: Path, tmp_path: Path):
     marker.unlink(missing_ok=True)
     assert run(sitoshi, tmp_path / "live", now="2026-12-05T00:00:00Z") == 0
     assert not marker.exists()
+

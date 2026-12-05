@@ -63,6 +63,7 @@ CHECKED_IDS = (
     "sit-bip-0412-witness-backed-reserve-ladder",
     "sit-bip-0413-position-free-ots-sighash",
     "sit-bip-0501-scalar-public-seed-recovery",
+    "sit-bip-0304-falcon-evaluation-committed-key",
 )
 NUMERIC_IDS = ("slh-dsa-128s", "ml-dsa-44", "fn-dsa-512")
 NUMERIC_FIELDS = ("pubkey_bytes", "sig_bytes", "verify_ms_est")
