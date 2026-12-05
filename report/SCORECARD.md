@@ -321,6 +321,32 @@ This section is a real SLH-DSA-SHA2-128s measurement. It is separate from the La
 
 Scope: One SLH-DSA-SHA2-128s signature (N = 1) verified by the RustCrypto slh-dsa 0.1.0 crate inside the RISC Zero zkVM and proved with its STARK-based prover (composite receipt). It is a general-purpose zkVM running an unaudited Rust verifier, not a hand-written SLH-DSA AIR, not a consensus-grade verifier, and not an aggregation. N = 16 and N = 64 were not run. A succinct (recursed) receipt was not produced.
 
+## Hash-locked spends without a soft fork (QSB, PQSB)
+
+Claims checked: 9 hold, 3 break, 2 unverifiable. Full rows, reasoning and sources: `reports/hashlock_scorecard.md`; method: `docs/hashlock-audit.md`.
+
+| ID | Claim | Verdict | Key number |
+| --- | --- | --- | --- |
+| A1 | Coins that are not moved into the script get zero protection. | holds | 1,936,177 BTC sat in P2PK, bare multisig and P2TR outputs at height 965,000 (this repo's census); none of it is covered by either scheme until it is moved |
+| A2 | The mempool-relayed version is about 88-91 bits; the 124-bit version is nonstandard and needs a direct path to a miner. | holds | standard: 80.09 / 88.09 / 91.42 bits on mainnet; legacy 124 bits refused (scriptSig 1,665 > 1,650 B) |
+| A3a | The researchers call it unaudited. | holds | PQSB README: 'Nothing here has been audited.' |
+| A3b | The researchers call it an emergency bridge, not a replacement for a soft fork. | holds (in substance for QSB/StarkWare; not Espresso's framing) | QSB paper §1.3: 'should be treated as a last-resort measure' |
+| B1 | A quantum-safe transaction is on Bitcoin mainnet. | holds | QSB spend 305a24ffea912b9c... block 964,199; PQSB spends in blocks 978,245 to 978,653 |
+| B2 | No soft fork was needed. | holds | QSB input script: 201 counted ops of the 201 allowed; PQSB-segwit: 201 of 201 |
+| B3 | It signs in under 20 seconds on a laptop. | unverifiable | this host: 18.35 s mean (124-bit legacy, nonstandard); authors: 17.1 s on an M3 |
+| C1 | Withdrawals can be pre-solved in tranches. | holds (fixed destination, amount, fee and timelocks per tranche) | the QSB search binds the whole sighash (SIGHASH_ALL over outputs) plus locktime/sequence |
+| C2 | Untrusted GPUs can do the search safely. | holds (for QSB's search; not for its polyglot optimization, and not for PQSB) | QSB §3.5: the search uses only public data (sighash, key recovery, RIPEMD-160) |
+| C3 | An anchor output lets fees be added later (CPFP). | breaks (through public relay; whether a private miner channel accepts the package is unverifiable) | regtest: standard parent + P2A child accepted ('success'); nonstandard parent + P2A child refused ('bad-txns-nonstandard-inputs') |
+| C4 | Spends go via MARA Slipstream. | holds (as the only documented path; availability is a dependency, not a guarantee) | QSB spend block 964,199 and PQSB-legacy spend block 978,560: both coinbase tags read 'MARA' |
+| C5 | Pre-solved tranches stay usable as fee rates change over the years they are held. | breaks (risk analysis of an unstated premise; fee rates below are scenarios, not forecasts) | QSB spend vsize 1,321 vB: 2 sat/vB = 2,642 sats, 10 sat/vB = 13,210 sats, 50 sat/vB = 66,050 sats, 200 sat/vB = 264,200 sats |
+| C6 | After that, moving your BTC needs no computation and no trust in ECDSA. | breaks (true for the withdrawal step; not end to end) | each tranche pays a fixed address; if that is an everyday ECDSA/Schnorr wallet, coins return to ECDSA security on arrival |
+| C7 | 14 RTX 4090s solve one withdrawal. | unverifiable | this CPU: 190,097 candidates/s on 8 cores (about 300.2 core-years for one spend, estimate) |
+
+- Mainnet: 14 pinned transactions scanned against the v32.1 limits; 10 pass every standardness rule.
+- Regtest (/Satoshi:32.1.0/): 12 boundary cases and 2 anchor (CPFP) packages, default relay policy, mined with generateblock.
+- PQSB-legacy 124-bit solver search on this host: 18.35 s mean over 10 runs (nonstandard; refused by the mempool, mined with generateblock).
+- QSB inner loop on this CPU: 190,097 candidates/s on 8 cores (measured); one spend is about 300.2 core-years (estimate).
+
 ## Not measured
 
 - PROXY: this is a Lamport+ hash-based proxy, NOT an SLH-DSA STARK. Numbers derived from it are proxy estimates, not SLH-DSA measurements. The STARK row is a Winterfell Lamport+ aggregation of 16 signatures. Proof 59529 bytes (proxy estimate). Verify median 0.7 ms (proxy estimate) across 7 runs, printed by the tool at 0.1 ms resolution. It is not an SLH-DSA aggregation and not a Bitcoin consensus proof.
@@ -333,5 +359,5 @@ Scope: One SLH-DSA-SHA2-128s signature (N = 1) verified by the RustCrypto slh-ds
 
 ## Sources
 
-Pinned URLs, commits, and SHA-256 hashes are in `sources/registry.json`. `python -m auditor.registry` checks the vendored bytes against that file.
+Pinned URLs, commits, and SHA-256 hashes are in `sources/registry.json`. `python -m auditor.registry` checks the vendored bytes against that file. Hash-lock audit pins (QSB and PQSB commits, paper hashes, Bitcoin Core 32.1 binary, mainnet transactions) are in `sources/hashlock.json`; `python -m auditor.hashlock.sources` checks them.
 

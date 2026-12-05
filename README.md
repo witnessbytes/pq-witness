@@ -58,6 +58,34 @@ Two separate records, never merged:
 
 The sitoshi comparison marks its STARK row `unverifiable`. The catalog itself calls the 45,000-byte figure a scenario and says a verdict needs an actual proof, and that caution is correct. A proxy figure cannot confirm or refute it.
 
+## Hash-locked spends without a soft fork (QSB, PQSB)
+
+`scripts/hashlock.sh` (or `make hashlock`) audits the two constructions that put hash-based protection on a Bitcoin
+spend under today's rules: StarkWare's QSB and Espresso Systems' PQSB. It runs these steps:
+
+1. Fetches bitcoind 32.1 and checks its SHA-256.
+2. Recomputes both papers' security tables from first principles.
+3. Scans 14 pinned mainnet transactions against the v32.1 limits (file:line).
+4. Asks a stock regtest node for its verdict at every limit the locks sit on.
+5. Times QSB's inner loop on this CPU.
+6. Writes a claims scorecard: `reports/hashlock_scorecard.md`.
+
+`--pqsb` also clones PQSB at the pinned commit and re-runs the authors' own demos.
+
+Headline numbers (measured on this host unless labeled):
+
+- Standard (relayable) PQSB-segwit spends on mainnet: 80.09, 88.09 and 91.42 bits.
+- PQSB-legacy at 124 bits is refused four ways. The first is a 1,665-byte scriptSig against the 1,650-byte limit.
+- The consensus 201-op limit, not the 3,600-byte policy limit, caps how far a standard lock's forgery work can exceed
+  its signing work: about 43 bits without pins and about 49 with them.
+- PQSB-legacy solver: 18.35 s mean over 10 runs on this 8-core CPU. That is the nonstandard variant.
+- QSB's search: about 300 core-years per spend on this CPU (estimate from measured rates). It is a GPU job.
+- An anchor (CPFP) child cannot rescue a nonstandard parent through public relay. Measured: the parent is refused with
+  `bad-txns-nonstandard-inputs` and the child is orphaned.
+
+The method, citations and the list of what was not done are in `docs/hashlock-audit.md`. The pins are in
+`sources/hashlock.json`.
+
 ## Proposals
 
 The registry is `sources/registry.json`. Each entry has a URL and either a git
@@ -145,6 +173,10 @@ auditor/bench/               liboqs C harness, Schnorr, STARK status, SLH-DSA zk
 zkvm/slh-dsa-risc0/          RISC Zero guest and host for one SLH-DSA-SHA2-128s verification
 docs/slh-dsa-stark-plan.md   what was measured and the estimated plan for the rest
 auditor/regtest.py           stock bitcoind standardness
+auditor/hashlock/            QSB/PQSB model, Core limits, tx parser, regtest limits, grind timing, claims scorecard
+docs/hashlock-audit.md       hash-lock audit method, citations and results
+scripts/hashlock.sh          one command for the hash-lock audit
+sources/hashlock.json        QSB/PQSB commits, paper hashes, bitcoind 32.1 hash, mainnet transaction pins
 auditor/report.py            scorecard
 sources/upstream/            fetched BIP, NIST, Delving, mailing-list, and Core files
 sources/registry.json        commits and SHA-256 pins

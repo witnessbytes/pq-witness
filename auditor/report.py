@@ -459,6 +459,34 @@ def build_markdown() -> str:
         a("")
         a(f"Scope: {slh_real.get('scope_note')}")
         a("")
+    hashlock = _load(ROOT / "reports" / "hashlock_scorecard.json")
+    if hashlock:
+        hl_mainnet = _load(ROOT / "measurements" / "hashlock_mainnet.json") or {}
+        hl_reg = _load(ROOT / "measurements" / "hashlock_regtest.json") or {}
+        hl_runs = _load(ROOT / "measurements" / "hashlock_pqsb_runs.json") or {}
+        hl_grind = _load(ROOT / "measurements" / "hashlock_grind.json") or {}
+        c = hashlock["counts"]
+        a("## Hash-locked spends without a soft fork (QSB, PQSB)")
+        a("")
+        a(f"Claims checked: {c['holds']} hold, {c['breaks']} break, {c['unverifiable']} unverifiable. Full rows, reasoning and sources: `reports/hashlock_scorecard.md`; method: `docs/hashlock-audit.md`.")
+        a("")
+        a("| ID | Claim | Verdict | Key number |")
+        a("| --- | --- | --- | --- |")
+        for r in hashlock["rows"]:
+            v = r['verdict'] + (f" ({r['qualifier']})" if r.get('qualifier') else '')
+            a(f"| {r['id']} | {r['claim']} | {v} | {r['key_number']} |")
+        a("")
+        if hl_mainnet:
+            n_std = sum(1 for x in hl_mainnet["transactions"].values() if x["standard"])
+            a(f"- Mainnet: {len(hl_mainnet['transactions'])} pinned transactions scanned against the v32.1 limits; {n_std} pass every standardness rule.")
+        if hl_reg.get("status") == "measured":
+            a(f"- Regtest ({hl_reg.get('bitcoind')}): {len(hl_reg['cases'])} boundary cases and {len(hl_reg.get('packages', []))} anchor (CPFP) packages, default relay policy, mined with generateblock.")
+        lg = (hl_runs.get("legacy124") or {})
+        if lg.get("search_s_mean") is not None:
+            a(f"- PQSB-legacy 124-bit solver search on this host: {lg['search_s_mean']} s mean over {len(lg['runs'])} runs (nonstandard; refused by the mempool, mined with generateblock).")
+        if hl_grind.get("candidate_loop"):
+            a(f"- QSB inner loop on this CPU: {hl_grind['candidate_loop']['per_s_all_cores']:,} candidates/s on {hl_grind['workers']} cores (measured); one spend is about {hl_grind.get('qsb_phases_one_core', {}).get('total_core_years_estimate')} core-years (estimate).")
+        a("")
     a("## Not measured")
     a("")
     if stark and stark.get("status") in ("measured", "proxy_measured"):
@@ -492,7 +520,7 @@ def build_markdown() -> str:
     a("")
     a("## Sources")
     a("")
-    a("Pinned URLs, commits, and SHA-256 hashes are in `sources/registry.json`. `python -m auditor.registry` checks the vendored bytes against that file.")
+    a("Pinned URLs, commits, and SHA-256 hashes are in `sources/registry.json`. `python -m auditor.registry` checks the vendored bytes against that file. Hash-lock audit pins (QSB and PQSB commits, paper hashes, Bitcoin Core 32.1 binary, mainnet transactions) are in `sources/hashlock.json`; `python -m auditor.hashlock.sources` checks them.")
     a("")
     return "\n".join(lines) + "\n"
 
