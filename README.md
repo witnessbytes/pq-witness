@@ -1,7 +1,38 @@
 # pq-witness
 
+[![repro](https://github.com/witnessbytes/pq-witness/actions/workflows/repro.yml/badge.svg)](https://github.com/witnessbytes/pq-witness/actions/workflows/repro.yml)
+[![tests](https://github.com/witnessbytes/pq-witness/actions/workflows/ci.yml/badge.svg)](https://github.com/witnessbytes/pq-witness/actions/workflows/ci.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 > **PROXY NOTICE: the STARK row in this repository is a Lamport+ hash-based proxy, NOT an SLH-DSA STARK.**
 > Numbers derived from it (proof size, prove time, verify time) are proxy estimates, not SLH-DSA measurements, and the scorecard does not count them as measured. See [Proxy and real SLH-DSA proof](#proxy-and-real-slh-dsa-proof).
+
+pq-witness checks claims about post-quantum Bitcoin proposals against things that can be run: Z3 models, a stock
+Bitcoin Core 32.1 node on regtest, pinned mainnet transactions, liboqs 0.16.0 timings and a RISC Zero proof. Every
+claim gets one verdict: **holds**, **breaks** or **unverifiable** (not measured here). Each verdict names the file
+and the command behind it. Numbers that were not measured are labeled as inputs or estimates.
+
+## Reproduce in one command
+
+```bash
+scripts/repro.sh        # or: make repro. Needs podman or Docker and network access for the first build.
+```
+
+This builds a pinned container (base image by digest, packages by version and hash, liboqs and sitoshi by commit,
+Bitcoin Core 32.1 by SHA-256 and builder GPG signatures), then runs the tests and every deterministic measurement with
+the network disabled, and compares each result with the committed files. See [docs/REPRODUCE.md](docs/REPRODUCE.md).
+
+## Results at a glance
+
+| Audit | Result | Where |
+| --- | --- | --- |
+| Hash-locked spends without a soft fork (QSB, PQSB) | 14 claims: 9 hold, 3 break, 2 unverifiable | [`reports/hashlock_scorecard.md`](reports/hashlock_scorecard.md), [`docs/hashlock-audit.md`](docs/hashlock-audit.md) |
+| sitoshi catalog at pinned commit `d61d1df` | 25 checks: 12 hold, 3 break, 10 unverifiable | [`reports/sitoshi_scorecard.md`](reports/sitoshi_scorecard.md) |
+| Proposal scorecard (Z3 migration model, sizes, timings) | recomputed from `measurements/` | [`report/SCORECARD.md`](report/SCORECARD.md) |
+| Independent rerun in the pinned container | 18 of 18 exact items match; 61 tests pass; timings reported against a band, not gated | [`reports/repro_report.md`](reports/repro_report.md), [`measurements/repro_run_2026-12-05.json`](measurements/repro_run_2026-12-05.json) |
+| SLH-DSA-SHA2-128s verified in the RISC Zero zkVM (N = 1) | proof 2,681,836 bytes; prove 993.9 s, one CPU run | [`measurements/slh_stark.json`](measurements/slh_stark.json) |
+
+Measured on one 8-core Intel Xeon VM. Timings depend on the host; sizes, counts, verdicts and cycle counts do not.
 
 ## Quickstart
 
@@ -34,21 +65,21 @@ auditor slh-stark --host-json run.txt   # real SLH-DSA N=1 zkVM proof record, se
 
 `auditor scan` reads a Bitcoin Core assumeutxo/dumptxoutset file. The file checked for Core v32.1 height 965000 is `https://utxo.download/mainnet-965000-utxos.dat` (about 9.5 GB, no account). The parser checks the snapshot block hash against the hash in the vendored `chainparams.cpp`.
 
-Reproducible auditor for post-quantum Bitcoin proposals. Private repository.
-No token, no website, no published measurements outside this tree.
+## Relationship to sitoshi
 
-This is a ground-up replacement for the approach in
-[sitoshi](https://github.com/legendarymath/sitoshi) (MIT). Sitoshi is credited
-in [NOTICE](NOTICE). None of its source files were copied. The five gaps below
-are what this tree measures or proves instead of asserting.
+[sitoshi](https://github.com/legendarymath/sitoshi) (MIT) is a public project that catalogs post-quantum Bitcoin
+proposals with simulations and Z3 models. This repository started as an independent check of what that catalog
+states. It credits sitoshi in [NOTICE](NOTICE) and copies none of its source files. The table lists where this
+repository differs in method; the comparison itself, with a verdict per statement, is
+[`reports/sitoshi_scorecard.md`](reports/sitoshi_scorecard.md) at the pinned commit.
 
-| sitoshi gap | what this repo does |
+| Topic | What this repository does |
 | --- | --- |
-| Z3 defines `T_q` and never constrains it, so a fast quantum attacker and a slow one are the same `k > R` check | `auditor/formal/z3model.py` puts `T_q` in the arithmetic. `tests/test_z3_tq.py` requires the verdict to flip between `T_q = 599` and `T_q = 600` seconds, and requires `ax_T_q` in the unsat core of the safe case |
-| STARK row uses 48 kB and 0.008 ms, which the project's own notes treat as assumptions | `measurements/stark.json` is a Winterfell Lamport+ **proxy** proof of 16 signatures (59,529 bytes, verify median 0.7 ms): a Lamport+ hash-based proxy, NOT an SLH-DSA STARK, so those are proxy estimates. `measurements/slh_stark.json` is the separate SLH-DSA record (see below) |
-| "Five autonomous agents" are prompted CLI sessions whose debate output is not checked | There is no agent council. Properties are pytest assertions and Z3 sat/unsat results |
-| Bitcoin Core is only started in regtest, with standardness off by default | `auditor/regtest.py` starts stock `bitcoind` twice, once with `-acceptnonstdtxn=0` and once with `-acceptnonstdtxn=1`, and records `testmempoolaccept` reject reasons for measured witness sizes. Bitcoin Core is not modified |
-| SHA-256 "verified specs" are checked against hashes in the same repo | Upstream bytes are vendored under `sources/upstream/` and `python -m auditor.registry` recomputes SHA-256 against `sources/registry.json`, which also records the git commit or the URL the bytes were fetched from |
+| `T_q` in the migration race | `auditor/formal/z3model.py` puts `T_q` in the arithmetic. `tests/test_z3_tq.py` requires the verdict to flip between `T_q = 599` and `T_q = 600` seconds, and requires `ax_T_q` in the unsat core of the safe case. At the pinned sitoshi commit `migration_race_z3.py` stores `T_q` per scenario and no solver constraint reads it |
+| STARK aggregation | `measurements/stark.json` is a Winterfell Lamport+ **proxy** proof of 16 signatures (59,529 bytes, verify median 0.7 ms): a Lamport+ hash-based proxy, NOT an SLH-DSA STARK, so those are proxy estimates. `measurements/slh_stark.json` is the separate SLH-DSA record (below). The sitoshi block-weight row uses 48 kB and 0.008 ms, which this repository neither confirms nor refutes |
+| Property checks | There is no agent council. Properties are pytest assertions and Z3 sat/unsat results |
+| Bitcoin Core | `auditor/regtest.py` starts stock `bitcoind` twice, once with `-acceptnonstdtxn=0` and once with `-acceptnonstdtxn=1`, and records `testmempoolaccept` reject reasons for measured witness sizes. Bitcoin Core is not modified |
+| Specification identity | Upstream bytes are vendored under `sources/upstream/` and `python -m auditor.registry` recomputes SHA-256 against `sources/registry.json`, which also records the git commit or the URL the bytes were fetched from |
 
 ## Proxy and real SLH-DSA proof
 
