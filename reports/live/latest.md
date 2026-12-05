@@ -1,29 +1,30 @@
 # Live sitoshi scorecard
 
-sitoshi commit [`e79173ff34dc`](https://github.com/legendarymath/sitoshi/tree/e79173ff34dc7ec51c0a70e55ffc021c7a6d77b4) (2026-12-05T19:33:01Z, Turn #1089). Recorded 2026-12-05T19:34:37Z by `.github/workflows/live-scorecard.yml`.
+sitoshi commit [`a3c3a6fef21d`](https://github.com/legendarymath/sitoshi/tree/a3c3a6fef21d1ee364196958a6fce9b621b1b51c) (2026-12-05T19:41:46Z, Turn #1095). Recorded 2026-12-05T19:44:04Z by `.github/workflows/live-scorecard.yml`.
 
-**27 hold, 3 break, 14 unverifiable** (44 checks over 21 of 22 catalog entries).
+**30 hold, 3 break, 18 unverifiable** (51 checks over 22 of 22 catalog entries).
 
 A check holds when the catalog statement and a measurement in this repository agree, breaks when they disagree, and is unverifiable when this repository did not measure that statement. The checks and their wording are the ones in `auditor/compare_sitoshi.py`; this page reruns them on sitoshi's latest `main`. Our measurements do not change between runs unless this repository commits new ones.
 
 ## What changed since the previous record
 
 Why this record exists: sitoshi's tree and this repository both changed.
-- sitoshi `math lab scan (Lean files, lattice claims, candidate mechanism names)`: newly tracked
+- sitoshi `math lab scan (Lean files, lattice claims, candidate mechanism names)`: changed
 - sitoshi `specs/drafts/ (file names)`: changed
 - sitoshi `specs/proposals/catalog.json`: changed
-- pq-witness `auditor/lattice/claims.py`: newly tracked
-- pq-witness `auditor/lean_audit.py`: newly tracked
-- pq-witness `auditor/math_lab.py`: newly tracked
-- pq-witness `reports/additional_sigs.json`: newly tracked
-- pq-witness `reports/lattice_estimates.json`: newly tracked
+- pq-witness `auditor/compare_sitoshi.py`: changed
+- pq-witness `auditor/sitoshi_new.py`: changed
 
-- `sit-bip-0501-scalar-public-seed-recovery | reference-record secp256k1 work per charged WU`: holds → unverifiable
-  - catalog before: 119 WU per cache miss, 68 WU per non-hardened step, 742 WU primary floor; baseline 1.2x of 2 multiplications / 178 WU (specs/drafts/sit_bip_0501_r3_charged_reference_records.py (read as text))
-  - catalog after: catalog no longer states the reference-record cost (neither the R2 B3 figures nor the R3 charge constants)
-  - this repository before: First-principles count (scalar-side BIP-32: a non-hardened step needs one public-key multiplication, the output key and tweak one each). A 12-byte record input weighs 4 x 41 + 1 + 13 = 178 WU and costs 2 multiplications on a cache hit, the stated baseline; a miss adds point(account) and point(chain node), 4 in all. Limit 1.2 x 2/178 = 0.013483 per WU gives: miss debit >= 119 WU; per-step debit >= 68 WU (binding at 8 non-hardened steps: 10 multiplications, record 36 bytes); primary floor >= 742 WU (10 multiplications with a zero-byte proof). One less on any constant exceeds the bound. This reproduces the constants without running sitoshi's Z3 file; it uses R3's record layouts and its zero-byte-proof assumption for primaries.
-  - this repository after: nothing to compare in this catalog revision
-- catalog entry added: `sit-bip-0304-falcon-evaluation-committed-key`
+- `sit-bip-0501-scalar-public-seed-recovery | reference-record secp256k1 work per charged WU`: still unverifiable, text changed
+  - this repository before: nothing to compare in this catalog revision
+  - this repository after: Searched the catalog assumption, verdict, pros and risks for the R2 B3 figures and the R3 constants (119 WU per cache miss, 68 WU per non-hardened step, 742 WU primary floor). None of those numbers, and no rewording of them, is in this revision. The R3 draft still contains the constants, but this check only compares what the catalog states.
+- check added: `sit-bip-0304-falcon-evaluation-committed-key | 0xc4 is a soft fork`
+- check added: `sit-bip-0304-falcon-evaluation-committed-key | CPU ratio below 1×`
+- check added: `sit-bip-0304-falcon-evaluation-committed-key | Turn 1085 compatibility model (4,368 transactions)`
+- check added: `sit-bip-0304-falcon-evaluation-committed-key | evaluation-commitment length`
+- check added: `sit-bip-0304-falcon-evaluation-committed-key | first-disclosure weight vs FD-1`
+- check added: `sit-bip-0304-falcon-evaluation-committed-key | signature width`
+- check added: `sit-bip-0304-falcon-evaluation-committed-key | verify time`
 
 ## Checks
 
@@ -73,23 +74,30 @@ Why this record exists: sitoshi's tree and this repository both changed.
 | `sit-bip-0501-scalar-public-seed-recovery` | proof size against the 30 KB target | holds |
 | `sit-bip-0501-scalar-public-seed-recovery` | secret SHA-512 compressions at r=0 | holds |
 | `sit-bip-0501-scalar-public-seed-recovery` | reference-record secp256k1 work per charged WU | unverifiable |
+| `sit-bip-0304-falcon-evaluation-committed-key` | evaluation-commitment length | holds |
+| `sit-bip-0304-falcon-evaluation-committed-key` | signature width | holds |
+| `sit-bip-0304-falcon-evaluation-committed-key` | first-disclosure weight vs FD-1 | unverifiable |
+| `sit-bip-0304-falcon-evaluation-committed-key` | CPU ratio below 1× | unverifiable |
+| `sit-bip-0304-falcon-evaluation-committed-key` | verify time | unverifiable |
+| `sit-bip-0304-falcon-evaluation-committed-key` | 0xc4 is a soft fork | holds |
+| `sit-bip-0304-falcon-evaluation-committed-key` | Turn 1085 compatibility model (4,368 transactions) | unverifiable |
 
 ## Catalog entries without a check here
 
 These entries are in sitoshi's catalog but no check in this repository reads them yet. They are not counted as hold, break or unverifiable.
 
-- `sit-bip-0304-falcon-evaluation-committed-key`
+None.
 
 ## Math lab
 
 Read as text from sitoshi's tree; nothing there is built or run by this workflow. Not counted in the hold/break/unverifiable totals above.
 
 - **Lean proofs:** no `.lean` files, lakefile or `lean-toolchain` at this commit. Nothing to audit. When Lean files appear, this line lists their theorems, sorry, axiom and native_decide counts; the kernel check (`auditor lean-audit --build`, in a container with the pinned toolchain) is then run by hand.
-- **Lattice security-bit claims:** none found (971 text files: estimator use, core-SVP/BKZ figures, "N-bit security", NIST level/category). Nothing of sitoshi's to rerun: unverifiable. Our reruns (malb/lattice-estimator 67e4e7d, indicative): ML-DSA-44 forgery, strong unforgeability (MSIS) 2^149.3 (category 2 reference 2^146); ML-DSA-44 forgery, weak unforgeability (MSIS) 2^152.2 (category 2 reference 2^146); ML-DSA-44 key recovery (MLWE) 2^148.0 (category 2 reference 2^146); Falcon-512 forgery (SIS) 2^146.3 (category 1 reference 2^143); Falcon-512 key recovery (NTRU) 2^160.6 (category 1 reference 2^143). Details: `reports/lattice_estimates.md`.
+- **Lattice security-bit claims:** none found (977 text files: estimator use, core-SVP/BKZ figures, "N-bit security", NIST level/category). Nothing of sitoshi's to rerun: unverifiable. Our reruns (malb/lattice-estimator 67e4e7d, indicative): ML-DSA-44 forgery, strong unforgeability (MSIS) 2^149.3 (category 2 reference 2^146); ML-DSA-44 forgery, weak unforgeability (MSIS) 2^152.2 (category 2 reference 2^146); ML-DSA-44 key recovery (MLWE) 2^148.0 (category 2 reference 2^146); Falcon-512 forgery (SIS) 2^146.3 (category 1 reference 2^143); Falcon-512 key recovery (NTRU) 2^160.6 (category 1 reference 2^143). Details: `reports/lattice_estimates.md`.
 - **NIST additional-signature schemes named in sitoshi code** (MAYO and SQIsign are NIST round-3 candidates, not standards):
   - `MAYO-1` (2 files, e.g. `implementation/crypto/mayo_witness_key_reuse_threshold.py`): measured here, 1420 B key, 454 B signature, 574 vB per one-input spend.
   - `MAYO-2` (4 files, e.g. `implementation/consensus/pq_signed_key_reference_crossover.py`): measured here, 4912 B key, 186 B signature, 1380 vB per one-input spend.
-  - `SQIsign-p324-3` (10 files, e.g. `implementation/consensus/pq_signed_key_reference_crossover.py`): measured here, 83 B key, 200 B signature, 175 vB per one-input spend.
+  - `SQIsign-p324-3` (11 files, e.g. `implementation/consensus/pq_signed_key_reference_crossover.py`): measured here, 83 B key, 200 B signature, 175 vB per one-input spend.
   Our sizes, timings and block space for MAYO, CROSS and SQIsign: `reports/additional_sigs.md`.
 
 ## Details
@@ -441,6 +449,62 @@ Verdict: holds.
 ### `sit-bip-0501-scalar-public-seed-recovery` — reference-record secp256k1 work per charged WU
 
 Catalog: catalog no longer states the reference-record cost (neither the R2 B3 figures nor the R3 charge constants)
+
+This repository: Searched the catalog assumption, verdict, pros and risks for the R2 B3 figures and the R3 constants (119 WU per cache miss, 68 WU per non-hardened step, 742 WU primary floor). None of those numbers, and no rewording of them, is in this revision. The R3 draft still contains the constants, but this check only compares what the catalog states.
+
+Verdict: unverifiable.
+
+### `sit-bip-0304-falcon-evaluation-committed-key` — evaluation-commitment length
+
+Catalog: catalog pubkey_bytes 32
+
+This repository: FE-1's public key in the catalog is the evaluation commitment K_E = SHA256(0xe1 || pack14(E)), a SHA-256 digest, so it is 32 bytes. It is not the 897-byte Falcon-padded-512 public key (liboqs 0.16.0 measures 897).
+
+Verdict: holds.
+
+### `sit-bip-0304-falcon-evaluation-committed-key` — signature width
+
+Catalog: catalog sig_bytes 666
+
+This repository: liboqs 0.16.0 Falcon-padded-512 signatures [666] bytes; public key 897. FE-1 keeps the 666-byte padded signature (FE-1.2 V1) and puts the recovered s1 in a separate witness item, not in sig_bytes.
+
+Verdict: holds.
+
+### `sit-bip-0304-falcon-evaluation-committed-key` — first-disclosure weight vs FD-1
+
+Catalog: ~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×
+
+This repository: Same first-disclosure layout for both: 41 stripped bytes (164 WU), a 666-byte signature, a key item, a 34-byte script (32-byte commitment plus a 1-byte opcode) and a 33-byte one-leaf control block. With the proposal's 874-byte FD-1 frame the input is 1,780 WU. FE-1's shortest legal operand under the V2 coding (tag byte plus 512 coefficients at 9 bits each) is 577 bytes and 1,483 WU, which is 297 WU smaller. A 259 WU saving is an input of 1,521 WU, which is a 615-byte operand if the compact-size prefix is 3 bytes. The catalog's ~259 WU figure is a median over sitoshi's own operand sample (variable enc(s1) || tail lengths). This repository did not re-encode Falcon signatures, so the median itself is unverifiable.
+
+Verdict: unverifiable.
+
+### `sit-bip-0304-falcon-evaluation-committed-key` — CPU ratio below 1×
+
+Catalog: CPU ratio below 1×
+
+This repository: Stock liboqs 0.16.0 Falcon-padded-512 median verify is in measurements/liboqs.json; FE-1 verification is a different algorithm (recovers E from s1, s2 and HashToPoint, then checks SHA256(0xe1 || pack14(E))). This repository has no paired FE-1 vs stock timing, so a ratio below 1× is unverifiable here.
+
+Verdict: unverifiable.
+
+### `sit-bip-0304-falcon-evaluation-committed-key` — verify time
+
+Catalog: catalog verify_ms_est 0.024
+
+This repository: catalog verify_ms_est is a single number for FE-1 verification. This repository timed stock Falcon-padded-512 verify, not FE-1, and on a different host, so the 0.024 ms figure is unverifiable here.
+
+Verdict: unverifiable.
+
+### `sit-bip-0304-falcon-evaluation-committed-key` — 0xc4 is a soft fork
+
+Catalog: catalog soft_fork true; FE-1 uses a new leaf version 0xc4, an unknown leaf version under BIP-341
+
+This repository: /Satoshi:32.1.0/ regtest: a spend under unknown leaf version 0xc2 (same script, no signature) was mined by generateblock and refused only by relay policy ('Taproot version reserved for soft-fork upgrades'). BIP-341 applies that path to every unknown leaf version, including 0xc4, so giving 0xc4 FE-1 semantics is a soft fork: unupgraded nodes already accept such spends by the commitment alone.
+
+Verdict: holds.
+
+### `sit-bip-0304-falcon-evaluation-committed-key` — Turn 1085 compatibility model (4,368 transactions)
+
+Catalog: catalog no longer states the 4,368-transaction compatibility result
 
 This repository: nothing to compare in this catalog revision
 
