@@ -1,25 +1,29 @@
 # Live sitoshi scorecard
 
-sitoshi commit [`8a799480f52a`](https://github.com/legendarymath/sitoshi/tree/8a799480f52a5df3adc1a3d933e8900587a0bb80) (2026-12-05T19:00:11Z, Turn #1064). Recorded 2026-12-05T19:01:05Z by `.github/workflows/live-scorecard.yml`.
+sitoshi commit [`e79173ff34dc`](https://github.com/legendarymath/sitoshi/tree/e79173ff34dc7ec51c0a70e55ffc021c7a6d77b4) (2026-12-05T19:33:01Z, Turn #1089). Recorded 2026-12-05T19:34:37Z by `.github/workflows/live-scorecard.yml`.
 
-**28 hold, 3 break, 13 unverifiable** (44 checks over 21 of 21 catalog entries).
+**27 hold, 3 break, 14 unverifiable** (44 checks over 21 of 22 catalog entries).
 
 A check holds when the catalog statement and a measurement in this repository agree, breaks when they disagree, and is unverifiable when this repository did not measure that statement. The checks and their wording are the ones in `auditor/compare_sitoshi.py`; this page reruns them on sitoshi's latest `main`. Our measurements do not change between runs unless this repository commits new ones.
 
 ## What changed since the previous record
 
 Why this record exists: sitoshi's tree and this repository both changed.
+- sitoshi `math lab scan (Lean files, lattice claims, candidate mechanism names)`: newly tracked
 - sitoshi `specs/drafts/ (file names)`: changed
-- sitoshi `specs/drafts/sit_bip_0501_r3_charged_reference_records.py`: newly tracked
 - sitoshi `specs/proposals/catalog.json`: changed
-- pq-witness `auditor/compare_sitoshi.py`: changed
-- pq-witness `auditor/sitoshi_new.py`: changed
+- pq-witness `auditor/lattice/claims.py`: newly tracked
+- pq-witness `auditor/lean_audit.py`: newly tracked
+- pq-witness `auditor/math_lab.py`: newly tracked
+- pq-witness `reports/additional_sigs.json`: newly tracked
+- pq-witness `reports/lattice_estimates.json`: newly tracked
 
-- `sit-bip-0501-scalar-public-seed-recovery | reference-record secp256k1 work per charged WU`: unverifiable → holds
-  - catalog before: catalog no longer states the reference-record cost (neither the R2 B3 figures nor the R3 charge constants)
-  - catalog after: 119 WU per cache miss, 68 WU per non-hardened step, 742 WU primary floor; baseline 1.2x of 2 multiplications / 178 WU (specs/drafts/sit_bip_0501_r3_charged_reference_records.py (read as text))
-  - this repository before: nothing to compare in this catalog revision
-  - this repository after: First-principles count (scalar-side BIP-32: a non-hardened step needs one public-key multiplication, the output key and tweak one each). A 12-byte record input weighs 4 x 41 + 1 + 13 = 178 WU and costs 2 multiplications on a cache hit, the stated baseline; a miss adds point(account) and point(chain node), 4 in all. Limit 1.2 x 2/178 = 0.013483 per WU gives: miss debit >= 119 WU; per-step debit >= 68 WU (binding at 8 non-hardened steps: 10 multiplications, record 36 bytes); primary floor >= 742 WU (10 multiplications with a zero-byte proof). One less on any constant exceeds the bound. This reproduces the constants without running sitoshi's Z3 file; it uses R3's record layouts and its zero-byte-proof assumption for primaries.
+- `sit-bip-0501-scalar-public-seed-recovery | reference-record secp256k1 work per charged WU`: holds → unverifiable
+  - catalog before: 119 WU per cache miss, 68 WU per non-hardened step, 742 WU primary floor; baseline 1.2x of 2 multiplications / 178 WU (specs/drafts/sit_bip_0501_r3_charged_reference_records.py (read as text))
+  - catalog after: catalog no longer states the reference-record cost (neither the R2 B3 figures nor the R3 charge constants)
+  - this repository before: First-principles count (scalar-side BIP-32: a non-hardened step needs one public-key multiplication, the output key and tweak one each). A 12-byte record input weighs 4 x 41 + 1 + 13 = 178 WU and costs 2 multiplications on a cache hit, the stated baseline; a miss adds point(account) and point(chain node), 4 in all. Limit 1.2 x 2/178 = 0.013483 per WU gives: miss debit >= 119 WU; per-step debit >= 68 WU (binding at 8 non-hardened steps: 10 multiplications, record 36 bytes); primary floor >= 742 WU (10 multiplications with a zero-byte proof). One less on any constant exceeds the bound. This reproduces the constants without running sitoshi's Z3 file; it uses R3's record layouts and its zero-byte-proof assumption for primaries.
+  - this repository after: nothing to compare in this catalog revision
+- catalog entry added: `sit-bip-0304-falcon-evaluation-committed-key`
 
 ## Checks
 
@@ -68,13 +72,25 @@ Why this record exists: sitoshi's tree and this repository both changed.
 | `sit-bip-0413-position-free-ots-sighash` | one-time signature restoration | unverifiable |
 | `sit-bip-0501-scalar-public-seed-recovery` | proof size against the 30 KB target | holds |
 | `sit-bip-0501-scalar-public-seed-recovery` | secret SHA-512 compressions at r=0 | holds |
-| `sit-bip-0501-scalar-public-seed-recovery` | reference-record secp256k1 work per charged WU | holds |
+| `sit-bip-0501-scalar-public-seed-recovery` | reference-record secp256k1 work per charged WU | unverifiable |
 
 ## Catalog entries without a check here
 
 These entries are in sitoshi's catalog but no check in this repository reads them yet. They are not counted as hold, break or unverifiable.
 
-None.
+- `sit-bip-0304-falcon-evaluation-committed-key`
+
+## Math lab
+
+Read as text from sitoshi's tree; nothing there is built or run by this workflow. Not counted in the hold/break/unverifiable totals above.
+
+- **Lean proofs:** no `.lean` files, lakefile or `lean-toolchain` at this commit. Nothing to audit. When Lean files appear, this line lists their theorems, sorry, axiom and native_decide counts; the kernel check (`auditor lean-audit --build`, in a container with the pinned toolchain) is then run by hand.
+- **Lattice security-bit claims:** none found (971 text files: estimator use, core-SVP/BKZ figures, "N-bit security", NIST level/category). Nothing of sitoshi's to rerun: unverifiable. Our reruns (malb/lattice-estimator 67e4e7d, indicative): ML-DSA-44 forgery, strong unforgeability (MSIS) 2^149.3 (category 2 reference 2^146); ML-DSA-44 forgery, weak unforgeability (MSIS) 2^152.2 (category 2 reference 2^146); ML-DSA-44 key recovery (MLWE) 2^148.0 (category 2 reference 2^146); Falcon-512 forgery (SIS) 2^146.3 (category 1 reference 2^143); Falcon-512 key recovery (NTRU) 2^160.6 (category 1 reference 2^143). Details: `reports/lattice_estimates.md`.
+- **NIST additional-signature schemes named in sitoshi code** (MAYO and SQIsign are NIST round-3 candidates, not standards):
+  - `MAYO-1` (2 files, e.g. `implementation/crypto/mayo_witness_key_reuse_threshold.py`): measured here, 1420 B key, 454 B signature, 574 vB per one-input spend.
+  - `MAYO-2` (4 files, e.g. `implementation/consensus/pq_signed_key_reference_crossover.py`): measured here, 4912 B key, 186 B signature, 1380 vB per one-input spend.
+  - `SQIsign-p324-3` (10 files, e.g. `implementation/consensus/pq_signed_key_reference_crossover.py`): measured here, 83 B key, 200 B signature, 175 vB per one-input spend.
+  Our sizes, timings and block space for MAYO, CROSS and SQIsign: `reports/additional_sigs.md`.
 
 ## Details
 
@@ -424,11 +440,11 @@ Verdict: holds.
 
 ### `sit-bip-0501-scalar-public-seed-recovery` — reference-record secp256k1 work per charged WU
 
-Catalog: 119 WU per cache miss, 68 WU per non-hardened step, 742 WU primary floor; baseline 1.2x of 2 multiplications / 178 WU (specs/drafts/sit_bip_0501_r3_charged_reference_records.py (read as text))
+Catalog: catalog no longer states the reference-record cost (neither the R2 B3 figures nor the R3 charge constants)
 
-This repository: First-principles count (scalar-side BIP-32: a non-hardened step needs one public-key multiplication, the output key and tweak one each). A 12-byte record input weighs 4 x 41 + 1 + 13 = 178 WU and costs 2 multiplications on a cache hit, the stated baseline; a miss adds point(account) and point(chain node), 4 in all. Limit 1.2 x 2/178 = 0.013483 per WU gives: miss debit >= 119 WU; per-step debit >= 68 WU (binding at 8 non-hardened steps: 10 multiplications, record 36 bytes); primary floor >= 742 WU (10 multiplications with a zero-byte proof). One less on any constant exceeds the bound. This reproduces the constants without running sitoshi's Z3 file; it uses R3's record layouts and its zero-byte-proof assumption for primaries.
+This repository: nothing to compare in this catalog revision
 
-Verdict: holds.
+Verdict: unverifiable.
 
 ## Files
 
