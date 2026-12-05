@@ -1,0 +1,11 @@
+# Lean 4 audit image for `auditor lean-audit --build`.
+# Base image pinned by digest; elan pinned by release and SHA-256. The Lean toolchain itself is the one the audited
+# project pins in its lean-toolchain file; elan downloads it from the leanprover/lean4 GitHub release.
+FROM docker.io/library/debian:bookworm-slim@sha256:311f7a192fd9a92b165a86b32fa3aae9005b11849bfb1db2d4fd784559ee464f
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl git zstd && rm -rf /var/lib/apt/lists/*
+ARG ELAN_VERSION=v4.5.0
+ARG ELAN_SHA256=797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4
+RUN curl -fsSL -o /tmp/elan.tar.gz "https://github.com/leanprover/elan/releases/download/${ELAN_VERSION}/elan-x86_64-unknown-linux-gnu.tar.gz" \
+ && echo "${ELAN_SHA256}  /tmp/elan.tar.gz" | sha256sum -c - \
+ && tar -xzf /tmp/elan.tar.gz -C /tmp && /tmp/elan-init -y --default-toolchain none --no-modify-path && rm -f /tmp/elan*
+ENV PATH=/root/.elan/bin:$PATH

@@ -154,6 +154,23 @@ def _hashlock(args: argparse.Namespace) -> None:
     )
 
 
+def _additional(args: argparse.Namespace) -> None:
+    if args.measure:
+        from auditor.bench import additional
+
+        additional.main()
+    from auditor import additional_cost
+
+    additional_cost.main()
+
+
+def _lean(args: argparse.Namespace) -> None:
+    from auditor import lean_audit
+
+    argv = ["--repo", args.repo, "--out-dir", args.out_dir, "--name", args.name] + (["--build"] if args.build else [])
+    lean_audit.main(argv)
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="auditor", description="Post-quantum Bitcoin proposal auditor")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -231,6 +248,17 @@ def main(argv: list[str] | None = None) -> None:
     hashlock.add_argument("--skip-grind", action="store_true")
     hashlock.add_argument("--grind-seconds", type=float, default=2.0)
     hashlock.set_defaults(func=_hashlock)
+
+    addl = sub.add_parser("additional-sigs", help="MAYO, CROSS, SQIsign (NIST additional-signature candidates, not standards): sizes, timings, block-space cost")
+    addl.add_argument("--measure", action="store_true", help="re-time with the builds from scripts/build_additional.sh before writing the report")
+    addl.set_defaults(func=_additional)
+
+    lean = sub.add_parser("lean-audit", help="Audit Lean 4 proofs: sorry/axiom/native_decide scan, optional container build with #print axioms")
+    lean.add_argument("--repo", required=True)
+    lean.add_argument("--build", action="store_true", help="build in the container from auditor/lean (runs the project's code)")
+    lean.add_argument("--out-dir", default=str(ROOT / "reports"))
+    lean.add_argument("--name", default="lean_audit")
+    lean.set_defaults(func=_lean)
 
     args = parser.parse_args(argv)
     args.func(args)
