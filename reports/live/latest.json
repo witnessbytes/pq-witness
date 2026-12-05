@@ -1,16 +1,16 @@
 {
   "record": {
-    "recorded_at_utc": "2026-12-05T18:32:24Z",
-    "sitoshi_commit": "2f99c603e8cf19815d50239ca498e567fc844d2a",
-    "sitoshi_commit_time_utc": "2026-12-05T18:29:47Z",
-    "sitoshi_turn": "Turn #1038",
+    "recorded_at_utc": "2026-12-05T18:55:24Z",
+    "sitoshi_commit": "dec3d0ccfa521177e994d8eb05dd373df96e2df4",
+    "sitoshi_commit_time_utc": "2026-12-05T18:54:51Z",
+    "sitoshi_turn": "Turn #1057",
     "previous_commit_in_history": true,
     "catalog_entries": 21,
-    "checks_total": 25,
+    "checks_total": 44,
     "counts": {
-      "holds": 12,
+      "holds": 27,
       "breaks": 3,
-      "unverifiable": 10
+      "unverifiable": 14
     },
     "verdicts": {
       "sit-bip-0002-committed-key-pq-tapleaf | 50-unit repeat count": "holds",
@@ -37,30 +37,105 @@
       "sit-bip-0102-tree-opened-mldsa-sweep | fixture result named in the catalog": "unverifiable",
       "sit-bip-0002-tx-key-references | fixture result named in the catalog": "unverifiable",
       "sit-bip-0302-pq-block-work-meter | fixture result named in the catalog": "unverifiable",
-      "sit-bip-0002-typed-pq-operands | fixed Falcon width": "holds"
+      "sit-bip-0002-typed-pq-operands | fixed Falcon width": "holds",
+      "sit-bip-0103-distinct-schnorr-shared-mldsa | public key and signature length": "holds",
+      "sit-bip-0103-distinct-schnorr-shared-mldsa | verify time": "holds",
+      "sit-bip-0103-distinct-schnorr-shared-mldsa | Core 32.1 standardness": "holds",
+      "sit-bip-0303-floored-reference-debit | check-charge floor arithmetic": "holds",
+      "sit-bip-0303-floored-reference-debit | 1.2x worst-case bound": "unverifiable",
+      "sit-bip-0303-floored-reference-debit | no expanded-key API in liboqs": "holds",
+      "sit-bip-0401-exposed-key-rate-limit | keys exposed by earlier spends": "holds",
+      "sit-bip-0401-exposed-key-rate-limit | Taproot throttle": "holds",
+      "sit-bip-0401-exposed-key-rate-limit | NUMS internal keys are exposed": "holds",
+      "sit-bip-0401-exposed-key-rate-limit | secp256k1 key and signature length": "holds",
+      "sit-bip-0412-witness-backed-reserve-ladder | challenge weight cap arithmetic": "holds",
+      "sit-bip-0412-witness-backed-reserve-ladder | owner bound ratio": "holds",
+      "sit-bip-0412-witness-backed-reserve-ladder | witness-indexed recovery extension": "unverifiable",
+      "sit-bip-0413-position-free-ots-sighash | hash types 0x40/0x41 need a new leaf or key version": "holds",
+      "sit-bip-0413-position-free-ots-sighash | TRUC and package limits used by R3": "holds",
+      "sit-bip-0413-position-free-ots-sighash | one-time signature restoration": "unverifiable",
+      "sit-bip-0501-scalar-public-seed-recovery | proof size against the 30 KB target": "holds",
+      "sit-bip-0501-scalar-public-seed-recovery | secret SHA-512 compressions at r=0": "holds",
+      "sit-bip-0501-scalar-public-seed-recovery | reference-record work ratio (blocker B3)": "unverifiable"
     },
-    "unchecked_catalog_ids": [
-      "sit-bip-0103-distinct-schnorr-shared-mldsa",
-      "sit-bip-0303-floored-reference-debit",
-      "sit-bip-0401-exposed-key-rate-limit",
-      "sit-bip-0412-witness-backed-reserve-ladder",
-      "sit-bip-0413-position-free-ots-sighash",
-      "sit-bip-0501-scalar-public-seed-recovery"
-    ],
-    "inputs_sha256": "dceb3d99e500d3c683969a0e96d66eb8f0361136b717ef6ca6f927249fbf2771",
-    "catalog_sha256": "6a34a696a2c76ca95b28004d2d9e5d37cdbbfa2a5c0c4ed4316eadbf22957aa0",
+    "unchecked_catalog_ids": [],
+    "inputs_sha256": "595de2702ea3855d83f1a6c3b9ad06165e15a8f3caecb0775d4727ca216cf766",
+    "catalog_sha256": "752374e64594f98be5f1de3a86aee4e176d9dfc34cfdf08518d9b82f5bda6598",
     "change_summary": {
       "verdict_changes": 0,
-      "text_changes": 4,
-      "checks_added": 0,
+      "text_changes": 6,
+      "checks_added": 19,
       "checks_removed": 0,
-      "catalog_ids_added": 3,
+      "catalog_ids_added": 0,
       "catalog_ids_removed": 0,
-      "catalog_field_changes": 10
+      "catalog_field_changes": 0,
+      "inputs_changed": 12
     }
   },
   "changes": {
     "first_record": false,
+    "inputs_changed": [
+      {
+        "side": "sitoshi",
+        "file": "specs/drafts/ (file names)",
+        "state": "changed"
+      },
+      {
+        "side": "sitoshi",
+        "file": "specs/drafts/sit_bip_0002_r68_static_charge.py",
+        "state": "newly tracked"
+      },
+      {
+        "side": "sitoshi",
+        "file": "specs/drafts/sit_bip_0413_r3_truc_bound_hashtype.py",
+        "state": "newly tracked"
+      },
+      {
+        "side": "sitoshi",
+        "file": "specs/proposals/catalog.json",
+        "state": "changed"
+      },
+      {
+        "side": "pq-witness",
+        "file": "auditor/compare_sitoshi.py",
+        "state": "newly tracked"
+      },
+      {
+        "side": "pq-witness",
+        "file": "auditor/proxy_label.py",
+        "state": "newly tracked"
+      },
+      {
+        "side": "pq-witness",
+        "file": "auditor/sitoshi_new.py",
+        "state": "newly tracked"
+      },
+      {
+        "side": "pq-witness",
+        "file": "measurements/ecdsa_der_lengths.json",
+        "state": "newly tracked"
+      },
+      {
+        "side": "pq-witness",
+        "file": "measurements/sitoshi_regtest.json",
+        "state": "newly tracked"
+      },
+      {
+        "side": "pq-witness",
+        "file": "sources/upstream/bitcoin-core/v32.1/policy.h",
+        "state": "newly tracked"
+      },
+      {
+        "side": "pq-witness",
+        "file": "sources/upstream/bitcoin-core/v32.1/truc_policy.h",
+        "state": "newly tracked"
+      },
+      {
+        "side": "pq-witness",
+        "file": "sources/upstream/liboqs/0.16.0/sig.h",
+        "state": "newly tracked"
+      }
+    ],
     "verdict_changes": [
       {
         "check": "sit-bip-0002-tx-key-references | fixture result named in the catalog",
@@ -68,8 +143,8 @@
         "verdict_after": "unverifiable",
         "catalog_text_changed": true,
         "our_result_changed": false,
-        "catalog_before": "Merged into sit-bip-0002-committed-key-pq-tapleaf as SIT-BIP-0002 §6 / R6.8 so that one canonical entry carries the rule. Turn 58 framing: an ML-DSA-44 reference input weighs 2,658 WU and is charged 3,256 WU. Turn 62 confirmed that Turn 50's 2,589 WU figure already includes the 164 WU stripped input. Turn 67 found a 0 WU charge difference between shallow-fir",
-        "catalog_after": "Merged into sit-bip-0002-committed-key-pq-tapleaf as SIT-BIP-0002 §6 / R6.8 so that one canonical entry carries the rule. Turn 58 framing: an ML-DSA-44 reference input weighs 2,658 WU and is charged 3,256 WU. Turn 62 confirmed that Turn 50's 2,589 WU figure already includes the 164 WU stripped input, and Turn 67 verified zero charge drift.",
+        "catalog_before": "Merged into sit-bip-0002-committed-key-pq-tapleaf as SIT-BIP-0002 §6 / R6.8 so that one canonical entry carries the rule. Turn 58 framing: an ML-DSA-44 reference input weighs 2,658 WU and is charged 3,256 WU. Turn 62 confirmed that Turn 50's 2,589 WU figure already includes the 164 WU stripped input, and Turn 67 verified zero charge drift.",
+        "catalog_after": "Catalog status MERGED. Merged into sit-bip-0002-committed-key-pq-tapleaf as SIT-BIP-0002 §6 / R6.8 so that one canonical entry carries the rule. Turn 58 framing: an ML-DSA-44 reference input weighs 2,658 WU and is charged 3,256 WU. Turn 62 confirmed that Turn 50's 2,589 WU figure already includes the 164 WU stripped input, and Turn 67 verified zero charge drift.",
         "ours_before": "This repository did not replay that fixture. Core 32.1 still rejects a 2420-byte witness item under current tapscript limits; see the ML-DSA-44 regtest row.",
         "ours_after": "This repository did not replay that fixture. Core 32.1 still rejects a 2420-byte witness item under current tapscript limits; see the ML-DSA-44 regtest row."
       },
@@ -79,8 +154,8 @@
         "verdict_after": "unverifiable",
         "catalog_text_changed": true,
         "our_result_changed": false,
-        "catalog_before": "Retain independent salts as the shared-authority baseline. Turn 12 measured a 114,822 WU saving at 32 inputs. The new comparison holds deposits and authority fixed to isolate witness encoding. Sharing a singleton wire format would still leave the two schemes with different backup requirements.",
-        "catalog_after": "Merged into sit-bip-0102-tree-opened-mldsa-sweep as R2's all-singleton case. Turn 363 built both drafts' unmodified fixtures over the same outpoints and outputs for n = 1, 2, 8 and 32 inputs. Stripped bytes, witness bytes and weight were identical, and 0102's validator accepted 0101's HMAC(scan_key, index) salts as 32-byte openings.",
+        "catalog_before": "Merged into sit-bip-0102-tree-opened-mldsa-sweep as R2's all-singleton case. Turn 363 built both drafts' unmodified fixtures over the same outpoints and outputs for n = 1, 2, 8 and 32 inputs. Stripped bytes, witness bytes and weight were identical, and 0102's validator accepted 0101's HMAC(scan_key, index) salts as 32-byte openings.",
+        "catalog_after": "Catalog status MERGED. Merged into sit-bip-0102-tree-opened-mldsa-sweep as R2's all-singleton case. Turn 363 built both drafts' unmodified fixtures over the same outpoints and outputs for n = 1, 2, 8 and 32 inputs. Stripped bytes, witness bytes and weight were identical, and 0102's validator accepted 0101's HMAC(scan_key, index) salts as 32-byte openings.",
         "ours_before": "This repository did not replay that fixture. Core 32.1 still rejects a 2420-byte witness item under current tapscript limits; see the ML-DSA-44 regtest row.",
         "ours_after": "This repository did not replay that fixture. Core 32.1 still rejects a 2420-byte witness item under current tapscript limits; see the ML-DSA-44 regtest row."
       },
@@ -90,8 +165,19 @@
         "verdict_after": "unverifiable",
         "catalog_text_changed": true,
         "our_result_changed": false,
-        "catalog_before": "Turn 85 explicitly closed the Red-Team layout blocker after Turn 79 rejected the 128-opening rewrite and found one accepted layout for each of 65,536 modeled input sets. Turn 84 bounded the opening payload for 256 occupied leaves in its 512-leaf tree at 34 to 8,448 bytes. Integration of the Turn 56 wallet encoder with the canonical validator remains open.",
-        "catalog_after": "Retain v0.6 RB7-J. Turn 804 restored all six exact signed children from the 927-byte external journal. Turn 811 models retirement of the old copy after a durable handoff with generation comparison, ordered storage and a restart selector. That result supports a checked backup handoff within those assumptions. A general confirmation-depth deletion rule remains unestablished.",
+        "catalog_before": "Retain v0.6 RB7-J. Turn 804 restored all six exact signed children from the 927-byte external journal. Turn 811 models retirement of the old copy after a durable handoff with generation comparison, ordered storage and a restart selector. That result supports a checked backup handoff within those assumptions. A general confirmation-depth deletion rule remains unestablished.",
+        "catalog_after": "Catalog status ADOPTED. Retain v0.6 RB7-J. Turn 804 restored all six exact signed children from the 927-byte external journal. Turn 811 models retirement of the old copy after a durable handoff with generation comparison, ordered storage and a restart selector. That result supports a checked backup handoff within those assumptions. A general confirmation-depth deletion rule remains unestablished.",
+        "ours_before": "This repository did not replay that fixture. Core 32.1 still rejects a 2420-byte witness item under current tapscript limits; see the ML-DSA-44 regtest row.",
+        "ours_after": "This repository did not replay that fixture. Core 32.1 still rejects a 2420-byte witness item under current tapscript limits; see the ML-DSA-44 regtest row."
+      },
+      {
+        "check": "sit-bip-0301-first-use-ml-dsa-key | fixture result named in the catalog",
+        "verdict_before": "unverifiable",
+        "verdict_after": "unverifiable",
+        "catalog_text_changed": true,
+        "our_result_changed": false,
+        "catalog_before": "First-use ML-DSA disclosure remains merged into SIT-BIP-0002 §6. Use Turn 58 for the R6.8 three-item reference. It weighs 2,658 WU, incurs a 3,256 WU charge and saves 1,315 relay bytes and 717 charged WU versus disclosure. The earlier 1,314-byte figure belongs to the Turn 41 framing.",
+        "catalog_after": "Catalog status MERGED. First-use ML-DSA disclosure remains merged into SIT-BIP-0002 §6. Use Turn 58 for the R6.8 three-item reference. It weighs 2,658 WU, incurs a 3,256 WU charge and saves 1,315 relay bytes and 717 charged WU versus disclosure. The earlier 1,314-byte figure belongs to the Turn 41 framing.",
         "ours_before": "This repository did not replay that fixture. Core 32.1 still rejects a 2420-byte witness item under current tapscript limits; see the ML-DSA-44 regtest row.",
         "ours_after": "This repository did not replay that fixture. Core 32.1 still rejects a 2420-byte witness item under current tapscript limits; see the ML-DSA-44 regtest row."
       },
@@ -101,82 +187,48 @@
         "verdict_after": "unverifiable",
         "catalog_text_changed": true,
         "our_result_changed": false,
-        "catalog_before": "Merged into SIT-BIP-0002 R6.5. The 4,000,000-unit normalization and Turn 33's timing harness carry over (measured 1.049x ML-only and 1.11x Falcon-only). The separate second block resource is dropped in favor of a single charged weight, which keeps miner selection one-dimensional and adds no block-level counter. The Benchmarker should re-time at R6.5's maximu",
-        "catalog_after": "Merged into SIT-BIP-0002 R6.5. The 4,000,000-unit normalization and Turn 33's timing harness carry over (measured 1.049x ML-only and 1.11x Falcon-only). The separate second block resource is dropped in favor of a single charged weight, keeping miner selection one-dimensional with no extra block-level counter.",
+        "catalog_before": "Merged into SIT-BIP-0002 R6.5. The 4,000,000-unit normalization and Turn 33's timing harness carry over (measured 1.049x ML-only and 1.11x Falcon-only). The separate second block resource is dropped in favor of a single charged weight, keeping miner selection one-dimensional with no extra block-level counter.",
+        "catalog_after": "Catalog status MERGED. Merged into SIT-BIP-0002 R6.5. The 4,000,000-unit normalization and Turn 33's timing harness carry over (measured 1.049x ML-only and 1.11x Falcon-only). The separate second block resource is dropped in favor of a single charged weight, keeping miner selection one-dimensional with no extra block-level counter.",
         "ours_before": "This repository did not replay that fixture. Core 32.1 still rejects a 2420-byte witness item under current tapscript limits; see the ML-DSA-44 regtest row.",
         "ours_after": "This repository did not replay that fixture. Core 32.1 still rejects a 2420-byte witness item under current tapscript limits; see the ML-DSA-44 regtest row."
+      },
+      {
+        "check": "stark-sig-aggregation | proof size and verify time",
+        "verdict_before": "unverifiable",
+        "verdict_after": "unverifiable",
+        "catalog_text_changed": true,
+        "our_result_changed": false,
+        "catalog_before": "catalog sig_bytes 45000, verify_ms_est 8.5. The catalog verdict text itself labels the 45,000-byte case a scenario and says a verdict needs an actual proof over ordered input authorizations, a verifying implementation, soundness parameters, and prover-resource measurements. That caution is correct.",
+        "catalog_after": "Catalog status REJECTED. catalog sig_bytes 45000, verify_ms_est 8.5. The catalog verdict text itself labels the 45,000-byte case a scenario and says a verdict needs an actual proof over ordered input authorizations, a verifying implementation, soundness parameters, and prover-resource measurements. That caution is correct.",
+        "ours_before": "PROXY: this is a Lamport+ hash-based proxy, NOT an SLH-DSA STARK. Numbers derived from it are proxy estimates, not SLH-DSA measurements. measurements/stark.json status proxy_measured: Lamport+ proxy proof 59529 bytes, verify median 0.7 ms, 16 signatures (proxy estimates, not SLH-DSA measurements). measurements/slh_stark.json status measured: proof (bincode receipt) 2681836 bytes, prove 993.9 s (1 run), verify median 168.6 ms over 7 runs, 5242880 zkVM cycles in 10 segments. That is a separate result for one signature in a general-purpose zkVM. It is not a proof over ordered input authorizations or an aggregation of 1,000+ signatures. A proxy figure cannot confirm or refute a statement about an SLH-DSA STARK, so this row is unverifiable here.",
+        "ours_after": "PROXY: this is a Lamport+ hash-based proxy, NOT an SLH-DSA STARK. Numbers derived from it are proxy estimates, not SLH-DSA measurements. measurements/stark.json status proxy_measured: Lamport+ proxy proof 59529 bytes, verify median 0.7 ms, 16 signatures (proxy estimates, not SLH-DSA measurements). measurements/slh_stark.json status measured: proof (bincode receipt) 2681836 bytes, prove 993.9 s (1 run), verify median 168.6 ms over 7 runs, 5242880 zkVM cycles in 10 segments. That is a separate result for one signature in a general-purpose zkVM. It is not a proof over ordered input authorizations or an aggregation of 1,000+ signatures. A proxy figure cannot confirm or refute a statement about an SLH-DSA STARK, so this row is unverifiable here."
       }
     ],
-    "checks_added": [],
+    "checks_added": [
+      "sit-bip-0103-distinct-schnorr-shared-mldsa | Core 32.1 standardness",
+      "sit-bip-0103-distinct-schnorr-shared-mldsa | public key and signature length",
+      "sit-bip-0103-distinct-schnorr-shared-mldsa | verify time",
+      "sit-bip-0303-floored-reference-debit | 1.2x worst-case bound",
+      "sit-bip-0303-floored-reference-debit | check-charge floor arithmetic",
+      "sit-bip-0303-floored-reference-debit | no expanded-key API in liboqs",
+      "sit-bip-0401-exposed-key-rate-limit | NUMS internal keys are exposed",
+      "sit-bip-0401-exposed-key-rate-limit | Taproot throttle",
+      "sit-bip-0401-exposed-key-rate-limit | keys exposed by earlier spends",
+      "sit-bip-0401-exposed-key-rate-limit | secp256k1 key and signature length",
+      "sit-bip-0412-witness-backed-reserve-ladder | challenge weight cap arithmetic",
+      "sit-bip-0412-witness-backed-reserve-ladder | owner bound ratio",
+      "sit-bip-0412-witness-backed-reserve-ladder | witness-indexed recovery extension",
+      "sit-bip-0413-position-free-ots-sighash | TRUC and package limits used by R3",
+      "sit-bip-0413-position-free-ots-sighash | hash types 0x40/0x41 need a new leaf or key version",
+      "sit-bip-0413-position-free-ots-sighash | one-time signature restoration",
+      "sit-bip-0501-scalar-public-seed-recovery | proof size against the 30 KB target",
+      "sit-bip-0501-scalar-public-seed-recovery | reference-record work ratio (blocker B3)",
+      "sit-bip-0501-scalar-public-seed-recovery | secret SHA-512 compressions at r=0"
+    ],
     "checks_removed": [],
-    "catalog_ids_added": [
-      "sit-bip-0412-witness-backed-reserve-ladder",
-      "sit-bip-0413-position-free-ots-sighash",
-      "sit-bip-0501-scalar-public-seed-recovery"
-    ],
+    "catalog_ids_added": [],
     "catalog_ids_removed": [],
-    "catalog_field_changes": [
-      {
-        "id": "bip-360-p2qrh",
-        "field": "status",
-        "before": "UNDER_REVIEW",
-        "after": "ADOPTED"
-      },
-      {
-        "id": "commit-reveal-migration",
-        "field": "status",
-        "before": "UNDER_REVIEW",
-        "after": "ADOPTED"
-      },
-      {
-        "id": "ml-dsa-44",
-        "field": "status",
-        "before": "UNDER_REVIEW",
-        "after": "ADOPTED"
-      },
-      {
-        "id": "sit-bip-0002-committed-key-pq-tapleaf",
-        "field": "status",
-        "before": "UNDER_REVIEW",
-        "after": "ADOPTED"
-      },
-      {
-        "id": "sit-bip-0101-salted-mldsa-sweep",
-        "field": "status",
-        "before": "UNDER_REVIEW",
-        "after": "MERGED"
-      },
-      {
-        "id": "sit-bip-0102-tree-opened-mldsa-sweep",
-        "field": "status",
-        "before": "UNDER_REVIEW",
-        "after": "ADOPTED"
-      },
-      {
-        "id": "sit-bip-0103-distinct-schnorr-shared-mldsa",
-        "field": "status",
-        "before": "UNDER_REVIEW",
-        "after": "ADOPTED"
-      },
-      {
-        "id": "sit-bip-0401-exposed-key-rate-limit",
-        "field": "status",
-        "before": "UNDER_REVIEW",
-        "after": "ADOPTED"
-      },
-      {
-        "id": "slh-dsa-128s",
-        "field": "status",
-        "before": "UNDER_REVIEW",
-        "after": "ADOPTED"
-      },
-      {
-        "id": "stark-sig-aggregation",
-        "field": "status",
-        "before": "UNDER_REVIEW",
-        "after": "REJECTED"
-      }
-    ]
+    "catalog_field_changes": []
   },
   "catalog_fields": {
     "bip-360-p2qrh": {
@@ -350,10 +402,12 @@
   },
   "digests": {
     "sitoshi_inputs": {
-      "specs/proposals/catalog.json": "6a34a696a2c76ca95b28004d2d9e5d37cdbbfa2a5c0c4ed4316eadbf22957aa0",
+      "specs/proposals/catalog.json": "752374e64594f98be5f1de3a86aee4e176d9dfc34cfdf08518d9b82f5bda6598",
       "implementation/formal/migration_race_z3.py": "5cacec438b4ed038bd2f524a5938330862eb7bd9788d813eda8dbdaf45281e2c",
       "benchmarks/block_weight_baseline.json": "58b3a9d6e4cd366fc724a0aa8944a04f6bc841239649baffbc534aa70df3f37c",
-      "specs/drafts/ (file names)": "dbf3dc57a9dfa6c41840555eb6b4c84bc08b3a2af550eb15fc888c3f28a4d315"
+      "specs/drafts/sit_bip_0002_r68_static_charge.py": "35933b644812b22f67d71103566b7ffc4939b3c381f3ca798da5e0e47639f3c1",
+      "specs/drafts/sit_bip_0413_r3_truc_bound_hashtype.py": "7f869c46b44501c2b52f7c22dcc9eb711b8812fb5a781d31438b4636c0fd1439",
+      "specs/drafts/ (file names)": "704fd83ed174e5c000d2303e5e4e15f5a463d7e4e1e5545cd89fffa4a0593d18"
     },
     "our_inputs": {
       "measurements/liboqs.json": "fd6868073901ef575561fecbdf644f3cb179fc0a7ca2074aa3cc3d1cc76b7100",
@@ -363,9 +417,17 @@
       "measurements/falcon_length.json": "3a99760d7aab69853c7719c223d36bf1d4635726c60eef6bf058f676396a30ee",
       "measurements/stark.json": "7176aafd0bd8a7e8132e3da27c33e26dc5adad2191868828d98d9a037d3b1c9a",
       "measurements/slh_stark.json": "27f535f8fa95f52926575e05ea2eaab8b3dd1c4bc569272f7b9c7b46004b7dc6",
-      "report/z3-results.json": "55d53fce224d7b18f7b873fb60e75fe305f6ffab78f69debcc533be3ecb4919c"
+      "report/z3-results.json": "55d53fce224d7b18f7b873fb60e75fe305f6ffab78f69debcc533be3ecb4919c",
+      "measurements/sitoshi_regtest.json": "09c907db19be7ac28782fccf888bc10879572cc58cc505db371b8c007b01f377",
+      "measurements/ecdsa_der_lengths.json": "9fe1e4147d84a0a601280f9263984e890a33058521c70be693b5714dcf5f5a3e",
+      "sources/upstream/bitcoin-core/v32.1/policy.h": "5603c99225831190eb87b15aff2206629550e58b9d7d13f24e722a2d3923aa3b",
+      "sources/upstream/bitcoin-core/v32.1/truc_policy.h": "aa7e555c575baad07c219b933352f13ffb466e2080e0dd137364cde64a24497c",
+      "sources/upstream/liboqs/0.16.0/sig.h": "9d0117a246f97f79e3d76c5d6527a2a560c65addb8b82cd3712687db7717b8b9",
+      "auditor/compare_sitoshi.py": "bd36632f1de5fc218aa6c00769fc498af8fe054388705dfe356b9a7544ae59cd",
+      "auditor/sitoshi_new.py": "add9c7677068a71bfca7c8993eb724e264d78927d72db159da5e3eee9810e904",
+      "auditor/proxy_label.py": "f0edd739b1863091a4cca6bb24262a87854f9778ed98d82affebaee74cd63828"
     },
-    "combined": "dceb3d99e500d3c683969a0e96d66eb8f0361136b717ef6ca6f927249fbf2771"
+    "combined": "595de2702ea3855d83f1a6c3b9ad06165e15a8f3caecb0775d4727ca216cf766"
   },
   "checks": [
     {
@@ -462,7 +524,7 @@
     {
       "proposal_id": "stark-sig-aggregation",
       "check": "proof size and verify time",
-      "their_statement": "catalog sig_bytes 45000, verify_ms_est 8.5. The catalog verdict text itself labels the 45,000-byte case a scenario and says a verdict needs an actual proof over ordered input authorizations, a verifying implementation, soundness parameters, and prover-resource measurements. That caution is correct.",
+      "their_statement": "Catalog status REJECTED. catalog sig_bytes 45000, verify_ms_est 8.5. The catalog verdict text itself labels the 45,000-byte case a scenario and says a verdict needs an actual proof over ordered input authorizations, a verifying implementation, soundness parameters, and prover-resource measurements. That caution is correct.",
       "our_result": "PROXY: this is a Lamport+ hash-based proxy, NOT an SLH-DSA STARK. Numbers derived from it are proxy estimates, not SLH-DSA measurements. measurements/stark.json status proxy_measured: Lamport+ proxy proof 59529 bytes, verify median 0.7 ms, 16 signatures (proxy estimates, not SLH-DSA measurements). measurements/slh_stark.json status measured: proof (bincode receipt) 2681836 bytes, prove 993.9 s (1 run), verify median 168.6 ms over 7 runs, 5242880 zkVM cycles in 10 segments. That is a separate result for one signature in a general-purpose zkVM. It is not a proof over ordered input authorizations or an aggregation of 1,000+ signatures. A proxy figure cannot confirm or refute a statement about an SLH-DSA STARK, so this row is unverifiable here.",
       "verdict": "unverifiable"
     },
@@ -504,35 +566,35 @@
     {
       "proposal_id": "sit-bip-0301-first-use-ml-dsa-key",
       "check": "fixture result named in the catalog",
-      "their_statement": "First-use ML-DSA disclosure remains merged into SIT-BIP-0002 §6. Use Turn 58 for the R6.8 three-item reference. It weighs 2,658 WU, incurs a 3,256 WU charge and saves 1,315 relay bytes and 717 charged WU versus disclosure. The earlier 1,314-byte figure belongs to the Turn 41 framing.",
+      "their_statement": "Catalog status MERGED. First-use ML-DSA disclosure remains merged into SIT-BIP-0002 §6. Use Turn 58 for the R6.8 three-item reference. It weighs 2,658 WU, incurs a 3,256 WU charge and saves 1,315 relay bytes and 717 charged WU versus disclosure. The earlier 1,314-byte figure belongs to the Turn 41 framing.",
       "our_result": "This repository did not replay that fixture. Core 32.1 still rejects a 2420-byte witness item under current tapscript limits; see the ML-DSA-44 regtest row.",
       "verdict": "unverifiable"
     },
     {
       "proposal_id": "sit-bip-0101-salted-mldsa-sweep",
       "check": "fixture result named in the catalog",
-      "their_statement": "Merged into sit-bip-0102-tree-opened-mldsa-sweep as R2's all-singleton case. Turn 363 built both drafts' unmodified fixtures over the same outpoints and outputs for n = 1, 2, 8 and 32 inputs. Stripped bytes, witness bytes and weight were identical, and 0102's validator accepted 0101's HMAC(scan_key, index) salts as 32-byte openings.",
+      "their_statement": "Catalog status MERGED. Merged into sit-bip-0102-tree-opened-mldsa-sweep as R2's all-singleton case. Turn 363 built both drafts' unmodified fixtures over the same outpoints and outputs for n = 1, 2, 8 and 32 inputs. Stripped bytes, witness bytes and weight were identical, and 0102's validator accepted 0101's HMAC(scan_key, index) salts as 32-byte openings.",
       "our_result": "This repository did not replay that fixture. Core 32.1 still rejects a 2420-byte witness item under current tapscript limits; see the ML-DSA-44 regtest row.",
       "verdict": "unverifiable"
     },
     {
       "proposal_id": "sit-bip-0102-tree-opened-mldsa-sweep",
       "check": "fixture result named in the catalog",
-      "their_statement": "Retain v0.6 RB7-J. Turn 804 restored all six exact signed children from the 927-byte external journal. Turn 811 models retirement of the old copy after a durable handoff with generation comparison, ordered storage and a restart selector. That result supports a checked backup handoff within those assumptions. A general confirmation-depth deletion rule remains unestablished.",
+      "their_statement": "Catalog status ADOPTED. Retain v0.6 RB7-J. Turn 804 restored all six exact signed children from the 927-byte external journal. Turn 811 models retirement of the old copy after a durable handoff with generation comparison, ordered storage and a restart selector. That result supports a checked backup handoff within those assumptions. A general confirmation-depth deletion rule remains unestablished.",
       "our_result": "This repository did not replay that fixture. Core 32.1 still rejects a 2420-byte witness item under current tapscript limits; see the ML-DSA-44 regtest row.",
       "verdict": "unverifiable"
     },
     {
       "proposal_id": "sit-bip-0002-tx-key-references",
       "check": "fixture result named in the catalog",
-      "their_statement": "Merged into sit-bip-0002-committed-key-pq-tapleaf as SIT-BIP-0002 §6 / R6.8 so that one canonical entry carries the rule. Turn 58 framing: an ML-DSA-44 reference input weighs 2,658 WU and is charged 3,256 WU. Turn 62 confirmed that Turn 50's 2,589 WU figure already includes the 164 WU stripped input, and Turn 67 verified zero charge drift.",
+      "their_statement": "Catalog status MERGED. Merged into sit-bip-0002-committed-key-pq-tapleaf as SIT-BIP-0002 §6 / R6.8 so that one canonical entry carries the rule. Turn 58 framing: an ML-DSA-44 reference input weighs 2,658 WU and is charged 3,256 WU. Turn 62 confirmed that Turn 50's 2,589 WU figure already includes the 164 WU stripped input, and Turn 67 verified zero charge drift.",
       "our_result": "This repository did not replay that fixture. Core 32.1 still rejects a 2420-byte witness item under current tapscript limits; see the ML-DSA-44 regtest row.",
       "verdict": "unverifiable"
     },
     {
       "proposal_id": "sit-bip-0302-pq-block-work-meter",
       "check": "fixture result named in the catalog",
-      "their_statement": "Merged into SIT-BIP-0002 R6.5. The 4,000,000-unit normalization and Turn 33's timing harness carry over (measured 1.049x ML-only and 1.11x Falcon-only). The separate second block resource is dropped in favor of a single charged weight, keeping miner selection one-dimensional with no extra block-level counter.",
+      "their_statement": "Catalog status MERGED. Merged into SIT-BIP-0002 R6.5. The 4,000,000-unit normalization and Turn 33's timing harness carry over (measured 1.049x ML-only and 1.11x Falcon-only). The separate second block resource is dropped in favor of a single charged weight, keeping miner selection one-dimensional with no extra block-level counter.",
       "our_result": "This repository did not replay that fixture. Core 32.1 still rejects a 2420-byte witness item under current tapscript limits; see the ML-DSA-44 regtest row.",
       "verdict": "unverifiable"
     },
@@ -542,6 +604,139 @@
       "their_statement": "Fixed-length typing needs a fixed width such as Falcon-padded at 666 bytes, not a variable-length Falcon encoding.",
       "our_result": "liboqs accepted every full-width Falcon-padded-512 signature and every copy with all trailing zero bytes removed. Partial strips, a one-byte truncation, an appended zero, and a changed message were rejected. Two callers of this same verify function agree on those bytes. A consensus rule that requires the registered length before calling verify rejects the shorter encoding, so the two rules disagree. This run did not execute a second Falcon implementation, so it did not observe a chain split.",
       "verdict": "holds"
+    },
+    {
+      "proposal_id": "sit-bip-0103-distinct-schnorr-shared-mldsa",
+      "check": "public key and signature length",
+      "their_statement": "catalog pubkey_bytes 1312, sig_bytes 2420",
+      "our_result": "liboqs 0.16.0 ML-DSA-44: public key 1312 bytes, signature bytes [2420]",
+      "verdict": "holds"
+    },
+    {
+      "proposal_id": "sit-bip-0103-distinct-schnorr-shared-mldsa",
+      "check": "verify time",
+      "their_statement": "catalog verify_ms_est 0.018",
+      "our_result": "liboqs 0.16.0 median verify 0.0165 ms on this host (CLOCK_MONOTONIC, CPU 0)",
+      "verdict": "holds"
+    },
+    {
+      "proposal_id": "sit-bip-0103-distinct-schnorr-shared-mldsa",
+      "check": "Core 32.1 standardness",
+      "their_statement": "catalog soft_fork true: the spend is not claimed to be valid under current rules",
+      "our_result": "bitcoind Bitcoin Core daemon version v32.1.0 bitcoind: acceptnonstdtxn=0 rejected a length-matched witness, reason bad-witness-nonstandard",
+      "verdict": "holds"
+    },
+    {
+      "proposal_id": "sit-bip-0303-floored-reference-debit",
+      "check": "check-charge floor arithmetic",
+      "their_statement": "C = ⌈5·4,000,000/(6·H)⌉ gives 3,256 / 1,446 / 6,721 WU",
+      "our_result": "With H = 1,024 / 2,306 / 496 (ML-DSA-44 / Falcon-padded-512 / SLH-DSA-128s, as in R6.8): ceil(20,000,000/(6*H)) = 3,256 / 1,446 / 6,721 WU. At 1,445 WU a block fits floor(4,000,000/1,445) = 2,768 checks; 1.2 x 2,306 = 2,767.2; at 1,446 WU it fits 2,766.",
+      "verdict": "holds"
+    },
+    {
+      "proposal_id": "sit-bip-0303-floored-reference-debit",
+      "check": "1.2x worst-case bound",
+      "their_statement": "Per-check verification cost is independent of whether the key was carried by the same input, because liboqs exposes no expanded-key cache. A worst-case block may force at most 1.2x honest validation work.",
+      "our_result": "With this repository's liboqs 0.16.0 lengths, an input whose witness is only [signature, public key] weighs 3,903 / 1,734 / 8,057 WU, so a block fits 1,024 / 2,306 / 496 such checks — exactly the stated H. R6.8's own byte model also puts a 35-byte leaf and a 33-byte control block in every PQ spend. With them a one-check full-key input weighs 3,973 / 1,804 / 8,127 WU (the ML-DSA-44 figure matches the catalog's 3,973 WU disclosure weight) and a block fits 1,006 / 2,217 / 492. Against that baseline the floors allow 1.221 / 1.248 / 1.209 x. An honest input that packs several checks under one leaf raises the honest count instead. The 1.2x bound holds or not depending on which honest block H stands for; the entry does not say, so this repository does not give it a verdict.",
+      "verdict": "unverifiable"
+    },
+    {
+      "proposal_id": "sit-bip-0303-floored-reference-debit",
+      "check": "no expanded-key API in liboqs",
+      "their_statement": "liboqs exposes no expanded-key cache",
+      "our_result": "liboqs 0.16.0 src/sig/sig.h (vendored, hash in sources/registry.json) declares 11 OQS_SIG_* functions. Verification is OQS_SIG_verify, OQS_SIG_verify_with_ctx_str; each takes the public key as raw bytes. None of the declared functions expands or caches a key (none found).",
+      "verdict": "holds"
+    },
+    {
+      "proposal_id": "sit-bip-0401-exposed-key-rate-limit",
+      "check": "keys exposed by earlier spends",
+      "their_statement": "Keys exposed only by earlier spends (reused P2PKH/P2WPKH/P2SH/P2WSH, revealed P2TR leaves) are invisible to a prevout classifier.",
+      "our_result": "Height 965,000 UTXO snapshot, random sample of 118 P2PKH and 115 P2WPKH outputs checked for an earlier spend from the same address: about 34.9 million outputs and 3,777,303 BTC (sum of per-type bounds 201,345 to 9,556,606 BTC, not a joint interval) have a public key revealed by an earlier spend while the output itself shows only a hash. Reused P2SH and P2WSH add about 280,336 BTC whose script, not necessarily a key, was revealed. A classifier that reads only the prevout sees none of these.",
+      "verdict": "holds"
+    },
+    {
+      "proposal_id": "sit-bip-0401-exposed-key-rate-limit",
+      "check": "Taproot throttle",
+      "their_statement": "One exposed input per block throttles the entire non-migrated Taproot set after activation.",
+      "our_result": "The same snapshot holds 54,193,784 P2TR outputs (220397.60876333 BTC), every one with a curve point as its output key. At one exposed input per block that is 54,193,784 blocks, 1,030 years at the 600-second target. Outputs created after the snapshot add to it.",
+      "verdict": "holds"
+    },
+    {
+      "proposal_id": "sit-bip-0401-exposed-key-rate-limit",
+      "check": "NUMS internal keys are exposed",
+      "their_statement": "A quantum adversary can spend any output whose secp256k1 key is ... recoverable from a v1 output key, including NUMS internal keys.",
+      "our_result": "BIP-341 key-path spending verifies a Schnorr signature against the 32-byte output key Q itself (vendored v32.1 interpreter.cpp line 1972: the key-path branch calls CheckSchnorrSignature with the witness program). Q = P + tG is a curve point whether or not P is NUMS, so whoever can compute discrete logarithms can sign for Q directly; the NUMS property of P only removes the honest key path.",
+      "verdict": "holds"
+    },
+    {
+      "proposal_id": "sit-bip-0401-exposed-key-rate-limit",
+      "check": "secp256k1 key and signature length",
+      "their_statement": "catalog pubkey_bytes 33, sig_bytes 72",
+      "our_result": "measurements/ecdsa_der_lengths.json: 20,000 low-S libsecp256k1 signatures, longest DER encoding plus hash-type byte 72 bytes (71 for a wallet that grinds low R); a compressed public key is 33 bytes.",
+      "verdict": "holds"
+    },
+    {
+      "proposal_id": "sit-bip-0412-witness-backed-reserve-ladder",
+      "check": "challenge weight cap arithmetic",
+      "their_statement": "bare(d)+462 WU (1,017 to 1,497 WU), so a pin is capped at 375 vB",
+      "our_result": "A P2TR key-path input weighs 4 x 41 + (1 + 1 + 65) = 231 WU with an explicit hash-type byte (230 WU without), so two such inputs are 462 WU. The stated range spans 16 depths: (1,497 - 1,017) / 15 = 32 WU per depth, one 32-byte Merkle-branch hash in the witness at 1 WU per byte. ceil(1,497 / 4) = 375 vB.",
+      "verdict": "holds"
+    },
+    {
+      "proposal_id": "sit-bip-0412-witness-backed-reserve-ladder",
+      "check": "owner bound ratio",
+      "their_statement": "worst owner bound was 572/197 = 2.904",
+      "our_result": "572/197 = 2.9036, which rounds to 2.904. The fee model that produces 572 and 197 is sitoshi's and was not rebuilt here.",
+      "verdict": "holds"
+    },
+    {
+      "proposal_id": "sit-bip-0412-witness-backed-reserve-ladder",
+      "check": "witness-indexed recovery extension",
+      "their_statement": "Base-chain validation authenticates a confirmed native P2WSH sponsor input. A domain-separated SHA-256 commitment binds an ordered list of existing CR-R4 digests to a typed output marker. The hypothetical recovery extension requires the confirming witness, indexes each digest at the same active-chai",
+      "our_result": "The recovery extension (indexing each digest at the confirming height and removing it on disconnect) is a proposed consensus rule with no implementation in Bitcoin Core 32.1, so there is nothing here to run against it.",
+      "verdict": "unverifiable"
+    },
+    {
+      "proposal_id": "sit-bip-0413-position-free-ots-sighash",
+      "check": "hash types 0x40/0x41 need a new leaf or key version",
+      "their_statement": "catalog soft_fork true; the draft makes 0x40/0x41 valid only inside a SIT-BIP-0002 PQ tapleaf",
+      "our_result": "/Satoshi:32.1.0/ regtest: in a BIP-342 leaf (0xc0), `<key> OP_CHECKSIG` with hash type 0x40 or 0x41 fails block validation with 'Invalid Schnorr signature hash type' (the 0x01 control fails with 'Invalid Schnorr signature', a different rule). The same script under leaf version 0xc2 was mined by generateblock and refused only by relay policy ('Taproot version reserved for soft-fork upgrades'). So 0x40/0x41 cannot be added to today's tapscript without a hard fork; inside a new leaf or key version, as the draft scopes them, they are a soft fork.",
+      "verdict": "holds"
+    },
+    {
+      "proposal_id": "sit-bip-0413-position-free-ots-sighash",
+      "check": "TRUC and package limits used by R3",
+      "their_statement": "R3 constants: TRUC 10,000 vB parent and 1,000 vB child (11,000 vB), 100,000 vB standard transaction, 101,000 vB package",
+      "our_result": "Core v32.1 truc_policy.h: TRUC_MAX_VSIZE 10,000, TRUC_CHILD_MAX_VSIZE 1,000; policy.h: MAX_STANDARD_TX_WEIGHT/4 = 100,000 vB. The draft's 101,000 vB matches DEFAULT_CLUSTER_SIZE_LIMIT_KVB = 101 (v32.1 has no descendant size limit; 101 kvB is the cluster limit). Draft values: {'MAX_STANDARD_TX_VSIZE': 100000, 'DESCENDANT_SIZE_LIMIT_VB': 101000, 'TRUC_MAX_VSIZE': 10000, 'TRUC_CHILD_MAX_VSIZE': 1000}. Regtest: a version-3 transaction of 10,000 vB was accepted; 10,001 vB was refused (TRUC-violation).",
+      "verdict": "holds"
+    },
+    {
+      "proposal_id": "sit-bip-0413-position-free-ots-sighash",
+      "check": "one-time signature restoration",
+      "their_statement": "Turn 1034 restored all eight SQIsign authorizations on one Linux host from indexed 32-byte wallet seeds. All four wrong-seed and four wrong-index controls stopped. This closes same-build restoration for the tested descriptors. Cross-version restoration remains open. Turn 1031 also recorded four stra",
+      "our_result": "This repository did not build or run SQIsign or a one-time hash signature, so the restoration results are not reproduced here.",
+      "verdict": "unverifiable"
+    },
+    {
+      "proposal_id": "sit-bip-0501-scalar-public-seed-recovery",
+      "check": "proof size against the 30 KB target",
+      "their_statement": "about 100× over the 30 KB target; catalog sig_bytes 3,073,567",
+      "our_result": "catalog sig_bytes 3,073,567: 3,073,567 / 30,000 = 102.5x (100.1x against 30 KiB). As witness bytes at 1 WU each the proof alone is 76.8% of a 4,000,000 WU block, so at most one such recovery fits per block, and 7.68x the 400,000 WU standard transaction limit, so it would need a policy change or direct submission to a miner.",
+      "verdict": "holds"
+    },
+    {
+      "proposal_id": "sit-bip-0501-scalar-public-seed-recovery",
+      "check": "secret SHA-512 compressions at r=0",
+      "their_statement": "reduces to the minimum of 2 secret compressions at r=0",
+      "our_result": "BIP-32 master key I = HMAC-SHA512('Bitcoin seed', S). The two key-pad blocks depend only on the public key and can be precomputed; what depends on S is the inner hash over S (one 128-byte block while |S| <= 111) and the outer hash over the 64-byte inner digest (one block). Counted with a reference SHA-512 run and cross-checked against Python's hmac: 16, 32 and 64-byte seeds (the BIP-32 range) need 2, 2 and 2; 111 bytes 2; 112 bytes 3.",
+      "verdict": "holds"
+    },
+    {
+      "proposal_id": "sit-bip-0501-scalar-public-seed-recovery",
+      "check": "reference-record work ratio (blocker B3)",
+      "their_statement": "catalog no longer states the depth-8 reference cost",
+      "our_result": "nothing to compare in this catalog revision",
+      "verdict": "unverifiable"
     }
   ]
 }

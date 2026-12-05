@@ -1,11 +1,11 @@
 {
   "state": "ok",
-  "sitoshi_commit": "2f99c603e8cf19815d50239ca498e567fc844d2a",
-  "sitoshi_commit_time_utc": "2026-12-05T18:29:47Z",
-  "recorded_at_utc": "2026-12-05T18:32:24Z",
+  "sitoshi_commit": "dec3d0ccfa521177e994d8eb05dd373df96e2df4",
+  "sitoshi_commit_time_utc": "2026-12-05T18:54:51Z",
+  "recorded_at_utc": "2026-12-05T18:55:24Z",
   "counts": {
-    "holds": 12,
+    "holds": 27,
     "breaks": 3,
-    "unverifiable": 10
+    "unverifiable": 14
   }
 }
