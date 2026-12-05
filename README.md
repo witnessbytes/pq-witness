@@ -1,5 +1,8 @@
 # pq-witness
 
+> **PROXY NOTICE: the STARK row in this repository is a Lamport+ hash-based proxy, NOT an SLH-DSA STARK.**
+> Numbers derived from it (proof size, prove time, verify time) are proxy estimates, not SLH-DSA measurements, and the scorecard does not count them as measured. See [Proxy and real SLH-DSA proof](#proxy-and-real-slh-dsa-proof).
+
 ## Quickstart
 
 ```bash
@@ -24,7 +27,7 @@ auditor regtest        # stock bitcoind on PATH
 auditor scan --snapshot /path/to/mainnet-965000-utxos.dat
 auditor scan --snapshot /path/to/mainnet-965000-utxos.dat --reuse-sample 120
 auditor compare-sitoshi --repo /path/to/sitoshi
-auditor stark --bin /path/to/winterfell --signatures 16
+auditor stark --bin /path/to/winterfell --signatures 16   # PROXY: Lamport+, NOT an SLH-DSA STARK
 ```
 
 `auditor scan` reads a Bitcoin Core assumeutxo/dumptxoutset file. The file checked for Core v32.1 height 965000 is `https://utxo.download/mainnet-965000-utxos.dat` (about 9.5 GB, no account). The parser checks the snapshot block hash against the hash in the vendored `chainparams.cpp`.
@@ -40,7 +43,7 @@ are what this tree measures or proves instead of asserting.
 | sitoshi gap | what this repo does |
 | --- | --- |
 | Z3 defines `T_q` and never constrains it, so a fast quantum attacker and a slow one are the same `k > R` check | `auditor/formal/z3model.py` puts `T_q` in the arithmetic. `tests/test_z3_tq.py` requires the verdict to flip between `T_q = 599` and `T_q = 600` seconds, and requires `ax_T_q` in the unsat core of the safe case |
-| STARK row uses 48 kB and 0.008 ms, which the project's own notes treat as assumptions | `measurements/stark.json` is a measured Winterfell Lamport+ proof of 16 signatures (59,529 bytes, verify median 0.7 ms). It is not SLH-DSA. `measurements/slh_stark.json` says SLH-DSA-in-a-STARK was not measured |
+| STARK row uses 48 kB and 0.008 ms, which the project's own notes treat as assumptions | `measurements/stark.json` is a Winterfell Lamport+ **proxy** proof of 16 signatures (59,529 bytes, verify median 0.7 ms): a Lamport+ hash-based proxy, NOT an SLH-DSA STARK, so those are proxy estimates. `measurements/slh_stark.json` is the separate SLH-DSA record (see below) |
 | "Five autonomous agents" are prompted CLI sessions whose debate output is not checked | There is no agent council. Properties are pytest assertions and Z3 sat/unsat results |
 | Bitcoin Core is only started in regtest, with standardness off by default | `auditor/regtest.py` starts stock `bitcoind` twice, once with `-acceptnonstdtxn=0` and once with `-acceptnonstdtxn=1`, and records `testmempoolaccept` reject reasons for measured witness sizes. Bitcoin Core is not modified |
 | SHA-256 "verified specs" are checked against hashes in the same repo | Upstream bytes are vendored under `sources/upstream/` and `python -m auditor.registry` recomputes SHA-256 against `sources/registry.json`, which also records the git commit or the URL the bytes were fetched from |
@@ -109,8 +112,9 @@ after 2 discarded warmup iterations.
 - Fee rates of 1, 10, and 100 sat/vB, and every `T_q` and mempool bound in the
   Z3 section, are scenario inputs.
 - The Lamport+ STARK proof size and verify time are the printed Winterfell
-  samples in `measurements/stark.json`. SLH-DSA verification inside a STARK
-  is not measured. FIPS 206 encodings are not measured.
+  samples in `measurements/stark.json`. They describe a Lamport+ hash-based
+  proxy, NOT an SLH-DSA STARK, and are proxy estimates for any SLH-DSA
+  claim. FIPS 206 encodings are not measured.
 - Key-in-script exposure is a census of the height 965000 snapshot.
   Reused P2PKH, P2WPKH, P2SH, and P2WSH outputs are a labeled sample with a
   Wilson interval, not a census, and are not added to that total.

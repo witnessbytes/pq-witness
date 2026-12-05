@@ -11,6 +11,7 @@ import json
 import subprocess
 from pathlib import Path
 
+from auditor.proxy_label import PROXY_LABEL, PROXY_SHORT
 from auditor.sitoshi_pin import SITOSHI_COMMIT, SITOSHI_URL
 from auditor.util import ROOT, percentile_linear
 
@@ -256,16 +257,31 @@ def build_checks(catalog: list[dict], repo: Path) -> list[dict]:
     if stark_entry:
         proof = stark.get("proof_size_bytes")
         verify = stark.get("verify_ms_median")
+        proxy = bool(stark.get("proxy"))
+        slh_measured = slh_stark.get("status") in ("measured", "measured_partial")
+        if slh_measured:
+            slh_text = (
+                f"measurements/slh_stark.json status {slh_stark.get('status')}: {slh_stark.get('summary')} "
+                "That is a separate result for one signature in a general-purpose zkVM. It is not a proof over ordered input authorizations or an aggregation of 1,000+ signatures."
+            )
+        else:
+            slh_text = f"measurements/slh_stark.json status {slh_stark.get('status')}: {slh_stark.get('reason')}"
         checks.append(
             _check(
                 "stark-sig-aggregation",
                 "proof size and verify time",
-                f"catalog sig_bytes {stark_entry.get('sig_bytes')}, verify_ms_est {stark_entry.get('verify_ms_est')}. The verdict text says to keep 45,000 bytes labeled as a scenario assumption.",
                 (
-                    f"measurements/stark.json status {stark.get('status')}: Lamport+ proof {proof} bytes, verify median {verify} ms, {stark.get('n_signatures')} signatures. "
-                    f"measurements/slh_stark.json status {slh_stark.get('status')}: {slh_stark.get('reason')}"
+                    f"catalog sig_bytes {stark_entry.get('sig_bytes')}, verify_ms_est {stark_entry.get('verify_ms_est')}. "
+                    "The catalog verdict text itself labels the 45,000-byte case a scenario and says a verdict needs an actual proof over ordered input authorizations, "
+                    "a verifying implementation, soundness parameters, and prover-resource measurements. That caution is correct."
                 ),
-                "breaks",
+                (
+                    (f"{PROXY_LABEL} " if proxy else "")
+                    + f"measurements/stark.json status {stark.get('status')}: Lamport+ proxy proof {proof} bytes, verify median {verify} ms, {stark.get('n_signatures')} signatures (proxy estimates, not SLH-DSA measurements). "
+                    + f"{slh_text} "
+                    + "A proxy figure cannot confirm or refute a statement about an SLH-DSA STARK, so this row is unverifiable here."
+                ),
+                "unverifiable",
             )
         )
 
@@ -398,6 +414,7 @@ def render(checks: list[dict], baseline: dict, commit: str) -> tuple[str, dict]:
         "sitoshi_commit_matches_pin": commit == SITOSHI_COMMIT,
         "baseline": baseline,
         "counts": counts,
+        "proxy_notice": PROXY_LABEL,
         "checks": checks,
     }
     lines = [
@@ -406,6 +423,8 @@ def render(checks: list[dict], baseline: dict, commit: str) -> tuple[str, dict]:
         f"Pinned commit `{SITOSHI_COMMIT}` of {SITOSHI_URL}. Tree read: `{commit}`.",
         "",
         f"Checks: {counts['holds']} hold, {counts['breaks']} break, {counts['unverifiable']} unverifiable.",
+        "",
+        f"Proxy notice: {PROXY_LABEL} A proxy figure is never counted as a measured result in this scorecard; a check that would rest on one is marked unverifiable.",
         "",
         "A check holds when the catalog statement and a measurement in this repository agree. It breaks when they disagree. It is unverifiable when this repository did not measure that statement. Projections made on another host are unverifiable here even when a local measurement of the same kind exists.",
         "",

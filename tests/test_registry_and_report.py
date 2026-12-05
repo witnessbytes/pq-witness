@@ -28,7 +28,8 @@ def test_scorecard_traces_measurements_and_refuses_stark_constants():
     assert "boundary_tq_599" in text
     assert "boundary_tq_600" in text
     stark = json.loads((ROOT / "measurements" / "stark.json").read_text(encoding="utf-8"))
-    assert stark["status"] == "measured"
+    # The Lamport+ proof is a proxy: its status says so and it is not counted as measured.
+    assert stark["status"] == "proxy_measured"
     assert stark["proof_size_bytes"] == 59529
     assert "59529" in text
     assert "Lamport" in text

@@ -2,7 +2,9 @@
 
 Pinned commit `d61d1df22dcef117698560ae2cfe000a470995b3` of https://github.com/legendarymath/sitoshi. Tree read: `d61d1df22dcef117698560ae2cfe000a470995b3`.
 
-Checks: 12 hold, 4 break, 9 unverifiable.
+Checks: 12 hold, 3 break, 10 unverifiable.
+
+Proxy notice: PROXY: this is a Lamport+ hash-based proxy, NOT an SLH-DSA STARK. Numbers derived from it are proxy estimates, not SLH-DSA measurements. A proxy figure is never counted as a measured result in this scorecard; a check that would rest on one is marked unverifiable.
 
 A check holds when the catalog statement and a measurement in this repository agree. It breaks when they disagree. It is unverifiable when this repository did not measure that statement. Projections made on another host are unverifiable here even when a local measurement of the same kind exists.
 
@@ -33,7 +35,7 @@ The budget arithmetic does not change between those Core versions. Verify times 
 | `fn-dsa-512` | public key and signature length | holds |
 | `fn-dsa-512` | verify time | breaks |
 | `fn-dsa-512` | Core 32.1 standardness | holds |
-| `stark-sig-aggregation` | proof size and verify time | breaks |
+| `stark-sig-aggregation` | proof size and verify time | unverifiable |
 | `xmss-stateful-hash` | key and signature length | unverifiable |
 | `bip-360-p2qrh` | already-exposed outputs | holds |
 | `bip-360-p2qrh` | P2MR spend on Core 32.1 | unverifiable |
@@ -152,11 +154,11 @@ Verdict: holds.
 
 ### `stark-sig-aggregation` — proof size and verify time
 
-Catalog: catalog sig_bytes 45000, verify_ms_est 8.5. The verdict text says to keep 45,000 bytes labeled as a scenario assumption.
+Catalog: catalog sig_bytes 45000, verify_ms_est 8.5. The catalog verdict text itself labels the 45,000-byte case a scenario and says a verdict needs an actual proof over ordered input authorizations, a verifying implementation, soundness parameters, and prover-resource measurements. That caution is correct.
 
-This repository: measurements/stark.json status measured: Lamport+ proof 59529 bytes, verify median 0.7 ms, 16 signatures. measurements/slh_stark.json status not_measured: No SLH-DSA verification was executed inside a STARK, so there is no proof size or prove/verify time for N = 1, 16, or 64. The Winterfell tree already built here (v0.13.1, commit 2f78ee9bf667a561bdfcdfa68668d0f9b18b8315) has no SHA-256 AIR. crypto/src/hash/sha/mod.rs is SHA3-256 used as the Merkle/FRI hasher, not a circuit that checks a FIPS 205 signature. The measured Lamport+ row in measurements/stark.json is a different statement and is not relabeled. A risc0/sp1/stwo guest that runs the 7856-byte verification was not built on this 4-core host.
+This repository: PROXY: this is a Lamport+ hash-based proxy, NOT an SLH-DSA STARK. Numbers derived from it are proxy estimates, not SLH-DSA measurements. measurements/stark.json status proxy_measured: Lamport+ proxy proof 59529 bytes, verify median 0.7 ms, 16 signatures (proxy estimates, not SLH-DSA measurements). measurements/slh_stark.json status not_measured: No SLH-DSA verification was executed inside a STARK, so there is no proof size or prove/verify time for N = 1, 16, or 64. The Winterfell tree already built here (v0.13.1, commit 2f78ee9bf667a561bdfcdfa68668d0f9b18b8315) has no SHA-256 AIR. crypto/src/hash/sha/mod.rs is SHA3-256 used as the Merkle/FRI hasher, not a circuit that checks a FIPS 205 signature. The measured Lamport+ row in measurements/stark.json is a different statement and is not relabeled. A risc0/sp1/stwo guest that runs the 7856-byte verification was not built on this 4-core host. A proxy figure cannot confirm or refute a statement about an SLH-DSA STARK, so this row is unverifiable here.
 
-Verdict: breaks.
+Verdict: unverifiable.
 
 ### `xmss-stateful-hash` — key and signature length
 

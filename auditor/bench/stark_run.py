@@ -1,9 +1,13 @@
 """Run the Winterfell example binary and record what it actually printed.
 
-The circuit is Lamport+ signature aggregation (hash-based one-time
-signatures inside a STARK). It is not SLH-DSA and not a Bitcoin consensus
-proof. Numbers are parsed from the tool's stdout. If a line is missing,
-that field stays null.
+PROXY, NOT AN SLH-DSA STARK. The circuit is Lamport+ signature aggregation
+(hash-based one-time signatures inside a STARK). It is a Lamport+ hash-based
+proxy. It is not SLH-DSA (FIPS 205) and not a Bitcoin consensus proof. Any
+number derived from it is a proxy estimate, not an SLH-DSA measurement.
+The real SLH-DSA proof lives in `auditor/bench/slh_risc0.py`.
+
+Numbers are parsed from the tool's stdout. If a line is missing, that field
+stays null.
 """
 
 from __future__ import annotations
@@ -15,6 +19,7 @@ import time
 from pathlib import Path
 
 from auditor.bench.run_oqs import _host
+from auditor.proxy_label import PROXY_LABEL, PROXY_STATUS, label_fields
 
 
 def _int_field(text: str, pattern: str) -> int | None:
@@ -61,10 +66,11 @@ def run_winterfell(binary: Path, n_signatures: int, out: Path) -> dict:
     prove_ms = _int_field(text, r"Proof generated in\s*([0-9]+)\s*ms")
     security = _int_field(text, r"Conjectured:\s*([0-9]+)\s*bits")
     payload = {
-        "status": "measured" if proof_kb is not None and verify_ms is not None else "incomplete",
+        "status": PROXY_STATUS if proof_kb is not None and verify_ms is not None else "incomplete",
+        **label_fields(),
         "generated_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "circuit": (
-            f"Winterfell example lamport-a: one STARK that {n_signatures} Lamport+ "
+            f"PROXY, NOT an SLH-DSA STARK: Winterfell example lamport-a, one STARK that {n_signatures} Lamport+ "
             "one-time signatures verify. Hash-based, not SLH-DSA, not Schnorr, "
             "and not a Bitcoin block proof."
         ),
@@ -91,5 +97,6 @@ def run_winterfell(binary: Path, n_signatures: int, out: Path) -> dict:
         )
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    print(PROXY_LABEL)
     print(f"wrote {out}")
     return payload

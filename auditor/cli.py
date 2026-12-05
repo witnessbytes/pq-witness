@@ -88,6 +88,9 @@ def _report(_args: argparse.Namespace) -> None:
     from auditor.report import main as report_main
 
     report_main()
+    from auditor.proxy_label import PROXY_LABEL
+
+    print(PROXY_LABEL)
 
 
 def _serve(args: argparse.Namespace) -> None:
@@ -108,11 +111,14 @@ def _compare(args: argparse.Namespace) -> None:
         f"sitoshi {payload['sitoshi_commit']}: "
         f"{counts['holds']} hold, {counts['breaks']} break, {counts['unverifiable']} unverifiable"
     )
+    print(payload["proxy_notice"])
 
 
 def _stark(args: argparse.Namespace) -> None:
     from auditor.bench.stark_run import run_winterfell
+    from auditor.proxy_label import PROXY_LABEL
 
+    print(PROXY_LABEL)
     run_winterfell(Path(args.bin), args.signatures, Path(args.out))
 
 
@@ -159,7 +165,7 @@ def main(argv: list[str] | None = None) -> None:
     compare.add_argument("--allow-other-commit", action="store_true")
     compare.set_defaults(func=_compare)
 
-    stark = sub.add_parser("stark", help="Run a Winterfell Lamport+ aggregation and record it")
+    stark = sub.add_parser("stark", help="PROXY (Lamport+ hash-based, NOT an SLH-DSA STARK): run a Winterfell Lamport+ aggregation and record it")
     stark.add_argument("--bin", required=True, help="Path to the winterfell example binary")
     stark.add_argument("--signatures", type=int, default=16)
     stark.add_argument("--out", default=str(ROOT / "measurements" / "stark.json"))

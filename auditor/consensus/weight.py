@@ -272,8 +272,9 @@ def build_model(
             }
         )
 
-    # STARK aggregation: no measured proof, so no weight and no fee.
-    stark_measured = stark.get("status") == "measured" and stark.get("proof_size_bytes") is not None
+    # STARK aggregation: the only recorded proof is the Lamport+ proxy (not an SLH-DSA
+    # STARK), so there is no weight and no fee, and its numbers are proxy estimates.
+    stark_measured = stark.get("status") in ("measured", "proxy_measured") and stark.get("proof_size_bytes") is not None
     add_row(
         {
             "id": "stark-aggregation",
@@ -282,13 +283,19 @@ def build_model(
             "proof_size_bytes": stark.get("proof_size_bytes"),
             "n_signatures": stark.get("n_signatures"),
             "circuit": stark.get("circuit"),
+            "proxy": bool(stark.get("proxy")),
+            "label": stark.get("label"),
             "conditional_economics": None,
             "current_rules": {
                 "txs_per_block": None,
-                "note": "A measured STARK proof is one proof for N signatures, not a per-input Bitcoin witness. tx/block is not derived from it.",
+                "note": "A STARK proof (here only the Lamport+ proxy) is one proof for N signatures, not a per-input Bitcoin witness. tx/block is not derived from it.",
             },
             "verify": {
-                "status": "measured" if stark_measured and (stark.get("verify_time_ns") is not None or stark.get("verify_ms_median") is not None) else "not_measured",
+                "status": (
+                    ("proxy_measured" if stark.get("proxy") else "measured")
+                    if stark_measured and (stark.get("verify_time_ns") is not None or stark.get("verify_ms_median") is not None)
+                    else "not_measured"
+                ),
                 "source": str(stark_path.name),
                 "verify_ns_median": stark.get("verify_time_ns"),
                 "verify_ms_median": stark.get("verify_ms_median"),
