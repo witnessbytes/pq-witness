@@ -441,6 +441,24 @@ def build_markdown() -> str:
                             f"{fees['5']} | {fees['10']} | {fees['50']} |"
                         )
         a("")
+    slh_real = _load(ROOT / "measurements" / "slh_stark.json")
+    if slh_real and slh_real.get("status") == "measured":
+        a("## SLH-DSA verification in a STARK (partial, measured)")
+        a("")
+        a("This section is a real SLH-DSA-SHA2-128s measurement. It is separate from the Lamport+ proxy row above, which is NOT an SLH-DSA STARK.")
+        a("")
+        a("| Item | Value |")
+        a("| --- | --- |")
+        a(f"| Statement | {slh_real.get('statement')} |")
+        a(f"| Signatures proved | {', '.join(str(n) for n in slh_real.get('n_measured', []))} (N = {', '.join(str(n) for n in slh_real.get('n_not_run', []))} not run) |")
+        a(f"| Receipt | {slh_real.get('receipt_kind')} (one STARK per segment, {slh_real.get('segments')} segments) |")
+        a(f"| Proof size | {slh_real.get('proof_size_bytes')} bytes |")
+        a(f"| Prove time | {slh_real.get('prove_time_ms') / 1000.0:.1f} s, {slh_real.get('prove_runs')} run, CPU only |")
+        a(f"| Verify median (p95) | {slh_real.get('verify_ms_median'):.1f} ms ({slh_real.get('verify_ms_p95'):.1f} ms) over {len(slh_real.get('verify_time_ms_samples') or [])} runs |")
+        a(f"| zkVM cycles | {slh_real.get('total_cycles')} ({slh_real.get('user_cycles')} user) |")
+        a("")
+        a(f"Scope: {slh_real.get('scope_note')}")
+        a("")
     a("## Not measured")
     a("")
     if stark and stark.get("status") in ("measured", "proxy_measured"):
@@ -463,7 +481,9 @@ def build_markdown() -> str:
     else:
         a("- Quantum-exposed BTC. No chain dataset was scanned.")
     slh = _load(ROOT / "measurements" / "slh_stark.json")
-    if slh and slh.get("status") != "measured":
+    if slh and slh.get("status") == "measured":
+        a(f"- SLH-DSA verification inside a STARK for N = {', '.join(str(n) for n in slh.get('n_not_run', []))}; a succinct (recursed) receipt; a hand-written SLH-DSA AIR. Only N = 1 in the RISC Zero zkVM was measured.")
+    elif slh and slh.get("status") != "measured":
         a(f"- SLH-DSA verification inside a STARK, for N = 1, 16, and 64: {slh.get('reason')}")
     elif slh is None:
         a("- SLH-DSA verification inside a STARK. No such proof was produced. The Lamport+ row is a different statement.")

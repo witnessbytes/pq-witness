@@ -305,13 +305,29 @@ Each moved output is one input. Each transaction has one 34-byte P2MR OP_2 PUSH3
 | slh-dsa-sha2-128s | all_utxos | full_block | 50% | 670779 | 4658.1875 | 1676707689710 | 3353415379420 | 16767076897100 |
 | slh-dsa-sha2-128s | all_utxos | full_block | 25% | 1341557 | 9316.3681 | 1676707689710 | 3353415379420 | 16767076897100 |
 
+## SLH-DSA verification in a STARK (partial, measured)
+
+This section is a real SLH-DSA-SHA2-128s measurement. It is separate from the Lamport+ proxy row above, which is NOT an SLH-DSA STARK.
+
+| Item | Value |
+| --- | --- |
+| Statement | RISC Zero zkVM proves that slh-dsa 0.1.0 verifies one SLH-DSA-SHA2-128s signature (FIPS 205, empty context) against the 32-byte public key in the journal |
+| Signatures proved | 1 (N = 16, 64 not run) |
+| Receipt | composite (one STARK per segment, 10 segments) |
+| Proof size | 2681836 bytes |
+| Prove time | 993.9 s, 1 run, CPU only |
+| Verify median (p95) | 168.6 ms (180.1 ms) over 7 runs |
+| zkVM cycles | 5242880 (4664503 user) |
+
+Scope: One SLH-DSA-SHA2-128s signature (N = 1) verified by the RustCrypto slh-dsa 0.1.0 crate inside the RISC Zero zkVM and proved with its STARK-based prover (composite receipt). It is a general-purpose zkVM running an unaudited Rust verifier, not a hand-written SLH-DSA AIR, not a consensus-grade verifier, and not an aggregation. N = 16 and N = 64 were not run. A succinct (recursed) receipt was not produced.
+
 ## Not measured
 
 - PROXY: this is a Lamport+ hash-based proxy, NOT an SLH-DSA STARK. Numbers derived from it are proxy estimates, not SLH-DSA measurements. The STARK row is a Winterfell Lamport+ aggregation of 16 signatures. Proof 59529 bytes (proxy estimate). Verify median 0.7 ms (proxy estimate) across 7 runs, printed by the tool at 0.1 ms resolution. It is not an SLH-DSA aggregation and not a Bitcoin consensus proof.
 - FIPS 206 / FN-DSA final encodings. The pinned NIST page says Falcon standardization is underway. Falcon numbers above are liboqs 0.16.0, including the variable-length and padded variants.
 - A PQ opcode script. The 1-byte leaf is a lower bound, labeled as such.
 - A chain-wide census of reused P2PKH, P2WPKH, P2SH, and P2WSH outputs. The exposure section has a dated sample and a confidence interval. The sample is not added to the census exposed total.
-- SLH-DSA verification inside a STARK, for N = 1, 16, and 64: No SLH-DSA verification was executed inside a STARK, so there is no proof size or prove/verify time for N = 1, 16, or 64. The Winterfell tree already built here (v0.13.1, commit 2f78ee9bf667a561bdfcdfa68668d0f9b18b8315) has no SHA-256 AIR. crypto/src/hash/sha/mod.rs is SHA3-256 used as the Merkle/FRI hasher, not a circuit that checks a FIPS 205 signature. The measured Lamport+ row in measurements/stark.json is a different statement and is not relabeled. A risc0/sp1/stwo guest that runs the 7856-byte verification was not built on this 4-core host.
+- SLH-DSA verification inside a STARK for N = 16, 64; a succinct (recursed) receipt; a hand-written SLH-DSA AIR. Only N = 1 in the RISC Zero zkVM was measured.
 - Full Bitcoin sighash cost. Benchmarks sign one fixed 32-byte message.
 - Historical block-interval distribution. The model uses scenario bounds and the protocol target spacing `nPowTargetSpacing = 10 * 60` from the vendored chainparams, which is 600 seconds.
 

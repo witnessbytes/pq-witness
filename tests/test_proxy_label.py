@@ -101,3 +101,21 @@ def test_sitoshi_scorecard_labels_proxy_and_does_not_count_it_as_a_break(tmp_pat
     # A proxy figure cannot refute a statement about an SLH-DSA STARK.
     assert row["verdict"] == "unverifiable"
     assert payload["counts"]["breaks"] == 0
+
+
+def test_real_slh_dsa_record_is_separate_and_not_a_proxy():
+    slh = json.loads((ROOT / "measurements" / "slh_stark.json").read_text(encoding="utf-8"))
+    assert slh["status"] == "measured"
+    assert slh["is_proxy"] is False
+    assert slh["scope"] == "partial"
+    assert slh["n_measured"] == [1]
+    assert slh["guest_accepted_signature"] is True
+    assert slh["dev_mode_env"] in (None, "", "0")
+    assert slh["proof_size_bytes"] == 2681836
+    assert slh["verify_ms_median"] == sorted(slh["verify_time_ms_samples"])[len(slh["verify_time_ms_samples"]) // 2]
+    host_run = (ROOT / "measurements" / "slh_stark_host_run.txt").read_text(encoding="utf-8")
+    assert '"receipt_bincode_bytes": 2681836' in host_run
+    assert "not a hand-written SLH-DSA AIR" in slh["scope_note"]
+    text = build_markdown()
+    assert "SLH-DSA verification in a STARK (partial, measured)" in text
+    assert "2681836" in text

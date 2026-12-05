@@ -28,6 +28,7 @@ auditor scan --snapshot /path/to/mainnet-965000-utxos.dat
 auditor scan --snapshot /path/to/mainnet-965000-utxos.dat --reuse-sample 120
 auditor compare-sitoshi --repo /path/to/sitoshi
 auditor stark --bin /path/to/winterfell --signatures 16   # PROXY: Lamport+, NOT an SLH-DSA STARK
+auditor slh-stark --host-json run.txt   # real SLH-DSA N=1 zkVM proof record, see zkvm/slh-dsa-risc0/
 ```
 
 `auditor scan` reads a Bitcoin Core assumeutxo/dumptxoutset file. The file checked for Core v32.1 height 965000 is `https://utxo.download/mainnet-965000-utxos.dat` (about 9.5 GB, no account). The parser checks the snapshot block hash against the hash in the vendored `chainparams.cpp`.
@@ -47,6 +48,15 @@ are what this tree measures or proves instead of asserting.
 | "Five autonomous agents" are prompted CLI sessions whose debate output is not checked | There is no agent council. Properties are pytest assertions and Z3 sat/unsat results |
 | Bitcoin Core is only started in regtest, with standardness off by default | `auditor/regtest.py` starts stock `bitcoind` twice, once with `-acceptnonstdtxn=0` and once with `-acceptnonstdtxn=1`, and records `testmempoolaccept` reject reasons for measured witness sizes. Bitcoin Core is not modified |
 | SHA-256 "verified specs" are checked against hashes in the same repo | Upstream bytes are vendored under `sources/upstream/` and `python -m auditor.registry` recomputes SHA-256 against `sources/registry.json`, which also records the git commit or the URL the bytes were fetched from |
+
+## Proxy and real SLH-DSA proof
+
+Two separate records, never merged:
+
+- `measurements/stark.json`: Winterfell proof that 16 Lamport+ one-time signatures verify. This is a Lamport+ hash-based proxy, NOT an SLH-DSA STARK. Its numbers are proxy estimates. The CLI (`auditor stark`, `auditor report`, `auditor compare-sitoshi`) and every scorecard row that uses it say so.
+- `measurements/slh_stark.json`: a real but partial result. One SLH-DSA-SHA2-128s signature (made by liboqs 0.16.0) verified by the RustCrypto `slh-dsa` 0.1.0 crate inside the RISC Zero zkVM, with a composite receipt: 2,681,836 bytes, prove 993.9 s (one run, CPU), verify median 168.6 ms (7 runs). Scope limits: N = 1 only, a general-purpose zkVM and an unaudited verifier crate, not a hand-written AIR, not an aggregation, no succinct receipt. Source and rerun steps are in `zkvm/slh-dsa-risc0/`; the plan for the rest is in `docs/slh-dsa-stark-plan.md` (estimates are labeled).
+
+The sitoshi comparison marks its STARK row `unverifiable`. The catalog itself calls the 45,000-byte figure a scenario and says a verdict needs an actual proof, and that caution is correct. A proxy figure cannot confirm or refute it.
 
 ## Proposals
 
@@ -131,7 +141,9 @@ auditor/formal/z3model.py    migration race
 auditor/migration.py         block-space and fee capacity
 auditor/consensus/           header parser, serializer, block weight
 upstream/                    local patch kit for sitoshi; not submitted
-auditor/bench/               liboqs C harness, Schnorr, STARK status
+auditor/bench/               liboqs C harness, Schnorr, STARK status, SLH-DSA zkVM record
+zkvm/slh-dsa-risc0/          RISC Zero guest and host for one SLH-DSA-SHA2-128s verification
+docs/slh-dsa-stark-plan.md   what was measured and the estimated plan for the rest
 auditor/regtest.py           stock bitcoind standardness
 auditor/report.py            scorecard
 sources/upstream/            fetched BIP, NIST, Delving, mailing-list, and Core files

@@ -122,6 +122,12 @@ def _stark(args: argparse.Namespace) -> None:
     run_winterfell(Path(args.bin), args.signatures, Path(args.out))
 
 
+def _slh_stark(args: argparse.Namespace) -> None:
+    from auditor.bench.slh_risc0 import record
+
+    record(Path(args.host_json), Path(args.out), args.segment_po2)
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="auditor", description="Post-quantum Bitcoin proposal auditor")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -170,6 +176,15 @@ def main(argv: list[str] | None = None) -> None:
     stark.add_argument("--signatures", type=int, default=16)
     stark.add_argument("--out", default=str(ROOT / "measurements" / "stark.json"))
     stark.set_defaults(func=_stark)
+
+    slh = sub.add_parser(
+        "slh-stark",
+        help="Record a real SLH-DSA-SHA2-128s verification proved in the RISC Zero zkVM (N=1, partial scope; not the Lamport+ proxy)",
+    )
+    slh.add_argument("--host-json", required=True, help="Output of zkvm/slh-dsa-risc0 host binary (composite run)")
+    slh.add_argument("--out", default=str(ROOT / "measurements" / "slh_stark.json"))
+    slh.add_argument("--segment-po2", type=int, default=19)
+    slh.set_defaults(func=_slh_stark)
 
     args = parser.parse_args(argv)
     args.func(args)

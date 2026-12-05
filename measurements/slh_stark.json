@@ -1,12 +1,77 @@
 {
-  "status": "not_measured",
-  "generated_at_utc": "2026-12-05T02:43:00Z",
-  "requested": "SLH-DSA-SHA2-128s or SLH-DSA-SHAKE-128s verification inside a STARK, N = 1, 16, and 64. Proof size, prove time, and verify time.",
-  "proof_size_bytes": null,
-  "prove_time_ms": null,
-  "verify_time_ms": null,
-  "n_attempted": [],
-  "reason": "No SLH-DSA verification was executed inside a STARK, so there is no proof size or prove/verify time for N = 1, 16, or 64. The Winterfell tree already built here (v0.13.1, commit 2f78ee9bf667a561bdfcdfa68668d0f9b18b8315) has no SHA-256 AIR. crypto/src/hash/sha/mod.rs is SHA3-256 used as the Merkle/FRI hasher, not a circuit that checks a FIPS 205 signature. The measured Lamport+ row in measurements/stark.json is a different statement and is not relabeled. A risc0/sp1/stwo guest that runs the 7856-byte verification was not built on this 4-core host.",
+  "status": "measured",
+  "scope": "partial",
+  "scope_note": "One SLH-DSA-SHA2-128s signature (N = 1) verified by the RustCrypto slh-dsa 0.1.0 crate inside the RISC Zero zkVM and proved with its STARK-based prover (composite receipt). It is a general-purpose zkVM running an unaudited Rust verifier, not a hand-written SLH-DSA AIR, not a consensus-grade verifier, and not an aggregation. N = 16 and N = 64 were not run. A succinct (recursed) receipt was not produced.",
+  "summary": "proof (bincode receipt) 2681836 bytes, prove 993.9 s (1 run), verify median 168.6 ms over 7 runs, 5242880 zkVM cycles in 10 segments.",
+  "generated_at_utc": "2026-12-05T15:38:12Z",
+  "is_proxy": false,
+  "statement": "RISC Zero zkVM proves that slh-dsa 0.1.0 verifies one SLH-DSA-SHA2-128s signature (FIPS 205, empty context) against the 32-byte public key in the journal",
+  "algorithm": "SLH-DSA-SHA2-128s",
+  "signature_producer": "liboqs 0.16.0 SLH_DSA_PURE_SHA2_128S (zkvm/slh-dsa-risc0/gen_vector.c)",
+  "n_measured": [
+    1
+  ],
+  "n_not_run": [
+    16,
+    64
+  ],
+  "receipt_kind": "composite",
+  "guest_accepted_signature": true,
+  "proof_size_bytes": 2681836,
+  "seal_bytes": 2679320,
+  "journal_bytes": 268,
+  "prove_time_ms": 993933.2895810001,
+  "prove_runs": 1,
+  "verify_time_ms_samples": [
+    184.11398200000002,
+    170.638595,
+    164.107947,
+    170.89154100000002,
+    168.629054,
+    164.921072,
+    166.627706
+  ],
+  "verify_ms_median": 168.629054,
+  "verify_ms_p95": 180.1472497,
+  "total_cycles": 5242880,
+  "user_cycles": 4664503,
+  "segments": 10,
+  "segment_limit_po2": 19,
+  "image_id": "aa2a74e9ece28877e25523b139ebb08b6a25eb3b57e1d0ed39c367fbdf2d4047",
+  "dev_mode_env": null,
+  "versions": {
+    "risc0-zkvm": "3.1.0",
+    "risc0-build": "3.0.7",
+    "slh-dsa": "0.1.0",
+    "sha2": "0.10.8 (RISC Zero accelerated fork, tag sha2-v0.10.8-risczero.0)",
+    "guest_toolchain": "RISC Zero rust 1.97.0",
+    "liboqs": "0.16.0"
+  },
+  "vector_sha256": "2d57cce8c5ed0497c9155199edadb96f5ba85efdbf21b964e97466d4235ff95d",
+  "prover_hardware_note": "CPU only, no GPU. The prove time is one run on a shared host and is not a benchmark median.",
+  "negative_check": "With the first message byte flipped, the guest returns accepted = false (execution only, 4601254 cycles); no proof of the rejection was generated.",
+  "host": {
+    "platform": "Linux-6.12.113+-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "python": "3.13.5",
+    "cpu": {
+      "model_name": "Intel(R) Xeon(R) Processor"
+    },
+    "isa_flags_of_interest": [
+      "aes",
+      "avx2",
+      "avx512f",
+      "sha_ni"
+    ],
+    "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 57 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  8\nOn-line CPU(s) list:                     0-7\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Xeon(R) Processor\nCPU family:                              6\nModel:                                   207\nThread(s) per core:                      1\nCore(s) per socket:                      8\nSocket(s):                               1\nStepping:                                2\nBogoMIPS:                                4800.00\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc pebs bts rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq dtes64 vmx ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd arat vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid bus_lock_detect cldemote movdiri movdir64b fsrm md_clear serialize tsxldtrk amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities\nVirtualization:                          VT-x\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               384 KiB (8 instances)\nL1i cache:                               256 KiB (8 instances)\nL2 cache:                                16 MiB (8 instances)\nL3 cache:                                320 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-7\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Mitigation; TSX disabled\nVulnerability Vmscape:                   Not affected\n"
+  },
+  "not_measured": [
+    "N = 16 and N = 64 signatures",
+    "succinct (recursed) receipt size",
+    "more than one prove run",
+    "a hand-written SLH-DSA AIR",
+    "any Bitcoin consensus fit (script size, relay policy)"
+  ],
   "liboqs_parameter_source": {
     "file": "liboqs src/sig/slh_dsa/slh_dsa_c/slh_sha2.c",
     "algorithm": "SLH-DSA-SHA2-128s",
@@ -20,6 +85,13 @@
     "m": 30,
     "note": "Parameter struct from the liboqs 0.16.0 tree used for measurements/liboqs.json. These are algorithm parameters, not a STARK measurement. Signature length 7856 and public key length 32 are the measured sizes in that file."
   },
-  "winterfell_hashes_present": ["Blake3_192", "Blake3_256", "Sha3_256", "Rp62_248", "Rp64_256", "RpJive64_256"],
-  "proxy_row": "measurements/stark.json remains a Lamport+ aggregation of 16 signatures."
+  "winterfell_hashes_present": [
+    "Blake3_192",
+    "Blake3_256",
+    "Sha3_256",
+    "Rp62_248",
+    "Rp64_256",
+    "RpJive64_256"
+  ],
+  "proxy_row": "measurements/stark.json is a separate record: a Lamport+ hash-based proxy, NOT an SLH-DSA STARK."
 }

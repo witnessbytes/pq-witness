@@ -1,0 +1,24 @@
+2026-12-05T15:19:59.575470Z  INFO risc0_zkvm::host::server::exec::executor: execution time: 139.642121ms
+{
+  "dev_mode_env": null,
+  "guest_accepted_signature": true,
+  "image_id": "aa2a74e9ece28877e25523b139ebb08b6a25eb3b57e1d0ed39c367fbdf2d4047",
+  "journal_bytes": 268,
+  "prove_ms": 993933.2895810001,
+  "receipt_bincode_bytes": 2681836,
+  "receipt_kind": "composite",
+  "seal_bytes": 2679320,
+  "segments": 10,
+  "tamper": false,
+  "total_cycles": 5242880,
+  "user_cycles": 4664503,
+  "verify_ms_samples": [
+    184.11398200000002,
+    170.638595,
+    164.107947,
+    170.89154100000002,
+    168.629054,
+    164.921072,
+    166.627706
+  ]
+}
