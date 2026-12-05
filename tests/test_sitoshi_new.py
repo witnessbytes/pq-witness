@@ -81,7 +81,7 @@ def test_0501_rows():
     assert set(v.values()) == {"holds"} and len(v) == 3
     bad = dict(T0501, verdict_summary=T0501["verdict_summary"].replace("2.35×", "2.50×"), sig_bytes=1_000_000)
     v = _verdicts(sn.checks_0501(bad, _check, 400_000))
-    assert v["reference-record work ratio (blocker B3)"] == "breaks" and v["proof size against the 30 KB target"] == "breaks"
+    assert v["reference-record secp256k1 work per charged WU"] == "breaks" and v["proof size against the 30 KB target"] == "breaks"
     v = _verdicts(sn.checks_0501({"id": "x"}, _check, 400_000))
     assert set(v.values()) == {"unverifiable"}
 
@@ -135,3 +135,19 @@ def test_vendored_truc_constants():
     root = Path(__file__).resolve().parents[1] / "sources" / "upstream" / "bitcoin-core" / "v32.1"
     t = (root / "truc_policy.h").read_text()
     assert "TRUC_MAX_VSIZE{10'000}" in t and "TRUC_CHILD_MAX_VSIZE{1000}" in t
+
+
+T0501_R3 = ("R3 (SR-3) targets Turn 1047 blocker B3. It retires the 0x02 reference record and adopts the Red-Team's 12-byte BIP-86 record (0x03) "
+            "with a required per-transaction chain-node cache and a 119 WU charge per cache miss. A new 0x04 general-path record costs 68 WU per "
+            "non-hardened step, and every primary is charged at least 742 WU. The verify_cmd asks Z3 to prove these are the smallest constants that "
+            "keep secp256k1 work per charged WU within 1.2× of a 2-multiplication, 178 WU honest input.")
+
+
+def test_0501_r3_constants_are_the_minimal_ones():
+    c = sn.r3_minimal_constants()
+    assert (c["hit_wu"], c["hit_pmul"], c["miss_pmul"], c["D"], c["S"], c["F"]) == (178, 2, 4, 119, 68, 742)
+    assert c["one_less_breaks"]
+    v = _verdicts(sn.checks_0501(dict(T0501, verdict_summary=T0501_R3), _check, 400_000))
+    assert v["reference-record secp256k1 work per charged WU"] == "holds"
+    v = _verdicts(sn.checks_0501(dict(T0501, verdict_summary=T0501_R3.replace("68 WU", "60 WU")), _check, 400_000))
+    assert v["reference-record secp256k1 work per charged WU"] == "breaks"

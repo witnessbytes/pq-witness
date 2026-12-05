@@ -378,6 +378,43 @@ def checks_0501(entry: dict, check: CheckFn, standard_tx_weight: int) -> list[di
         rows.append(check(pid, "secret SHA-512 compressions at r=0", "reduces to the minimum of 2 secret compressions at r=0", ours, "holds" if by[16] == by[32] == by[64] == 2 else "breaks"))
     else:
         rows.append(check(pid, "secret SHA-512 compressions at r=0", "catalog no longer states the 2-compression minimum", "nothing to compare in this catalog revision", "unverifiable"))
+    rows.append(_reference_work_check(pid, text, check))
+    return rows
+
+
+def _ceil(x: Fraction) -> int:
+    return -((-x.numerator) // x.denominator)
+
+
+def r3_minimal_constants(base_pmul: int = 2, base_wu: int = 178, bound: Fraction = Fraction(6, 5), max_depth: int = 8) -> dict:
+    """Smallest miss debit D, per-step debit S and primary floor F that keep secp256k1 work per charged WU within
+    `bound` times the honest baseline, counted from first principles.
+
+    Scalar-side BIP-32: a hardened step costs no multiplication; a non-hardened step needs the parent's public key
+    (one multiplication); the output key and the Taproot tweak cost one each. Record layouts are the ones R3 states:
+    0x03 is 12 bytes; 0x04 is version, index, length, 4 bytes per step and a flag byte (no script root, the cheaper
+    case). Input weight is 4 x 41 + 1 (item count) + the record as one witness item. Primary inputs are taken with a
+    zero-byte proof, as R3's own model does, and a path of up to `max_depth` non-hardened steps.
+    """
+    limit = bound * Fraction(base_pmul, base_wu)  # multiplications per charged WU
+    hit_wu = NON_WITNESS_INPUT_WU + 1 + item(12)
+    hit_pmul = 2  # output key from the cached chain node's child scalar, plus the tweak
+    miss_pmul = hit_pmul + 2  # point(account) for the non-hardened chain step, point(chain node) for its serialization
+    D = max(0, _ceil(miss_pmul / limit - hit_wu))
+    S = 0
+    for u in range(1, max_depth + 1):
+        w = NON_WITNESS_INPUT_WU + 1 + item(4 + 4 * u)
+        S = max(S, _ceil((Fraction(u + 2) / limit - w) / u))
+    F = _ceil(Fraction(max_depth + 2) / limit)
+    w8 = NON_WITNESS_INPUT_WU + 1 + item(4 + 4 * max_depth)
+    one_less_breaks = (Fraction(miss_pmul, hit_wu + D - 1) > limit and Fraction(max_depth + 2, w8 + max_depth * (S - 1)) > limit
+                       and Fraction(max_depth + 2, F - 1) > limit)
+    return {"one_less_breaks": one_less_breaks, "hit_wu": hit_wu, "hit_pmul": hit_pmul, "miss_pmul": miss_pmul, "D": D, "S": S, "F": F, "limit_pmul_per_wu": limit}
+
+
+def _reference_work_check(pid: str, text: str, check: CheckFn) -> dict:
+    name = "reference-record secp256k1 work per charged WU"
+    # R2 text (Turn 1047, blocker B3).
     m3 = re.search(r"costs (\d+) secp256k1 multiplications for (\d+) WU, against (\d+) for (\d+) WU on the costliest honest BIP-86 reference\. That is about ([\d.]+)×, above the ([\d.]+)× bound", text)
     if m3:
         a_m, a_w, h_m, h_w, ratio, bound = int(m3.group(1)), int(m3.group(2)), int(m3.group(3)), int(m3.group(4)), float(m3.group(5)), float(m3.group(6))
@@ -389,7 +426,19 @@ def checks_0501(entry: dict, check: CheckFn, standard_tx_weight: int) -> list[di
                 f"eight non-hardened steps cost {attack}; BIP-86 m/86'/0'/0'/0/i costs {honest} from the master scalar and {honest_r3} from the account scalar. "
                 f"({a_m}/{a_w}) / ({h_m}/{h_w}) = {float(got):.3f}x > {bound}. The 202 and 190 WU record weights are sitoshi's encoding and were not rebuilt here.")
         ok = attack == a_m and honest == h_m == honest_r3 and round(float(got), 2) == ratio and got > Fraction(str(bound))
-        rows.append(check(pid, "reference-record work ratio (blocker B3)", m3.group(0), ours, "holds" if ok else "breaks"))
-    else:
-        rows.append(check(pid, "reference-record work ratio (blocker B3)", "catalog no longer states the depth-8 reference cost", "nothing to compare in this catalog revision", "unverifiable"))
-    return rows
+        return check(pid, name, m3.group(0), ours, "holds" if ok else "breaks")
+    # R3 text (Turn 1057): charge constants.
+    r3 = re.search(r"(\d+)-byte BIP-86 record.*?(\d+) WU charge per cache miss.*?costs (\d+) WU per non-hardened step.*?charged at least ([\d,]+) WU.*?within ([\d.]+)× of a (\d+)-multiplication, (\d+) WU honest input", text, re.S)
+    if r3:
+        rec_b, D, S, F, bound, base_m, base_w = (int(r3.group(1)), int(r3.group(2)), int(r3.group(3)), int(_num(r3.group(4))),
+                                                Fraction(r3.group(5)), int(r3.group(6)), int(r3.group(7)))
+        c = r3_minimal_constants(base_m, base_w, bound)
+        ours = (f"First-principles count (scalar-side BIP-32: a non-hardened step needs one public-key multiplication, the output key and tweak one each). "
+                f"A 12-byte record input weighs 4 x 41 + 1 + 13 = {c['hit_wu']} WU and costs {c['hit_pmul']} multiplications on a cache hit, the stated baseline; "
+                f"a miss adds point(account) and point(chain node), {c['miss_pmul']} in all. Limit {bound} x {base_m}/{base_w} = {float(c['limit_pmul_per_wu']):.6f} per WU gives: "
+                f"miss debit >= {c['D']} WU; per-step debit >= {c['S']} WU (binding at 8 non-hardened steps: 10 multiplications, record 36 bytes); "
+                f"primary floor >= {c['F']} WU (10 multiplications with a zero-byte proof). One less on any constant exceeds the bound. "
+                "This reproduces the constants without running sitoshi's Z3 file; it uses R3's record layouts and its zero-byte-proof assumption for primaries.")
+        ok = rec_b == 12 and (base_m, base_w) == (c["hit_pmul"], c["hit_wu"]) and (D, S, F) == (c["D"], c["S"], c["F"]) and c["one_less_breaks"]
+        return check(pid, name, r3.group(0), ours, "holds" if ok else "breaks")
+    return check(pid, name, "catalog no longer states the reference-record cost (neither the R2 B3 figures nor the R3 charge constants)", "nothing to compare in this catalog revision", "unverifiable")

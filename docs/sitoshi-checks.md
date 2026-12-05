@@ -128,19 +128,28 @@ wallet test vector in the tests.
 - A reference SHA-512, cross-checked against Python's `hmac`, counts 2 for 16-, 32- and 64-byte seeds and 3 from
   112 bytes.
 
-**Blocker B3 ratio.** **Holds** for the multiplication counts.
+**Reference-record secp256k1 work per charged WU.** This check follows whichever revision the catalog states.
 
-- Each fixed-base multiplication is counted from a revealed scalar: one for the first public key, one I_L·G per
-  non-hardened step, and one for the Taproot tweak.
-- 8 non-hardened steps cost 10. BIP-86 m/86'/0'/0'/0/i costs 4, whether started from the master scalar or the account
-  scalar.
-- (10/202)/(4/190) = 2.351×, above 1.2×.
+- R2 text (Turn 1047, blocker B3). The claim is 10 multiplications for 202 WU, against 4 for 190 WU, about 2.35×.
+  Counting fixed-base multiplications from a revealed scalar: 8 non-hardened steps cost 10, and BIP-86
+  m/86'/0'/0'/0/i costs 4. (10/202)/(4/190) = 2.351×, above 1.2×. **Holds** for the multiplication counts. The 202 WU
+  and 190 WU record weights are sitoshi's encoding and were not rebuilt here.
+- R3 text (Turn 1057, sitoshi commit `dec3d0c`). The claim is that a 119 WU miss debit, a 68 WU per-step debit and a
+  742 WU primary floor are the smallest constants that keep work within 1.2× of a 2-multiplication, 178 WU input.
+  This repository recomputes them from first principles without running sitoshi's Z3 file:
+  - A 12-byte record input weighs 4 × 41 + 1 + 13 = 178 WU. It costs 2 multiplications on a cache hit and 4 on a miss.
+  - The limit is 1.2 × 2/178 = 6/445 multiplications per WU.
+  - Miss: ⌈4 · 445/6 − 178⌉ = 119.
+  - Per step: binding at 8 non-hardened steps, where the record is 36 bytes, the input is 202 WU and the cost is 10
+    multiplications. ⌈(10 · 445/6 − 202)/8⌉ = 68.
+  - Primary: ⌈10 · 445/6⌉ = 742, with a zero-byte proof as R3 assumes.
+  - One less on any constant exceeds the bound.
 
-The 202 WU and 190 WU record weights are sitoshi's encoding and were not rebuilt here.
+  **Holds.** The record layouts and the zero-byte-proof assumption are R3's.
 
 ## Existing rows reviewed against the newer catalog
 
-No existing verdict changed.
+No existing verdict changed. The live record at sitoshi `dec3d0c` (Turn 1057) shows the catalog's SIT-BIP-0501 summary moving from R2's blocker B3 to R3's charge constants; the reference-work check follows that text.
 
 - `stark-sig-aggregation` is now REJECTED in the catalog. The row stays unverifiable, because a proxy proof cannot
   settle an SLH-DSA STARK statement either way. The status is now printed in the row.
