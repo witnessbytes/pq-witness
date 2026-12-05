@@ -422,7 +422,7 @@ def build_checks(catalog: list[dict], repo: Path) -> list[dict]:
     if "sit-bip-0413-position-free-ots-sighash" in by_id:
         checks.extend(sitoshi_new.checks_0413(by_id["sit-bip-0413-position-free-ots-sighash"], _check, sit_regtest, repo))
     if "sit-bip-0501-scalar-public-seed-recovery" in by_id:
-        checks.extend(sitoshi_new.checks_0501(by_id["sit-bip-0501-scalar-public-seed-recovery"], _check, 400_000))
+        checks.extend(sitoshi_new.checks_0501(by_id["sit-bip-0501-scalar-public-seed-recovery"], _check, 400_000, repo))
 
     return checks
 

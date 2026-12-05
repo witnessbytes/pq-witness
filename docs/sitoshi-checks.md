@@ -146,6 +146,9 @@ wallet test vector in the tests.
   - One less on any constant exceeds the bound.
 
   **Holds.** The record layouts and the zero-byte-proof assumption are R3's.
+- Later turns restate the three constants in other words and drop the baseline. The check finds each constant on its
+  own, and it reads the baseline (`BASE_PMUL, BASE_WU = 2, 178`, ≤ 1.2×) from the R3 draft as text. If neither the
+  catalog nor the draft states it, the row is unverifiable.
 
 ## Existing rows reviewed against the newer catalog
 

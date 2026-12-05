@@ -151,3 +151,18 @@ def test_0501_r3_constants_are_the_minimal_ones():
     assert v["reference-record secp256k1 work per charged WU"] == "holds"
     v = _verdicts(sn.checks_0501(dict(T0501, verdict_summary=T0501_R3.replace("68 WU", "60 WU")), _check, 400_000))
     assert v["reference-record secp256k1 work per charged WU"] == "breaks"
+
+
+def test_0501_constants_with_baseline_only_in_the_draft(tmp_path: Path):
+    text = ("Turn 1057 verified the R3 charges of 119 WU per cache miss, 68 WU per general-path step and a 742 WU primary floor "
+            "in its scalar-multiplication model.")
+    entry = dict(T0501, verdict_summary=text)
+    v = _verdicts(sn.checks_0501(entry, _check, 400_000, tmp_path))
+    assert v["reference-record secp256k1 work per charged WU"] == "unverifiable"
+    d = tmp_path / "specs" / "drafts"
+    d.mkdir(parents=True)
+    (d / "sit_bip_0501_r3_charged_reference_records.py").write_text(
+        "raise SystemExit('never run')\n# Each constant ... pmul per charged WU <= 1.2x the cheapest honest reference input\n"
+        "BASE_PMUL, BASE_WU = 2, 178\n", encoding="utf-8")
+    v = _verdicts(sn.checks_0501(entry, _check, 400_000, tmp_path))
+    assert v["reference-record secp256k1 work per charged WU"] == "holds"

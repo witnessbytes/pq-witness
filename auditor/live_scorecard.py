@@ -75,6 +75,7 @@ SITOSHI_FILES = (
     # Read as text by auditor/sitoshi_new.py (never imported or executed).
     Path("specs/drafts/sit_bip_0002_r68_static_charge.py"),
     Path("specs/drafts/sit_bip_0413_r3_truc_bound_hashtype.py"),
+    Path("specs/drafts/sit_bip_0501_r3_charged_reference_records.py"),
 )
 OUR_FILES = (
     "measurements/liboqs.json",

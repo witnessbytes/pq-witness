@@ -351,7 +351,7 @@ def checks_0413(entry: dict, check: CheckFn, regtest: dict, sitoshi_repo: Path |
     return rows
 
 
-def checks_0501(entry: dict, check: CheckFn, standard_tx_weight: int) -> list[dict]:
+def checks_0501(entry: dict, check: CheckFn, standard_tx_weight: int, sitoshi_repo: Path | None = None) -> list[dict]:
     pid = entry["id"]
     text = _text(entry)
     rows = []
@@ -378,7 +378,7 @@ def checks_0501(entry: dict, check: CheckFn, standard_tx_weight: int) -> list[di
         rows.append(check(pid, "secret SHA-512 compressions at r=0", "reduces to the minimum of 2 secret compressions at r=0", ours, "holds" if by[16] == by[32] == by[64] == 2 else "breaks"))
     else:
         rows.append(check(pid, "secret SHA-512 compressions at r=0", "catalog no longer states the 2-compression minimum", "nothing to compare in this catalog revision", "unverifiable"))
-    rows.append(_reference_work_check(pid, text, check))
+    rows.append(_reference_work_check(pid, text, check, sitoshi_repo))
     return rows
 
 
@@ -412,7 +412,7 @@ def r3_minimal_constants(base_pmul: int = 2, base_wu: int = 178, bound: Fraction
     return {"one_less_breaks": one_less_breaks, "hit_wu": hit_wu, "hit_pmul": hit_pmul, "miss_pmul": miss_pmul, "D": D, "S": S, "F": F, "limit_pmul_per_wu": limit}
 
 
-def _reference_work_check(pid: str, text: str, check: CheckFn) -> dict:
+def _reference_work_check(pid: str, text: str, check: CheckFn, repo: Path | None = None) -> dict:
     name = "reference-record secp256k1 work per charged WU"
     # R2 text (Turn 1047, blocker B3).
     m3 = re.search(r"costs (\d+) secp256k1 multiplications for (\d+) WU, against (\d+) for (\d+) WU on the costliest honest BIP-86 reference\. That is about ([\d.]+)×, above the ([\d.]+)× bound", text)
@@ -427,18 +427,46 @@ def _reference_work_check(pid: str, text: str, check: CheckFn) -> dict:
                 f"({a_m}/{a_w}) / ({h_m}/{h_w}) = {float(got):.3f}x > {bound}. The 202 and 190 WU record weights are sitoshi's encoding and were not rebuilt here.")
         ok = attack == a_m and honest == h_m == honest_r3 and round(float(got), 2) == ratio and got > Fraction(str(bound))
         return check(pid, name, m3.group(0), ours, "holds" if ok else "breaks")
-    # R3 text (Turn 1057): charge constants.
-    r3 = re.search(r"(\d+)-byte BIP-86 record.*?(\d+) WU charge per cache miss.*?costs (\d+) WU per non-hardened step.*?charged at least ([\d,]+) WU.*?within ([\d.]+)× of a (\d+)-multiplication, (\d+) WU honest input", text, re.S)
-    if r3:
-        rec_b, D, S, F, bound, base_m, base_w = (int(r3.group(1)), int(r3.group(2)), int(r3.group(3)), int(_num(r3.group(4))),
-                                                Fraction(r3.group(5)), int(r3.group(6)), int(r3.group(7)))
+    # R3 and later (Turn 1057 on): charge constants. The wording moves between turns, so each constant is found on its own.
+    dm = re.search(r"(\d+) WU (?:charge )?per cache miss", text)
+    sm = re.search(r"(\d+) WU per (?:general-path |non-hardened )+step", text)
+    fm = re.search(r"(?:primary is charged at least ([\d,]+) WU|([\d,]+) WU primary floor)", text)
+    if dm and sm and fm:
+        D, S, F = int(dm.group(1)), int(sm.group(1)), int(_num(fm.group(1) or fm.group(2)))
+        bm = re.search(r"within ([\d.]+)× of a (\d+)-multiplication, (\d+) WU honest input", text)
+        source = "catalog"
+        if bm:
+            bound, base_m, base_w = Fraction(bm.group(1)), int(bm.group(2)), int(bm.group(3))
+        else:
+            base = _r3_baseline_from_draft(repo)
+            if base is None:
+                return check(pid, name, f"{D} WU per cache miss, {S} WU per step, {F} WU primary floor (baseline not stated)",
+                             "The catalog gives the constants but not the honest baseline they are measured against, and the R3 draft that states it was not found.", "unverifiable")
+            bound, base_m, base_w = base
+            source = "specs/drafts/sit_bip_0501_r3_charged_reference_records.py (read as text)"
         c = r3_minimal_constants(base_m, base_w, bound)
+        theirs = f"{D} WU per cache miss, {S} WU per non-hardened step, {F} WU primary floor; baseline {float(bound):g}x of {base_m} multiplications / {base_w} WU ({source})"
         ours = (f"First-principles count (scalar-side BIP-32: a non-hardened step needs one public-key multiplication, the output key and tweak one each). "
                 f"A 12-byte record input weighs 4 x 41 + 1 + 13 = {c['hit_wu']} WU and costs {c['hit_pmul']} multiplications on a cache hit, the stated baseline; "
-                f"a miss adds point(account) and point(chain node), {c['miss_pmul']} in all. Limit {bound} x {base_m}/{base_w} = {float(c['limit_pmul_per_wu']):.6f} per WU gives: "
+                f"a miss adds point(account) and point(chain node), {c['miss_pmul']} in all. Limit {float(bound):g} x {base_m}/{base_w} = {float(c['limit_pmul_per_wu']):.6f} per WU gives: "
                 f"miss debit >= {c['D']} WU; per-step debit >= {c['S']} WU (binding at 8 non-hardened steps: 10 multiplications, record 36 bytes); "
                 f"primary floor >= {c['F']} WU (10 multiplications with a zero-byte proof). One less on any constant exceeds the bound. "
                 "This reproduces the constants without running sitoshi's Z3 file; it uses R3's record layouts and its zero-byte-proof assumption for primaries.")
-        ok = rec_b == 12 and (base_m, base_w) == (c["hit_pmul"], c["hit_wu"]) and (D, S, F) == (c["D"], c["S"], c["F"]) and c["one_less_breaks"]
-        return check(pid, name, r3.group(0), ours, "holds" if ok else "breaks")
+        ok = (base_m, base_w) == (c["hit_pmul"], c["hit_wu"]) and (D, S, F) == (c["D"], c["S"], c["F"]) and c["one_less_breaks"]
+        return check(pid, name, theirs, ours, "holds" if ok else "breaks")
     return check(pid, name, "catalog no longer states the reference-record cost (neither the R2 B3 figures nor the R3 charge constants)", "nothing to compare in this catalog revision", "unverifiable")
+
+
+R3_DRAFT = Path("specs/drafts/sit_bip_0501_r3_charged_reference_records.py")
+
+
+def _r3_baseline_from_draft(repo: Path | None) -> tuple[Fraction, int, int] | None:
+    """BASE_PMUL, BASE_WU and the 1.2x bound from the R3 draft, read as text (never executed)."""
+    if repo is None or not (repo / R3_DRAFT).is_file():
+        return None
+    src = (repo / R3_DRAFT).read_text(encoding="utf-8")
+    m = re.search(r"^BASE_PMUL,\s*BASE_WU\s*=\s*(\d+),\s*(\d+)", src, re.M)
+    b = re.search(r"<=\s*([\d.]+)x the cheapest honest", src)
+    if not m or not b:
+        return None
+    return Fraction(b.group(1)), int(m.group(1)), int(m.group(2))
