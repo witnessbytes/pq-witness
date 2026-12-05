@@ -19,7 +19,8 @@ docker build -t pq-auditor .
 docker run --rm -p 8080:8080 pq-auditor
 ```
 
-The image serves the committed measurements. It does not download the chain or rebuild liboqs.
+The image serves the committed measurements. It does not download the chain or rebuild liboqs. The pinned image
+for an independent rerun is `repro/Containerfile`; see [docs/REPRODUCE.md](docs/REPRODUCE.md).
 
 ```bash
 auditor bench --ci     # 3 measured ML-DSA-44 iterations, after liboqs is built
@@ -101,6 +102,19 @@ commit or the SHA-256 of the fetched bytes.
 
 ## Reproduce
 
+Independent rerun in a pinned container (base image by digest, packages by version and hash, liboqs and sitoshi
+by commit, Bitcoin Core 32.1 by SHA-256 and builder GPG signatures), network disabled during the run:
+
+```bash
+scripts/repro.sh          # or make repro; add --timing, --risc0, --snapshot FILE
+```
+
+It reruns the tests and every deterministic measurement and compares them with the committed files: exact for
+deterministic values, reported bands for timings. It writes `measurements/repro_run_<date>.json` and
+`reports/repro_report.md`. Pins, tolerance policy and limits: [docs/REPRODUCE.md](docs/REPRODUCE.md).
+
+Without the container:
+
 Python 3.12, `gcc`, `cmake`, and `z3-solver`. Bitcoin Core 32.1 is only
 required for `make regtest`.
 
@@ -126,7 +140,8 @@ make regtest
 make report
 ```
 
-CI (`.github/workflows/ci.yml`) runs the unit tests, regenerates the scorecard,
+CI (`.github/workflows/repro.yml`) builds the pinned image and runs the fast path of `scripts/repro.sh` on
+every push to main. CI (`.github/workflows/ci.yml`) runs the unit tests, regenerates the scorecard,
 builds liboqs and runs a 3-iteration ML-DSA-44 benchmark, and runs the regtest
 harness against Bitcoin Core 32.1.
 

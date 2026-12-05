@@ -382,11 +382,26 @@ def item_risc0(prove: bool):
             return {"raw": p.stdout[-800:], "stderr": p.stderr[-800:], "exit_code": p.returncode}
 
     fresh = run_json("exec", 3600)
-    keys = ("total_cycles", "segments", "guest_accepted_signature")
-    items = [_exact("risc0_cycles", f"RISC Zero zkVM executor: one SLH-DSA-SHA2-128s verification (segment po2 {env['SEGMENT_PO2']})",
-                    {k: ref.get(k) for k in keys}, {k: fresh.get(k) for k in keys}, ["measurements/slh_stark.json"])]
+    tampered = subprocess.run([str(host), str(vec), "exec", "tamper"], cwd=zk, env=env, capture_output=True, text=True, timeout=3600)
+    try:
+        tam = json.loads(tampered.stdout[tampered.stdout.index("{"):])
+    except ValueError:
+        tam = {}
+    po2 = int(env["SEGMENT_PO2"])
+    m = re.search(r"([0-9]+) cycles", ref.get("negative_check", ""))
+    # The executor's cycle count (SessionInfo::cycles) is the guest's user cycles; the proof record's total_cycles
+    # is the padded count, segments x 2^po2.
+    committed = {"user_cycles": ref.get("user_cycles"), "segments": ref.get("segments"), "padded_total_cycles": ref.get("total_cycles"),
+                 "guest_accepted_signature": ref.get("guest_accepted_signature"),
+                 "tampered_message_user_cycles": int(m.group(1)) if m else None, "tampered_message_accepted": False}
+    seg = fresh.get("segments")
+    new = {"user_cycles": fresh.get("total_cycles"), "segments": seg, "padded_total_cycles": seg * (1 << po2) if isinstance(seg, int) else None,
+           "guest_accepted_signature": fresh.get("guest_accepted_signature"),
+           "tampered_message_user_cycles": tam.get("total_cycles"), "tampered_message_accepted": tam.get("guest_accepted_signature")}
+    items = [_exact("risc0_cycles", f"RISC Zero zkVM executor: one SLH-DSA-SHA2-128s verification and the tampered-message run (segment po2 {po2})",
+                    committed, new, ["measurements/slh_stark.json"])]
     if "exec_ms" in fresh:
-        items.append(_ok("risc0_exec_timing", "RISC Zero executor wall time", "info", "reported", value_ms=fresh["exec_ms"]))
+        items.append(_ok("risc0_exec_timing", "RISC Zero executor wall time (not in the committed record)", "info", "reported", value_ms=fresh["exec_ms"]))
     if prove:
         pj = run_json("composite", 14400)
         pk = ("proof_size_bytes", "seal_bytes", "journal_bytes", "total_cycles", "user_cycles", "segments", "image_id", "guest_accepted_signature")
@@ -445,7 +460,7 @@ def markdown(rep: dict) -> str:
          f"- Host: {rep['host']['cpu_model']}, {rep['host']['logical_cpus']} logical CPUs, {rep['host']['mem_total_mib']} MiB, kernel {rep['host']['kernel']}",
          f"- Started {rep['started_utc']}, {rep['seconds']} s, mode `{rep['mode']}`", "",
          f"**{s['exact_match']} of {s['exact_total']} exact items match; {s['exact_mismatch']} mismatch; {s['skipped']} skipped. "
-         f"{s['band_items']} timing items reported (not gated). Overall: {s['overall']}.**", "",
+         f"{s['band_items']} timing item(s) reported (not gated). Overall: {s['overall']}.**", "",
          f"Tolerance policy: exact items must be equal after dropping time stamps, host records, paths and proof-of-work nonces; "
          f"timings are reported as fresh/committed ratios against the band [{BAND_LOW}, {BAND_HIGH}] and never fail the run. See docs/REPRODUCE.md.", "",
          "| Item | Policy | Status | Detail |", "| --- | --- | --- | --- |"]

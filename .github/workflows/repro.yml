@@ -1,0 +1,41 @@
+name: repro
+
+# Fast path of the independent rerun (docs/REPRODUCE.md): build the pinned image and run the tests plus every
+# deterministic check with the network disabled. No timing gates, no RISC Zero. Standard GitHub-hosted runner only.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: repro-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repro:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Build the pinned image and rerun (fast path)
+        env:
+          DOCKER_BUILDKIT: "1"
+        run: scripts/repro.sh --runtime docker --no-record --out "$RUNNER_TEMP/repro-out"
+      - name: Report
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/repro-out/repro_report.md" ]; then cat "$RUNNER_TEMP/repro-out/repro_report.md" >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: repro-report
+          path: |
+            ${{ runner.temp }}/repro-out/repro_report.json
+            ${{ runner.temp }}/repro-out/repro_report.md
+            ${{ runner.temp }}/repro-out/pytest.xml
+          retention-days: 14
+          if-no-files-found: warn

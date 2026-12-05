@@ -53,13 +53,14 @@ if [ "$CONTAINER" = 1 ]; then
     else echo "neither podman nor docker found; use --no-container" >&2; exit 2; fi
   fi
   TAG="localhost/pq-witness-repro:${COMMIT:0:12}-${TARGET}"
+  rt() { (cd "$CTX" && "$RUNTIME" "$@"); }   # the runtime may leave state files in its working directory
   echo "== build ($RUNTIME, target $TARGET) =="
-  "$RUNTIME" build --target "$TARGET" -f "$CTX/repro/Containerfile" -t "$TAG" "$CTX"
-  IMAGE_ID="$("$RUNTIME" image inspect --format '{{.Id}}' "$TAG")"
+  rt build --target "$TARGET" -f "$CTX/repro/Containerfile" -t "$TAG" "$CTX"
+  IMAGE_ID="$(rt image inspect --format '{{.Id}}' "$TAG")"
   case "$IMAGE_ID" in sha256:*) ;; *) IMAGE_ID="sha256:$IMAGE_ID" ;; esac
   DIGEST=""
-  if [ "$RUNTIME" = podman ]; then DIGEST="$("$RUNTIME" image inspect --format '{{.Digest}}' "$TAG")"; fi
-  RT_VERSION="$("$RUNTIME" --version)"
+  if [ "$RUNTIME" = podman ]; then DIGEST="$(rt image inspect --format '{{.Digest}}' "$TAG")"; fi
+  RT_VERSION="$(rt --version)"
   BASE="$(sed -n 's/^ARG PYTHON_IMAGE=//p' "$CTX/repro/Containerfile")"
   IMAGE_JSON="$(python3 -c 'import json,sys; print(json.dumps(dict(zip(["tag","id","digest","runtime","base","target","network"], sys.argv[1:]))))' \
     "$TAG" "$IMAGE_ID" "${DIGEST:-not available from this runtime for a local image}" "$RT_VERSION" "$BASE" "$TARGET" "none (--network=none)")"
@@ -67,7 +68,7 @@ if [ "$CONTAINER" = 1 ]; then
   if [ "$RUNTIME" = podman ]; then RUN_OPTS+=(--userns=keep-id:uid=1000,gid=1000); else RUN_OPTS+=(--user "$(id -u):$(id -g)" -e HOME=/tmp); fi
   [ -n "$SNAPSHOT" ] && RUN_OPTS+=(-v "$SNAPSHOT:/snapshot/utxo.dat:ro") && ARGS+=(--snapshot /snapshot/utxo.dat)
   echo "== run (network disabled) =="
-  "$RUNTIME" run "${RUN_OPTS[@]}" "$TAG" "${ARGS[@]}" || status=$?
+  rt run "${RUN_OPTS[@]}" "$TAG" "${ARGS[@]}" || status=$?
 else
   VENV="$ROOT/.deps/repro-venv"
   if [ ! -x "$VENV/bin/python" ]; then
