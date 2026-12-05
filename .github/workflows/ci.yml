@@ -68,6 +68,10 @@ jobs:
         run: python -m auditor.regtest
       - name: Regtest cases behind the newer sitoshi checks (hash types 0x40/0x41, leaf version, TRUC limits)
         run: python -m auditor.sitoshi_regtest --check
+      - name: SIT-BIP-0412 rebuilds (R6.1 owner fee bound, roster carrier and recovery index) match the committed measurements
+        run: |
+          python -m auditor.rebuild.reserve_fee --check
+          python -m auditor.rebuild.reserve_roster --check
 
   additional-sigs:
     # MAYO, CROSS (liboqs 0.16.0) and SQIsign (nist-v2 reference): rebuild, then compare every size exactly.

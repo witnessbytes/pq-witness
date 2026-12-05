@@ -337,15 +337,25 @@ def item_additional_sigs():
 
 def item_rebuilds():
     """Independent rebuilds of sitoshi models (auditor/rebuild/). Each reruns from its spec and must equal the
-    committed measurement exactly. They need the liboqs builds from scripts/build_additional.sh."""
-    mods = [("rebuild_sqisign_restore", "SIT-BIP-0413 SQIsign indexed-seed restoration", "auditor.rebuild.sqisign_restore",
-             ".deps/liboqs-main")]
+    committed measurement (exactly, apart from fields the module marks volatile). They need the liboqs builds from
+    scripts/build_additional.sh or bitcoind 32.1."""
+    from auditor.hashlock.regtest import bitcoind_path
+
+    have_bitcoind = bool(bitcoind_path())
+    mods = [
+        ("rebuild_sqisign_restore", "SIT-BIP-0413 SQIsign indexed-seed restoration", "auditor.rebuild.sqisign_restore",
+         (WORK / ".deps" / "liboqs-main" / "lib").exists(), ".deps/liboqs-main from scripts/build_additional.sh"),
+        ("rebuild_reserve_fee", "SIT-BIP-0412 R6.1 owner fee bound: model and Core 32.1 replacement", "auditor.rebuild.reserve_fee",
+         have_bitcoind, "bitcoind"),
+        ("rebuild_reserve_roster", "SIT-BIP-0412 roster carrier and reference recovery index on Core 32.1", "auditor.rebuild.reserve_roster",
+         have_bitcoind, "bitcoind"),
+    ]
     items = []
-    for item, title, mod, dep in mods:
-        if not (WORK / dep / "lib").exists():
-            items.append(_ok(item, title, "exact", "skipped", reason=f"{dep} from scripts/build_additional.sh is not in this image"))
+    for item, title, mod, available, dep in mods:
+        if not available:
+            items.append(_ok(item, title, "exact", "skipped", reason=f"{dep} is not in this image"))
             continue
-        r = _run([sys.executable, "-m", mod, "--check"])
+        r = _run([sys.executable, "-m", mod, "--check"], timeout=900)
         items.append(_ok(item, title, "exact", "match" if r.returncode == 0 else "mismatch", exit_code=r.returncode,
                          output=(r.stdout + r.stderr)[-600:]))
     return items

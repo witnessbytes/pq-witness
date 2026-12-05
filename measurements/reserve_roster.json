@@ -1,0 +1,83 @@
+{
+ "status": "measured",
+ "generated_at_utc": "2026-12-05T23:48:50Z",
+ "what": "Independent rebuild of the SIT-BIP-0412 roster carrier from its spec text and a reference model of the hypothetical recovery index, on stock Bitcoin Core 32.1 regtest. sitoshi code is read, never run.",
+ "volatile": [
+  "weight_wu",
+  "vsize",
+  "stripped_bytes"
+ ],
+ "regtest": {
+  "bitcoind": "/Satoshi:32.1.0/",
+  "rows": [
+   {
+    "digests": 2,
+    "mempool_allowed": true,
+    "weight_wu": 754,
+    "vsize": 189,
+    "stripped_bytes": 141,
+    "stripped_contains_any_digest": false,
+    "stripped_contains_root": true,
+    "readback_digests": 2,
+    "indexed_at_confirming_height": true,
+    "index_entries": 2,
+    "blocks_connected_by_sync": 2,
+    "readback_controls_refused": {
+     "different digest": true,
+     "duplicate": true,
+     "hole": true,
+     "reordered": true,
+     "untyped marker": true,
+     "wrong prevout": true
+    }
+   },
+   {
+    "digests": 9,
+    "mempool_allowed": true,
+    "weight_wu": 978,
+    "vsize": 245,
+    "stripped_bytes": 141,
+    "stripped_contains_any_digest": false,
+    "stripped_contains_root": true,
+    "readback_digests": 9,
+    "indexed_at_confirming_height": true,
+    "index_entries": 9,
+    "blocks_connected_by_sync": 2,
+    "readback_controls_refused": {
+     "different digest": true,
+     "duplicate": true,
+     "hole": true,
+     "reordered": true,
+     "untyped marker": true,
+     "wrong prevout": true
+    }
+   }
+  ],
+  "reorg": {
+   "digests": 9,
+   "original_height": 114,
+   "entries_left_after_disconnect": 0,
+   "disconnected_blocks": 1,
+   "new_heights": [
+    115
+   ],
+   "reconnected_blocks": 2,
+   "after_reconsider": {
+    "connected": 0,
+    "disconnected": 0
+   }
+  },
+  "malleation": {
+   "same_txid": true,
+   "confirmed_wtxid_is_the_owners": false,
+   "mempool_allowed_without_original": true,
+   "mempool_allowed_with_original_present": false,
+   "reject_reason_with_original_present": "txn-same-nonwitness-data-in-mempool",
+   "original_left_mempool_when_mined": true,
+   "mined_by_generateblock": true,
+   "readback_refuses": true,
+   "digests_indexed": 0,
+   "funding_coin_spent": true
+  }
+ }
+}

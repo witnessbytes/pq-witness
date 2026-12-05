@@ -276,7 +276,7 @@ def checks_0401(entry: dict, check: CheckFn, exposure: dict) -> list[dict]:
     return rows
 
 
-def checks_0412(entry: dict, check: CheckFn) -> list[dict]:
+def checks_0412(entry: dict, check: CheckFn, fee: dict | None = None, roster: dict | None = None) -> list[dict]:
     pid = entry["id"]
     text = _text(entry)
     rows = []
@@ -292,13 +292,66 @@ def checks_0412(entry: dict, check: CheckFn) -> list[dict]:
         rows.append(check(pid, "challenge weight cap arithmetic", m.group(0), ours, "holds" if ok else "breaks"))
     else:
         rows.append(check(pid, "challenge weight cap arithmetic", "catalog no longer states the bare(d) cap", "nothing to compare in this catalog revision", "unverifiable"))
-    m2 = re.search(r"worst owner bound was (\d+)/(\d+) = ([\d.]+)", text)
+    m2 = re.search(r"worst owner bound was (\d+)/(\d+) = ([\d.]+)×?,? at depth (\d+) and (\d+) sat/vB", text) or \
+        re.search(r"worst owner bound was (\d+)/(\d+) = ([\d.]+)", text)
     if m2:
-        a, b, r = int(m2.group(1)), int(m2.group(2)), m2.group(3)
-        rows.append(check(pid, "owner bound ratio", m2.group(0), f"{a}/{b} = {a / b:.4f}, which rounds to {round(a / b, len(r.split('.')[1]))}. The fee model that produces 572 and 197 is sitoshi's and was not rebuilt here.", "holds" if round(a / b, len(r.split('.')[1])) == float(r) else "breaks"))
-    rows.append(check(pid, "witness-indexed recovery extension", (entry.get("assumption") or "")[:300],
-                      "The recovery extension (indexing each digest at the confirming height and removing it on disconnect) is a proposed consensus rule with no implementation in Bitcoin Core 32.1, so there is nothing here to run against it.", "unverifiable"))
+        rows.append(_owner_bound_check(pid, m2, check, fee))
+    rows.append(_recovery_index_check(pid, entry, check, roster))
     return rows
+
+
+def _owner_bound_check(pid: str, m2: re.Match, check: CheckFn, fee: dict | None) -> dict:
+    """R6.1 owner fee bound, against auditor/rebuild/reserve_fee.py (model rebuilt from the draft text, plus Core 32.1 regtest)."""
+    a, b, r = int(m2.group(1)), int(m2.group(2)), m2.group(3)
+    arith = round(a / b, len(r.split(".")[1])) == float(r)
+    if not fee or fee.get("status") != "measured":
+        return check(pid, "owner bound ratio", m2.group(0), f"{a}/{b} = {a / b:.4f}, which rounds to {round(a / b, len(r.split('.')[1]))}. "
+                     "measurements/reserve_fee.json absent, so the fee model is not rebuilt.", "holds" if arith else "breaks")
+    mo, rt = fee["model"], fee["regtest"]
+    w = mo["worst"]
+    at = (int(m2.group(4)), int(m2.group(5))) if m2.lastindex and m2.lastindex >= 5 else (w["owner_depth"], w["feerate_sat_vb"])
+    model_ok = (w["owner_need_sat"], w["owner_honest_fee_sat"]) == (a, b) and (w["owner_depth"], w["feerate_sat_vb"]) == at
+    rw = rt["worst"]
+    one = next((c for c in rt["cases"] if c["owner_depth"] == at[0] and c["feerate_sat_vb"] == str(at[1])), None)
+    core_ok = Fraction(rw["owner_min_fee_sat"], rw["owner_honest_fee_sat"]) <= Fraction(a, b)
+    inc = rt.get("incrementalrelayfee_btc_kvb")
+    ours = (f"Rebuilt from the R6/R6.1 draft text (not run): pin = bare(15) + 462 = {mo['pin_weight_wu']:,} WU = {mo['pin_vsize']} vB; the owner's "
+            f"honest challenge at depth 0 is {mo['owner_vsize_by_depth'][0]} vB. With the draft's Core 28 rules (incremental relay fee 1 sat/vB), "
+            f"the worst of {mo['fee_points']:,} points (depths 0-15, 1-2,000 sat/vB) is {w['ratio']} = {w['ratio_decimal']} at depth {w['owner_depth']} "
+            f"and {w['feerate_sat_vb']} sat/vB. Stock {rt['bitcoind']} on regtest, same sizes, version-3 transactions: the smallest owner fee that replaced "
+            f"the pin was {one['owner_min_fee_sat'] if one else '?'} sat at depth {at[0]} and {at[1]} sat/vB ({one['ratio'] if one else '?'}x), because "
+            f"32.1's default incremental relay fee is {round(inc * 1e5, 3) if inc else '?'} sat/vB (getmempoolinfo). Across {len(rt['cases'])} regtest cases (depths 0/5/10/15, 0.1-100 sat/vB) "
+            f"the worst was {rw['owner_min_fee_sat']}/{rw['owner_honest_fee_sat']} = {rw['ratio']}x at {rw['feerate_sat_vb']} sat/vB, within the stated bound. "
+            "The 2.904x worst case still appears, at a feerate equal to the incremental relay fee, which is now 0.1 sat/vB rather than 1 sat/vB.")
+    return check(pid, "owner bound ratio", m2.group(0), ours, "holds" if arith and model_ok and core_ok else "breaks")
+
+
+def _recovery_index_check(pid: str, entry: dict, check: CheckFn, roster: dict | None) -> dict:
+    """The roster carrier and the hypothetical recovery index, against auditor/rebuild/reserve_roster.py."""
+    name = "witness-indexed recovery extension"
+    said = entry.get("assumption") or ""
+    if not re.search(r"indexes each digest at the same active-chain height and removes those entries on disconnect", said):
+        return check(pid, name, said[:300], "The catalog no longer describes the recovery index this repository rebuilt.", "unverifiable")
+    if not roster or roster.get("status") != "measured":
+        return check(pid, name, said[:300], "measurements/reserve_roster.json absent (python -m auditor.rebuild.reserve_roster).", "unverifiable")
+    rt = roster["regtest"]
+    rows, reorg, mal = rt["rows"], rt["reorg"], rt["malleation"]
+    rows_ok = all(r["mempool_allowed"] and r["readback_digests"] == r["digests"] == r["index_entries"] and r["indexed_at_confirming_height"]
+                  and r["stripped_contains_root"] and not r["stripped_contains_any_digest"] and all(r["readback_controls_refused"].values())
+                  for r in rows)
+    reorg_ok = reorg["entries_left_after_disconnect"] == 0 and len(reorg["new_heights"]) == 1 and reorg["new_heights"][0] != reorg["original_height"]
+    ours = (f"Rebuilt from the carrier spec in their dormant_witness_backed_fee_ladder.py (not run) on stock {rt['bitcoind']} regtest. Carriers with "
+            f"{' and '.join(str(r['digests']) for r in rows)} digests were accepted and mined ({', '.join(str(r['weight_wu']) for r in rows)} WU). "
+            "A reference index written from this assumption read every digest back from the confirming block's witness and recorded all of them at "
+            "that block's height. The stripped transaction holds only the 32-byte root, so a node without the witness cannot rebuild the list, as the entry says. "
+            f"Changed, duplicate, missing or reordered digests, an untyped marker and a wrong prevout were all refused. After invalidateblock, the "
+            f"{reorg['digests']} entries left the index with their block; the carrier then confirmed one block later and all {reorg['digests']} returned at height "
+            f"{reorg['new_heights'][0]}. One more observation, which the entry does not list: the digests sit in witness slots that the SIGHASH_ALL signature "
+            f"does not cover. A copy with one slot changed keeps the txid, was mined by generateblock and spent the sponsor coin, and readback refused it "
+            f"({mal['digests_indexed']} digests indexed). Core refuses that copy only while the original is already in its mempool "
+            f"('{mal['reject_reason_with_original_present']}'). So a relay race or a miner can leave a paid publication unindexed. The marker stops a different "
+            "list from being indexed, but it does not stop that. Indexing cost and consensus integration are not measured here.")
+    return check(pid, name, said[:300], ours, "holds" if rows_ok and reorg_ok and mal["readback_refuses"] else "breaks")
 
 
 def checks_0413(entry: dict, check: CheckFn, regtest: dict, sitoshi_repo: Path | None, restore: dict | None = None) -> list[dict]:

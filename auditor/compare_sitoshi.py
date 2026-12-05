@@ -418,7 +418,8 @@ def build_checks(catalog: list[dict], repo: Path) -> list[dict]:
                 f"({(ecdsa.get('low_r') or {}).get('max')} for a wallet that grinds low R); a compressed public key is 33 bytes.",
                 "holds" if entry.get("pubkey_bytes") == 33 and entry.get("sig_bytes") == top else "breaks"))
     if "sit-bip-0412-witness-backed-reserve-ladder" in by_id:
-        checks.extend(sitoshi_new.checks_0412(by_id["sit-bip-0412-witness-backed-reserve-ladder"], _check))
+        checks.extend(sitoshi_new.checks_0412(by_id["sit-bip-0412-witness-backed-reserve-ladder"], _check,
+                                                  _load(ROOT / "measurements" / "reserve_fee.json"), _load(ROOT / "measurements" / "reserve_roster.json")))
     if "sit-bip-0413-position-free-ots-sighash" in by_id:
         checks.extend(sitoshi_new.checks_0413(by_id["sit-bip-0413-position-free-ots-sighash"], _check, sit_regtest, repo,
                                                   _load(ROOT / "measurements" / "sqisign_restore.json")))
