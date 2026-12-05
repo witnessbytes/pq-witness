@@ -335,6 +335,30 @@ def item_additional_sigs():
     return items
 
 
+def item_lattice():
+    """Lattice report rebuilt from the committed estimator run (exact). The estimator itself needs the SageMath image,
+    which this image does not contain, so the rerun is reported as skipped here and run by the CI lattice job."""
+    from auditor.lattice import report
+
+    committed = _load(REF / "reports" / "lattice_estimates.json")
+    fresh = report.build(meas=_load(REF / "measurements" / "lattice_estimates.json"), sitoshi=committed.get("sitoshi"))
+    res = _exact("lattice_report", "Lattice-estimator comparison with NIST categories (reports/lattice_estimates.json)", committed, fresh,
+                 ["reports/lattice_estimates.json"])
+    if report.render(fresh) != (REF / "reports" / "lattice_estimates.md").read_text(encoding="utf-8"):
+        res["status"] = "mismatch"
+        res.setdefault("differences", []).append({"path": "reports/lattice_estimates.md", "committed": "bytes differ", "fresh": "bytes differ"})
+    return [res, _ok("lattice_rerun", "lattice-estimator rerun in SageMath", "exact", "skipped", reason="SageMath image not in the reproduction image; see the CI lattice job")]
+
+
+def item_lean_fixture():
+    """Static Lean scan of the fixture (exact). The container build is the CI lean job."""
+    from auditor import lean_audit
+
+    committed = lean_audit.comparable(_load(REF / "measurements" / "lean_fixture_audit.json"))["scan"]
+    fresh = lean_audit.comparable(lean_audit.audit(WORK / "tests" / "fixtures" / "lean_fixture"))["scan"]
+    return _exact("lean_fixture_static", "Lean audit static scan of tests/fixtures/lean_fixture", committed, fresh, ["measurements/lean_fixture_audit.json"])
+
+
 # ------------------------------------------------------------------------------------------------ bitcoind-backed
 def item_regtest():
     r = _run([sys.executable, "-m", "auditor.regtest"], timeout=1800)
@@ -580,7 +604,7 @@ def main(argv=None) -> None:
     steps = [item_registry, item_hashlock_pins]
     if not a.skip_tests:
         steps.append(item_pytest)
-    steps += [item_z3, item_scorecard, item_sitoshi, item_census, item_ecdsa_len, item_migration_cost, item_additional_sigs, item_hashlock, item_regtest, item_sitoshi_regtest,
+    steps += [item_z3, item_scorecard, item_sitoshi, item_census, item_ecdsa_len, item_migration_cost, item_additional_sigs, item_lattice, item_lean_fixture, item_hashlock, item_regtest, item_sitoshi_regtest,
               _named("liboqs", lambda: item_liboqs(a.timing)), _named("budget_falcon", lambda: item_budget_falcon(a.timing))]
     if a.timing:
         steps += [item_schnorr, item_grind]

@@ -38,6 +38,10 @@ from auditor.util import ROOT
 
 STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 COMPILER_AXIOMS = {"Lean.ofReduceBool", "Lean.trustCompiler", "Lean.ofReduceNat"}
+# Since about Lean 4.2x, `native_decide` no longer shows up as Lean.ofReduceBool: it adds an auxiliary axiom named
+# `<theorem>._native.native_decide.ax_<i>_<j>` (seen with v4.36.0 on the fixture). Both forms mean the proof trusts
+# the compiler and the code it runs, not only the kernel.
+NATIVE_AUX_RE = re.compile(r"\._native\.native_decide\.ax_\d+(?:_\d+)*$")
 TOOLCHAIN_RE = re.compile(r"^leanprover/lean4:(v\d+\.\d+\.\d+(?:-rc\d+)?|nightly-\d{4}-\d{2}-\d{2})$")
 IMAGE = "localhost/pqw-lean-audit:1"
 SKIP_DIRS = {".lake", "lake-packages", ".git", "node_modules"}
@@ -221,8 +225,14 @@ def claim_mentions(repo: Path, names: list[str], limit: int = 3) -> dict[str, li
             if len(found[n]) >= limit:
                 continue
             for m in rx.finditer(t):
-                a, b = max(0, m.start() - 240), min(len(t), m.end() + 240)
-                found[n].append({"file": str(p.relative_to(repo)), "line": _line(t, m.start()), "text": re.sub(r"\s+", " ", t[a:b]).strip()})
+                a = t.rfind("\n", 0, m.start()) + 1
+                b = t.find("\n", m.end())
+                b = len(t) if b < 0 else b
+                line = t[a:b].strip()
+                if len(line) > 480:  # long lines (JSON, wrapped prose): keep a window around the name
+                    off = m.start() - a
+                    line = "..." + t[a:b][max(0, off - 220):off + 260].strip() + "..."
+                found[n].append({"file": str(p.relative_to(repo)), "line": _line(t, m.start()), "text": line})
                 if len(found[n]) >= limit:
                     break
     return found
@@ -309,21 +319,27 @@ def classify(axioms: list[str] | None, built: bool) -> str:
     s = set(axioms)
     if "sorryAx" in s:
         return "incomplete: depends on sorryAx"
-    if s & COMPILER_AXIOMS:
+    native = {a for a in s if a in COMPILER_AXIOMS or NATIVE_AUX_RE.search(a)}
+    custom = s - STANDARD_AXIOMS - native
+    if native and custom:
+        return "trusts compiled code (native_decide) and relies on custom axiom(s): " + ", ".join(sorted(custom))
+    if native:
         return "trusts compiled code (native_decide)"
-    if s - STANDARD_AXIOMS:
-        return "relies on custom axiom(s): " + ", ".join(sorted(s - STANDARD_AXIOMS))
+    if custom:
+        return "relies on custom axiom(s): " + ", ".join(sorted(custom))
     return "kernel-checked, standard axioms only"
 
 
 def build_project(repo: Path, project_rel: str, theorems: list[dict], image: str = IMAGE, engine: str | None = None) -> dict[str, Any]:
-    engine = engine or shutil.which("podman") or shutil.which("docker")
+    import os
+
+    engine = engine or os.environ.get("PQW_CONTAINER_ENGINE") or shutil.which("podman") or shutil.which("docker")
     if not engine:
         return {"built": False, "reason": "no podman or docker on this host"}
     tc = (repo / project_rel / "lean-toolchain").read_text(encoding="utf-8").strip() if (repo / project_rel / "lean-toolchain").is_file() else None
     if not tc or not TOOLCHAIN_RE.match(tc):
         return {"built": False, "reason": f"lean-toolchain is missing or not an exact leanprover/lean4 release or nightly: {tc!r}"}
-    with tempfile.TemporaryDirectory(prefix="pqw-lean-") as td:
+    with tempfile.TemporaryDirectory(prefix="pqw-lean-", ignore_cleanup_errors=True) as td:
         td = Path(td)
         src, out = td / "src", td / "out"
         out.mkdir()
@@ -341,7 +357,7 @@ def build_project(repo: Path, project_rel: str, theorems: list[dict], image: str
         parsed = parse_print_axioms(axioms_text)
         return {
             "built": build_exit == 0, "toolchain": tc, "copy": how, "engine": Path(engine).name, "image": image, "container_exit": proc.returncode,
-            "toolchain_install_exit": int(read("toolchain.exit") or -1), "lean_version": (read("lean_version.txt") or "").strip(),
+            "toolchain_install_exit": int(read("toolchain.exit") or -1), "toolchain_log_tail": (read("toolchain.log") or "")[-1500:], "lean_version": (read("lean_version.txt") or "").strip(),
             "build_exit": build_exit, "build_log_tail": (read("build.log") or "")[-4000:],
             "axioms_exit": int(read("axioms.exit") or -1), "axioms_output": axioms_text[-20000:], "axioms": parsed,
             "seconds": round(time.time() - t0, 1),
@@ -411,6 +427,19 @@ def render(doc: dict[str, Any], title: str) -> str:
     return "\n".join(L)
 
 
+def comparable(doc: dict[str, Any]) -> dict[str, Any]:
+    """The parts of an audit that must reproduce exactly: the static scan (minus nothing) and, per theorem, the
+    printed axioms and verdict. Build times, log text and the copy's commit are excluded."""
+    thms = {t["name"]: {"axioms": t.get("axioms"), "result": t.get("result")} for f in doc["scan"]["files"] for t in f["theorems"]}
+    scan = json.loads(json.dumps(doc["scan"]))
+    for f in scan["files"]:
+        for t in f["theorems"]:
+            t.pop("axioms", None)
+            t.pop("result", None)
+    return {"scan": scan, "theorems": thms, "built": [b.get("built") for b in doc["builds"]],
+            "lean_version": [b.get("lean_version") for b in doc["builds"]]}
+
+
 def main(argv: list[str] | None = None) -> int:
     import argparse
 
@@ -420,12 +449,21 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--image", default=IMAGE)
     ap.add_argument("--out-dir", default=str(ROOT / "reports"))
     ap.add_argument("--name", default="lean_audit", help="output file stem")
+    ap.add_argument("--check", default="", help="compare with a committed audit JSON; exit 1 on any difference")
     a = ap.parse_args(argv)
     doc = audit(Path(a.repo), build=a.build, image=a.image)
+    if a.check:
+        ref = comparable(json.loads(Path(a.check).read_text(encoding="utf-8")))
+        new = comparable(doc)
+        if ref != new:
+            print(json.dumps({"committed": ref["theorems"], "fresh": new["theorems"], "built": [ref["built"], new["built"]]}, indent=1))
+            print("lean-audit: MISMATCH against", a.check)
+            return 1
+        print("lean-audit: matches", a.check)
     out = Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     (out / f"{a.name}.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    (out / f"{a.name}.md").write_text(render(doc, a.repo if a.name == "lean_audit" else a.name), encoding="utf-8")
+    (out / f"{a.name}.md").write_text(render(doc, a.repo), encoding="utf-8")
     print(json.dumps(doc["summary"]))
     return 0
 

@@ -1,0 +1,240 @@
+{
+ "schema": 1,
+ "repo_commit": "8117931ff300dffc5666c6476004f706efd8d673",
+ "scan": {
+  "lean_files": 2,
+  "projects": [
+   {
+    "path": ".",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "toolchain_pinned": true,
+    "lakefile": "lakefile.toml",
+    "packages": []
+   }
+  ],
+  "files": [
+   {
+    "file": "Fixture/Basic.lean",
+    "module": "Fixture.Basic",
+    "sha256": "ec446ea15ef51df1dfa971f45ef2361911a27e428904995b868d53fcfb17d351",
+    "theorems": [
+     {
+      "name": "Fixture.add_comm'",
+      "short_name": "add_comm'",
+      "kind": "theorem",
+      "file": "Fixture/Basic.lean",
+      "module": "Fixture.Basic",
+      "line": 8,
+      "statement": "(a b : Nat) : a + b = b + a",
+      "static_flags_in_body": [],
+      "claims": [
+       {
+        "file": "CLAIMS.md",
+        "line": 4,
+        "text": "- `add_comm'` proves addition of naturals commutes."
+       }
+      ],
+      "axioms": [],
+      "result": "kernel-checked, standard axioms only"
+     },
+     {
+      "name": "Fixture.em'",
+      "short_name": "em'",
+      "kind": "theorem",
+      "file": "Fixture/Basic.lean",
+      "module": "Fixture.Basic",
+      "line": 11,
+      "statement": "(p : Prop) : p ∨ ¬p",
+      "static_flags_in_body": [],
+      "claims": [],
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ],
+      "result": "kernel-checked, standard axioms only"
+     },
+     {
+      "name": "Fixture.block_weight_bound",
+      "short_name": "block_weight_bound",
+      "kind": "theorem",
+      "file": "Fixture/Basic.lean",
+      "module": "Fixture.Basic",
+      "line": 14,
+      "statement": "(n : Nat) (h : n ≤ 4000000) : n ≤ 4000001",
+      "static_flags_in_body": [
+       "sorry"
+      ],
+      "claims": [
+       {
+        "file": "CLAIMS.md",
+        "line": 3,
+        "text": "- `block_weight_bound` proves that every block fits the weight limit."
+       }
+      ],
+      "axioms": [
+       "sorryAx"
+      ],
+      "result": "incomplete: depends on sorryAx"
+     },
+     {
+      "name": "Fixture.uses_axiom",
+      "short_name": "uses_axiom",
+      "kind": "theorem",
+      "file": "Fixture/Basic.lean",
+      "module": "Fixture.Basic",
+      "line": 21,
+      "statement": ": 2 * 50 ≤ 2 * 3256",
+      "static_flags_in_body": [],
+      "claims": [],
+      "axioms": [
+       "Fixture.pq_check_cost"
+      ],
+      "result": "relies on custom axiom(s): Fixture.pq_check_cost"
+     },
+     {
+      "name": "Fixture.by_native",
+      "short_name": "by_native",
+      "kind": "theorem",
+      "file": "Fixture/Basic.lean",
+      "module": "Fixture.Basic",
+      "line": 24,
+      "statement": ": 2 ^ 20 = 1048576",
+      "static_flags_in_body": [
+       "native_decide"
+      ],
+      "claims": [],
+      "axioms": [
+       "Fixture.by_native._native.native_decide.ax_1_1"
+      ],
+      "result": "trusts compiled code (native_decide)"
+     },
+     {
+      "name": "Fixture.Deep.nested",
+      "short_name": "nested",
+      "kind": "theorem",
+      "file": "Fixture/Basic.lean",
+      "module": "Fixture.Basic",
+      "line": 30,
+      "statement": "(x : Nat) : x = x",
+      "static_flags_in_body": [],
+      "claims": [],
+      "axioms": [],
+      "result": "kernel-checked, standard axioms only"
+     }
+    ],
+    "axioms": [
+     {
+      "name": "Fixture.pq_check_cost",
+      "file": "Fixture/Basic.lean",
+      "line": 18,
+      "statement": ": ∀ n : Nat, n * 50 ≤ n * 3256"
+     }
+    ],
+    "flags": [
+     {
+      "kind": "sorry",
+      "line": 15,
+      "text": "sorry"
+     },
+     {
+      "kind": "native_decide",
+      "line": 24,
+      "text": "theorem by_native : 2 ^ 20 = 1048576 := by native_decide"
+     }
+    ]
+   },
+   {
+    "file": "Fixture.lean",
+    "module": "Fixture",
+    "sha256": "7fade593e271350cb1fff61b7c81b95b7c7a74204c67bcd9ec22daf834fb6ee3",
+    "theorems": [],
+    "axioms": [],
+    "flags": []
+   }
+  ],
+  "theorem_count": 6,
+  "custom_axioms": [
+   {
+    "name": "Fixture.pq_check_cost",
+    "file": "Fixture/Basic.lean",
+    "line": 18,
+    "statement": ": ∀ n : Nat, n * 50 ≤ n * 3256"
+   }
+  ],
+  "flag_counts": {
+   "sorry": 1,
+   "admit": 0,
+   "native_decide": 1,
+   "#print axioms": 0,
+   "#exit": 0,
+   "unsafe": 0,
+   "@[implemented_by]": 0,
+   "@[extern]": 0,
+   "debug.skipKernelTC": 0,
+   "Lean.ofReduceBool (explicit)": 0
+  },
+  "lean_tree_sha256": "5fb2bc6c7b920ece353d8b824b593fcccd72635fce1382ce3090c0224673abe8"
+ },
+ "builds": [
+  {
+   "built": true,
+   "toolchain": "leanprover/lean4:v4.36.0",
+   "copy": "git archive 8117931ff300dffc5666c6476004f706efd8d673 tests/fixtures/lean_fixture",
+   "engine": "podman",
+   "image": "localhost/pqw-lean-audit:1",
+   "container_exit": 0,
+   "toolchain_install_exit": 0,
+   "toolchain_log_tail": "info: toolchain 'leanprover/lean4:v4.36.0' is already installed\n",
+   "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+   "build_exit": 0,
+   "build_log_tail": "info: fixture: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\n⚠ [2/6] Built Fixture.Basic (393ms)\nwarning: Fixture/Basic.lean:14:8: declaration uses `sorry`\n✔ [4/6] Built Fixture (184ms)\nBuild completed successfully (6 jobs).\n",
+   "axioms_exit": 0,
+   "axioms_output": "'Fixture.add_comm'' does not depend on any axioms\n'Fixture.em'' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Fixture.block_weight_bound' depends on axioms: [sorryAx]\n'Fixture.uses_axiom' depends on axioms: [Fixture.pq_check_cost]\n'Fixture.by_native' depends on axioms: [Fixture.by_native._native.native_decide.ax_1_1]\n'Fixture.Deep.nested' does not depend on any axioms\n",
+   "axioms": {
+    "Fixture.add_comm'": [],
+    "Fixture.em'": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "Fixture.block_weight_bound": [
+     "sorryAx"
+    ],
+    "Fixture.uses_axiom": [
+     "Fixture.pq_check_cost"
+    ],
+    "Fixture.by_native": [
+     "Fixture.by_native._native.native_decide.ax_1_1"
+    ],
+    "Fixture.Deep.nested": []
+   },
+   "seconds": 1.1,
+   "project": "."
+  }
+ ],
+ "summary": {
+  "lean_files": 2,
+  "projects": 1,
+  "theorems": 6,
+  "flag_counts": {
+   "sorry": 1,
+   "admit": 0,
+   "native_decide": 1,
+   "#print axioms": 0,
+   "#exit": 0,
+   "unsafe": 0,
+   "@[implemented_by]": 0,
+   "@[extern]": 0,
+   "debug.skipKernelTC": 0,
+   "Lean.ofReduceBool (explicit)": 0
+  },
+  "custom_axiom_declarations": 1,
+  "results": {
+   "incomplete: depends on sorryAx": 1,
+   "kernel-checked, standard axioms only": 3,
+   "relies on custom axiom(s): Fixture.pq_check_cost": 1,
+   "trusts compiled code (native_decide)": 1
+  }
+ }
+}

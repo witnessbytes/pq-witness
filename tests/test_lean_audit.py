@@ -66,6 +66,28 @@ def test_parse_print_axioms():
     assert la.classify(p["Fixture.by_native"], True) == "trusts compiled code (native_decide)"
     assert la.classify(["Fixture.pq_check_cost"], True) == "relies on custom axiom(s): Fixture.pq_check_cost"
     assert la.classify(None, False) == "not built"
+    # Lean 4.36: native_decide shows up as an auxiliary axiom, not Lean.ofReduceBool
+    assert la.classify(["Fixture.by_native._native.native_decide.ax_1_1"], True) == "trusts compiled code (native_decide)"
+
+
+def test_committed_fixture_build_record():
+    """measurements/lean_fixture_audit.json: the fixture built with Lean v4.36.0 in the container."""
+    import json
+
+    doc = json.loads((ROOT / "measurements" / "lean_fixture_audit.json").read_text())
+    b = doc["builds"][0]
+    assert b["built"] and b["build_exit"] == 0 and b["toolchain"] == "leanprover/lean4:v4.36.0"
+    assert b["lean_version"].startswith("Lean (version 4.36.0")
+    res = {t["name"]: t["result"] for f in doc["scan"]["files"] for t in f["theorems"]}
+    assert res == {
+        "Fixture.add_comm'": "kernel-checked, standard axioms only",
+        "Fixture.em'": "kernel-checked, standard axioms only",
+        "Fixture.block_weight_bound": "incomplete: depends on sorryAx",
+        "Fixture.uses_axiom": "relies on custom axiom(s): Fixture.pq_check_cost",
+        "Fixture.by_native": "trusts compiled code (native_decide)",
+        "Fixture.Deep.nested": "kernel-checked, standard axioms only",
+    }
+    assert la.parse_print_axioms(b["axioms_output"]) == b["axioms"]
 
 
 def test_toolchain_pin_regex():

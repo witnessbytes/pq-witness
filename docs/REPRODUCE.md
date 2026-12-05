@@ -69,6 +69,9 @@ output there, and compares it with the committed file (`/ref` in the container i
 | sitoshi_regtest | `measurements/sitoshi_regtest.json` on stock bitcoind 32.1: hash types 0x40/0x41, leaf version 0xc2, TRUC 10,000/10,001 vB | exact, see exclusions |
 | additional_sigs | `reports/additional_sigs.{json,md}` (MAYO, CROSS, SQIsign block space) from the committed `measurements/additional_sigs.json` | exact, byte for byte |
 | additional_sigs_sizes | fresh MAYO/CROSS/SQIsign sizes; needs `scripts/build_additional.sh` builds, which the image does not include | skipped in the image |
+| lattice_report | `reports/lattice_estimates.{json,md}` from the committed estimator run | exact, byte for byte |
+| lattice_rerun | malb/lattice-estimator 67e4e7d in SageMath 10.10 (by digest); the CI `lattice` job reruns it | skipped in the image |
+| lean_fixture_static | static Lean scan of `tests/fixtures/lean_fixture` against `measurements/lean_fixture_audit.json`; the CI `lean` job rebuilds it with Lean 4.36.0 and compares `#print axioms` | exact |
 | liboqs_sizes | key and signature sizes, NIST level and EUF-CMA flag of 11 liboqs schemes | exact |
 | budget_ratios | validation-budget plans of `measurements/validation_budget.json` | exact |
 | falcon_strip | Falcon-padded-512 trailing-zero strip: 64 signed, 64/64 stripped accepted, gate 64, classification | exact |

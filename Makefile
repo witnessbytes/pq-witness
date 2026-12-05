@@ -63,3 +63,13 @@ additional-sigs-measure:
 	bash scripts/build_additional.sh
 	$(PYTHON) -m auditor.bench.additional
 	$(PYTHON) -m auditor.additional_cost
+
+# Lean proof audit of the fixture project, built in the container (docs/lean-audit.md)
+lean-audit-fixture:
+	podman build -t localhost/pqw-lean-audit:1 auditor/lean || docker build -t localhost/pqw-lean-audit:1 auditor/lean
+	$(PYTHON) -m auditor.lean_audit --repo tests/fixtures/lean_fixture --build --out-dir build --name lean_fixture_audit --check measurements/lean_fixture_audit.json
+
+# lattice-estimator reruns in the pinned SageMath image (docs/lattice.md)
+lattice:
+	$(PYTHON) -m auditor.lattice.run
+	$(PYTHON) -m auditor.lattice.report

@@ -1,0 +1,141 @@
+{
+ "status": "measured",
+ "generated_at_utc": "2026-12-05T19:19:36Z",
+ "estimator": {
+  "repo": "https://github.com/malb/lattice-estimator",
+  "git_commit": "67e4e7d7f658b572128c22698a0fb6226e1e8358"
+ },
+ "sage": {
+  "image": "docker.io/sagemath/sagemath:10.10",
+  "digest": "sha256:4562582e9da21605ce1507932effb548d44888ed9e35ec768616049e6776391d",
+  "version": "10.10"
+ },
+ "cost_model": "estimator defaults (rop = estimated ring operations under its default reduction cost model); jobs=1",
+ "wall_seconds": 75.1,
+ "results": [
+  {
+   "scheme": "ML-DSA-44",
+   "problem": "forgery, strong unforgeability (MSIS)",
+   "estimator_call": "SIS.estimate",
+   "params_tag": "Dilithium2_MSIS_StrUnf",
+   "params": "SISParameters(n=1024, q=8380417, length_bound=380930, m=2048, norm=+Infinity, tag='Dilithium2_MSIS_StrUnf')",
+   "attacks": {
+    "lattice": {
+     "log2_rop": 149.3,
+     "beta": 417
+    }
+   },
+   "min_log2_rop": 149.3,
+   "cheapest_attack": "lattice",
+   "seconds": 2.2
+  },
+  {
+   "scheme": "ML-DSA-44",
+   "problem": "forgery, weak unforgeability (MSIS)",
+   "estimator_call": "SIS.estimate",
+   "params_tag": "Dilithium2_MSIS_WkUnf",
+   "params": "SISParameters(n=1024, q=8380417, length_bound=350209, m=2304, norm=+Infinity, tag='Dilithium2_MSIS_WkUnf')",
+   "attacks": {
+    "lattice": {
+     "log2_rop": 152.2,
+     "beta": 427
+    }
+   },
+   "min_log2_rop": 152.2,
+   "cheapest_attack": "lattice",
+   "seconds": 0.7
+  },
+  {
+   "scheme": "ML-DSA-44",
+   "problem": "key recovery (MLWE)",
+   "estimator_call": "LWE.estimate",
+   "params_tag": "ML-DSA-44 key recovery (MLWE, k=l=4, eta=2)",
+   "params": "LWEParameters(n=1024, q=8380417, Xs=D(\u03c3=1.41), Xe=D(\u03c3=1.41), m=1024, tag='ML-DSA-44 key recovery (MLWE, k=l=4, eta=2)')",
+   "attacks": {
+    "arora-gb": {
+     "log2_rop": null,
+     "beta": null
+    },
+    "bkw": {
+     "log2_rop": 270.9,
+     "beta": null
+    },
+    "usvp": {
+     "log2_rop": 150.2,
+     "beta": 424
+    },
+    "bdd": {
+     "log2_rop": 148.0,
+     "beta": 415
+    },
+    "bdd_hybrid": {
+     "log2_rop": 148.0,
+     "beta": 415
+    },
+    "bdd_mitm_hybrid": {
+     "log2_rop": 264.3,
+     "beta": 425
+    },
+    "dual": {
+     "log2_rop": 154.1,
+     "beta": 434
+    },
+    "dual_hybrid": {
+     "log2_rop": 148.5,
+     "beta": 414
+    }
+   },
+   "min_log2_rop": 148.0,
+   "cheapest_attack": "bdd",
+   "seconds": 52.8
+  },
+  {
+   "scheme": "Falcon-512",
+   "problem": "forgery (SIS)",
+   "estimator_call": "SIS.estimate",
+   "params_tag": "Falcon512_Unf",
+   "params": "SISParameters(n=512, q=12289, length_bound=5833.928864838857, m=1024, norm=2, tag='Falcon512_Unf')",
+   "attacks": {
+    "lattice": {
+     "log2_rop": 146.3,
+     "beta": 415
+    }
+   },
+   "min_log2_rop": 146.3,
+   "cheapest_attack": "lattice",
+   "seconds": 0.0
+  },
+  {
+   "scheme": "Falcon-512",
+   "problem": "key recovery (NTRU)",
+   "estimator_call": "NTRU.estimate",
+   "params_tag": "Falcon512_SKR",
+   "params": "NTRUParameters(n=512, q=12289, Xs=D(\u03c3=4.05), Xe=D(\u03c3=4.05), m=512, tag='Falcon512_SKR', ntru_type='circulant')",
+   "attacks": {
+    "usvp": {
+     "log2_rop": 165.0,
+     "beta": 483
+    },
+    "dsd": {
+     "log2_rop": null,
+     "beta": 1024
+    },
+    "bdd": {
+     "log2_rop": 160.6,
+     "beta": 463
+    },
+    "bdd_hybrid": {
+     "log2_rop": 160.6,
+     "beta": 463
+    },
+    "bdd_mitm_hybrid": {
+     "log2_rop": 347.8,
+     "beta": 483
+    }
+   },
+   "min_log2_rop": 160.6,
+   "cheapest_attack": "bdd",
+   "seconds": 15.3
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "schema": 1,
+ "estimator": {
+  "repo": "https://github.com/malb/lattice-estimator",
+  "git_commit": "67e4e7d7f658b572128c22698a0fb6226e1e8358"
+ },
+ "sage": {
+  "image": "docker.io/sagemath/sagemath:10.10",
+  "digest": "sha256:4562582e9da21605ce1507932effb548d44888ed9e35ec768616049e6776391d",
+  "version": "10.10"
+ },
+ "cost_model": "estimator defaults (rop = estimated ring operations under its default reduction cost model); jobs=1",
+ "nist_categories": {
+  "source": "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/call-for-proposals-final-dec-2016.pdf (section 4.A.5)",
+  "log2_classical_gates": {
+   "1": 143,
+   "2": 146,
+   "3": 207,
+   "4": 210,
+   "5": 272
+  },
+  "reference": {
+   "1": "AES-128 key search",
+   "2": "SHA-256 collision",
+   "3": "AES-192 key search",
+   "4": "SHA-384 collision",
+   "5": "AES-256 key search"
+  }
+ },
+ "rows": [
+  {
+   "scheme": "ML-DSA-44",
+   "problem": "forgery, strong unforgeability (MSIS)",
+   "params": "SISParameters(n=1024, q=8380417, length_bound=380930, m=2048, norm=+Infinity, tag='Dilithium2_MSIS_StrUnf')",
+   "estimator_call": "SIS.estimate",
+   "min_log2_rop": 149.3,
+   "cheapest_attack": "lattice",
+   "beta": 417,
+   "attacks": {
+    "lattice": 149.3
+   },
+   "nist_stated_category": 2,
+   "category_reference": "SHA-256 collision",
+   "category_log2_gates": 146,
+   "margin_log2": 3.3,
+   "indicative_verdict": "at or above the category 2 reference (indicative: rop is not a gate count)",
+   "stated_source": "FIPS 204, Table 1 (ML-DSA-44: claimed security strength Category 2)",
+   "nist_status": "NIST standard (FIPS 204)",
+   "submitter_estimate": "Dilithium level 2: core-SVP 123 bits classical, 112 quantum; gate count 2^159, memory 2^98 (NIST IR 8413, Table 11, from the submission)"
+  },
+  {
+   "scheme": "ML-DSA-44",
+   "problem": "forgery, weak unforgeability (MSIS)",
+   "params": "SISParameters(n=1024, q=8380417, length_bound=350209, m=2304, norm=+Infinity, tag='Dilithium2_MSIS_WkUnf')",
+   "estimator_call": "SIS.estimate",
+   "min_log2_rop": 152.2,
+   "cheapest_attack": "lattice",
+   "beta": 427,
+   "attacks": {
+    "lattice": 152.2
+   },
+   "nist_stated_category": 2,
+   "category_reference": "SHA-256 collision",
+   "category_log2_gates": 146,
+   "margin_log2": 6.2,
+   "indicative_verdict": "at or above the category 2 reference (indicative: rop is not a gate count)",
+   "stated_source": "FIPS 204, Table 1 (ML-DSA-44: claimed security strength Category 2)",
+   "nist_status": "NIST standard (FIPS 204)",
+   "submitter_estimate": "Dilithium level 2: core-SVP 123 bits classical, 112 quantum; gate count 2^159, memory 2^98 (NIST IR 8413, Table 11, from the submission)"
+  },
+  {
+   "scheme": "ML-DSA-44",
+   "problem": "key recovery (MLWE)",
+   "params": "LWEParameters(n=1024, q=8380417, Xs=D(σ=1.41), Xe=D(σ=1.41), m=1024, tag='ML-DSA-44 key recovery (MLWE, k=l=4, eta=2)')",
+   "estimator_call": "LWE.estimate",
+   "min_log2_rop": 148.0,
+   "cheapest_attack": "bdd",
+   "beta": 415,
+   "attacks": {
+    "arora-gb": null,
+    "bkw": 270.9,
+    "usvp": 150.2,
+    "bdd": 148.0,
+    "bdd_hybrid": 148.0,
+    "bdd_mitm_hybrid": 264.3,
+    "dual": 154.1,
+    "dual_hybrid": 148.5
+   },
+   "nist_stated_category": 2,
+   "category_reference": "SHA-256 collision",
+   "category_log2_gates": 146,
+   "margin_log2": 2.0,
+   "indicative_verdict": "at or above the category 2 reference (indicative: rop is not a gate count)",
+   "stated_source": "FIPS 204, Table 1 (ML-DSA-44: claimed security strength Category 2)",
+   "nist_status": "NIST standard (FIPS 204)",
+   "submitter_estimate": "Dilithium level 2: core-SVP 123 bits classical, 112 quantum; gate count 2^159, memory 2^98 (NIST IR 8413, Table 11, from the submission)"
+  },
+  {
+   "scheme": "Falcon-512",
+   "problem": "forgery (SIS)",
+   "params": "SISParameters(n=512, q=12289, length_bound=5833.928864838857, m=1024, norm=2, tag='Falcon512_Unf')",
+   "estimator_call": "SIS.estimate",
+   "min_log2_rop": 146.3,
+   "cheapest_attack": "lattice",
+   "beta": 415,
+   "attacks": {
+    "lattice": 146.3
+   },
+   "nist_stated_category": 1,
+   "category_reference": "AES-128 key search",
+   "category_log2_gates": 143,
+   "margin_log2": 3.3,
+   "indicative_verdict": "at or above the category 1 reference (indicative: rop is not a gate count)",
+   "stated_source": "NIST IR 8413, Table 11 (FALCON-512: claimed security level 1)",
+   "nist_status": "selected by NIST for standardization as FN-DSA (FIPS 206 not yet final)",
+   "submitter_estimate": "FALCON-512: core-SVP 120 bits classical, 108 quantum; no gate count listed (NIST IR 8413, Table 11, from the submission)"
+  },
+  {
+   "scheme": "Falcon-512",
+   "problem": "key recovery (NTRU)",
+   "params": "NTRUParameters(n=512, q=12289, Xs=D(σ=4.05), Xe=D(σ=4.05), m=512, tag='Falcon512_SKR', ntru_type='circulant')",
+   "estimator_call": "NTRU.estimate",
+   "min_log2_rop": 160.6,
+   "cheapest_attack": "bdd",
+   "beta": 463,
+   "attacks": {
+    "usvp": 165.0,
+    "dsd": null,
+    "bdd": 160.6,
+    "bdd_hybrid": 160.6,
+    "bdd_mitm_hybrid": 347.8
+   },
+   "nist_stated_category": 1,
+   "category_reference": "AES-128 key search",
+   "category_log2_gates": 143,
+   "margin_log2": 17.6,
+   "indicative_verdict": "at or above the category 1 reference (indicative: rop is not a gate count)",
+   "stated_source": "NIST IR 8413, Table 11 (FALCON-512: claimed security level 1)",
+   "nist_status": "selected by NIST for standardization as FN-DSA (FIPS 206 not yet final)",
+   "submitter_estimate": "FALCON-512: core-SVP 120 bits classical, 108 quantum; no gate count listed (NIST IR 8413, Table 11, from the submission)"
+  }
+ ],
+ "sitoshi": {
+  "files_scanned": 960,
+  "counts": {
+   "estimator use": 0,
+   "core-SVP / BKZ figure": 0,
+   "N-bit security": 0,
+   "NIST level/category": 0
+  },
+  "claims_found": 0,
+  "hits": [],
+  "commit": "a56f00efc79d2ea1e951eb165079b6f10eb4a071"
+ }
+}

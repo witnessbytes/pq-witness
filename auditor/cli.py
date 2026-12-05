@@ -164,11 +164,20 @@ def _additional(args: argparse.Namespace) -> None:
     additional_cost.main()
 
 
+def _lattice(args: argparse.Namespace) -> None:
+    from auditor.lattice import report, run
+
+    if args.run:
+        run.main([])
+    report.main(["--sitoshi", args.sitoshi] if args.sitoshi else [])
+
+
 def _lean(args: argparse.Namespace) -> None:
     from auditor import lean_audit
 
     argv = ["--repo", args.repo, "--out-dir", args.out_dir, "--name", args.name] + (["--build"] if args.build else [])
-    lean_audit.main(argv)
+    argv += ["--check", args.check] if args.check else []
+    sys.exit(lean_audit.main(argv))
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -258,7 +267,13 @@ def main(argv: list[str] | None = None) -> None:
     lean.add_argument("--build", action="store_true", help="build in the container from auditor/lean (runs the project's code)")
     lean.add_argument("--out-dir", default=str(ROOT / "reports"))
     lean.add_argument("--name", default="lean_audit")
+    lean.add_argument("--check", default="", help="compare with a committed audit JSON; exit 1 on any difference")
     lean.set_defaults(func=_lean)
+
+    lat = sub.add_parser("lattice", help="lattice-estimator reruns for ML-DSA-44 and Falcon-512 vs NIST categories (indicative); sitoshi claim scan")
+    lat.add_argument("--run", action="store_true", help="rerun the estimator in the pinned SageMath image (podman or docker) first")
+    lat.add_argument("--sitoshi", default="", help="sitoshi checkout to scan for lattice security-bit claims")
+    lat.set_defaults(func=_lattice)
 
     args = parser.parse_args(argv)
     args.func(args)

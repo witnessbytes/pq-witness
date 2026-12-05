@@ -68,3 +68,48 @@ jobs:
         run: python -m auditor.regtest
       - name: Regtest cases behind the newer sitoshi checks (hash types 0x40/0x41, leaf version, TRUC limits)
         run: python -m auditor.sitoshi_regtest --check
+
+  additional-sigs:
+    # MAYO, CROSS (liboqs 0.16.0) and SQIsign (nist-v2 reference): rebuild, then compare every size exactly.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build tools
+        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build gcc
+      - name: Build liboqs 0.16.0 (MAYO, CROSS) and SQIsign nist-v2
+        run: sh scripts/build_additional.sh
+      - name: Sizes and SQIsign tamper rejection match the committed measurement
+        run: python -m auditor.bench.additional --check
+
+  lattice:
+    # malb/lattice-estimator at the pinned commit in the official SageMath image (by digest), no network inside.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pull SageMath 10.10 by digest
+        run: docker pull docker.io/sagemath/sagemath@sha256:4562582e9da21605ce1507932effb548d44888ed9e35ec768616049e6776391d
+      - name: Rerun the estimator and compare exactly
+        env:
+          PQW_CONTAINER_ENGINE: docker
+        run: python -m auditor.lattice.run --check
+
+  lean:
+    # Lean audit of the fixture: exact toolchain from lean-toolchain, lake build, #print axioms, compared exactly.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the lean-audit image
+        run: docker build -t localhost/pqw-lean-audit:1 auditor/lean
+      - name: Build the fixture and compare #print axioms
+        env:
+          PQW_CONTAINER_ENGINE: docker
+        run: python -m auditor.lean_audit --repo tests/fixtures/lean_fixture --build --out-dir "$RUNNER_TEMP/lean" --name lean_fixture_audit --check measurements/lean_fixture_audit.json
