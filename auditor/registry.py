@@ -28,6 +28,20 @@ SOURCES: list[dict[str, Any]] = [
         "license": "BSD-3-Clause (stated in the BIP preamble)",
     },
     {
+        "id": "bip-360-vectors",
+        "url": "https://github.com/bitcoin/bips/tree/c597d68e983096f623817c9feb1692d46722eb89/bip-0360/ref-impl",
+        "repo": "https://github.com/bitcoin/bips",
+        "git_commit": "c597d68e983096f623817c9feb1692d46722eb89",
+        "paths": [
+            "sources/upstream/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0360/ref-impl/common/tests/data/p2mr_construction.json",
+            "sources/upstream/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0360/ref-impl/common/tests/data/p2mr_pqc_construction.json",
+            "sources/upstream/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0360/ref-impl/common/tests/data/p2mr_spending.json",
+            "sources/upstream/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0360/ref-impl/python/p2mr.py",
+        ],
+        "license": "BSD-3-Clause (stated in the BIP preamble)",
+        "note": "BIP-360 test vectors and Python reference implementation at the same commit as the BIP text. `auditor bip360` recomputes every construction and spending vector independently of p2mr.py.",
+    },
+    {
         "id": "bip-341",
         "url": "https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0341.mediawiki",
         "raw_url": "https://raw.githubusercontent.com/bitcoin/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0341.mediawiki",

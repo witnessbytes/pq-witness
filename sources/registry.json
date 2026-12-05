@@ -14,6 +14,26 @@
       }
     },
     {
+      "id": "bip-360-vectors",
+      "url": "https://github.com/bitcoin/bips/tree/c597d68e983096f623817c9feb1692d46722eb89/bip-0360/ref-impl",
+      "repo": "https://github.com/bitcoin/bips",
+      "git_commit": "c597d68e983096f623817c9feb1692d46722eb89",
+      "paths": [
+        "sources/upstream/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0360/ref-impl/common/tests/data/p2mr_construction.json",
+        "sources/upstream/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0360/ref-impl/common/tests/data/p2mr_pqc_construction.json",
+        "sources/upstream/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0360/ref-impl/common/tests/data/p2mr_spending.json",
+        "sources/upstream/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0360/ref-impl/python/p2mr.py"
+      ],
+      "license": "BSD-3-Clause (stated in the BIP preamble)",
+      "note": "BIP-360 test vectors and Python reference implementation at the same commit as the BIP text. `auditor bip360` recomputes every construction and spending vector independently of p2mr.py.",
+      "sha256": {
+        "sources/upstream/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0360/ref-impl/common/tests/data/p2mr_construction.json": "ff5aa68096f02e2178c7101335a748aa5ca0ebe435e5fea8867157576d8b9ddf",
+        "sources/upstream/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0360/ref-impl/common/tests/data/p2mr_pqc_construction.json": "a576c784a52dcd0cf93437c2783dffd34a622cff2c4dfbc61d319eeccc16f758",
+        "sources/upstream/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0360/ref-impl/common/tests/data/p2mr_spending.json": "bca15a135e333dbde88e9f6a3f7db9dfcbc4707795ec1a95233085e7e8a3c357",
+        "sources/upstream/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0360/ref-impl/python/p2mr.py": "43705696869664fae93afad779a3818c6a0675e229eb65dfac913978016a3884"
+      }
+    },
+    {
       "id": "bip-341",
       "url": "https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0341.mediawiki",
       "raw_url": "https://raw.githubusercontent.com/bitcoin/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0341.mediawiki",
