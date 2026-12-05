@@ -1,7 +1,7 @@
 PYTHON ?= python3
 export PYTHONPATH := $(CURDIR)
 
-.PHONY: live test report bench bench-ci regtest registry exposure stark hashlock repro repro-timing repro-risc0
+.PHONY: live migration-cost ecdsa-len test report bench bench-ci regtest registry exposure stark hashlock repro repro-timing repro-risc0
 
 test:
 	$(PYTHON) -m pytest -q
@@ -44,3 +44,10 @@ repro-risc0:
 # Rerun the sitoshi checks on a local clone: make live SITOSHI=/path/to/sitoshi
 live:
 	$(PYTHON) -m auditor.live_scorecard --repo $(SITOSHI) --out-dir reports/live
+
+# Block space and fees to migrate the exposed UTXO set (docs/migration-cost.md)
+migration-cost:
+	$(PYTHON) -m auditor.migration_cost
+
+ecdsa-len:
+	$(PYTHON) -m auditor.bench.ecdsa_len

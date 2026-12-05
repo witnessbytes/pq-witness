@@ -1,0 +1,1168 @@
+{
+  "schema": 1,
+  "snapshot": {
+    "height": 965000,
+    "block_time_utc": "2026-09-01T06:34:15+00:00",
+    "blockhash": "00000000000000000001595977e6000ce56129f5c9b4073e31ccc30b90b97da9"
+  },
+  "inputs": {
+    "usable_block_weight": 3999432,
+    "coinbase_weight": 568,
+    "max_block_weight": 4000000,
+    "max_standard_tx_weight": 400000,
+    "ecdsa_sig_bytes_with_sighash": 72,
+    "ecdsa_sig_bytes_low_r": 71,
+    "destination_spk_bytes": 34,
+    "qsb_lock_spk_bytes": 9923
+  },
+  "scenarios": {
+    "fee_rates_sat_per_vb": [
+      1,
+      5,
+      10,
+      50,
+      100
+    ],
+    "block_share_percent": [
+      100,
+      50,
+      25,
+      10
+    ],
+    "block_seconds": 600,
+    "batching": "one_input_per_tx: every output moved by its own transaction (one owner per coin). standard_tx_batches: as many inputs as fit in one standard transaction, which only an owner of many coins can do; a lower bound on space.",
+    "labels": "Fee rates, block shares and batching are scenarios, not forecasts. Days use the 600 s protocol target, not a measured interval."
+  },
+  "census_outputs": 56704950,
+  "census_sats": 193617695316366,
+  "move": [
+    {
+      "type": "p2pk",
+      "label": "P2PK",
+      "basis": "census",
+      "outputs": {
+        "point": 44623
+      },
+      "sats": {
+        "point": 171571911582611
+      },
+      "input_layout": "scriptSig <sig 72>",
+      "one_input_tx": {
+        "base_bytes": 167,
+        "witness_bytes": 0,
+        "weight": 668,
+        "vsize": 167
+      },
+      "one_input_tx_low_r_vsize": 166,
+      "inputs_per_standard_tx": 876,
+      "average_sats_per_output": 3844921040,
+      "move_fee_sats_per_output_one_input": {
+        "1": 167,
+        "5": 835,
+        "10": 1670,
+        "50": 8350,
+        "100": 16700
+      },
+      "plans": {
+        "point": {
+          "one_input_per_tx": {
+            "inputs_per_tx": 1,
+            "transactions": 44623,
+            "total_weight": 29808164,
+            "total_vsize": 7452041,
+            "blocks_at_share_percent": {
+              "100": 8,
+              "50": 15,
+              "25": 30,
+              "10": 75
+            },
+            "days_at_share_percent": {
+              "100": 0.1,
+              "50": 0.1,
+              "25": 0.2,
+              "10": 0.5
+            },
+            "fee_btc_at_sat_per_vb": {
+              "1": 0.07452041,
+              "5": 0.37260205,
+              "10": 0.7452041,
+              "50": 3.7260205,
+              "100": 7.452041
+            }
+          },
+          "standard_tx_batches": {
+            "inputs_per_tx": 876,
+            "transactions": 51,
+            "total_weight": 20359308,
+            "total_vsize": 5089827,
+            "blocks_at_share_percent": {
+              "100": 6,
+              "50": 11,
+              "25": 21,
+              "10": 51
+            },
+            "days_at_share_percent": {
+              "100": 0.0,
+              "50": 0.1,
+              "25": 0.1,
+              "10": 0.4
+            },
+            "fee_btc_at_sat_per_vb": {
+              "1": 0.05089827,
+              "5": 0.25449135,
+              "10": 0.5089827,
+              "50": 2.5449135,
+              "100": 5.089827
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "bare_multisig",
+      "label": "bare multisig",
+      "basis": "census",
+      "outputs": {
+        "point": 2466543
+      },
+      "sats": {
+        "point": 6022857422
+      },
+      "input_layout": "scriptSig OP_0 <sig 72>; 1 signature, the minimum for any m-of-n",
+      "one_input_tx": {
+        "base_bytes": 168,
+        "witness_bytes": 0,
+        "weight": 672,
+        "vsize": 168
+      },
+      "one_input_tx_low_r_vsize": 167,
+      "inputs_per_standard_tx": 869,
+      "average_sats_per_output": 2442,
+      "move_fee_sats_per_output_one_input": {
+        "1": 168,
+        "5": 840,
+        "10": 1680,
+        "50": 8400,
+        "100": 16800
+      },
+      "plans": {
+        "point": {
+          "one_input_per_tx": {
+            "inputs_per_tx": 1,
+            "transactions": 2466543,
+            "total_weight": 1657516896,
+            "total_vsize": 414379224,
+            "blocks_at_share_percent": {
+              "100": 415,
+              "50": 829,
+              "25": 1658,
+              "10": 4145
+            },
+            "days_at_share_percent": {
+              "100": 2.9,
+              "50": 5.8,
+              "25": 11.5,
+              "10": 28.8
+            },
+            "fee_btc_at_sat_per_vb": {
+              "1": 4.14379224,
+              "5": 20.7189612,
+              "10": 41.4379224,
+              "50": 207.189612,
+              "100": 414.379224
+            }
+          },
+          "standard_tx_batches": {
+            "inputs_per_tx": 869,
+            "transactions": 2839,
+            "total_weight": 1135234360,
+            "total_vsize": 283808590,
+            "blocks_at_share_percent": {
+              "100": 284,
+              "50": 568,
+              "25": 1136,
+              "10": 2839
+            },
+            "days_at_share_percent": {
+              "100": 2.0,
+              "50": 3.9,
+              "25": 7.9,
+              "10": 19.7
+            },
+            "fee_btc_at_sat_per_vb": {
+              "1": 2.8380859,
+              "5": 14.1904295,
+              "10": 28.380859,
+              "50": 141.904295,
+              "100": 283.80859
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "p2tr",
+      "label": "P2TR (every output key)",
+      "basis": "census",
+      "outputs": {
+        "point": 54193784
+      },
+      "sats": {
+        "point": 22039760876333
+      },
+      "input_layout": "key-path witness <sig 64> (BIP-341 default sighash)",
+      "one_input_tx": {
+        "base_bytes": 94,
+        "witness_bytes": 68,
+        "weight": 444,
+        "vsize": 111
+      },
+      "one_input_tx_low_r_vsize": 111,
+      "inputs_per_standard_tx": 1738,
+      "average_sats_per_output": 406684,
+      "move_fee_sats_per_output_one_input": {
+        "1": 111,
+        "5": 555,
+        "10": 1110,
+        "50": 5550,
+        "100": 11100
+      },
+      "plans": {
+        "point": {
+          "one_input_per_tx": {
+            "inputs_per_tx": 1,
+            "transactions": 54193784,
+            "total_weight": 24062040096,
+            "total_vsize": 6015510024,
+            "blocks_at_share_percent": {
+              "100": 6017,
+              "50": 12033,
+              "25": 24066,
+              "10": 60164
+            },
+            "days_at_share_percent": {
+              "100": 41.8,
+              "50": 83.6,
+              "25": 167.1,
+              "10": 417.8
+            },
+            "fee_btc_at_sat_per_vb": {
+              "1": 60.15510024,
+              "5": 300.7755012,
+              "10": 601.5510024,
+              "50": 3007.755012,
+              "100": 6015.510024
+            }
+          },
+          "standard_tx_batches": {
+            "inputs_per_tx": 1738,
+            "transactions": 31182,
+            "total_weight": 12471492724,
+            "total_vsize": 3117888772,
+            "blocks_at_share_percent": {
+              "100": 3119,
+              "50": 6237,
+              "25": 12474,
+              "10": 31184
+            },
+            "days_at_share_percent": {
+              "100": 21.7,
+              "50": 43.3,
+              "25": 86.6,
+              "10": 216.6
+            },
+            "fee_btc_at_sat_per_vb": {
+              "1": 31.17888772,
+              "5": 155.8944386,
+              "10": 311.7888772,
+              "50": 1558.944386,
+              "100": 3117.888772
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "p2pkh",
+      "label": "reused P2PKH",
+      "basis": "sample of 118 resolved outputs, Wilson 95% (outputs) and bootstrap 95% (value)",
+      "outputs": {
+        "low": 13941734,
+        "point": 17655374,
+        "high": 21653267
+      },
+      "sats": {
+        "low": 10933626184597,
+        "point": 74990994245286,
+        "high": 264414587803323
+      },
+      "input_layout": "scriptSig <sig 72> <compressed pubkey 33>; an uncompressed key adds 32 bytes",
+      "one_input_tx": {
+        "base_bytes": 201,
+        "witness_bytes": 0,
+        "weight": 804,
+        "vsize": 201
+      },
+      "one_input_tx_low_r_vsize": 200,
+      "inputs_per_standard_tx": 675,
+      "average_sats_per_output": 4247488,
+      "move_fee_sats_per_output_one_input": {
+        "1": 201,
+        "5": 1005,
+        "10": 2010,
+        "50": 10050,
+        "100": 20100
+      },
+      "plans": {
+        "low": {
+          "one_input_per_tx": {
+            "inputs_per_tx": 1,
+            "transactions": 13941734,
+            "total_weight": 11209154136,
+            "total_vsize": 2802288534,
+            "blocks_at_share_percent": {
+              "100": 2803,
+              "50": 5606,
+              "25": 11211,
+              "10": 28027
+            },
+            "days_at_share_percent": {
+              "100": 19.5,
+              "50": 38.9,
+              "25": 77.9,
+              "10": 194.6
+            },
+            "fee_btc_at_sat_per_vb": {
+              "1": 28.02288534,
+              "5": 140.1144267,
+              "10": 280.2288534,
+              "50": 1401.144267,
+              "100": 2802.288534
+            }
+          },
+          "standard_tx_batches": {
+            "inputs_per_tx": 675,
+            "transactions": 20655,
+            "total_weight": 8258050628,
+            "total_vsize": 2064512657,
+            "blocks_at_share_percent": {
+              "100": 2065,
+              "50": 4130,
+              "25": 8260,
+              "10": 20649
+            },
+            "days_at_share_percent": {
+              "100": 14.3,
+              "50": 28.7,
+              "25": 57.4,
+              "10": 143.4
+            },
+            "fee_btc_at_sat_per_vb": {
+              "1": 20.64512657,
+              "5": 103.22563285,
+              "10": 206.4512657,
+              "50": 1032.2563285,
+              "100": 2064.512657
+            }
+          }
+        },
+        "point": {
+          "one_input_per_tx": {
+            "inputs_per_tx": 1,
+            "transactions": 17655374,
+            "total_weight": 14194920696,
+            "total_vsize": 3548730174,
+            "blocks_at_share_percent": {
+              "100": 3550,
+              "50": 7099,
+              "25": 14197,
+              "10": 35493
+            },
+            "days_at_share_percent": {
+              "100": 24.7,
+              "50": 49.3,
+              "25": 98.6,
+              "10": 246.5
+            },
+            "fee_btc_at_sat_per_vb": {
+              "1": 35.48730174,
+              "5": 177.4365087,
+              "10": 354.8730174,
+              "50": 1774.365087,
+              "100": 3548.730174
+            }
+          },
+          "standard_tx_batches": {
+            "inputs_per_tx": 675,
+            "transactions": 26157,
+            "total_weight": 10457735940,
+            "total_vsize": 2614433985,
+            "blocks_at_share_percent": {
+              "100": 2615,
+              "50": 5230,
+              "25": 10460,
+              "10": 26149
+            },
+            "days_at_share_percent": {
+              "100": 18.2,
+              "50": 36.3,
+              "25": 72.6,
+              "10": 181.6
+            },
+            "fee_btc_at_sat_per_vb": {
+              "1": 26.14433985,
+              "5": 130.72169925,
+              "10": 261.4433985,
+              "50": 1307.2169925,
+              "100": 2614.433985
+            }
+          }
+        },
+        "high": {
+          "one_input_per_tx": {
+            "inputs_per_tx": 1,
+            "transactions": 21653267,
+            "total_weight": 17409226668,
+            "total_vsize": 4352306667,
+            "blocks_at_share_percent": {
+              "100": 4353,
+              "50": 8706,
+              "25": 17412,
+              "10": 43530
+            },
+            "days_at_share_percent": {
+              "100": 30.2,
+              "50": 60.5,
+              "25": 120.9,
+              "10": 302.3
+            },
+            "fee_btc_at_sat_per_vb": {
+              "1": 43.52306667,
+              "5": 217.61533335,
+              "10": 435.2306667,
+              "50": 2176.1533335,
+              "100": 4352.306667
+            }
+          },
+          "standard_tx_batches": {
+            "inputs_per_tx": 675,
+            "transactions": 32079,
+            "total_weight": 12825791444,
+            "total_vsize": 3206447861,
+            "blocks_at_share_percent": {
+              "100": 3207,
+              "50": 6414,
+              "25": 12828,
+              "10": 32070
+            },
+            "days_at_share_percent": {
+              "100": 22.3,
+              "50": 44.5,
+              "25": 89.1,
+              "10": 222.7
+            },
+            "fee_btc_at_sat_per_vb": {
+              "1": 32.06447861,
+              "5": 160.32239305,
+              "10": 320.6447861,
+              "50": 1603.2239305,
+              "100": 3206.447861
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "p2wpkh",
+      "label": "reused P2WPKH",
+      "basis": "sample of 115 resolved outputs, Wilson 95% (outputs) and bootstrap 95% (value)",
+      "outputs": {
+        "low": 13244829,
+        "point": 17256088,
+        "high": 21755430
+      },
+      "sats": {
+        "low": 9200837975971,
+        "point": 302739272536262,
+        "high": 691246033473701
+      },
+      "input_layout": "witness <sig 72> <pubkey 33>",
+      "one_input_tx": {
+        "base_bytes": 94,
+        "witness_bytes": 110,
+        "weight": 486,
+        "vsize": 122
+      },
+      "one_input_tx_low_r_vsize": 122,
+      "inputs_per_standard_tx": 1469,
+      "average_sats_per_output": 17543911,
+      "move_fee_sats_per_output_one_input": {
+        "1": 122,
+        "5": 610,
+        "10": 1220,
+        "50": 6100,
+        "100": 12200
+      },
+      "plans": {
+        "low": {
+          "one_input_per_tx": {
+            "inputs_per_tx": 1,
+            "transactions": 13244829,
+            "total_weight": 6436986894,
+            "total_vsize": 1615869138,
+            "blocks_at_share_percent": {
+              "100": 1610,
+              "50": 3219,
+              "25": 6438,
+              "10": 16095
+            },
+            "days_at_share_percent": {
+              "100": 11.2,
+              "50": 22.4,
+              "25": 44.7,
+              "10": 111.8
+            },
+            "fee_btc_at_sat_per_vb": {
+              "1": 16.15869138,
+              "5": 80.7934569,
+              "10": 161.5869138,
+              "50": 807.934569,
+              "100": 1615.869138
+            }
+          },
+          "standard_tx_batches": {
+            "inputs_per_tx": 1469,
+            "transactions": 9017,
+            "total_weight": 3604595262,
+            "total_vsize": 901153324,
+            "blocks_at_share_percent": {
+              "100": 902,
+              "50": 1803,
+              "25": 3606,
+              "10": 9013
+            },
+            "days_at_share_percent": {
+              "100": 6.3,
+              "50": 12.5,
+              "25": 25.0,
+              "10": 62.6
+            },
+            "fee_btc_at_sat_per_vb": {
+              "1": 9.01153324,
+              "5": 45.0576662,
+              "10": 90.1153324,
+              "50": 450.576662,
+              "100": 901.153324
+            }
+          }
+        },
+        "point": {
+          "one_input_per_tx": {
+            "inputs_per_tx": 1,
+            "transactions": 17256088,
+            "total_weight": 8386458768,
+            "total_vsize": 2105242736,
+            "blocks_at_share_percent": {
+              "100": 2097,
+              "50": 4194,
+              "25": 8388,
+              "10": 20970
+            },
+            "days_at_share_percent": {
+              "100": 14.6,
+              "50": 29.1,
+              "25": 58.2,
+              "10": 145.6
+            },
+            "fee_btc_at_sat_per_vb": {
+              "1": 21.05242736,
+              "5": 105.2621368,
+              "10": 210.5242736,
+              "50": 1052.621368,
+              "100": 2105.242736
+            }
+          },
+          "standard_tx_batches": {
+            "inputs_per_tx": 1469,
+            "transactions": 11747,
+            "total_weight": 4696263770,
+            "total_vsize": 1174071816,
+            "blocks_at_share_percent": {
+              "100": 1175,
+              "50": 2349,
+              "25": 4697,
+              "10": 11743
+            },
+            "days_at_share_percent": {
+              "100": 8.2,
+              "50": 16.3,
+              "25": 32.6,
+              "10": 81.5
+            },
+            "fee_btc_at_sat_per_vb": {
+              "1": 11.74071816,
+              "5": 58.7035908,
+              "10": 117.4071816,
+              "50": 587.035908,
+              "100": 1174.071816
+            }
+          }
+        },
+        "high": {
+          "one_input_per_tx": {
+            "inputs_per_tx": 1,
+            "transactions": 21755430,
+            "total_weight": 10573138980,
+            "total_vsize": 2654162460,
+            "blocks_at_share_percent": {
+              "100": 2644,
+              "50": 5288,
+              "25": 10575,
+              "10": 26437
+            },
+            "days_at_share_percent": {
+              "100": 18.4,
+              "50": 36.7,
+              "25": 73.4,
+              "10": 183.6
+            },
+            "fee_btc_at_sat_per_vb": {
+              "1": 26.5416246,
+              "5": 132.708123,
+              "10": 265.416246,
+              "50": 1327.08123,
+              "100": 2654.16246
+            }
+          },
+          "standard_tx_batches": {
+            "inputs_per_tx": 1469,
+            "transactions": 14810,
+            "total_weight": 5920764780,
+            "total_vsize": 1480198600,
+            "blocks_at_share_percent": {
+              "100": 1481,
+              "50": 2961,
+              "25": 5922,
+              "10": 14805
+            },
+            "days_at_share_percent": {
+              "100": 10.3,
+              "50": 20.6,
+              "25": 41.1,
+              "10": 102.8
+            },
+            "fee_btc_at_sat_per_vb": {
+              "1": 14.801986,
+              "5": 74.00993,
+              "10": 148.01986,
+              "50": 740.0993,
+              "100": 1480.1986
+            }
+          }
+        }
+      }
+    }
+  ],
+  "move_census_total": {
+    "one_input_per_tx": {
+      "total_weight": 25749365156,
+      "total_vsize": 6437341289,
+      "blocks_at_share_percent": {
+        "100": 6439,
+        "50": 12877,
+        "25": 25754,
+        "10": 64383
+      },
+      "days_at_share_percent": {
+        "100": 44.7,
+        "50": 89.4,
+        "25": 178.8,
+        "10": 447.1
+      },
+      "fee_btc_at_sat_per_vb": {
+        "1": 64.37341289,
+        "5": 321.86706445,
+        "10": 643.7341289,
+        "50": 3218.6706445,
+        "100": 6437.341289
+      },
+      "fee_percent_of_value_at_sat_per_vb": {
+        "1": 0.0033,
+        "5": 0.0166,
+        "10": 0.0332,
+        "50": 0.1662,
+        "100": 0.3325
+      }
+    },
+    "standard_tx_batches": {
+      "total_weight": 13627086392,
+      "total_vsize": 3406787189,
+      "blocks_at_share_percent": {
+        "100": 3408,
+        "50": 6815,
+        "25": 13630,
+        "10": 34073
+      },
+      "days_at_share_percent": {
+        "100": 23.7,
+        "50": 47.3,
+        "25": 94.7,
+        "10": 236.6
+      },
+      "fee_btc_at_sat_per_vb": {
+        "1": 34.06787189,
+        "5": 170.33935945,
+        "10": 340.6787189,
+        "50": 1703.3935945,
+        "100": 3406.787189
+      },
+      "fee_percent_of_value_at_sat_per_vb": {
+        "1": 0.0018,
+        "5": 0.0088,
+        "10": 0.0176,
+        "50": 0.088,
+        "100": 0.176
+      }
+    }
+  },
+  "move_destinations": [
+    {
+      "destination": "P2MR (BIP-360), also P2TR or P2WSH",
+      "output_script_bytes": 34,
+      "status": "34-byte output; P2MR itself needs BIP-360 activation, P2WSH and P2TR are valid today",
+      "total_weight": 25749365156,
+      "total_vsize": 6437341289,
+      "blocks_at_share_percent": {
+        "100": 6439,
+        "50": 12877,
+        "25": 25754,
+        "10": 64383
+      },
+      "days_at_share_percent": {
+        "100": 44.7,
+        "50": 89.4,
+        "25": 178.8,
+        "10": 447.1
+      },
+      "fee_btc_at_sat_per_vb": {
+        "1": 64.37341289,
+        "5": 321.86706445,
+        "10": 643.7341289,
+        "50": 3218.6706445,
+        "100": 6437.341289
+      }
+    },
+    {
+      "destination": "bare QSB hash-lock script",
+      "output_script_bytes": 9923,
+      "status": "9923-byte output from the pinned QSB funding transaction; non-standard output, needs direct submission to a miner",
+      "total_weight": 2269224006956,
+      "total_vsize": 567306001739,
+      "blocks_at_share_percent": {
+        "100": 567387,
+        "50": 1134774,
+        "25": 2269547,
+        "10": 5673869
+      },
+      "days_at_share_percent": {
+        "100": 3940.2,
+        "50": 7880.4,
+        "25": 15760.7,
+        "10": 39401.9
+      },
+      "fee_btc_at_sat_per_vb": {
+        "1": 5673.06001739,
+        "5": 28365.30008695,
+        "10": 56730.6001739,
+        "50": 283653.0008695,
+        "100": 567306.001739
+      }
+    }
+  ],
+  "first_spend": [
+    {
+      "id": "schnorr-keypath",
+      "label": "Schnorr key path (reference, not post-quantum)",
+      "layout": "witness <sig 64>",
+      "status_today": "standard and valid today",
+      "source": "BIP-341 signature width",
+      "one_input_tx": {
+        "base_bytes": 94,
+        "witness_bytes": 68,
+        "weight": 444,
+        "vsize": 111
+      },
+      "inputs_per_standard_tx": 1738,
+      "census_one_input_per_tx": {
+        "inputs_per_tx": 1,
+        "transactions": 56704950,
+        "total_weight": 25176997800,
+        "total_vsize": 6294249450,
+        "blocks_at_share_percent": {
+          "100": 6296,
+          "50": 12591,
+          "25": 25181,
+          "10": 62952
+        },
+        "days_at_share_percent": {
+          "100": 43.7,
+          "50": 87.4,
+          "25": 174.9,
+          "10": 437.2
+        },
+        "fee_btc_at_sat_per_vb": {
+          "1": 62.9424945,
+          "5": 314.7124725,
+          "10": 629.424945,
+          "50": 3147.124725,
+          "100": 6294.24945
+        }
+      },
+      "census_standard_tx_batches": {
+        "inputs_per_tx": 1738,
+        "transactions": 32627,
+        "total_weight": 13049381694,
+        "total_vsize": 3262361737,
+        "blocks_at_share_percent": {
+          "100": 3263,
+          "50": 6526,
+          "25": 13052,
+          "10": 32629
+        },
+        "days_at_share_percent": {
+          "100": 22.7,
+          "50": 45.3,
+          "25": 90.6,
+          "10": 226.6
+        },
+        "fee_btc_at_sat_per_vb": {
+          "1": 32.62361737,
+          "5": 163.11808685,
+          "10": 326.2361737,
+          "50": 1631.1808685,
+          "100": 3262.361737
+        }
+      }
+    },
+    {
+      "id": "Falcon-padded-512",
+      "label": "Falcon-padded-512 in a P2MR leaf",
+      "layout": "witness <sig 666> <pubkey 897> <leaf 1> <control 33>; the 1-byte leaf is a lower bound, BIP-360 does not define a PQ opcode",
+      "status_today": "needs a soft fork (no PQ opcode; items over 520 bytes are not valid in tapscript today)",
+      "source": "measurements/liboqs.json Falcon-padded-512, liboqs 0.16.0",
+      "one_input_tx": {
+        "base_bytes": 94,
+        "witness_bytes": 1608,
+        "weight": 1984,
+        "vsize": 496
+      },
+      "inputs_per_standard_tx": 225,
+      "census_one_input_per_tx": {
+        "inputs_per_tx": 1,
+        "transactions": 56704950,
+        "total_weight": 112502620800,
+        "total_vsize": 28125655200,
+        "blocks_at_share_percent": {
+          "100": 28130,
+          "50": 56260,
+          "25": 112519,
+          "10": 281297
+        },
+        "days_at_share_percent": {
+          "100": 195.3,
+          "50": 390.7,
+          "25": 781.4,
+          "10": 1953.5
+        },
+        "fee_btc_at_sat_per_vb": {
+          "1": 281.256552,
+          "5": 1406.28276,
+          "10": 2812.56552,
+          "50": 14062.8276,
+          "100": 28125.6552
+        }
+      },
+      "census_standard_tx_batches": {
+        "inputs_per_tx": 225,
+        "transactions": 252022,
+        "total_weight": 100421694208,
+        "total_vsize": 25105423552,
+        "blocks_at_share_percent": {
+          "100": 25109,
+          "50": 50218,
+          "25": 100436,
+          "10": 251091
+        },
+        "days_at_share_percent": {
+          "100": 174.4,
+          "50": 348.7,
+          "25": 697.5,
+          "10": 1743.7
+        },
+        "fee_btc_at_sat_per_vb": {
+          "1": 251.05423552,
+          "5": 1255.2711776,
+          "10": 2510.5423552,
+          "50": 12552.711776,
+          "100": 25105.423552
+        }
+      }
+    },
+    {
+      "id": "ML-DSA-44",
+      "label": "ML-DSA-44 in a P2MR leaf",
+      "layout": "witness <sig 2420> <pubkey 1312> <leaf 1> <control 33>; the 1-byte leaf is a lower bound, BIP-360 does not define a PQ opcode",
+      "status_today": "needs a soft fork (no PQ opcode; items over 520 bytes are not valid in tapscript today)",
+      "source": "measurements/liboqs.json ML-DSA-44, liboqs 0.16.0",
+      "one_input_tx": {
+        "base_bytes": 94,
+        "witness_bytes": 3777,
+        "weight": 4153,
+        "vsize": 1039
+      },
+      "inputs_per_standard_tx": 101,
+      "census_one_input_per_tx": {
+        "inputs_per_tx": 1,
+        "transactions": 56704950,
+        "total_weight": 235495657350,
+        "total_vsize": 58916443050,
+        "blocks_at_share_percent": {
+          "100": 58883,
+          "50": 117765,
+          "25": 235530,
+          "10": 588824
+        },
+        "days_at_share_percent": {
+          "100": 408.9,
+          "50": 817.8,
+          "25": 1635.6,
+          "10": 4089.1
+        },
+        "fee_btc_at_sat_per_vb": {
+          "1": 589.1644305,
+          "5": 2945.8221525,
+          "10": 5891.644305,
+          "50": 29458.221525,
+          "100": 58916.44305
+        }
+      },
+      "census_standard_tx_batches": {
+        "inputs_per_tx": 101,
+        "transactions": 561436,
+        "total_weight": 223480945354,
+        "total_vsize": 55870657415,
+        "blocks_at_share_percent": {
+          "100": 55879,
+          "50": 111757,
+          "25": 223513,
+          "10": 558782
+        },
+        "days_at_share_percent": {
+          "100": 388.0,
+          "50": 776.1,
+          "25": 1552.2,
+          "10": 3880.4
+        },
+        "fee_btc_at_sat_per_vb": {
+          "1": 558.70657415,
+          "5": 2793.53287075,
+          "10": 5587.0657415,
+          "50": 27935.3287075,
+          "100": 55870.657415
+        }
+      }
+    },
+    {
+      "id": "SLH_DSA_PURE_SHA2_128S",
+      "label": "SLH-DSA-SHA2-128s in a P2MR leaf",
+      "layout": "witness <sig 7856> <pubkey 32> <leaf 1> <control 33>; the 1-byte leaf is a lower bound, BIP-360 does not define a PQ opcode",
+      "status_today": "needs a soft fork (no PQ opcode; items over 520 bytes are not valid in tapscript today)",
+      "source": "measurements/liboqs.json SLH_DSA_PURE_SHA2_128S, liboqs 0.16.0",
+      "one_input_tx": {
+        "base_bytes": 94,
+        "witness_bytes": 7931,
+        "weight": 8307,
+        "vsize": 2077
+      },
+      "inputs_per_standard_tx": 49,
+      "census_one_input_per_tx": {
+        "inputs_per_tx": 1,
+        "transactions": 56704950,
+        "total_weight": 471048019650,
+        "total_vsize": 117776181150,
+        "blocks_at_share_percent": {
+          "100": 117779,
+          "50": 235558,
+          "25": 471115,
+          "10": 1177788
+        },
+        "days_at_share_percent": {
+          "100": 817.9,
+          "50": 1635.8,
+          "25": 3271.6,
+          "10": 8179.1
+        },
+        "fee_btc_at_sat_per_vb": {
+          "1": 1177.7618115,
+          "5": 5888.8090575,
+          "10": 11777.618115,
+          "50": 58888.090575,
+          "100": 117776.18115
+        }
+      },
+      "census_standard_tx_batches": {
+        "inputs_per_tx": 49,
+        "transactions": 1157244,
+        "total_weight": 459160810566,
+        "total_vsize": 114790491953,
+        "blocks_at_share_percent": {
+          "100": 114807,
+          "50": 229614,
+          "25": 459227,
+          "10": 1148066
+        },
+        "days_at_share_percent": {
+          "100": 797.3,
+          "50": 1594.5,
+          "25": 3189.1,
+          "10": 7972.7
+        },
+        "fee_btc_at_sat_per_vb": {
+          "1": 1147.90491953,
+          "5": 5739.52459765,
+          "10": 11479.0491953,
+          "50": 57395.2459765,
+          "100": 114790.491953
+        }
+      }
+    },
+    {
+      "id": "pqsb-p2wsh",
+      "label": "PQSB hash-lock in P2WSH",
+      "layout": "witness stack 4147 bytes (52 items), from mainnet tx 9e663c2323a03d2f\u2026",
+      "status_today": "standard and valid today",
+      "source": "measurements/hashlock_mainnet.json pqsb-p2wsh-v1-spend",
+      "one_input_tx": {
+        "base_bytes": 94,
+        "witness_bytes": 4149,
+        "weight": 4525,
+        "vsize": 1132
+      },
+      "inputs_per_standard_tx": 92,
+      "census_one_input_per_tx": {
+        "inputs_per_tx": 1,
+        "transactions": 56704950,
+        "total_weight": 256589898750,
+        "total_vsize": 64190003400,
+        "blocks_at_share_percent": {
+          "100": 64157,
+          "50": 128314,
+          "25": 256627,
+          "10": 641567
+        },
+        "days_at_share_percent": {
+          "100": 445.5,
+          "50": 891.1,
+          "25": 1782.1,
+          "10": 4455.3
+        },
+        "fee_btc_at_sat_per_vb": {
+          "1": 641.900034,
+          "5": 3209.50017,
+          "10": 6419.00034,
+          "50": 32095.0017,
+          "100": 64190.0034
+        }
+      },
+      "census_standard_tx_batches": {
+        "inputs_per_tx": 92,
+        "transactions": 616359,
+        "total_weight": 244586940276,
+        "total_vsize": 61147043248,
+        "blocks_at_share_percent": {
+          "100": 61156,
+          "50": 122311,
+          "25": 244622,
+          "10": 611555
+        },
+        "days_at_share_percent": {
+          "100": 424.7,
+          "50": 849.4,
+          "25": 1698.8,
+          "10": 4246.9
+        },
+        "fee_btc_at_sat_per_vb": {
+          "1": 611.47043248,
+          "5": 3057.3521624,
+          "10": 6114.7043248,
+          "50": 30573.521624,
+          "100": 61147.043248
+        }
+      }
+    },
+    {
+      "id": "qsb-bare",
+      "label": "QSB hash-lock (bare script)",
+      "layout": "scriptSig 1168 bytes, from mainnet tx 305a24ffea912b9c\u2026",
+      "status_today": "valid but non-standard (spends a non-standard output; needs direct submission to a miner)",
+      "source": "measurements/hashlock_mainnet.json qsb-spend input 1",
+      "one_input_tx": {
+        "base_bytes": 1264,
+        "witness_bytes": 0,
+        "weight": 5056,
+        "vsize": 1264
+      },
+      "inputs_per_standard_tx": 82,
+      "census_one_input_per_tx": {
+        "inputs_per_tx": 1,
+        "transactions": 56704950,
+        "total_weight": 286700227200,
+        "total_vsize": 71675056800,
+        "blocks_at_share_percent": {
+          "100": 71686,
+          "50": 143371,
+          "25": 286741,
+          "10": 716853
+        },
+        "days_at_share_percent": {
+          "100": 497.8,
+          "50": 995.6,
+          "25": 1991.3,
+          "10": 4978.1
+        },
+        "fee_btc_at_sat_per_vb": {
+          "1": 716.750568,
+          "5": 3583.75284,
+          "10": 7167.50568,
+          "50": 35837.5284,
+          "100": 71675.0568
+        }
+      },
+      "census_standard_tx_batches": {
+        "inputs_per_tx": 82,
+        "transactions": 691524,
+        "total_weight": 274825380888,
+        "total_vsize": 68706345222,
+        "blocks_at_share_percent": {
+          "100": 68717,
+          "50": 137433,
+          "25": 274865,
+          "10": 687162
+        },
+        "days_at_share_percent": {
+          "100": 477.2,
+          "50": 954.4,
+          "25": 1908.8,
+          "10": 4772.0
+        },
+        "fee_btc_at_sat_per_vb": {
+          "1": 687.06345222,
+          "5": 3435.3172611,
+          "10": 6870.6345222,
+          "50": 34353.172611,
+          "100": 68706.345222
+        }
+      }
+    }
+  ]
+}

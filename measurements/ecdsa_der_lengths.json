@@ -1,0 +1,34 @@
+{
+  "status": "measured",
+  "generated_at_utc": "2026-12-05T18:34:25Z",
+  "library": "coincurve (libsecp256k1)",
+  "coincurve_version": "21.0.0",
+  "method": "sign N deterministic (key, message) pairs with RFC 6979 nonces; count DER length plus 1 sighash byte",
+  "n": 20000,
+  "seed": "pq-witness ecdsa length v1",
+  "high_s_signatures": 0,
+  "all": {
+    "count": 20000,
+    "lengths_with_sighash": {
+      "69": 1,
+      "70": 65,
+      "71": 9970,
+      "72": 9964
+    },
+    "min": 69,
+    "max": 72,
+    "mean": 71.4948
+  },
+  "low_r": {
+    "count": 10005,
+    "lengths_with_sighash": {
+      "69": 1,
+      "70": 65,
+      "71": 9939
+    },
+    "min": 69,
+    "max": 71,
+    "mean": 70.9933
+  },
+  "note": "low_r is the subset with r < 2^255, the distribution of a wallet that grinds R as Bitcoin Core's wallet does."
+}

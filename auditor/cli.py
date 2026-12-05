@@ -114,6 +114,12 @@ def _compare(args: argparse.Namespace) -> None:
     print(payload["proxy_notice"])
 
 
+def _migration_cost(args: argparse.Namespace) -> None:
+    from auditor.migration_cost import main as run
+
+    run()
+
+
 def _live(args: argparse.Namespace) -> None:
     from auditor.live_scorecard import run
 
@@ -190,6 +196,9 @@ def main(argv: list[str] | None = None) -> None:
     compare.add_argument("--out-dir", default="", help="Directory for sitoshi_scorecard.md and .json")
     compare.add_argument("--allow-other-commit", action="store_true")
     compare.set_defaults(func=_compare)
+
+    mig = sub.add_parser("migration-cost", help="Block space and fees to move the exposed UTXO set and spend it later (reports/migration_cost.*)")
+    mig.set_defaults(func=_migration_cost)
 
     live = sub.add_parser("live-scorecard", help="Rerun the sitoshi checks on any sitoshi commit and update reports/live")
     live.add_argument("--repo", required=True, help="Clone of legendarymath/sitoshi with the commit to read checked out")

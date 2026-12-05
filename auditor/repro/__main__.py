@@ -292,6 +292,28 @@ def item_schnorr():
     return [det, tim]
 
 
+def item_ecdsa_len():
+    r = _run([sys.executable, "-m", "auditor.bench.ecdsa_len"])
+    rel = "measurements/ecdsa_der_lengths.json"
+    _keep(rel)
+    res = _exact("ecdsa_len", "ECDSA DER signature lengths, 20,000 deterministic RFC 6979 signatures", _load(REF / rel), _load(WORK / rel), [rel])
+    res["exit_code"] = r.returncode
+    return res
+
+
+def item_migration_cost():
+    r = _run([sys.executable, "-m", "auditor.migration_cost"])
+    rels = ["reports/migration_cost.json", "reports/migration_cost.md"]
+    for rel in rels:
+        _keep(rel)
+    res = _exact("migration_cost", "Migration block space and fees (reports/migration_cost.*)", _load(REF / rels[0]), _load(WORK / rels[0]), rels)
+    if (REF / rels[1]).read_bytes() != (WORK / rels[1]).read_bytes():
+        res["status"] = "mismatch"
+        res.setdefault("differences", []).append({"path": rels[1], "committed": "bytes differ", "fresh": "bytes differ"})
+    res["exit_code"] = r.returncode
+    return res
+
+
 # ------------------------------------------------------------------------------------------------ bitcoind-backed
 def item_regtest():
     r = _run([sys.executable, "-m", "auditor.regtest"], timeout=1800)
@@ -523,7 +545,7 @@ def main(argv=None) -> None:
     steps = [item_registry, item_hashlock_pins]
     if not a.skip_tests:
         steps.append(item_pytest)
-    steps += [item_z3, item_scorecard, item_sitoshi, item_census, item_hashlock, item_regtest,
+    steps += [item_z3, item_scorecard, item_sitoshi, item_census, item_ecdsa_len, item_migration_cost, item_hashlock, item_regtest,
               _named("liboqs", lambda: item_liboqs(a.timing)), _named("budget_falcon", lambda: item_budget_falcon(a.timing))]
     if a.timing:
         steps += [item_schnorr, item_grind]
