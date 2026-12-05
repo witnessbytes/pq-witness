@@ -108,7 +108,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Build the lean-audit image
-        run: docker build -t localhost/pqw-lean-audit:1 auditor/lean
+        run: docker build -t localhost/pqw-lean-audit:1 -f auditor/lean/Containerfile auditor/lean
       - name: Build the fixture and compare #print axioms
         env:
           PQW_CONTAINER_ENGINE: docker
