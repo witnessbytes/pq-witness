@@ -124,6 +124,20 @@ SOURCES: list[dict[str, Any]] = [
         "note": "Second minimal build of the same release with MAYO, CROSS, ML-DSA-44 and Falcon-padded-512 enabled (scripts/build_additional.sh). Nothing is vendored.",
     },
     {
+        "id": "liboqs-main-sqisign-round3",
+        "url": "https://github.com/open-quantum-safe/liboqs/tree/c6afe364978323eedd045038c94035ecb00cec38",
+        "repo": "https://github.com/open-quantum-safe/liboqs",
+        "git_commit": "c6afe364978323eedd045038c94035ecb00cec38",
+        "note": "Unreleased liboqs main (0.18.0-dev), the only liboqs with SQIsign: round-3 sets SQIsign-p324-3, -p500-27, -p664-17 (docs/algorithms/sig/sqisign.yml: spec v3.0, upstream github.com/bhess/the-sqisign bf37fc8). Built by scripts/build_additional.sh. Nothing is vendored.",
+    },
+    {
+        "id": "nist-ir-8610",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8610.pdf",
+        "path": "sources/upstream/nist/nist-ir8610.pdf",
+        "doi": "10.6028/NIST.IR.8610",
+        "note": "Second-round status report on the additional signatures (May 2026): FAEST, HAWK, MAYO, MQOM, QR-UOV, SDitH, SNOVA, SQIsign and UOV advance to round 3; CROSS is eliminated (section 3.1). NIST's announcement page notes HAWK was withdrawn on 2026-07-29.",
+    },
+    {
         "id": "sqisign-nist-v2",
         "url": "https://github.com/SQISign/the-sqisign/releases/tag/nist-v2",
         "repo": "https://github.com/SQISign/the-sqisign",

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "label": "MAYO, CROSS and SQIsign are candidates in NIST's additional digital-signature process; the implementations measured here are their round-2 versions. They are not NIST standards.",
+ "label": "None of these is a NIST standard. MAYO and SQIsign are third-round candidates in NIST's additional digital-signature process (NIST IR 8610, May 2026); CROSS was eliminated after the second round. The MAYO (liboqs 0.16.0), CROSS (liboqs 0.16.0) and SQIsign nist-v2 code measured here are second-round versions; SQIsign-p324-3/p500-27/p664-17 (liboqs main) are the round-3 parameter sets.",
  "inputs": {
   "census_outputs": 56704950,
   "usable_block_weight": 3999432,
@@ -36,7 +36,7 @@
    "verify_ms": 0.0609,
    "family": "MAYO",
    "math": "multivariate (oil and vinegar)",
-   "nist_status": "NIST additional-signature candidate (round 2), not a standard",
+   "nist_status": "NIST additional-signature candidate, round 3 (NIST IR 8610), not a standard",
    "layouts": {
     "leaf": {
      "layout": "<sig 454> <pubkey 1420> <leaf 1> <control 33>",
@@ -129,7 +129,7 @@
    "verify_ms": 0.0202,
    "family": "MAYO",
    "math": "multivariate (oil and vinegar)",
-   "nist_status": "NIST additional-signature candidate (round 2), not a standard",
+   "nist_status": "NIST additional-signature candidate, round 3 (NIST IR 8610), not a standard",
    "layouts": {
     "leaf": {
      "layout": "<sig 186> <pubkey 4912> <leaf 1> <control 33>",
@@ -223,7 +223,7 @@
    "verify_ms": 0.1344,
    "family": "MAYO",
    "math": "multivariate (oil and vinegar)",
-   "nist_status": "NIST additional-signature candidate (round 2), not a standard",
+   "nist_status": "NIST additional-signature candidate, round 3 (NIST IR 8610), not a standard",
    "layouts": {
     "leaf": {
      "layout": "<sig 681> <pubkey 2986> <leaf 1> <control 33>",
@@ -317,7 +317,7 @@
    "verify_ms": 0.2902,
    "family": "MAYO",
    "math": "multivariate (oil and vinegar)",
-   "nist_status": "NIST additional-signature candidate (round 2), not a standard",
+   "nist_status": "NIST additional-signature candidate, round 3 (NIST IR 8610), not a standard",
    "layouts": {
     "leaf": {
      "layout": "<sig 964> <pubkey 5554> <leaf 1> <control 33>",
@@ -412,7 +412,7 @@
    "verify_ms": 0.8452,
    "family": "CROSS",
    "math": "code-based (restricted syndrome decoding)",
-   "nist_status": "NIST additional-signature candidate (round 2), not a standard",
+   "nist_status": "eliminated by NIST after round 2 (NIST IR 8610), not a standard",
    "layouts": {
     "leaf": {
      "layout": "<sig 12432> <pubkey 77> <leaf 1> <control 33>",
@@ -504,7 +504,7 @@
    "verify_ms": 0.4391,
    "family": "CROSS",
    "math": "code-based (restricted syndrome decoding)",
-   "nist_status": "NIST additional-signature candidate (round 2), not a standard",
+   "nist_status": "eliminated by NIST after round 2 (NIST IR 8610), not a standard",
    "layouts": {
     "leaf": {
      "layout": "<sig 13152> <pubkey 77> <leaf 1> <control 33>",
@@ -596,7 +596,7 @@
    "verify_ms": 0.2303,
    "family": "CROSS",
    "math": "code-based (restricted syndrome decoding)",
-   "nist_status": "NIST additional-signature candidate (round 2), not a standard",
+   "nist_status": "eliminated by NIST after round 2 (NIST IR 8610), not a standard",
    "layouts": {
     "leaf": {
      "layout": "<sig 18432> <pubkey 77> <leaf 1> <control 33>",
@@ -688,7 +688,7 @@
    "verify_ms": 0.4952,
    "family": "CROSS",
    "math": "code-based (restricted syndrome decoding)",
-   "nist_status": "NIST additional-signature candidate (round 2), not a standard",
+   "nist_status": "eliminated by NIST after round 2 (NIST IR 8610), not a standard",
    "layouts": {
     "leaf": {
      "layout": "<sig 8960> <pubkey 54> <leaf 1> <control 33>",
@@ -780,7 +780,7 @@
    "verify_ms": 0.2616,
    "family": "CROSS",
    "math": "code-based (restricted syndrome decoding)",
-   "nist_status": "NIST additional-signature candidate (round 2), not a standard",
+   "nist_status": "eliminated by NIST after round 2 (NIST IR 8610), not a standard",
    "layouts": {
     "leaf": {
      "layout": "<sig 9120> <pubkey 54> <leaf 1> <control 33>",
@@ -872,7 +872,7 @@
    "verify_ms": 0.1647,
    "family": "CROSS",
    "math": "code-based (restricted syndrome decoding)",
-   "nist_status": "NIST additional-signature candidate (round 2), not a standard",
+   "nist_status": "eliminated by NIST after round 2 (NIST IR 8610), not a standard",
    "layouts": {
     "leaf": {
      "layout": "<sig 11980> <pubkey 54> <leaf 1> <control 33>",
@@ -1153,7 +1153,7 @@
    "tampered_rejected": "16/16",
    "family": "SQIsign",
    "math": "isogeny-based",
-   "nist_status": "NIST additional-signature candidate (round 2), not a standard",
+   "nist_status": "NIST additional-signature candidate, round 3 (NIST IR 8610), not a standard",
    "layouts": {
     "leaf": {
      "layout": "<sig 148> <pubkey 65> <leaf 1> <control 33>",
@@ -1246,7 +1246,7 @@
    "tampered_rejected": "10/10",
    "family": "SQIsign",
    "math": "isogeny-based",
-   "nist_status": "NIST additional-signature candidate (round 2), not a standard",
+   "nist_status": "NIST additional-signature candidate, round 3 (NIST IR 8610), not a standard",
    "layouts": {
     "leaf": {
      "layout": "<sig 224> <pubkey 97> <leaf 1> <control 33>",
@@ -1339,7 +1339,7 @@
    "tampered_rejected": "8/8",
    "family": "SQIsign",
    "math": "isogeny-based",
-   "nist_status": "NIST additional-signature candidate (round 2), not a standard",
+   "nist_status": "NIST additional-signature candidate, round 3 (NIST IR 8610), not a standard",
    "layouts": {
     "leaf": {
      "layout": "<sig 292> <pubkey 129> <leaf 1> <control 33>",
@@ -1413,6 +1413,282 @@
        "10": 1145.43999,
        "50": 5727.19995,
        "100": 11454.3999
+      }
+     }
+    }
+   }
+  },
+  {
+   "algorithm": "SQIsign-p324-3",
+   "source": "liboqs 0.18.0-dev (main c6afe36, unreleased)",
+   "pk": 83,
+   "sig": 200,
+   "sig_fixed": true,
+   "nist_level": 1,
+   "runs": 15,
+   "keygen_ms": 8.3998,
+   "sign_ms": 24.7757,
+   "verify_ms": 3.2221,
+   "family": "SQIsign",
+   "math": "isogeny-based",
+   "nist_status": "NIST additional-signature candidate, round 3 (NIST IR 8610), not a standard",
+   "layouts": {
+    "leaf": {
+     "layout": "<sig 200> <pubkey 83> <leaf 1> <control 33>",
+     "fits_today": true,
+     "problems": [
+      "no PQ opcode: needs a soft fork"
+     ],
+     "witness_stack_bytes": 322,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 324,
+      "weight": 700,
+      "vsize": 175
+     },
+     "inputs_per_standard_tx": 822,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 9923366250,
+      "blocks_at_share_percent": {
+       "100": 9925,
+       "50": 19850,
+       "25": 39700,
+       "10": 99248
+      },
+      "days_at_share_percent": {
+       "100": 68.9,
+       "50": 137.8,
+       "25": 275.7,
+       "10": 689.2
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 99.2336625,
+       "5": 496.1683125,
+       "10": 992.336625,
+       "50": 4961.683125,
+       "100": 9923.36625
+      }
+     }
+    },
+    "p2wsh": {
+     "layout": "<sig 200> <witnessScript 86: push(pubkey) OP_PQCHECKSIG>",
+     "witness_script_bytes": 86,
+     "fits_today": false,
+     "problems": [
+      "signature item 200 B > 80 B stack-item limit (policy)"
+     ],
+     "witness_stack_bytes": 289,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 291,
+      "weight": 667,
+      "vsize": 167
+     },
+     "inputs_per_standard_tx": 882,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 9469726650,
+      "blocks_at_share_percent": {
+       "100": 9457,
+       "50": 18914,
+       "25": 37828,
+       "10": 94569
+      },
+      "days_at_share_percent": {
+       "100": 65.7,
+       "50": 131.3,
+       "25": 262.7,
+       "10": 656.7
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 94.6972665,
+       "5": 473.4863325,
+       "10": 946.972665,
+       "50": 4734.863325,
+       "100": 9469.72665
+      }
+     }
+    }
+   }
+  },
+  {
+   "algorithm": "SQIsign-p500-27",
+   "source": "liboqs 0.18.0-dev (main c6afe36, unreleased)",
+   "pk": 129,
+   "sig": 306,
+   "sig_fixed": true,
+   "nist_level": 3,
+   "runs": 9,
+   "keygen_ms": 25.0673,
+   "sign_ms": 74.5056,
+   "verify_ms": 8.4072,
+   "family": "SQIsign",
+   "math": "isogeny-based",
+   "nist_status": "NIST additional-signature candidate, round 3 (NIST IR 8610), not a standard",
+   "layouts": {
+    "leaf": {
+     "layout": "<sig 306> <pubkey 129> <leaf 1> <control 33>",
+     "fits_today": true,
+     "problems": [
+      "no PQ opcode: needs a soft fork"
+     ],
+     "witness_stack_bytes": 476,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 478,
+      "weight": 854,
+      "vsize": 214
+     },
+     "inputs_per_standard_tx": 624,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 12134859300,
+      "blocks_at_share_percent": {
+       "100": 12109,
+       "50": 24217,
+       "25": 48433,
+       "10": 121083
+      },
+      "days_at_share_percent": {
+       "100": 84.1,
+       "50": 168.2,
+       "25": 336.3,
+       "10": 840.9
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 121.348593,
+       "5": 606.742965,
+       "10": 1213.48593,
+       "50": 6067.42965,
+       "100": 12134.8593
+      }
+     }
+    },
+    "p2wsh": {
+     "layout": "<sig 306> <witnessScript 132: push(pubkey) OP_PQCHECKSIG>",
+     "witness_script_bytes": 132,
+     "fits_today": false,
+     "problems": [
+      "signature item 306 B > 80 B stack-item limit (policy)"
+     ],
+     "witness_stack_bytes": 443,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 445,
+      "weight": 821,
+      "vsize": 206
+     },
+     "inputs_per_standard_tx": 658,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 11681219700,
+      "blocks_at_share_percent": {
+       "100": 11641,
+       "50": 23281,
+       "25": 46562,
+       "10": 116404
+      },
+      "days_at_share_percent": {
+       "100": 80.8,
+       "50": 161.7,
+       "25": 323.3,
+       "10": 808.4
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 116.812197,
+       "5": 584.060985,
+       "10": 1168.12197,
+       "50": 5840.60985,
+       "100": 11681.2197
+      }
+     }
+    }
+   }
+  },
+  {
+   "algorithm": "SQIsign-p664-17",
+   "source": "liboqs 0.18.0-dev (main c6afe36, unreleased)",
+   "pk": 169,
+   "sig": 406,
+   "sig_fixed": true,
+   "nist_level": 5,
+   "runs": 7,
+   "keygen_ms": 60.7858,
+   "sign_ms": 181.6302,
+   "verify_ms": 22.0424,
+   "family": "SQIsign",
+   "math": "isogeny-based",
+   "nist_status": "NIST additional-signature candidate, round 3 (NIST IR 8610), not a standard",
+   "layouts": {
+    "leaf": {
+     "layout": "<sig 406> <pubkey 169> <leaf 1> <control 33>",
+     "fits_today": true,
+     "problems": [
+      "no PQ opcode: needs a soft fork"
+     ],
+     "witness_stack_bytes": 616,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 618,
+      "weight": 994,
+      "vsize": 249
+     },
+     "inputs_per_standard_tx": 512,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 14119532550,
+      "blocks_at_share_percent": {
+       "100": 14094,
+       "50": 28187,
+       "25": 56373,
+       "10": 140932
+      },
+      "days_at_share_percent": {
+       "100": 97.9,
+       "50": 195.7,
+       "25": 391.5,
+       "10": 978.7
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 141.1953255,
+       "5": 705.9766275,
+       "10": 1411.953255,
+       "50": 7059.766275,
+       "100": 14119.53255
+      }
+     }
+    },
+    "p2wsh": {
+     "layout": "<sig 406> <witnessScript 172: push(pubkey) OP_PQCHECKSIG>",
+     "witness_script_bytes": 172,
+     "fits_today": false,
+     "problems": [
+      "signature item 406 B > 80 B stack-item limit (policy)"
+     ],
+     "witness_stack_bytes": 583,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 585,
+      "weight": 961,
+      "vsize": 241
+     },
+     "inputs_per_standard_tx": 535,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 13665892950,
+      "blocks_at_share_percent": {
+       "100": 13626,
+       "50": 27251,
+       "25": 54502,
+       "10": 136254
+      },
+      "days_at_share_percent": {
+       "100": 94.6,
+       "50": 189.2,
+       "25": 378.5,
+       "10": 946.2
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 136.6589295,
+       "5": 683.2946475,
+       "10": 1366.589295,
+       "50": 6832.946475,
+       "100": 13665.89295
       }
      }
     }

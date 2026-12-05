@@ -1,8 +1,18 @@
 # MAYO, CROSS and SQIsign: method
 
-MAYO, CROSS and SQIsign are candidates in NIST's additional digital-signature process (round 2 at the time of
-measurement). **They are not NIST standards**, and parameter sets can still change. ML-DSA-44 (FIPS 204) and
+**None of MAYO, CROSS and SQIsign is a NIST standard.** NIST IR 8610 (May 2026, vendored at
+`sources/upstream/nist/nist-ir8610.pdf`) moved MAYO and SQIsign to the third round of the additional
+digital-signature process and eliminated CROSS (section 3.1: performance not different enough from SPHINCS+, and a
+younger hardness assumption). Third-round candidates may still change their parameters. ML-DSA-44 (FIPS 204) and
 Falcon-padded-512 (selected for FIPS 206 / FN-DSA) are timed in the same run so the numbers can be compared.
+
+Which versions were measured:
+
+- MAYO and CROSS: the code in liboqs 0.16.0, which is the second-round version.
+- SQIsign_lvl1/3/5: the second-round submission, tag nist-v2.
+- SQIsign-p324-3, -p500-27, -p664-17: the round-3 parameter sets (SQIsign spec v3.0), which so far exist only on
+  unreleased liboqs main (pinned commit `c6afe36`). SQIsign-p324-3 is the set sitoshi's code calls, and the sizes
+  measured here (83 B key, 200 B signature) match the sizes in sitoshi's fixture.
 
 ## Builds
 
@@ -12,9 +22,11 @@ Falcon-padded-512 (selected for FIPS 206 / FN-DSA) are timed in the same run so 
 | --- | --- | --- |
 | liboqs | tag 0.16.0, commit `5a1a854b0dc9f2141bdc771c555ee60c37950183` | `OQS_MINIMAL_BUILD` with MAYO-1/2/3/5, the six CROSS level-1 sets, ML-DSA-44, Falcon-padded-512; Release, Ninja |
 | SQIsign | tag nist-v2, commit `91e9e464fe5400192d13e1f9240cbf180200a103` (github.com/SQISign/the-sqisign) | `SQISIGN_BUILD_TYPE=ref`, `GMP_LIBRARY=MINI`, Release |
+| liboqs main | commit `c6afe364978323eedd045038c94035ecb00cec38` (0.18.0-dev, unreleased) | `OQS_MINIMAL_BUILD` with the three SQIsign sets; Release, Ninja |
 
-liboqs 0.16.0 has no SQIsign, so SQIsign is timed with its own reference code. Only the plain reference build
-was timed; the optimized and broadwell builds are faster and were not measured.
+liboqs 0.16.0 has no SQIsign. The nist-v2 code was timed in its plain reference build only. The liboqs-main build
+picks SQIsign's broadwell code at run time when the CPU has ADX and BMI2 (this host does), so the round-3 rows
+time optimized code and should not be compared directly with the nist-v2 reference rows.
 
 ## Timing
 
@@ -43,10 +55,20 @@ ML-DSA-44 and Falcon rows reproduce that report's figures (1,635.6 and 781.4 day
 
 ## Results (from reports/additional_sigs.md)
 
-- SQIsign level 1 has the smallest on-chain footprint of anything measured: 65 B key, 148 B signature,
-  158 vB per one-input spend, 248.1 days at 25% (Schnorr: 111 vB, 174.9 days). Its cost is time: 78.5 ms to sign
-  and 3.0 ms to verify in the reference build, against 0.13 ms and 0.06 ms for MAYO-1.
+- SQIsign has the smallest on-chain footprint of anything measured. Round-2 level 1: 65 B key, 148 B signature,
+  158 vB per one-input spend, 248.1 days at 25% (Schnorr: 111 vB, 174.9 days). Round-3 level 1 (SQIsign-p324-3):
+  83 B key, 200 B signature, 175 vB, 275.7 days. Its cost is time: 24.8 ms to sign and 3.2 ms to verify for
+  SQIsign-p324-3 (optimized code), and 78.5 ms and 3.0 ms for the round-2 reference build, against 0.13 ms and
+  0.06 ms for MAYO-1.
 - MAYO-1 is 574 vB (903.9 days); MAYO-2 trades a 186 B signature for a 4,912 B key and ends up larger (1,380 vB).
 - CROSS has tiny keys (54 to 77 B) but 9 to 18 kB signatures: 2,359 to 4,732 vB.
 - No scheme fits a P2WSH spend today: every signature is above the 80-byte stack-item limit. MAYO-2 and MAYO-5
   witnessScripts also exceed 3,600 bytes, and MAYO, ML-DSA and Falcon keys exceed the 520-byte push limit.
+
+## Not verified here
+
+- Security of any parameter set. Third-party trackers report new attacks on some MAYO parameter sets in 2026 (for
+  example ePrint 2026/2247 and 2026/2444, as summarised by the PQShield "NIST Signatures Zoo"); this repository
+  measures sizes and time only and has not checked those estimates.
+- Round-3 MAYO parameters: liboqs 0.16.0 ships the round-2 MAYO sets; no round-3 MAYO build was measured.
+- SQIsign optimized builds of the nist-v2 code, and the round-3 sets in a plain reference build.

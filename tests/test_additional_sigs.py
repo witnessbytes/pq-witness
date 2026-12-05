@@ -21,8 +21,20 @@ def test_candidates_are_labelled_not_standards():
     for name, r in rows.items():
         if r["family"] in ("MAYO", "CROSS", "SQIsign"):
             assert "not a standard" in r["nist_status"], name
+        if r["family"] in ("MAYO", "SQIsign"):
+            assert "round 3 (NIST IR 8610)" in r["nist_status"], name
+        if r["family"] == "CROSS":
+            assert r["nist_status"].startswith("eliminated by NIST after round 2"), name
     assert "not a standard" not in rows["ML-DSA-44"]["nist_status"]
-    assert "not NIST standards" in json.loads((ROOT / "measurements" / "additional_sigs.json").read_text())["label"]
+    label = json.loads((ROOT / "measurements" / "additional_sigs.json").read_text())["label"]
+    assert "None of these is a NIST standard" in label and "CROSS was eliminated" in label
+
+
+def test_sitoshi_sqisign_set_sizes_reproduce():
+    """sitoshi's code names SQIsign-p324-3; its fixture reports an 83 B key and a 200 B signature."""
+    r = _rows()["SQIsign-p324-3"]
+    assert (r["pk"], r["sig"], r["nist_level"]) == (83, 200, 1)
+    assert "unreleased" in r["source"]
 
 
 def test_sizes_match_specs():
@@ -30,7 +42,8 @@ def test_sizes_match_specs():
     expect = {"MAYO-1": (1420, 454), "MAYO-2": (4912, 186), "MAYO-3": (2986, 681), "MAYO-5": (5554, 964),
               "cross-rsdp-128-small": (77, 12432), "cross-rsdpg-128-small": (54, 8960),
               "ML-DSA-44": (1312, 2420), "Falcon-padded-512": (897, 666),
-              "SQIsign_lvl1": (65, 148), "SQIsign_lvl3": (97, 224), "SQIsign_lvl5": (129, 292)}
+              "SQIsign_lvl1": (65, 148), "SQIsign_lvl3": (97, 224), "SQIsign_lvl5": (129, 292),
+              "SQIsign-p324-3": (83, 200), "SQIsign-p500-27": (129, 306), "SQIsign-p664-17": (169, 406)}
     for name, (pk, sig) in expect.items():
         assert (rows[name]["pk"], rows[name]["sig"]) == (pk, sig), name
 
@@ -52,6 +65,7 @@ def test_sqisign_is_smallest_on_chain_but_slowest_to_sign():
     rows = _rows()
     sq = rows["SQIsign_lvl1"]
     assert sq["layouts"]["leaf"]["one_input_tx"]["vsize"] == 158
+    assert rows["SQIsign-p324-3"]["layouts"]["leaf"]["one_input_tx"]["vsize"] == 175
     assert all(sq["layouts"]["leaf"]["one_input_tx"]["vsize"] <= r["layouts"]["leaf"]["one_input_tx"]["vsize"] for r in rows.values())
     assert sq["sign_ms"] > 100 * rows["MAYO-1"]["sign_ms"]
 

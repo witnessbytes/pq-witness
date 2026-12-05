@@ -1,11 +1,13 @@
 """Sizes, timings and Bitcoin block-space cost of MAYO, CROSS and SQIsign.
 
-MAYO, CROSS and SQIsign are candidates in NIST's additional digital-signature process (round 2). They are not NIST
-standards; ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) are, and FN-DSA (Falcon) is a draft. Every table says so.
+None of MAYO, CROSS and SQIsign is a NIST standard. NIST IR 8610 (May 2026) advanced MAYO and SQIsign to the third
+round of the additional digital-signature process and eliminated CROSS. ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) are
+standards, and FN-DSA (Falcon) is selected but not final. Every table says so.
 
 Inputs:
 - measurements/additional_sigs.json (auditor.bench.additional): liboqs 0.16.0 MAYO and CROSS, the official SQIsign
-  reference implementation (tag nist-v2), and ML-DSA-44 / Falcon-padded-512 timed in the same run.
+  reference implementation (tag nist-v2, round 2), the round-3 SQIsign sets from liboqs main (unreleased, pinned commit),
+  and ML-DSA-44 / Falcon-padded-512 timed in the same run.
 - Core v32.1 limits from the vendored headers: MAX_STANDARD_P2WSH_STACK_ITEM_SIZE (80), MAX_STANDARD_P2WSH_SCRIPT_SIZE
   (3,600), MAX_SCRIPT_ELEMENT_SIZE (520), MAX_STANDARD_TX_WEIGHT, MAX_BLOCK_WEIGHT.
 - The census of quantum-exposed outputs from reports/migration_cost (P2PK, bare multisig, P2TR at height 965,000).
@@ -32,12 +34,13 @@ from auditor.util import ROOT
 SRC = ROOT / "measurements" / "additional_sigs.json"
 OUT_JSON = ROOT / "reports" / "additional_sigs.json"
 OUT_MD = ROOT / "reports" / "additional_sigs.md"
-LABEL = "NIST additional-signature candidate (round 2), not a standard"
+ROUND3 = "NIST additional-signature candidate, round 3 (NIST IR 8610), not a standard"
+ELIMINATED = "eliminated by NIST after round 2 (NIST IR 8610), not a standard"
 
 FAMILY = {
-    "MAYO": ("MAYO", "multivariate (oil and vinegar)", LABEL),
-    "cross": ("CROSS", "code-based (restricted syndrome decoding)", LABEL),
-    "SQIsign": ("SQIsign", "isogeny-based", LABEL),
+    "MAYO": ("MAYO", "multivariate (oil and vinegar)", ROUND3),
+    "cross": ("CROSS", "code-based (restricted syndrome decoding)", ELIMINATED),
+    "SQIsign": ("SQIsign", "isogeny-based", ROUND3),
     "ML-DSA": ("ML-DSA", "module lattice", "NIST standard (FIPS 204); reference row timed in the same run"),
     "Falcon": ("Falcon", "NTRU lattice", "selected by NIST for standardization as FN-DSA; reference row timed in the same run"),
 }
@@ -68,6 +71,13 @@ def rows_from(doc: dict) -> list[dict[str, Any]]:
                     "sig": r["length_signature"], "sig_fixed": True, "nist_level": NIST_LEVEL.get(r["algorithm"]), "runs": r["runs"],
                     "keygen_ms": _ms(r["keygen_ns"]), "sign_ms": _ms(r["sign_ns"]), "verify_ms": _ms(r["verify_ns"]),
                     "tampered_rejected": f"{r['tampered_signatures_rejected']}/{r['tampered_signatures_tried']}"})
+    m = doc.get("liboqs_main")
+    if m:
+        for r in m["results"]:
+            sigs = r.get("signature_bytes") or [r["length_signature_max"]]
+            out.append({"algorithm": r["algorithm"], "source": f"liboqs {m['oqs_version']} (main {m['git_commit'][:7]}, unreleased)", "pk": r["length_public_key"],
+                        "sig": max(sigs), "sig_fixed": len(set(sigs)) == 1, "nist_level": r.get("claimed_nist_level"), "runs": r["runs"],
+                        "keygen_ms": _ms(r["keygen_ns"]), "sign_ms": _ms(r["sign_ns"]), "verify_ms": _ms(r["verify_ns"])})
     for row in out:
         row["family"], row["math"], row["nist_status"] = _family(row["algorithm"])
     return out
@@ -156,9 +166,12 @@ def render(d: dict) -> str:
                  f"{r['keygen_ms']} | {r['sign_ms']} | {r['verify_ms']} | {r['runs']} | {r['source']} |")
     L += [
         "",
-        "SQIsign timings are for the plain reference build (`SQISIGN_BUILD_TYPE=ref`, bundled mini-gmp). The optimized builds were not timed and are faster. "
-        "Every SQIsign row also flipped one bit of each signature and checked that verification failed "
-        f"({', '.join(r['algorithm'] + ' ' + r['tampered_rejected'] for r in d['rows'] if 'tampered_rejected' in r)}).",
+        "SQIsign_lvl1/3/5 are the round-2 submission (tag nist-v2) in its plain reference build (`SQISIGN_BUILD_TYPE=ref`, bundled mini-gmp); "
+        "its optimized builds were not timed. Each of those rows also flipped one bit of each signature and checked that verification failed "
+        f"({', '.join(r['algorithm'] + ' ' + r['tampered_rejected'] for r in d['rows'] if 'tampered_rejected' in r)}). "
+        "SQIsign-p324-3/p500-27/p664-17 are the round-3 parameter sets (larger keys and signatures than round 2) from unreleased liboqs main; "
+        "that build selects SQIsign's broadwell code at run time on CPUs with ADX and BMI2, which this host has, so its timings are for "
+        "optimized code and are not comparable with the reference-build rows. SQIsign-p324-3 is the set sitoshi's code names.",
         "",
         f"## Block space for the first spend of each exposed output (census of {_n(i['census_outputs'])} outputs, one input per transaction, 34-byte output)",
         "",
