@@ -58,6 +58,66 @@
         "catalog_ids_removed": 0,
         "catalog_field_changes": 0
       }
+    },
+    {
+      "recorded_at_utc": "2026-12-05T18:32:24Z",
+      "sitoshi_commit": "2f99c603e8cf19815d50239ca498e567fc844d2a",
+      "sitoshi_commit_time_utc": "2026-12-05T18:29:47Z",
+      "sitoshi_turn": "Turn #1038",
+      "previous_commit_in_history": true,
+      "catalog_entries": 21,
+      "checks_total": 25,
+      "counts": {
+        "holds": 12,
+        "breaks": 3,
+        "unverifiable": 10
+      },
+      "verdicts": {
+        "sit-bip-0002-committed-key-pq-tapleaf | 50-unit repeat count": "holds",
+        "sit-bip-0002-committed-key-pq-tapleaf | block verify time": "unverifiable",
+        "fn-dsa-512 | trailing-zero encodings": "holds",
+        "fn-dsa-512 | chain split": "holds",
+        "slh-dsa-128s | public key and signature length": "holds",
+        "slh-dsa-128s | verify time": "breaks",
+        "slh-dsa-128s | Core 32.1 standardness": "holds",
+        "ml-dsa-44 | public key and signature length": "holds",
+        "ml-dsa-44 | verify time": "breaks",
+        "ml-dsa-44 | Core 32.1 standardness": "holds",
+        "fn-dsa-512 | public key and signature length": "holds",
+        "fn-dsa-512 | verify time": "breaks",
+        "fn-dsa-512 | Core 32.1 standardness": "holds",
+        "stark-sig-aggregation | proof size and verify time": "unverifiable",
+        "xmss-stateful-hash | key and signature length": "unverifiable",
+        "bip-360-p2qrh | already-exposed outputs": "holds",
+        "bip-360-p2qrh | P2MR spend on Core 32.1": "unverifiable",
+        "commit-reveal-migration | T_q in the migration race": "holds",
+        "hybrid-ecdsa-pqc | combined sizes": "unverifiable",
+        "sit-bip-0301-first-use-ml-dsa-key | fixture result named in the catalog": "unverifiable",
+        "sit-bip-0101-salted-mldsa-sweep | fixture result named in the catalog": "unverifiable",
+        "sit-bip-0102-tree-opened-mldsa-sweep | fixture result named in the catalog": "unverifiable",
+        "sit-bip-0002-tx-key-references | fixture result named in the catalog": "unverifiable",
+        "sit-bip-0302-pq-block-work-meter | fixture result named in the catalog": "unverifiable",
+        "sit-bip-0002-typed-pq-operands | fixed Falcon width": "holds"
+      },
+      "unchecked_catalog_ids": [
+        "sit-bip-0103-distinct-schnorr-shared-mldsa",
+        "sit-bip-0303-floored-reference-debit",
+        "sit-bip-0401-exposed-key-rate-limit",
+        "sit-bip-0412-witness-backed-reserve-ladder",
+        "sit-bip-0413-position-free-ots-sighash",
+        "sit-bip-0501-scalar-public-seed-recovery"
+      ],
+      "inputs_sha256": "dceb3d99e500d3c683969a0e96d66eb8f0361136b717ef6ca6f927249fbf2771",
+      "catalog_sha256": "6a34a696a2c76ca95b28004d2d9e5d37cdbbfa2a5c0c4ed4316eadbf22957aa0",
+      "change_summary": {
+        "verdict_changes": 0,
+        "text_changes": 4,
+        "checks_added": 0,
+        "checks_removed": 0,
+        "catalog_ids_added": 3,
+        "catalog_ids_removed": 0,
+        "catalog_field_changes": 10
+      }
     }
   ]
 }

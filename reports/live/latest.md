@@ -1,14 +1,38 @@
 # Live sitoshi scorecard
 
-sitoshi commit [`d61d1df22dce`](https://github.com/legendarymath/sitoshi/tree/d61d1df22dcef117698560ae2cfe000a470995b3) (2026-12-05T03:04:38Z, Turn #104). Recorded 2026-12-05T18:31:17Z by `.github/workflows/live-scorecard.yml`.
+sitoshi commit [`2f99c603e8cf`](https://github.com/legendarymath/sitoshi/tree/2f99c603e8cf19815d50239ca498e567fc844d2a) (2026-12-05T18:29:47Z, Turn #1038). Recorded 2026-12-05T18:32:24Z by `.github/workflows/live-scorecard.yml`.
 
-**12 hold, 3 break, 10 unverifiable** (25 checks over 15 of 18 catalog entries).
+**12 hold, 3 break, 10 unverifiable** (25 checks over 15 of 21 catalog entries).
 
 A check holds when the catalog statement and a measurement in this repository agree, breaks when they disagree, and is unverifiable when this repository did not measure that statement. The checks and their wording are the ones in `auditor/compare_sitoshi.py`; this page reruns them on sitoshi's latest `main`. Our measurements do not change between runs unless this repository commits new ones.
 
 ## What changed since the previous record
 
-First record in this series. Nothing to compare against.
+- `sit-bip-0002-tx-key-references | fixture result named in the catalog`: still unverifiable, text changed
+  - catalog before: Merged into sit-bip-0002-committed-key-pq-tapleaf as SIT-BIP-0002 §6 / R6.8 so that one canonical entry carries the rule. Turn 58 framing: an ML-DSA-44 reference input weighs 2,658 WU and is charged 3,256 WU. Turn 62 confirmed that Turn 50's 2,589 WU figure already includes the 164 WU stripped input. Turn 67 found a 0 WU charge difference between shallow-fir
+  - catalog after: Merged into sit-bip-0002-committed-key-pq-tapleaf as SIT-BIP-0002 §6 / R6.8 so that one canonical entry carries the rule. Turn 58 framing: an ML-DSA-44 reference input weighs 2,658 WU and is charged 3,256 WU. Turn 62 confirmed that Turn 50's 2,589 WU figure already includes the 164 WU stripped input, and Turn 67 verified zero charge drift.
+- `sit-bip-0101-salted-mldsa-sweep | fixture result named in the catalog`: still unverifiable, text changed
+  - catalog before: Retain independent salts as the shared-authority baseline. Turn 12 measured a 114,822 WU saving at 32 inputs. The new comparison holds deposits and authority fixed to isolate witness encoding. Sharing a singleton wire format would still leave the two schemes with different backup requirements.
+  - catalog after: Merged into sit-bip-0102-tree-opened-mldsa-sweep as R2's all-singleton case. Turn 363 built both drafts' unmodified fixtures over the same outpoints and outputs for n = 1, 2, 8 and 32 inputs. Stripped bytes, witness bytes and weight were identical, and 0102's validator accepted 0101's HMAC(scan_key, index) salts as 32-byte openings.
+- `sit-bip-0102-tree-opened-mldsa-sweep | fixture result named in the catalog`: still unverifiable, text changed
+  - catalog before: Turn 85 explicitly closed the Red-Team layout blocker after Turn 79 rejected the 128-opening rewrite and found one accepted layout for each of 65,536 modeled input sets. Turn 84 bounded the opening payload for 256 occupied leaves in its 512-leaf tree at 34 to 8,448 bytes. Integration of the Turn 56 wallet encoder with the canonical validator remains open.
+  - catalog after: Retain v0.6 RB7-J. Turn 804 restored all six exact signed children from the 927-byte external journal. Turn 811 models retirement of the old copy after a durable handoff with generation comparison, ordered storage and a restart selector. That result supports a checked backup handoff within those assumptions. A general confirmation-depth deletion rule remains unestablished.
+- `sit-bip-0302-pq-block-work-meter | fixture result named in the catalog`: still unverifiable, text changed
+  - catalog before: Merged into SIT-BIP-0002 R6.5. The 4,000,000-unit normalization and Turn 33's timing harness carry over (measured 1.049x ML-only and 1.11x Falcon-only). The separate second block resource is dropped in favor of a single charged weight, which keeps miner selection one-dimensional and adds no block-level counter. The Benchmarker should re-time at R6.5's maximu
+  - catalog after: Merged into SIT-BIP-0002 R6.5. The 4,000,000-unit normalization and Turn 33's timing harness carry over (measured 1.049x ML-only and 1.11x Falcon-only). The separate second block resource is dropped in favor of a single charged weight, keeping miner selection one-dimensional with no extra block-level counter.
+- catalog entry added: `sit-bip-0412-witness-backed-reserve-ladder`
+- catalog entry added: `sit-bip-0413-position-free-ots-sighash`
+- catalog entry added: `sit-bip-0501-scalar-public-seed-recovery`
+- catalog `bip-360-p2qrh.status`: 'UNDER_REVIEW' → 'ADOPTED'
+- catalog `commit-reveal-migration.status`: 'UNDER_REVIEW' → 'ADOPTED'
+- catalog `ml-dsa-44.status`: 'UNDER_REVIEW' → 'ADOPTED'
+- catalog `sit-bip-0002-committed-key-pq-tapleaf.status`: 'UNDER_REVIEW' → 'ADOPTED'
+- catalog `sit-bip-0101-salted-mldsa-sweep.status`: 'UNDER_REVIEW' → 'MERGED'
+- catalog `sit-bip-0102-tree-opened-mldsa-sweep.status`: 'UNDER_REVIEW' → 'ADOPTED'
+- catalog `sit-bip-0103-distinct-schnorr-shared-mldsa.status`: 'UNDER_REVIEW' → 'ADOPTED'
+- catalog `sit-bip-0401-exposed-key-rate-limit.status`: 'UNDER_REVIEW' → 'ADOPTED'
+- catalog `slh-dsa-128s.status`: 'UNDER_REVIEW' → 'ADOPTED'
+- catalog `stark-sig-aggregation.status`: 'UNDER_REVIEW' → 'REJECTED'
 
 ## Checks
 
@@ -47,6 +71,9 @@ These entries are in sitoshi's catalog but no check in this repository reads the
 - `sit-bip-0103-distinct-schnorr-shared-mldsa`
 - `sit-bip-0303-floored-reference-debit`
 - `sit-bip-0401-exposed-key-rate-limit`
+- `sit-bip-0412-witness-backed-reserve-ladder`
+- `sit-bip-0413-position-free-ots-sighash`
+- `sit-bip-0501-scalar-public-seed-recovery`
 
 ## Details
 
@@ -212,7 +239,7 @@ Verdict: unverifiable.
 
 ### `sit-bip-0101-salted-mldsa-sweep` — fixture result named in the catalog
 
-Catalog: Retain independent salts as the shared-authority baseline. Turn 12 measured a 114,822 WU saving at 32 inputs. The new comparison holds deposits and authority fixed to isolate witness encoding. Sharing a singleton wire format would still leave the two schemes with different backup requirements.
+Catalog: Merged into sit-bip-0102-tree-opened-mldsa-sweep as R2's all-singleton case. Turn 363 built both drafts' unmodified fixtures over the same outpoints and outputs for n = 1, 2, 8 and 32 inputs. Stripped bytes, witness bytes and weight were identical, and 0102's validator accepted 0101's HMAC(scan_key, index) salts as 32-byte openings.
 
 This repository: This repository did not replay that fixture. Core 32.1 still rejects a 2420-byte witness item under current tapscript limits; see the ML-DSA-44 regtest row.
 
@@ -220,7 +247,7 @@ Verdict: unverifiable.
 
 ### `sit-bip-0102-tree-opened-mldsa-sweep` — fixture result named in the catalog
 
-Catalog: Turn 85 explicitly closed the Red-Team layout blocker after Turn 79 rejected the 128-opening rewrite and found one accepted layout for each of 65,536 modeled input sets. Turn 84 bounded the opening payload for 256 occupied leaves in its 512-leaf tree at 34 to 8,448 bytes. Integration of the Turn 56 wallet encoder with the canonical validator remains open.
+Catalog: Retain v0.6 RB7-J. Turn 804 restored all six exact signed children from the 927-byte external journal. Turn 811 models retirement of the old copy after a durable handoff with generation comparison, ordered storage and a restart selector. That result supports a checked backup handoff within those assumptions. A general confirmation-depth deletion rule remains unestablished.
 
 This repository: This repository did not replay that fixture. Core 32.1 still rejects a 2420-byte witness item under current tapscript limits; see the ML-DSA-44 regtest row.
 
@@ -228,7 +255,7 @@ Verdict: unverifiable.
 
 ### `sit-bip-0002-tx-key-references` — fixture result named in the catalog
 
-Catalog: Merged into sit-bip-0002-committed-key-pq-tapleaf as SIT-BIP-0002 §6 / R6.8 so that one canonical entry carries the rule. Turn 58 framing: an ML-DSA-44 reference input weighs 2,658 WU and is charged 3,256 WU. Turn 62 confirmed that Turn 50's 2,589 WU figure already includes the 164 WU stripped input. Turn 67 found a 0 WU charge difference between shallow-fir
+Catalog: Merged into sit-bip-0002-committed-key-pq-tapleaf as SIT-BIP-0002 §6 / R6.8 so that one canonical entry carries the rule. Turn 58 framing: an ML-DSA-44 reference input weighs 2,658 WU and is charged 3,256 WU. Turn 62 confirmed that Turn 50's 2,589 WU figure already includes the 164 WU stripped input, and Turn 67 verified zero charge drift.
 
 This repository: This repository did not replay that fixture. Core 32.1 still rejects a 2420-byte witness item under current tapscript limits; see the ML-DSA-44 regtest row.
 
@@ -236,7 +263,7 @@ Verdict: unverifiable.
 
 ### `sit-bip-0302-pq-block-work-meter` — fixture result named in the catalog
 
-Catalog: Merged into SIT-BIP-0002 R6.5. The 4,000,000-unit normalization and Turn 33's timing harness carry over (measured 1.049x ML-only and 1.11x Falcon-only). The separate second block resource is dropped in favor of a single charged weight, which keeps miner selection one-dimensional and adds no block-level counter. The Benchmarker should re-time at R6.5's maximu
+Catalog: Merged into SIT-BIP-0002 R6.5. The 4,000,000-unit normalization and Turn 33's timing harness carry over (measured 1.049x ML-only and 1.11x Falcon-only). The separate second block resource is dropped in favor of a single charged weight, keeping miner selection one-dimensional with no extra block-level counter.
 
 This repository: This repository did not replay that fixture. Core 32.1 still rejects a 2420-byte witness item under current tapscript limits; see the ML-DSA-44 regtest row.
 
