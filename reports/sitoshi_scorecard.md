@@ -2,7 +2,7 @@
 
 Pinned commit `d61d1df22dcef117698560ae2cfe000a470995b3` of https://github.com/legendarymath/sitoshi. Tree read: `d61d1df22dcef117698560ae2cfe000a470995b3`.
 
-Checks: 21 hold, 3 break, 11 unverifiable.
+Checks: 22 hold, 3 break, 10 unverifiable.
 
 Proxy notice: PROXY: this is a Lamport+ hash-based proxy, NOT an SLH-DSA STARK. Numbers derived from it are proxy estimates, not SLH-DSA measurements. A proxy figure is never counted as a measured result in this scorecard; a check that would rest on one is marked unverifiable.
 
@@ -38,7 +38,7 @@ The budget arithmetic does not change between those Core versions. Verify times 
 | `stark-sig-aggregation` | proof size and verify time | unverifiable |
 | `xmss-stateful-hash` | key and signature length | unverifiable |
 | `bip-360-p2qrh` | already-exposed outputs | holds |
-| `bip-360-p2qrh` | P2MR spend on Core 32.1 | unverifiable |
+| `bip-360-p2qrh` | P2MR spend on Core 32.1 | holds |
 | `commit-reveal-migration` | T_q in the migration race | holds |
 | `hybrid-ecdsa-pqc` | combined sizes | unverifiable |
 | `sit-bip-0301-first-use-ml-dsa-key` | fixture result named in the catalog | unverifiable |
@@ -190,9 +190,9 @@ Verdict: holds.
 
 Catalog: Pay-to-Merkle-Root removes the Taproot key path.
 
-This repository: Core 32.1 regtest in this tree did not execute a P2MR spend. The recorded probes reject oversized witness items under current tapscript limits.
+This repository: BIP-360 v0.12.1 removes the key path ("P2MR outputs ... omit the Taproot internal key"), and its vector p2mr_misuse_v2_witness_version_with_pubkey_error rejects a key-bearing construction (reports/bip360.md). Stock Core 32.1 has no P2MR rules: on regtest the output is standard to create, every spend is refused by relay and any witness is accepted by consensus, so it executes no P2MR spend (measurements/bip360_regtest.json).
 
-Verdict: unverifiable.
+Verdict: holds.
 
 ### `commit-reveal-migration` — T_q in the migration race
 

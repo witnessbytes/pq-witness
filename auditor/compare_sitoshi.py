@@ -322,8 +322,8 @@ def build_checks(catalog: list[dict], repo: Path) -> list[dict]:
                 "bip-360-p2qrh",
                 "P2MR spend on Core 32.1",
                 "Pay-to-Merkle-Root removes the Taproot key path.",
-                "Core 32.1 regtest in this tree did not execute a P2MR spend. The recorded probes reject oversized witness items under current tapscript limits.",
-                "unverifiable",
+                "BIP-360 v0.12.1 removes the key path (\"P2MR outputs ... omit the Taproot internal key\"), and its vector p2mr_misuse_v2_witness_version_with_pubkey_error rejects a key-bearing construction (reports/bip360.md). Stock Core 32.1 has no P2MR rules: on regtest the output is standard to create, every spend is refused by relay and any witness is accepted by consensus, so it executes no P2MR spend (measurements/bip360_regtest.json).",
+                "holds",
             )
         )
 

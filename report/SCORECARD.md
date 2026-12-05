@@ -69,7 +69,7 @@ Coinbase reservation: 568 WU. Minimum-width BIP-141 witness coinbase. See minima
 
 The initial-stack check is `interpreter.cpp` around the vendored comment "Disallow stack item size > MAX_SCRIPT_ELEMENT_SIZE in witness stack". OP_SUCCESSx returns before that check. BIP-360 says 0xc0 leaves execute under BIP-342, so a measured PQ signature placed as a witness item does not fit a 0xc0 leaf.
 
-PQ rows use measured signature and public-key lengths, a depth-1 P2MR control block (33 bytes, from the pinned BIP-360 text, m=1), and a 1-byte leaf placeholder. The placeholder is a lower bound because BIP-360 does not specify a PQ opcode. It is not an estimate of a finished script. Conditional vsize is the weight those bytes would have if consensus admitted them. Current tx/block is 0 when any initial stack item exceeds the parsed 520-byte limit.
+PQ rows use measured signature and public-key lengths, a depth-1 P2MR control block (33 bytes, from the pinned BIP-360 text, m=1), and a 1-byte leaf placeholder. The placeholder is a lower bound because BIP-360 does not specify a PQ opcode. It is not an estimate of a finished script. Conditional vsize is the weight those bytes would have if consensus admitted them. Current tx/block is 0 when any initial stack item exceeds the parsed 520-byte limit. For P2MR rows `current` means the limits BIP-360 inherits from BIP-342 once P2MR is active. It is not what stock Core 32.1 does today: it treats a witness version 2 output as unknown, accepts any witness at consensus and does not relay the spend (`measurements/bip360_regtest.json`).
 
 Fee rates 1, 10, and 100 sat/vB are scenario inputs.
 

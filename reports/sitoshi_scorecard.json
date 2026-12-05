@@ -10,9 +10,9 @@
     "what_changes": "The budget arithmetic does not change between those Core versions. Verify times do change with the host and the liboqs build. Figures below use this host and liboqs 0.16.0. They are not adjusted to the EPYC or 0.18 numbers."
   },
   "counts": {
-    "holds": 21,
+    "holds": 22,
     "breaks": 3,
-    "unverifiable": 11
+    "unverifiable": 10
   },
   "proxy_notice": "PROXY: this is a Lamport+ hash-based proxy, NOT an SLH-DSA STARK. Numbers derived from it are proxy estimates, not SLH-DSA measurements.",
   "checks": [
@@ -132,8 +132,8 @@
       "proposal_id": "bip-360-p2qrh",
       "check": "P2MR spend on Core 32.1",
       "their_statement": "Pay-to-Merkle-Root removes the Taproot key path.",
-      "our_result": "Core 32.1 regtest in this tree did not execute a P2MR spend. The recorded probes reject oversized witness items under current tapscript limits.",
-      "verdict": "unverifiable"
+      "our_result": "BIP-360 v0.12.1 removes the key path (\"P2MR outputs ... omit the Taproot internal key\"), and its vector p2mr_misuse_v2_witness_version_with_pubkey_error rejects a key-bearing construction (reports/bip360.md). Stock Core 32.1 has no P2MR rules: on regtest the output is standard to create, every spend is refused by relay and any witness is accepted by consensus, so it executes no P2MR spend (measurements/bip360_regtest.json).",
+      "verdict": "holds"
     },
     {
       "proposal_id": "commit-reveal-migration",
