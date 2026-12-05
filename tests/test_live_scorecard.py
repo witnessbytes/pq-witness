@@ -213,3 +213,18 @@ def test_math_lab_never_runs_sitoshi_code(sitoshi: Path, tmp_path: Path):
     assert run(sitoshi, tmp_path / "live", now="2026-12-05T00:00:00Z") == 0
     assert not marker.exists()
 
+
+
+def test_readme_live_coverage_is_not_a_stale_copy():
+    """The README live-scorecard row must point at reports/live/latest.md and must not embed counts that can go stale."""
+    import re
+    from auditor.util import ROOT
+
+    rows = [l for l in (ROOT / "README.md").read_text().splitlines() if "sitoshi catalog at its latest" in l]
+    assert len(rows) == 1
+    row = rows[0]
+    assert "reports/live/latest.md" in row
+    assert "cannot go stale" in row
+    # No copied totals or "N of N" coverage that would drift when the live record moves.
+    assert re.search(r"\d+ of \d+", row) is None
+    assert re.search(r"\d+ hold, \d+ break, \d+ unverifiable", row) is None
