@@ -176,3 +176,38 @@ def test_new_catalog_ids_are_checked():
     for pid in ("sit-bip-0103-distinct-schnorr-shared-mldsa", "sit-bip-0303-floored-reference-debit", "sit-bip-0401-exposed-key-rate-limit",
                 "sit-bip-0412-witness-backed-reserve-ladder", "sit-bip-0413-position-free-ots-sighash", "sit-bip-0501-scalar-public-seed-recovery"):
         assert pid in CHECKED_IDS
+
+
+def test_math_lab_section_appears_and_tracks_lean_files(sitoshi: Path, tmp_path: Path):
+    out = tmp_path / "live"
+    assert run(sitoshi, out, now="2026-12-05T00:00:00Z") == 0
+    md = (out / "latest.md").read_text()
+    assert "## Math lab" in md and "no `.lean` files" in md
+    rec = json.loads((out / "series.json").read_text())["records"][-1]
+    assert rec["math_lab"]["lean_files"] == 0 and rec["math_lab"]["lattice_claims"] == 0
+    # sitoshi adds a Lean project with a sorry and a security-bit claim: a new record, and the section reports both.
+    (sitoshi / "proofs").mkdir()
+    (sitoshi / "proofs" / "lakefile.toml").write_text('name = "p"\n[[lean_lib]]\nname = "P"\n')
+    (sitoshi / "proofs" / "lean-toolchain").write_text("leanprover/lean4:v4.36.0\n")
+    (sitoshi / "proofs" / "P.lean").write_text("theorem weight_ok (n : Nat) : n ≤ n + 1 := by sorry\naxiom cheap : True\n")
+    (sitoshi / "NOTES.md").write_text("`weight_ok` proves blocks fit. This gives 128-bit security.\n")
+    (sitoshi / "x.py").write_text("ALG = 'SQIsign-p324-3'\n")
+    _commit(sitoshi, "Turn #2 (Fixture): Lean")
+    assert run(sitoshi, out, now="2026-12-05T01:00:00Z") == 0
+    rec = json.loads((out / "series.json").read_text())["records"][-1]
+    assert rec["math_lab"] == {"lean_files": 1, "lean_theorems": 1, "lean_flags": {"sorry": 1}, "lattice_claims": 1, "candidate_mechanisms": ["SQIsign-p324-3"]}
+    md = (out / "latest.md").read_text()
+    assert "1 files, 1 theorems" in md and "sorry 1" in md and "`cheap`" in md and "128-bit security" in md
+    hist = sorted((out / "history").glob("*.md"))[-1].read_text()
+    assert "math lab scan" in hist
+
+
+def test_math_lab_never_runs_sitoshi_code(sitoshi: Path, tmp_path: Path):
+    """A lakefile that would write a file if executed is only read."""
+    (sitoshi / "lakefile.lean").write_text('import Lake\nopen Lake DSL\n#eval IO.FS.writeFile "/tmp/pqw-pwned" "x"\npackage p\n')
+    (sitoshi / "lean-toolchain").write_text("leanprover/lean4:v4.36.0\n")
+    _commit(sitoshi, "Turn #2 (Fixture): lakefile")
+    marker = Path("/tmp/pqw-pwned")
+    marker.unlink(missing_ok=True)
+    assert run(sitoshi, tmp_path / "live", now="2026-12-05T00:00:00Z") == 0
+    assert not marker.exists()

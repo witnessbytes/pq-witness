@@ -31,6 +31,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from auditor import math_lab
 from auditor.compare_sitoshi import build_checks
 from auditor.sitoshi_pin import SITOSHI_URL
 from auditor.util import ROOT
@@ -95,7 +96,26 @@ OUR_FILES = (
     "auditor/compare_sitoshi.py",
     "auditor/sitoshi_new.py",
     "auditor/proxy_label.py",
+    # Math lab section: the scanners and the reports it quotes.
+    "auditor/math_lab.py",
+    "auditor/lean_audit.py",
+    "auditor/lattice/claims.py",
+    "reports/additional_sigs.json",
+    "reports/lattice_estimates.json",
 )
+MATH_LAB_INPUT = "math lab scan (Lean files, lattice claims, candidate mechanism names)"
+_MATH_LAB_CACHE: dict[str, dict] = {}
+
+
+def math_lab_scan(repo: Path) -> dict:
+    """Text-only scan of sitoshi's tree for the Math lab section; never raises (an error is reported in the section)."""
+    key = f"{repo.resolve()}@{_git(repo, 'rev-parse', 'HEAD')}"
+    if key not in _MATH_LAB_CACHE:
+        try:
+            _MATH_LAB_CACHE[key] = math_lab.scan(repo)
+        except Exception as exc:  # noqa: BLE001 - the main scorecard must not depend on this section
+            _MATH_LAB_CACHE[key] = {"error": f"{type(exc).__name__}: {exc}"}
+    return _MATH_LAB_CACHE[key]
 
 
 class ExtractionError(Exception):
@@ -167,6 +187,7 @@ def input_digests(repo: Path) -> dict:
         sitoshi[str(rel)] = _sha256(p.read_bytes()) if p.is_file() else None
     drafts = sorted(p.name for p in (repo / "specs" / "drafts").glob("*") if p.is_file()) if (repo / "specs" / "drafts").is_dir() else []
     sitoshi["specs/drafts/ (file names)"] = _sha256("\n".join(drafts).encode())
+    sitoshi[MATH_LAB_INPUT] = math_lab.digest(math_lab_scan(repo))
     ours = {}
     for rel in OUR_FILES:
         p = ROOT / rel
@@ -297,7 +318,15 @@ def _render_changes(d: dict) -> list[str]:
     return out
 
 
-def render_latest(rec: dict, checks: list[dict], d: dict, unchecked: list[str]) -> str:
+def render_math_lab(lab: dict | None) -> list[str]:
+    if not lab:
+        return []
+    if "error" in lab:
+        return ["## Math lab", "", f"The text scan failed: {lab['error']}. The checks above are unaffected.", ""]
+    return math_lab.render(lab)
+
+
+def render_latest(rec: dict, checks: list[dict], d: dict, unchecked: list[str], lab: dict | None = None) -> str:
     L = [
         "# Live sitoshi scorecard",
         "",
@@ -325,6 +354,7 @@ def render_latest(rec: dict, checks: list[dict], d: dict, unchecked: list[str]) 
         "",
         *([f"- `{pid}`" for pid in unchecked] or ["None."]),
         "",
+        *render_math_lab(lab),
         "## Details",
         "",
     ]
@@ -383,6 +413,7 @@ def run(repo: Path, out_dir: Path = LIVE_DIR, now: str | None = None, commit_mes
         return 2
 
     digests = input_digests(repo)
+    lab = math_lab_scan(repo)
     counts = {k: sum(1 for r in checks if r["verdict"] == k) for k in ("holds", "breaks", "unverifiable")}
     ids = [row["id"] for row in catalog]
     unchecked = sorted(set(ids) - {r["proposal_id"] for r in checks})
@@ -409,6 +440,7 @@ def run(repo: Path, out_dir: Path = LIVE_DIR, now: str | None = None, commit_mes
         "unchecked_catalog_ids": unchecked,
         "inputs_sha256": digests["combined"],
         "catalog_sha256": digests["sitoshi_inputs"][str(CATALOG)],
+        "math_lab": math_lab.summary(lab) if "error" not in lab else {"error": lab["error"]},
         "change_summary": {
             "verdict_changes": sum(1 for c in d["verdict_changes"] if c["verdict_before"] != c["verdict_after"]),
             "text_changes": sum(1 for c in d["verdict_changes"] if c["verdict_before"] == c["verdict_after"]),
@@ -443,8 +475,8 @@ def run(repo: Path, out_dir: Path = LIVE_DIR, now: str | None = None, commit_mes
     (out_dir / "history").mkdir(parents=True, exist_ok=True)
     (out_dir / "history" / hist_name).write_text("\n".join(hist), encoding="utf-8")
     _write_json(series_path, series)
-    _write_json(latest_json, {"record": rec, "changes": d, "catalog_fields": _catalog_fields(catalog), "digests": digests, "checks": checks})
-    (out_dir / "latest.md").write_text(render_latest(rec, checks, d, unchecked), encoding="utf-8")
+    _write_json(latest_json, {"record": rec, "changes": d, "catalog_fields": _catalog_fields(catalog), "digests": digests, "checks": checks, "math_lab": lab})
+    (out_dir / "latest.md").write_text(render_latest(rec, checks, d, unchecked, lab), encoding="utf-8")
     _write_json(status_path, {"state": "ok", "sitoshi_commit": sha, "sitoshi_commit_time_utc": commit_time, "recorded_at_utc": now, "counts": counts})
     _write_json(out_dir / "badge.json", _badge("ok", counts, sha))
     msg = f"Live scorecard: sitoshi {sha[:12]}, {_counts_text(counts)}"

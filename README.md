@@ -59,6 +59,12 @@ check code. Each history file says which side changed.
   number), the run fails with the reason in [`status.json`](reports/live/status.json), the badge turns red, and
   `latest.*` keeps the last good result.
 - Catalog entries that no check here reads are listed as such and are not counted.
+- A separate **Math lab** section, not counted in the totals, reads sitoshi's tree as text for Lean projects (theorems,
+  sorry, axiom, native_decide; [`docs/lean-audit.md`](docs/lean-audit.md)), lattice security-bit claims
+  ([`docs/lattice.md`](docs/lattice.md)) and the MAYO, CROSS and SQIsign parameter sets its code names, with our
+  measured sizes for each ([`docs/additional-sigs.md`](docs/additional-sigs.md)). The workflow never builds or runs
+  sitoshi code: building Lean runs the project's lakefile and macros, so `auditor lean-audit --build` is a separate,
+  containerized step.
 
 Run it yourself on any sitoshi commit: `auditor live-scorecard --repo <sitoshi clone> --out-dir /tmp/live`.
 The first record is the pinned commit `d61d1df` used by `reports/sitoshi_scorecard.md`.
