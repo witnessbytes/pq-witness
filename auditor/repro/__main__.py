@@ -314,6 +314,27 @@ def item_migration_cost():
     return res
 
 
+def item_additional_sigs():
+    """MAYO, CROSS, SQIsign block-space report: rebuilt from the committed measurement (exact). Fresh sizes and
+    timings need the builds from scripts/build_additional.sh; without them the measurement is not re-run (skipped)."""
+    r = _run([sys.executable, "-m", "auditor.additional_cost"])
+    rels = ["reports/additional_sigs.json", "reports/additional_sigs.md"]
+    for rel in rels:
+        _keep(rel)
+    res = _exact("additional_sigs", "MAYO, CROSS, SQIsign block space (NIST additional-signature candidates, not standards)",
+                 _load(REF / rels[0]), _load(WORK / rels[0]), rels)
+    if (REF / rels[1]).read_bytes() != (WORK / rels[1]).read_bytes():
+        res["status"] = "mismatch"
+        res.setdefault("differences", []).append({"path": rels[1], "committed": "bytes differ", "fresh": "bytes differ"})
+    res["exit_code"] = r.returncode
+    items = [res]
+    have_builds = (WORK / ".deps" / "liboqs-ext" / "lib").exists() and (WORK / ".deps" / "sqisign-bld").exists()
+    if not have_builds:
+        items.append(_ok("additional_sigs_sizes", "MAYO, CROSS, SQIsign sizes from fresh builds", "exact", "skipped",
+                         reason="builds from scripts/build_additional.sh are not in this image"))
+    return items
+
+
 # ------------------------------------------------------------------------------------------------ bitcoind-backed
 def item_regtest():
     r = _run([sys.executable, "-m", "auditor.regtest"], timeout=1800)
@@ -559,7 +580,7 @@ def main(argv=None) -> None:
     steps = [item_registry, item_hashlock_pins]
     if not a.skip_tests:
         steps.append(item_pytest)
-    steps += [item_z3, item_scorecard, item_sitoshi, item_census, item_ecdsa_len, item_migration_cost, item_hashlock, item_regtest, item_sitoshi_regtest,
+    steps += [item_z3, item_scorecard, item_sitoshi, item_census, item_ecdsa_len, item_migration_cost, item_additional_sigs, item_hashlock, item_regtest, item_sitoshi_regtest,
               _named("liboqs", lambda: item_liboqs(a.timing)), _named("budget_falcon", lambda: item_budget_falcon(a.timing))]
     if a.timing:
         steps += [item_schnorr, item_grind]

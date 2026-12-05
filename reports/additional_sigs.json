@@ -1,0 +1,1422 @@
+{
+ "schema": 1,
+ "label": "MAYO, CROSS and SQIsign are candidates in NIST's additional digital-signature process; the implementations measured here are their round-2 versions. They are not NIST standards.",
+ "inputs": {
+  "census_outputs": 56704950,
+  "usable_block_weight": 3999432,
+  "max_standard_tx_weight": 400000,
+  "p2wsh_stack_item_max": 80,
+  "p2wsh_script_max": 3600,
+  "script_element_max": 520,
+  "destination_spk_bytes": 34,
+  "block_seconds": 600,
+  "measurement_file": "measurements/additional_sigs.json",
+  "host_cpu": "Intel(R) Xeon(R) Processor"
+ },
+ "schnorr_reference": {
+  "one_input_tx": {
+   "base_bytes": 94,
+   "witness_bytes": 68,
+   "weight": 444,
+   "vsize": 111
+  },
+  "census_days_at_25": 174.9
+ },
+ "rows": [
+  {
+   "algorithm": "MAYO-1",
+   "source": "liboqs 0.16.0",
+   "pk": 1420,
+   "sig": 454,
+   "sig_fixed": true,
+   "nist_level": 1,
+   "runs": 31,
+   "keygen_ms": 0.0491,
+   "sign_ms": 0.1324,
+   "verify_ms": 0.0609,
+   "family": "MAYO",
+   "math": "multivariate (oil and vinegar)",
+   "nist_status": "NIST additional-signature candidate (round 2), not a standard",
+   "layouts": {
+    "leaf": {
+     "layout": "<sig 454> <pubkey 1420> <leaf 1> <control 33>",
+     "fits_today": false,
+     "problems": [
+      "public key 1,420 B > 520 B initial-stack element limit (consensus)"
+     ],
+     "witness_stack_bytes": 1917,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 1919,
+      "weight": 2295,
+      "vsize": 574
+     },
+     "inputs_per_standard_tx": 192,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 32548641300,
+      "blocks_at_share_percent": {
+       "100": 32540,
+       "50": 65079,
+       "25": 130157,
+       "10": 325392
+      },
+      "days_at_share_percent": {
+       "100": 226.0,
+       "50": 451.9,
+       "25": 903.9,
+       "10": 2259.7
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 325.486413,
+       "5": 1627.432065,
+       "10": 3254.86413,
+       "50": 16274.32065,
+       "100": 32548.6413
+      }
+     }
+    },
+    "p2wsh": {
+     "layout": "<sig 454> <witnessScript 1424: push(pubkey) OP_PQCHECKSIG>",
+     "witness_script_bytes": 1424,
+     "fits_today": false,
+     "problems": [
+      "signature item 454 B > 80 B stack-item limit (policy)",
+      "public-key push 1,420 B > 520 B element limit (consensus)"
+     ],
+     "witness_stack_bytes": 1885,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 1887,
+      "weight": 2263,
+      "vsize": 566
+     },
+     "inputs_per_standard_tx": 195,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 32095001700,
+      "blocks_at_share_percent": {
+       "100": 32086,
+       "50": 64171,
+       "25": 128342,
+       "10": 320854
+      },
+      "days_at_share_percent": {
+       "100": 222.8,
+       "50": 445.6,
+       "25": 891.3,
+       "10": 2228.2
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 320.950017,
+       "5": 1604.750085,
+       "10": 3209.50017,
+       "50": 16047.50085,
+       "100": 32095.0017
+      }
+     }
+    }
+   }
+  },
+  {
+   "algorithm": "MAYO-2",
+   "source": "liboqs 0.16.0",
+   "pk": 4912,
+   "sig": 186,
+   "sig_fixed": true,
+   "nist_level": 1,
+   "runs": 31,
+   "keygen_ms": 0.0314,
+   "sign_ms": 0.0964,
+   "verify_ms": 0.0202,
+   "family": "MAYO",
+   "math": "multivariate (oil and vinegar)",
+   "nist_status": "NIST additional-signature candidate (round 2), not a standard",
+   "layouts": {
+    "leaf": {
+     "layout": "<sig 186> <pubkey 4912> <leaf 1> <control 33>",
+     "fits_today": false,
+     "problems": [
+      "public key 4,912 B > 520 B initial-stack element limit (consensus)"
+     ],
+     "witness_stack_bytes": 5139,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 5141,
+      "weight": 5517,
+      "vsize": 1380
+     },
+     "inputs_per_standard_tx": 75,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 78252831000,
+      "blocks_at_share_percent": {
+       "100": 78222,
+       "50": 156443,
+       "25": 312886,
+       "10": 782215
+      },
+      "days_at_share_percent": {
+       "100": 543.2,
+       "50": 1086.4,
+       "25": 2172.8,
+       "10": 5432.0
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 782.52831,
+       "5": 3912.64155,
+       "10": 7825.2831,
+       "50": 39126.4155,
+       "100": 78252.831
+      }
+     }
+    },
+    "p2wsh": {
+     "layout": "<sig 186> <witnessScript 4916: push(pubkey) OP_PQCHECKSIG>",
+     "witness_script_bytes": 4916,
+     "fits_today": false,
+     "problems": [
+      "signature item 186 B > 80 B stack-item limit (policy)",
+      "witnessScript 4,916 B > 3,600 B (policy)",
+      "public-key push 4,912 B > 520 B element limit (consensus)"
+     ],
+     "witness_stack_bytes": 5107,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 5109,
+      "weight": 5485,
+      "vsize": 1372
+     },
+     "inputs_per_standard_tx": 75,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 77799191400,
+      "blocks_at_share_percent": {
+       "100": 77768,
+       "50": 155536,
+       "25": 311071,
+       "10": 777678
+      },
+      "days_at_share_percent": {
+       "100": 540.1,
+       "50": 1080.1,
+       "25": 2160.2,
+       "10": 5400.5
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 777.991914,
+       "5": 3889.95957,
+       "10": 7779.91914,
+       "50": 38899.5957,
+       "100": 77799.1914
+      }
+     }
+    }
+   }
+  },
+  {
+   "algorithm": "MAYO-3",
+   "source": "liboqs 0.16.0",
+   "pk": 2986,
+   "sig": 681,
+   "sig_fixed": true,
+   "nist_level": 3,
+   "runs": 21,
+   "keygen_ms": 0.1149,
+   "sign_ms": 0.2813,
+   "verify_ms": 0.1344,
+   "family": "MAYO",
+   "math": "multivariate (oil and vinegar)",
+   "nist_status": "NIST additional-signature candidate (round 2), not a standard",
+   "layouts": {
+    "leaf": {
+     "layout": "<sig 681> <pubkey 2986> <leaf 1> <control 33>",
+     "fits_today": false,
+     "problems": [
+      "signature 681 B > 520 B initial-stack element limit (consensus)",
+      "public key 2,986 B > 520 B initial-stack element limit (consensus)"
+     ],
+     "witness_stack_bytes": 3710,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 3712,
+      "weight": 4088,
+      "vsize": 1022
+     },
+     "inputs_per_standard_tx": 103,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 57952458900,
+      "blocks_at_share_percent": {
+       "100": 57961,
+       "50": 115922,
+       "25": 231843,
+       "10": 579608
+      },
+      "days_at_share_percent": {
+       "100": 402.5,
+       "50": 805.0,
+       "25": 1610.0,
+       "10": 4025.1
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 579.524589,
+       "5": 2897.622945,
+       "10": 5795.24589,
+       "50": 28976.22945,
+       "100": 57952.4589
+      }
+     }
+    },
+    "p2wsh": {
+     "layout": "<sig 681> <witnessScript 2990: push(pubkey) OP_PQCHECKSIG>",
+     "witness_script_bytes": 2990,
+     "fits_today": false,
+     "problems": [
+      "signature item 681 B > 80 B stack-item limit (policy)",
+      "public-key push 2,986 B > 520 B element limit (consensus)"
+     ],
+     "witness_stack_bytes": 3678,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 3680,
+      "weight": 4056,
+      "vsize": 1014
+     },
+     "inputs_per_standard_tx": 104,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 57498819300,
+      "blocks_at_share_percent": {
+       "100": 57507,
+       "50": 115014,
+       "25": 230028,
+       "10": 575071
+      },
+      "days_at_share_percent": {
+       "100": 399.4,
+       "50": 798.7,
+       "25": 1597.4,
+       "10": 3993.5
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 574.988193,
+       "5": 2874.940965,
+       "10": 5749.88193,
+       "50": 28749.40965,
+       "100": 57498.8193
+      }
+     }
+    }
+   }
+  },
+  {
+   "algorithm": "MAYO-5",
+   "source": "liboqs 0.16.0",
+   "pk": 5554,
+   "sig": 964,
+   "sig_fixed": true,
+   "nist_level": 5,
+   "runs": 15,
+   "keygen_ms": 0.2558,
+   "sign_ms": 0.6066,
+   "verify_ms": 0.2902,
+   "family": "MAYO",
+   "math": "multivariate (oil and vinegar)",
+   "nist_status": "NIST additional-signature candidate (round 2), not a standard",
+   "layouts": {
+    "leaf": {
+     "layout": "<sig 964> <pubkey 5554> <leaf 1> <control 33>",
+     "fits_today": false,
+     "problems": [
+      "signature 964 B > 520 B initial-stack element limit (consensus)",
+      "public key 5,554 B > 520 B initial-stack element limit (consensus)"
+     ],
+     "witness_stack_bytes": 6561,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 6563,
+      "weight": 6939,
+      "vsize": 1735
+     },
+     "inputs_per_standard_tx": 59,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 98383088250,
+      "blocks_at_share_percent": {
+       "100": 98383,
+       "50": 196766,
+       "25": 393532,
+       "10": 983830
+      },
+      "days_at_share_percent": {
+       "100": 683.2,
+       "50": 1366.4,
+       "25": 2732.9,
+       "10": 6832.2
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 983.8308825,
+       "5": 4919.1544125,
+       "10": 9838.308825,
+       "50": 49191.544125,
+       "100": 98383.08825
+      }
+     }
+    },
+    "p2wsh": {
+     "layout": "<sig 964> <witnessScript 5558: push(pubkey) OP_PQCHECKSIG>",
+     "witness_script_bytes": 5558,
+     "fits_today": false,
+     "problems": [
+      "signature item 964 B > 80 B stack-item limit (policy)",
+      "witnessScript 5,558 B > 3,600 B (policy)",
+      "public-key push 5,554 B > 520 B element limit (consensus)"
+     ],
+     "witness_stack_bytes": 6529,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 6531,
+      "weight": 6907,
+      "vsize": 1727
+     },
+     "inputs_per_standard_tx": 59,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 97929448650,
+      "blocks_at_share_percent": {
+       "100": 97930,
+       "50": 195859,
+       "25": 391717,
+       "10": 979293
+      },
+      "days_at_share_percent": {
+       "100": 680.1,
+       "50": 1360.1,
+       "25": 2720.3,
+       "10": 6800.6
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 979.2944865,
+       "5": 4896.4724325,
+       "10": 9792.944865,
+       "50": 48964.724325,
+       "100": 97929.44865
+      }
+     }
+    }
+   }
+  },
+  {
+   "algorithm": "cross-rsdp-128-small",
+   "source": "liboqs 0.16.0",
+   "pk": 77,
+   "sig": 12432,
+   "sig_fixed": true,
+   "nist_level": 1,
+   "runs": 15,
+   "keygen_ms": 0.0157,
+   "sign_ms": 1.1736,
+   "verify_ms": 0.8452,
+   "family": "CROSS",
+   "math": "code-based (restricted syndrome decoding)",
+   "nist_status": "NIST additional-signature candidate (round 2), not a standard",
+   "layouts": {
+    "leaf": {
+     "layout": "<sig 12432> <pubkey 77> <leaf 1> <control 33>",
+     "fits_today": false,
+     "problems": [
+      "signature 12,432 B > 520 B initial-stack element limit (consensus)"
+     ],
+     "witness_stack_bytes": 12550,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 12552,
+      "weight": 12928,
+      "vsize": 3232
+     },
+     "inputs_per_standard_tx": 31,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 183270398400,
+      "blocks_at_share_percent": {
+       "100": 183297,
+       "50": 366593,
+       "25": 733186,
+       "10": 1832966
+      },
+      "days_at_share_percent": {
+       "100": 1272.9,
+       "50": 2545.8,
+       "25": 5091.6,
+       "10": 12728.9
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 1832.703984,
+       "5": 9163.51992,
+       "10": 18327.03984,
+       "50": 91635.1992,
+       "100": 183270.3984
+      }
+     }
+    },
+    "p2wsh": {
+     "layout": "<sig 12432> <witnessScript 80: push(pubkey) OP_PQCHECKSIG>",
+     "witness_script_bytes": 80,
+     "fits_today": false,
+     "problems": [
+      "signature item 12,432 B > 80 B stack-item limit (policy)"
+     ],
+     "witness_stack_bytes": 12517,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 12519,
+      "weight": 12895,
+      "vsize": 3224
+     },
+     "inputs_per_standard_tx": 31,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 182816758800,
+      "blocks_at_share_percent": {
+       "100": 182829,
+       "50": 365658,
+       "25": 731315,
+       "10": 1828287
+      },
+      "days_at_share_percent": {
+       "100": 1269.6,
+       "50": 2539.3,
+       "25": 5078.6,
+       "10": 12696.4
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 1828.167588,
+       "5": 9140.83794,
+       "10": 18281.67588,
+       "50": 91408.3794,
+       "100": 182816.7588
+      }
+     }
+    }
+   }
+  },
+  {
+   "algorithm": "cross-rsdp-128-balanced",
+   "source": "liboqs 0.16.0",
+   "pk": 77,
+   "sig": 13152,
+   "sig_fixed": true,
+   "nist_level": 1,
+   "runs": 15,
+   "keygen_ms": 0.0165,
+   "sign_ms": 0.6254,
+   "verify_ms": 0.4391,
+   "family": "CROSS",
+   "math": "code-based (restricted syndrome decoding)",
+   "nist_status": "NIST additional-signature candidate (round 2), not a standard",
+   "layouts": {
+    "leaf": {
+     "layout": "<sig 13152> <pubkey 77> <leaf 1> <control 33>",
+     "fits_today": false,
+     "problems": [
+      "signature 13,152 B > 520 B initial-stack element limit (consensus)"
+     ],
+     "witness_stack_bytes": 13270,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 13272,
+      "weight": 13648,
+      "vsize": 3412
+     },
+     "inputs_per_standard_tx": 29,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 193477289400,
+      "blocks_at_share_percent": {
+       "100": 193505,
+       "50": 387010,
+       "25": 774020,
+       "10": 1935049
+      },
+      "days_at_share_percent": {
+       "100": 1343.8,
+       "50": 2687.6,
+       "25": 5375.1,
+       "10": 13437.8
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 1934.772894,
+       "5": 9673.86447,
+       "10": 19347.72894,
+       "50": 96738.6447,
+       "100": 193477.2894
+      }
+     }
+    },
+    "p2wsh": {
+     "layout": "<sig 13152> <witnessScript 80: push(pubkey) OP_PQCHECKSIG>",
+     "witness_script_bytes": 80,
+     "fits_today": false,
+     "problems": [
+      "signature item 13,152 B > 80 B stack-item limit (policy)"
+     ],
+     "witness_stack_bytes": 13237,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 13239,
+      "weight": 13615,
+      "vsize": 3404
+     },
+     "inputs_per_standard_tx": 29,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 193023649800,
+      "blocks_at_share_percent": {
+       "100": 193037,
+       "50": 386074,
+       "25": 772148,
+       "10": 1930370
+      },
+      "days_at_share_percent": {
+       "100": 1340.5,
+       "50": 2681.1,
+       "25": 5362.1,
+       "10": 13405.3
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 1930.236498,
+       "5": 9651.18249,
+       "10": 19302.36498,
+       "50": 96511.8249,
+       "100": 193023.6498
+      }
+     }
+    }
+   }
+  },
+  {
+   "algorithm": "cross-rsdp-128-fast",
+   "source": "liboqs 0.16.0",
+   "pk": 77,
+   "sig": 18432,
+   "sig_fixed": true,
+   "nist_level": 1,
+   "runs": 15,
+   "keygen_ms": 0.0151,
+   "sign_ms": 0.367,
+   "verify_ms": 0.2303,
+   "family": "CROSS",
+   "math": "code-based (restricted syndrome decoding)",
+   "nist_status": "NIST additional-signature candidate (round 2), not a standard",
+   "layouts": {
+    "leaf": {
+     "layout": "<sig 18432> <pubkey 77> <leaf 1> <control 33>",
+     "fits_today": false,
+     "problems": [
+      "signature 18,432 B > 520 B initial-stack element limit (consensus)"
+     ],
+     "witness_stack_bytes": 18550,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 18552,
+      "weight": 18928,
+      "vsize": 4732
+     },
+     "inputs_per_standard_tx": 21,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 268327823400,
+      "blocks_at_share_percent": {
+       "100": 268366,
+       "50": 536732,
+       "25": 1073464,
+       "10": 2683661
+      },
+      "days_at_share_percent": {
+       "100": 1863.7,
+       "50": 3727.3,
+       "25": 7454.6,
+       "10": 18636.5
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 2683.278234,
+       "5": 13416.39117,
+       "10": 26832.78234,
+       "50": 134163.9117,
+       "100": 268327.8234
+      }
+     }
+    },
+    "p2wsh": {
+     "layout": "<sig 18432> <witnessScript 80: push(pubkey) OP_PQCHECKSIG>",
+     "witness_script_bytes": 80,
+     "fits_today": false,
+     "problems": [
+      "signature item 18,432 B > 80 B stack-item limit (policy)"
+     ],
+     "witness_stack_bytes": 18517,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 18519,
+      "weight": 18895,
+      "vsize": 4724
+     },
+     "inputs_per_standard_tx": 21,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 267874183800,
+      "blocks_at_share_percent": {
+       "100": 267899,
+       "50": 535797,
+       "25": 1071593,
+       "10": 2678982
+      },
+      "days_at_share_percent": {
+       "100": 1860.4,
+       "50": 3720.8,
+       "25": 7441.6,
+       "10": 18604.0
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 2678.741838,
+       "5": 13393.70919,
+       "10": 26787.41838,
+       "50": 133937.0919,
+       "100": 267874.1838
+      }
+     }
+    }
+   }
+  },
+  {
+   "algorithm": "cross-rsdpg-128-small",
+   "source": "liboqs 0.16.0",
+   "pk": 54,
+   "sig": 8960,
+   "sig_fixed": true,
+   "nist_level": 1,
+   "runs": 15,
+   "keygen_ms": 0.0076,
+   "sign_ms": 0.6627,
+   "verify_ms": 0.4952,
+   "family": "CROSS",
+   "math": "code-based (restricted syndrome decoding)",
+   "nist_status": "NIST additional-signature candidate (round 2), not a standard",
+   "layouts": {
+    "leaf": {
+     "layout": "<sig 8960> <pubkey 54> <leaf 1> <control 33>",
+     "fits_today": false,
+     "problems": [
+      "signature 8,960 B > 520 B initial-stack element limit (consensus)"
+     ],
+     "witness_stack_bytes": 9055,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 9057,
+      "weight": 9433,
+      "vsize": 2359
+     },
+     "inputs_per_standard_tx": 43,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 133766977050,
+      "blocks_at_share_percent": {
+       "100": 133744,
+       "50": 267487,
+       "25": 534974,
+       "10": 1337436
+      },
+      "days_at_share_percent": {
+       "100": 928.8,
+       "50": 1857.5,
+       "25": 3715.1,
+       "10": 9287.8
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 1337.6697705,
+       "5": 6688.3488525,
+       "10": 13376.697705,
+       "50": 66883.488525,
+       "100": 133766.97705
+      }
+     }
+    },
+    "p2wsh": {
+     "layout": "<sig 8960> <witnessScript 56: push(pubkey) OP_PQCHECKSIG>",
+     "witness_script_bytes": 56,
+     "fits_today": false,
+     "problems": [
+      "signature item 8,960 B > 80 B stack-item limit (policy)"
+     ],
+     "witness_stack_bytes": 9021,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 9023,
+      "weight": 9399,
+      "vsize": 2350
+     },
+     "inputs_per_standard_tx": 43,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 133256632500,
+      "blocks_at_share_percent": {
+       "100": 133262,
+       "50": 266523,
+       "25": 533046,
+       "10": 1332615
+      },
+      "days_at_share_percent": {
+       "100": 925.4,
+       "50": 1850.9,
+       "25": 3701.7,
+       "10": 9254.3
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 1332.566325,
+       "5": 6662.831625,
+       "10": 13325.66325,
+       "50": 66628.31625,
+       "100": 133256.6325
+      }
+     }
+    }
+   }
+  },
+  {
+   "algorithm": "cross-rsdpg-128-balanced",
+   "source": "liboqs 0.16.0",
+   "pk": 54,
+   "sig": 9120,
+   "sig_fixed": true,
+   "nist_level": 1,
+   "runs": 15,
+   "keygen_ms": 0.008,
+   "sign_ms": 0.3634,
+   "verify_ms": 0.2616,
+   "family": "CROSS",
+   "math": "code-based (restricted syndrome decoding)",
+   "nist_status": "NIST additional-signature candidate (round 2), not a standard",
+   "layouts": {
+    "leaf": {
+     "layout": "<sig 9120> <pubkey 54> <leaf 1> <control 33>",
+     "fits_today": false,
+     "problems": [
+      "signature 9,120 B > 520 B initial-stack element limit (consensus)"
+     ],
+     "witness_stack_bytes": 9215,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 9217,
+      "weight": 9593,
+      "vsize": 2399
+     },
+     "inputs_per_standard_tx": 42,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 136035175050,
+      "blocks_at_share_percent": {
+       "100": 136012,
+       "50": 272024,
+       "25": 544048,
+       "10": 1360121
+      },
+      "days_at_share_percent": {
+       "100": 944.5,
+       "50": 1889.1,
+       "25": 3778.1,
+       "10": 9445.3
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 1360.3517505,
+       "5": 6801.7587525,
+       "10": 13603.517505,
+       "50": 68017.587525,
+       "100": 136035.17505
+      }
+     }
+    },
+    "p2wsh": {
+     "layout": "<sig 9120> <witnessScript 56: push(pubkey) OP_PQCHECKSIG>",
+     "witness_script_bytes": 56,
+     "fits_today": false,
+     "problems": [
+      "signature item 9,120 B > 80 B stack-item limit (policy)"
+     ],
+     "witness_stack_bytes": 9181,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 9183,
+      "weight": 9559,
+      "vsize": 2390
+     },
+     "inputs_per_standard_tx": 42,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 135524830500,
+      "blocks_at_share_percent": {
+       "100": 135530,
+       "50": 271060,
+       "25": 542120,
+       "10": 1355300
+      },
+      "days_at_share_percent": {
+       "100": 941.2,
+       "50": 1882.4,
+       "25": 3764.7,
+       "10": 9411.8
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 1355.248305,
+       "5": 6776.241525,
+       "10": 13552.48305,
+       "50": 67762.41525,
+       "100": 135524.8305
+      }
+     }
+    }
+   }
+  },
+  {
+   "algorithm": "cross-rsdpg-128-fast",
+   "source": "liboqs 0.16.0",
+   "pk": 54,
+   "sig": 11980,
+   "sig_fixed": true,
+   "nist_level": 1,
+   "runs": 15,
+   "keygen_ms": 0.0095,
+   "sign_ms": 0.253,
+   "verify_ms": 0.1647,
+   "family": "CROSS",
+   "math": "code-based (restricted syndrome decoding)",
+   "nist_status": "NIST additional-signature candidate (round 2), not a standard",
+   "layouts": {
+    "leaf": {
+     "layout": "<sig 11980> <pubkey 54> <leaf 1> <control 33>",
+     "fits_today": false,
+     "problems": [
+      "signature 11,980 B > 520 B initial-stack element limit (consensus)"
+     ],
+     "witness_stack_bytes": 12075,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 12077,
+      "weight": 12453,
+      "vsize": 3114
+     },
+     "inputs_per_standard_tx": 32,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 176579214300,
+      "blocks_at_share_percent": {
+       "100": 176562,
+       "50": 353124,
+       "25": 706248,
+       "10": 1765619
+      },
+      "days_at_share_percent": {
+       "100": 1226.1,
+       "50": 2452.2,
+       "25": 4904.5,
+       "10": 12261.2
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 1765.792143,
+       "5": 8828.960715,
+       "10": 17657.92143,
+       "50": 88289.60715,
+       "100": 176579.2143
+      }
+     }
+    },
+    "p2wsh": {
+     "layout": "<sig 11980> <witnessScript 56: push(pubkey) OP_PQCHECKSIG>",
+     "witness_script_bytes": 56,
+     "fits_today": false,
+     "problems": [
+      "signature item 11,980 B > 80 B stack-item limit (policy)"
+     ],
+     "witness_stack_bytes": 12041,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 12043,
+      "weight": 12419,
+      "vsize": 3105
+     },
+     "inputs_per_standard_tx": 32,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 176068869750,
+      "blocks_at_share_percent": {
+       "100": 176080,
+       "50": 352160,
+       "25": 704319,
+       "10": 1760798
+      },
+      "days_at_share_percent": {
+       "100": 1222.8,
+       "50": 2445.6,
+       "25": 4891.1,
+       "10": 12227.8
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 1760.6886975,
+       "5": 8803.4434875,
+       "10": 17606.886975,
+       "50": 88034.434875,
+       "100": 176068.86975
+      }
+     }
+    }
+   }
+  },
+  {
+   "algorithm": "ML-DSA-44",
+   "source": "liboqs 0.16.0",
+   "pk": 1312,
+   "sig": 2420,
+   "sig_fixed": true,
+   "nist_level": 2,
+   "runs": 31,
+   "keygen_ms": 0.017,
+   "sign_ms": 0.06,
+   "verify_ms": 0.019,
+   "family": "ML-DSA",
+   "math": "module lattice",
+   "nist_status": "NIST standard (FIPS 204); reference row timed in the same run",
+   "layouts": {
+    "leaf": {
+     "layout": "<sig 2420> <pubkey 1312> <leaf 1> <control 33>",
+     "fits_today": false,
+     "problems": [
+      "signature 2,420 B > 520 B initial-stack element limit (consensus)",
+      "public key 1,312 B > 520 B initial-stack element limit (consensus)"
+     ],
+     "witness_stack_bytes": 3775,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 3777,
+      "weight": 4153,
+      "vsize": 1039
+     },
+     "inputs_per_standard_tx": 101,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 58916443050,
+      "blocks_at_share_percent": {
+       "100": 58883,
+       "50": 117765,
+       "25": 235530,
+       "10": 588824
+      },
+      "days_at_share_percent": {
+       "100": 408.9,
+       "50": 817.8,
+       "25": 1635.6,
+       "10": 4089.1
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 589.1644305,
+       "5": 2945.8221525,
+       "10": 5891.644305,
+       "50": 29458.221525,
+       "100": 58916.44305
+      }
+     }
+    },
+    "p2wsh": {
+     "layout": "<sig 2420> <witnessScript 1316: push(pubkey) OP_PQCHECKSIG>",
+     "witness_script_bytes": 1316,
+     "fits_today": false,
+     "problems": [
+      "signature item 2,420 B > 80 B stack-item limit (policy)",
+      "public-key push 1,312 B > 520 B element limit (consensus)"
+     ],
+     "witness_stack_bytes": 3743,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 3745,
+      "weight": 4121,
+      "vsize": 1031
+     },
+     "inputs_per_standard_tx": 102,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 58462803450,
+      "blocks_at_share_percent": {
+       "100": 58429,
+       "50": 116858,
+       "25": 233715,
+       "10": 584287
+      },
+      "days_at_share_percent": {
+       "100": 405.8,
+       "50": 811.5,
+       "25": 1623.0,
+       "10": 4057.5
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 584.6280345,
+       "5": 2923.1401725,
+       "10": 5846.280345,
+       "50": 29231.401725,
+       "100": 58462.80345
+      }
+     }
+    }
+   }
+  },
+  {
+   "algorithm": "Falcon-padded-512",
+   "source": "liboqs 0.16.0",
+   "pk": 897,
+   "sig": 666,
+   "sig_fixed": true,
+   "nist_level": 1,
+   "runs": 31,
+   "keygen_ms": 5.1117,
+   "sign_ms": 0.1938,
+   "verify_ms": 0.0384,
+   "family": "Falcon",
+   "math": "NTRU lattice",
+   "nist_status": "selected by NIST for standardization as FN-DSA; reference row timed in the same run",
+   "layouts": {
+    "leaf": {
+     "layout": "<sig 666> <pubkey 897> <leaf 1> <control 33>",
+     "fits_today": false,
+     "problems": [
+      "signature 666 B > 520 B initial-stack element limit (consensus)",
+      "public key 897 B > 520 B initial-stack element limit (consensus)"
+     ],
+     "witness_stack_bytes": 1606,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 1608,
+      "weight": 1984,
+      "vsize": 496
+     },
+     "inputs_per_standard_tx": 225,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 28125655200,
+      "blocks_at_share_percent": {
+       "100": 28130,
+       "50": 56260,
+       "25": 112519,
+       "10": 281297
+      },
+      "days_at_share_percent": {
+       "100": 195.3,
+       "50": 390.7,
+       "25": 781.4,
+       "10": 1953.5
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 281.256552,
+       "5": 1406.28276,
+       "10": 2812.56552,
+       "50": 14062.8276,
+       "100": 28125.6552
+      }
+     }
+    },
+    "p2wsh": {
+     "layout": "<sig 666> <witnessScript 901: push(pubkey) OP_PQCHECKSIG>",
+     "witness_script_bytes": 901,
+     "fits_today": false,
+     "problems": [
+      "signature item 666 B > 80 B stack-item limit (policy)",
+      "public-key push 897 B > 520 B element limit (consensus)"
+     ],
+     "witness_stack_bytes": 1574,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 1576,
+      "weight": 1952,
+      "vsize": 488
+     },
+     "inputs_per_standard_tx": 230,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 27672015600,
+      "blocks_at_share_percent": {
+       "100": 27676,
+       "50": 55352,
+       "25": 110704,
+       "10": 276760
+      },
+      "days_at_share_percent": {
+       "100": 192.2,
+       "50": 384.4,
+       "25": 768.8,
+       "10": 1921.9
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 276.720156,
+       "5": 1383.60078,
+       "10": 2767.20156,
+       "50": 13836.0078,
+       "100": 27672.0156
+      }
+     }
+    }
+   }
+  },
+  {
+   "algorithm": "SQIsign_lvl1",
+   "source": "SQIsign reference nist-v2 (91e9e46), ref build",
+   "pk": 65,
+   "sig": 148,
+   "sig_fixed": true,
+   "nist_level": 1,
+   "runs": 15,
+   "keygen_ms": 28.9174,
+   "sign_ms": 78.539,
+   "verify_ms": 3.0446,
+   "tampered_rejected": "16/16",
+   "family": "SQIsign",
+   "math": "isogeny-based",
+   "nist_status": "NIST additional-signature candidate (round 2), not a standard",
+   "layouts": {
+    "leaf": {
+     "layout": "<sig 148> <pubkey 65> <leaf 1> <control 33>",
+     "fits_today": true,
+     "problems": [
+      "no PQ opcode: needs a soft fork"
+     ],
+     "witness_stack_bytes": 252,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 254,
+      "weight": 630,
+      "vsize": 158
+     },
+     "inputs_per_standard_tx": 961,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 8959382100,
+      "blocks_at_share_percent": {
+       "100": 8933,
+       "50": 17865,
+       "25": 35730,
+       "10": 89324
+      },
+      "days_at_share_percent": {
+       "100": 62.0,
+       "50": 124.1,
+       "25": 248.1,
+       "10": 620.3
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 89.593821,
+       "5": 447.969105,
+       "10": 895.93821,
+       "50": 4479.69105,
+       "100": 8959.3821
+      }
+     }
+    },
+    "p2wsh": {
+     "layout": "<sig 148> <witnessScript 67: push(pubkey) OP_PQCHECKSIG>",
+     "witness_script_bytes": 67,
+     "fits_today": false,
+     "problems": [
+      "signature item 148 B > 80 B stack-item limit (policy)"
+     ],
+     "witness_stack_bytes": 218,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 220,
+      "weight": 596,
+      "vsize": 149
+     },
+     "inputs_per_standard_tx": 1046,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 8449037550,
+      "blocks_at_share_percent": {
+       "100": 8451,
+       "50": 16901,
+       "25": 33801,
+       "10": 84503
+      },
+      "days_at_share_percent": {
+       "100": 58.7,
+       "50": 117.4,
+       "25": 234.7,
+       "10": 586.8
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 84.4903755,
+       "5": 422.4518775,
+       "10": 844.903755,
+       "50": 4224.518775,
+       "100": 8449.03755
+      }
+     }
+    }
+   }
+  },
+  {
+   "algorithm": "SQIsign_lvl3",
+   "source": "SQIsign reference nist-v2 (91e9e46), ref build",
+   "pk": 97,
+   "sig": 224,
+   "sig_fixed": true,
+   "nist_level": 3,
+   "runs": 9,
+   "keygen_ms": 94.7564,
+   "sign_ms": 226.5613,
+   "verify_ms": 7.7118,
+   "tampered_rejected": "10/10",
+   "family": "SQIsign",
+   "math": "isogeny-based",
+   "nist_status": "NIST additional-signature candidate (round 2), not a standard",
+   "layouts": {
+    "leaf": {
+     "layout": "<sig 224> <pubkey 97> <leaf 1> <control 33>",
+     "fits_today": true,
+     "problems": [
+      "no PQ opcode: needs a soft fork"
+     ],
+     "witness_stack_bytes": 360,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 362,
+      "weight": 738,
+      "vsize": 185
+     },
+     "inputs_per_standard_tx": 762,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 10490415750,
+      "blocks_at_share_percent": {
+       "100": 10464,
+       "50": 20928,
+       "25": 41855,
+       "10": 104636
+      },
+      "days_at_share_percent": {
+       "100": 72.7,
+       "50": 145.3,
+       "25": 290.7,
+       "10": 726.6
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 104.9041575,
+       "5": 524.5207875,
+       "10": 1049.041575,
+       "50": 5245.207875,
+       "100": 10490.41575
+      }
+     }
+    },
+    "p2wsh": {
+     "layout": "<sig 224> <witnessScript 100: push(pubkey) OP_PQCHECKSIG>",
+     "witness_script_bytes": 100,
+     "fits_today": false,
+     "problems": [
+      "signature item 224 B > 80 B stack-item limit (policy)"
+     ],
+     "witness_stack_bytes": 327,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 329,
+      "weight": 705,
+      "vsize": 177
+     },
+     "inputs_per_standard_tx": 814,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 10036776150,
+      "blocks_at_share_percent": {
+       "100": 9996,
+       "50": 19992,
+       "25": 39983,
+       "10": 99957
+      },
+      "days_at_share_percent": {
+       "100": 69.4,
+       "50": 138.8,
+       "25": 277.7,
+       "10": 694.1
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 100.3677615,
+       "5": 501.8388075,
+       "10": 1003.677615,
+       "50": 5018.388075,
+       "100": 10036.77615
+      }
+     }
+    }
+   }
+  },
+  {
+   "algorithm": "SQIsign_lvl5",
+   "source": "SQIsign reference nist-v2 (91e9e46), ref build",
+   "pk": 129,
+   "sig": 292,
+   "sig_fixed": true,
+   "nist_level": 5,
+   "runs": 7,
+   "keygen_ms": 162.1453,
+   "sign_ms": 430.7345,
+   "verify_ms": 14.3741,
+   "tampered_rejected": "8/8",
+   "family": "SQIsign",
+   "math": "isogeny-based",
+   "nist_status": "NIST additional-signature candidate (round 2), not a standard",
+   "layouts": {
+    "leaf": {
+     "layout": "<sig 292> <pubkey 129> <leaf 1> <control 33>",
+     "fits_today": true,
+     "problems": [
+      "no PQ opcode: needs a soft fork"
+     ],
+     "witness_stack_bytes": 462,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 464,
+      "weight": 840,
+      "vsize": 210
+     },
+     "inputs_per_standard_tx": 638,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 11908039500,
+      "blocks_at_share_percent": {
+       "100": 11910,
+       "50": 23820,
+       "25": 47639,
+       "10": 119098
+      },
+      "days_at_share_percent": {
+       "100": 82.7,
+       "50": 165.4,
+       "25": 330.8,
+       "10": 827.1
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 119.080395,
+       "5": 595.401975,
+       "10": 1190.80395,
+       "50": 5954.01975,
+       "100": 11908.0395
+      }
+     }
+    },
+    "p2wsh": {
+     "layout": "<sig 292> <witnessScript 132: push(pubkey) OP_PQCHECKSIG>",
+     "witness_script_bytes": 132,
+     "fits_today": false,
+     "problems": [
+      "signature item 292 B > 80 B stack-item limit (policy)"
+     ],
+     "witness_stack_bytes": 429,
+     "one_input_tx": {
+      "base_bytes": 94,
+      "witness_bytes": 431,
+      "weight": 807,
+      "vsize": 202
+     },
+     "inputs_per_standard_tx": 674,
+     "census_respend_one_input_per_tx": {
+      "total_vsize": 11454399900,
+      "blocks_at_share_percent": {
+       "100": 11442,
+       "50": 22884,
+       "25": 45768,
+       "10": 114419
+      },
+      "days_at_share_percent": {
+       "100": 79.5,
+       "50": 158.9,
+       "25": 317.8,
+       "10": 794.6
+      },
+      "fee_btc_at_sat_per_vb": {
+       "1": 114.543999,
+       "5": 572.719995,
+       "10": 1145.43999,
+       "50": 5727.19995,
+       "100": 11454.3999
+      }
+     }
+    }
+   }
+  }
+ ]
+}

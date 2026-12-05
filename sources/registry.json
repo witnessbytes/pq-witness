@@ -144,6 +144,42 @@
       "sha256": {
         "sources/upstream/liboqs/0.16.0/sig.h": "9d0117a246f97f79e3d76c5d6527a2a560c65addb8b82cd3712687db7717b8b9"
       }
+    },
+    {
+      "id": "liboqs-0.16.0-additional",
+      "url": "https://github.com/open-quantum-safe/liboqs/releases/tag/0.16.0",
+      "git_commit": "5a1a854b0dc9f2141bdc771c555ee60c37950183",
+      "git_tag": "0.16.0",
+      "note": "Second minimal build of the same release with MAYO, CROSS, ML-DSA-44 and Falcon-padded-512 enabled (scripts/build_additional.sh). Nothing is vendored."
+    },
+    {
+      "id": "sqisign-nist-v2",
+      "url": "https://github.com/SQISign/the-sqisign/releases/tag/nist-v2",
+      "repo": "https://github.com/SQISign/the-sqisign",
+      "git_commit": "91e9e464fe5400192d13e1f9240cbf180200a103",
+      "git_tag": "nist-v2",
+      "note": "SQIsign round-2 reference implementation (SQISIGN_BUILD_TYPE=ref, GMP_LIBRARY=MINI), built by scripts/build_additional.sh. liboqs 0.16.0 has no SQIsign. Nothing is vendored."
+    },
+    {
+      "id": "lattice-estimator",
+      "url": "https://github.com/malb/lattice-estimator",
+      "repo": "https://github.com/malb/lattice-estimator",
+      "git_commit": "67e4e7d7f658b572128c22698a0fb6226e1e8358",
+      "note": "Run read-only inside the SageMath image below by auditor/lattice/run.py. Nothing is vendored."
+    },
+    {
+      "id": "sagemath-10.10-image",
+      "url": "https://hub.docker.com/r/sagemath/sagemath",
+      "image": "docker.io/sagemath/sagemath:10.10",
+      "image_digest": "sha256:4562582e9da21605ce1507932effb548d44888ed9e35ec768616049e6776391d",
+      "note": "Free, official SageMath container. Pulled by digest."
+    },
+    {
+      "id": "elan-v4.5.0",
+      "url": "https://github.com/leanprover/elan/releases/tag/v4.5.0",
+      "asset": "elan-x86_64-unknown-linux-gnu.tar.gz",
+      "asset_sha256": "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4",
+      "note": "Lean toolchain manager installed in auditor/lean/Containerfile; the toolchain itself is whatever the audited project's lean-toolchain pins."
     }
   ],
   "proposals": [

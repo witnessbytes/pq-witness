@@ -1,7 +1,7 @@
 PYTHON ?= python3
 export PYTHONPATH := $(CURDIR)
 
-.PHONY: sitoshi-regtest live migration-cost ecdsa-len test report bench bench-ci regtest registry exposure stark hashlock repro repro-timing repro-risc0
+.PHONY: additional-sigs additional-sigs-measure lean-audit-fixture lattice sitoshi-regtest live migration-cost ecdsa-len test report bench bench-ci regtest registry exposure stark hashlock repro repro-timing repro-risc0
 
 test:
 	$(PYTHON) -m pytest -q
@@ -54,3 +54,12 @@ migration-cost:
 
 ecdsa-len:
 	$(PYTHON) -m auditor.bench.ecdsa_len
+
+# MAYO, CROSS, SQIsign (NIST additional-signature candidates, not standards); docs/additional-sigs.md
+additional-sigs:
+	$(PYTHON) -m auditor.additional_cost
+
+additional-sigs-measure:
+	bash scripts/build_additional.sh
+	$(PYTHON) -m auditor.bench.additional
+	$(PYTHON) -m auditor.additional_cost
