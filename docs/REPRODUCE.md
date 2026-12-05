@@ -72,8 +72,10 @@ output there, and compares it with the committed file (`/ref` in the container i
 | budget_timing | attack/honest loop time ratio and verify median per scheme | band, reported |
 
 With `--timing`: `liboqs_timing` (keygen, sign, verify medians of all 11 schemes), `schnorr_sizes` (exact) and
-`schnorr_timing`, and `hashlock_grind_timing` (QSB inner loop rate). With `--risc0`: `risc0_cycles` (exact) and with
-`--risc0-prove` the composite receipt size (exact) and the prove time (band). With `--snapshot FILE`:
+`schnorr_timing`, and `hashlock_grind_timing` (QSB inner loop rate). With `--risc0`: `risc0_cycles` (exact: user cycles, segments,
+padded total, and the tampered-message run that must return `accepted = false`), and with `--risc0-prove` the
+composite receipt (exact: receipt, seal and journal bytes, cycles), its guest image id (info) and the prove and
+verify times (band). With `--snapshot FILE`:
 `census_rescan` rereads the 9.5 GB UTXO snapshot and compares totals exactly.
 
 ## Tolerance policy
@@ -81,6 +83,7 @@ With `--timing`: `liboqs_timing` (keygen, sign, verify medians of all 11 schemes
 - **exact**: values must be equal after removing fields that record when or where a run happened:
   `generated_at_utc`, host and CPU records, `platform`, `python`, absolute paths, binary paths and hashes of the
   host's own bitcoind. Numbers compare with `==`; text compares byte for byte. Any difference fails the run.
+- **info**: recorded for the reader, never gated (executor wall time, the RISC Zero guest image id).
 - **band**: wall-clock timings. The report gives fresh/committed for each median and whether it is inside
   [0.5, 2.0]. Timings are never gated, because they depend on the CPU, its load and its frequency policy; a value
   outside the band is reported, not failed.
@@ -95,6 +98,10 @@ With `--timing`: `liboqs_timing` (keygen, sign, verify medians of all 11 schemes
     signature size, and the fresh size is checked against the registered maximum (752 bytes). Fixed-length
     schemes must reproduce the committed size and plans directly.
   - The reuse-sample bootstrap needs the sampled rows, which are not stored; its interval is not recomputed.
+  - The RISC Zero guest image id is a hash of the guest ELF. risc0-build promises a stable ELF only from its own
+    Docker-based guest build; the guest compiled inside this image has different paths and gets a different id.
+    The id is recorded as `info` (both values), and the cycles, segments, seal and receipt sizes are compared
+    exactly.
 
 The FindAndDelete case of the hash-lock regtest uses a fixed nonce and `s` value, so it is fixed bytes too.
 

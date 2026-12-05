@@ -404,12 +404,21 @@ def item_risc0(prove: bool):
         items.append(_ok("risc0_exec_timing", "RISC Zero executor wall time (not in the committed record)", "info", "reported", value_ms=fresh["exec_ms"]))
     if prove:
         pj = run_json("composite", 14400)
-        pk = ("proof_size_bytes", "seal_bytes", "journal_bytes", "total_cycles", "user_cycles", "segments", "image_id", "guest_accepted_signature")
-        items.append(_exact("risc0_proof", "RISC Zero composite receipt: size, journal, image id and cycles", {k: ref.get(k) for k in pk},
-                            {k: pj.get(k) for k in pk}, ["measurements/slh_stark.json"]))
+        from auditor.util import percentile_linear
+
+        vms = pj.get("verify_ms_samples") or []
+        fresh_p = {"proof_size_bytes": pj.get("receipt_bincode_bytes"), "seal_bytes": pj.get("seal_bytes"), "journal_bytes": pj.get("journal_bytes"),
+                   "total_cycles": pj.get("total_cycles"), "user_cycles": pj.get("user_cycles"), "segments": pj.get("segments"),
+                   "guest_accepted_signature": pj.get("guest_accepted_signature"), "receipt_kind": pj.get("receipt_kind")}
+        items.append(_exact("risc0_proof", "RISC Zero composite receipt: size, seal, journal and cycles", {k: ref.get(k) for k in fresh_p}, fresh_p,
+                            ["measurements/slh_stark.json"]))
+        # The guest image id is a hash of the guest ELF. risc0-build only promises the same ELF from its own Docker
+        # build; a guest compiled in this image (different paths and environment) gets its own id. Recorded, not gated.
+        items.append(_ok("risc0_image_id", "RISC Zero guest image id (depends on the guest build environment)", "info", "reported",
+                         committed=ref.get("image_id"), fresh=pj.get("image_id"), equal=ref.get("image_id") == pj.get("image_id")))
         items.append(_ok("risc0_prove_timing", "RISC Zero prove and verify time", "band", "reported",
-                         bands={"prove_time_ms": band(ref.get("prove_time_ms"), pj.get("prove_time_ms")),
-                                "verify_ms_median": band(ref.get("verify_ms_median"), pj.get("verify_ms_median"))}))
+                         bands={"prove_time_ms": band(ref.get("prove_time_ms"), pj.get("prove_ms")),
+                                "verify_ms_median": band(ref.get("verify_ms_median"), percentile_linear(vms, 50) if vms else None)}))
     return items
 
 
@@ -483,6 +492,8 @@ def markdown(rep: dict) -> str:
                 elif isinstance(v, dict):
                     parts.append(f"{k}: " + ", ".join(f"{kk} x{vv['ratio']}" for kk, vv in v.items() if isinstance(vv, dict)))
             detail = "; ".join(parts)[:300]
+        elif it["policy"] == "info":
+            detail = ", ".join(f"{k} {it[k]}" for k in ("value_ms", "equal", "committed", "fresh") if k in it)[:300]
         L.append(f"| {it['id']}: {it['title']} | {it['policy']} | {it['status']} | {detail} |")
     L.append("")
     return "\n".join(L)
