@@ -1,0 +1,171 @@
+<html><head><title>[bitcoindev] Proposal for Quantum-Resistant Address Migration Protocol (QRAMP) BIP - Agustin Cruz</title><link
+rel=alternate
+title="Atom feed"
+href="../new.atom"
+type="application/atom+xml"/><style>pre{white-space:pre-wrap}*{font-size:100%;font-family:monospace}</style></head><body><form
+action="../"><pre><a
+href="../?t=20250212001024"><b>public inbox for bitcoindev@googlegroups.com</b></a>
+<input
+name=q
+type=text /><input
+type=submit
+value=search /> <a
+href="../_/text/help/">help</a> / <a
+href="../_/text/color/">color</a> / <a
+id=mirror
+href="../_/text/mirror/">mirror</a> / <a
+href="../new.atom">Atom feed</a></pre></form><pre
+id=b>From: Agustin Cruz &lt;agustin.cruz@gmail.com&gt;
+To: Bitcoin Development Mailing List &lt;bitcoindev@googlegroups.com&gt;
+Subject: <a
+href="#r"
+id=t>[bitcoindev] Proposal for Quantum-Resistant Address Migration Protocol (QRAMP) BIP</a>
+Date: Tue, 11 Feb 2025 14:36:29 -0800 (PST)	<a
+href="#r">[thread overview]</a>
+Message-ID: &lt;08a544fa-a29b-45c2-8303-8c5bde8598e7n@googlegroups.com&gt; (<a href="raw">raw</a>)
+
+
+<a
+href="1.1-a.txt">[-- Attachment #1.1: Type: text/plain, Size: 2349 bytes --]</a>
+
+
+
+Dear Bitcoin Developers,
+
+I am writing to share my proposal for a new Bitcoin Improvement Proposal 
+(BIP) titled *Quantum-Resistant Address Migration Protocol (QRAMP)*. The 
+goal of this proposal is to safeguard Bitcoin against potential future 
+quantum attacks by enforcing a mandatory migration period for funds held in 
+legacy Bitcoin addresses (secured by ECDSA) to quantum-resistant addresses.
+
+The proposal outlines:
+
+   - *Reducing Vulnerabilities:* Transitioning funds to quantum-resistant 
+   schemes preemptively to eliminate the risk posed by quantum attacks on 
+   exposed public keys.
+   - *Enforcing Timelines:* A hard migration deadline that forces timely 
+   action, rather than relying on a gradual, voluntary migration that might 
+   leave many users at risk.
+   - *Balancing Risks:* Weighing the non-trivial risk of funds being 
+   permanently locked against the potential catastrophic impact of a quantum 
+   attack on Bitcoin&#8217;s security.
+
+Additionally, the proposal addresses common criticisms such as the risk of 
+permanent fund loss, uncertain quantum timelines, and the potential for 
+chain splits. It also details backwards compatibility measures, 
+comprehensive security considerations, an extensive suite of test cases, 
+and a reference implementation plan that includes script interpreter 
+changes, wallet software updates, and network monitoring tools.
+
+For your convenience, I have published the full proposal on my GitHub 
+repository. You can review it at the following link:
+
+Quantum-Resistant Address Migration Protocol (QRAMP) Proposal on GitHub 
+&lt;<a
+href="https://github.com/chucrut/bips/blob/master/bip-xxxxx.md">https://github.com/chucrut/bips/blob/master/bip-xxxxx.md</a>&gt;
+
+I welcome your feedback and suggestions and look forward to engaging in a 
+constructive discussion on how best to enhance the security and resilience 
+of the Bitcoin network in the quantum computing era.
+
+Thank you for your time and consideration.
+
+Best regards,
+
+Agustin Cruz
+
+-- 
+You received this message because you are subscribed to the Google Groups &#34;Bitcoin Development Mailing List&#34; group.
+To unsubscribe from this group and stop receiving emails from it, send an email to bitcoindev+unsubscribe@googlegroups.com.
+To view this discussion visit <a
+href="https://groups.google.com/d/msgid/bitcoindev/08a544fa-a29b-45c2-8303-8c5bde8598e7n%40googlegroups.com">https://groups.google.com/d/msgid/bitcoindev/08a544fa-a29b-45c2-8303-8c5bde8598e7n%40googlegroups.com</a>.
+
+<a
+href="1.2-a.bin">[-- Attachment #1.2: Type: text/html, Size: 3837 bytes --]</a>
+</pre><hr><pre><a
+href="../CAC3UE4+kme2N6D_Xx8+VaH1BJnkVEfntPmnLQzaqTQfK4D5QhQ@mail.gmail.com/"
+rel=next>next</a>             <a
+href="#R">reply</a><a id=related>	</a>other threads:[<a
+href="../?t=20250212001024">~2025-02-12  0:10 UTC</a>|<a
+href="../">newest</a>]
+
+<b>Thread overview: </b>17+ messages / expand[<a
+href="T/#u">flat</a>|<a
+href="t/#u">nested</a>]  <a
+href="t.mbox.gz">mbox.gz</a>  <a
+href="t.atom">Atom feed</a>  <a
+href="#b">top</a>
+<b>2025-02-11 22:36 <a
+id=r
+href="#t">Agustin Cruz [this message]</a></b>
+2025-02-12  0:15 ` <a
+href="../CAC3UE4+kme2N6D_Xx8+VaH1BJnkVEfntPmnLQzaqTQfK4D5QhQ@mail.gmail.com/">[bitcoindev] Proposal for Quantum-Resistant Address Migration Protocol (QRAMP) BIP</a> Dustin Ray
+2025-02-12  0:37   ` <a
+href="../CAJDmzYxJzFs=myecyMS6iJwSni1sDwUVq3kMnNGg=dK5kULRJg@mail.gmail.com/">Agustin Cruz</a>
+2025-02-12  0:47     ` <a
+href="../CAC3UE4K=T8BmOeLW9s=x+TBauK+M5Z3MaSicD42+rOj_jZ2Ugw@mail.gmail.com/">Dustin Ray</a>
+2025-02-12  0:54       ` <a
+href="../CAJDmzYzUAzoCj3da-3M_ast0_+Qxf3_J1OXWf88B2D-R70pPrg@mail.gmail.com/">Agustin Cruz</a>
+2025-02-19 16:06         ` <a
+href="../f9e233e0-9d87-4e71-9a9f-3310ea242194n@googlegroups.com/">Hunter Beast</a>
+2025-02-19 16:42           ` <a
+href="../CAJDmzYz=52MGGLE0ZWm5tmfLUAZEo2tYQutHb4sMvjKbayOAHg@mail.gmail.com/">Agustin Cruz</a>
+2025-02-19 20:10             ` <a
+href="../CAC3UE4K4L58Oz147m5Tnd2cqt7uCN2niyGK6ffRTuu5x5YvRDQ@mail.gmail.com/">Dustin Ray</a>
+2025-02-19 21:07               ` <a
+href="../CAJDmzYzvYkm8At6yMrn+mAXnXbk=-R36SL5WneaDT9-Y-d=11w@mail.gmail.com/">Agustin Cruz</a>
+2025-02-19 21:35                 ` <a
+href="../CAC3UE4KZ7GajyaPT1DYfjyxAACnntqfAnoxZwc0kNV2yivDnyQ@mail.gmail.com/">Dustin Ray</a>
+2025-02-19 21:49                   ` <a
+href="../CAJDmzYzPGz9Xd=kdaGkkL+r1zh5y1cBHNh7SQXJEzg7YUX--PA@mail.gmail.com/">Agustin Cruz</a>
+2025-02-19 22:05                     ` <a
+href="../CAC3UE4KaVVjLGsAvACmh75KkCNZeHJNnk2+FuZOu23YFAyYg5w@mail.gmail.com/">Dustin Ray</a>
+     [not found]                       ` &lt;<a
+href="../CAJDmzYyF1g+gfeM4+YJgQxMw-cr6Ktx_q7LgptbNxpyAuV6wEg@mail.gmail.com/">CAJDmzYyF1g+gfeM4+YJgQxMw-cr6Ktx_q7LgptbNxpyAuV6wEg@mail.gmail.com</a>&gt;
+2025-03-07 18:42                         ` <a
+href="../CAJDmzYznDYi8GgmDof_6sJ=kJ1SZUMo-gAo9rgnrthi_p7ur_w@mail.gmail.com/">Agustin Cruz</a>
+2025-02-19 17:56           ` <a
+href="../pXZj0cBHqBVPjkNPKBjiNE1BjPHhvRp-MwPaBsQu-s6RTEL9oBJearqZE33A2yz31LNRNUpZstq_q8YMN1VsCY2vByc9w4QyTOmIRCE3BFM=@wuille.net/">Pieter Wuille</a>
+2025-03-05 13:40 ` <a
+href="../83e89408-a20c-4297-96eb-3ca353be02abn@googlegroups.com/">[bitcoindev]</a> &#34; Michal Koles&#225;r
+2025-03-09  0:53   ` <a
+href="../CAJDmzYxAv8ahPOoTVryqy6oE8nUX0+49BHHhO==M1HpZCuMNbQ@mail.gmail.com/">Agustin Cruz</a>
+2025-03-09  9:19     ` <a
+href="../ExSOriyqgy0FlVg3j_ZU9jMNQo5rgPRp2mVlp50gJEAtEy79NgFVMBOxchgG2mi6OVJWNN5UM5oXgrPrML_OAhT6v2-S1KVZ1oI14PjSEcw=@protonmail.com/">&#39;ArmchairCryptologist&#39; via Bitcoin Development Mailing List</a>
+</pre><hr><pre
+id=R><b>Reply instructions:</b>
+
+You may reply publicly to <a
+href=#t>this message</a> via plain-text email
+using any one of the following methods:
+
+* Save the following mbox file, import it into your mail client,
+  and reply-to-all from there: <a
+href=raw>mbox</a>
+
+  Avoid top-posting and favor interleaved quoting:
+  <a
+href="https://en.wikipedia.org/wiki/Posting_style#Interleaved_style">https://en.wikipedia.org/wiki/Posting_style#Interleaved_style</a>
+
+* Reply using the <b>--to</b>, <b>--cc</b>, and <b>--in-reply-to</b>
+  switches of git-send-email(1):
+
+  git send-email \
+    --in-reply-to=08a544fa-a29b-45c2-8303-8c5bde8598e7n@googlegroups.com \
+    --to=agustin.cruz@gmail.com \
+    --cc=bitcoindev@googlegroups.com \
+    /path/to/YOUR_REPLY
+
+  <a
+href="https://kernel.org/pub/software/scm/git/docs/git-send-email.html">https://kernel.org/pub/software/scm/git/docs/git-send-email.html</a>
+
+* If your mail client supports setting the <b>In-Reply-To</b> header
+  via mailto: links, try the <a
+href="mailto:agustin.cruz@gmail.com?In-Reply-To=%3C08a544fa-a29b-45c2-8303-8c5bde8598e7n@googlegroups.com%3E&#38;Cc=bitcoindev%40googlegroups.com&#38;Subject=Re%3A%20%5Bbitcoindev%5D%20Proposal%20for%20Quantum-Resistant%20Address%20Migration%20Protocol%20%28QRAMP%29%20BIP">mailto: link</a>
+</pre>
+
+  Be sure your reply has a <b>Subject:</b> header at the top and a blank line
+  before the message body.
+<hr><pre>This is a public inbox, see <a
+href="../_/text/mirror/">mirroring instructions</a>
+for how to clone and mirror all data and code used for this inbox</pre></body></html>

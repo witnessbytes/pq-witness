@@ -1,0 +1,246 @@
+{
+  "fetched": "2026-12-05",
+  "sources": [
+    {
+      "id": "bip-360",
+      "url": "https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0360.mediawiki",
+      "raw_url": "https://raw.githubusercontent.com/bitcoin/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0360.mediawiki",
+      "repo": "https://github.com/bitcoin/bips",
+      "git_commit": "c597d68e983096f623817c9feb1692d46722eb89",
+      "path": "sources/upstream/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0360.mediawiki",
+      "license": "BSD-3-Clause (stated in the BIP preamble)",
+      "sha256": {
+        "sources/upstream/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0360.mediawiki": "d010d3ec60bc04a049960b62939433a75301c57d88c9e77ecc9a48f4fd0cafcd"
+      }
+    },
+    {
+      "id": "bip-341",
+      "url": "https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0341.mediawiki",
+      "raw_url": "https://raw.githubusercontent.com/bitcoin/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0341.mediawiki",
+      "repo": "https://github.com/bitcoin/bips",
+      "git_commit": "c597d68e983096f623817c9feb1692d46722eb89",
+      "path": "sources/upstream/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0341.mediawiki",
+      "license": "BSD-3-Clause (stated in the BIP preamble)",
+      "sha256": {
+        "sources/upstream/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0341.mediawiki": "463690d4c409587759c0ff6e8b8fc3a2bf6cb2cdda0c06ff193d317e0ed898ec"
+      }
+    },
+    {
+      "id": "bip-342",
+      "url": "https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0342.mediawiki",
+      "raw_url": "https://raw.githubusercontent.com/bitcoin/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0342.mediawiki",
+      "repo": "https://github.com/bitcoin/bips",
+      "git_commit": "c597d68e983096f623817c9feb1692d46722eb89",
+      "path": "sources/upstream/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0342.mediawiki",
+      "license": "BSD-3-Clause (stated in the BIP preamble)",
+      "sha256": {
+        "sources/upstream/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0342.mediawiki": "29641340adec741b695be99ae3dc6e2fd025ea6566f9d6c2544ed5d47db4d822"
+      }
+    },
+    {
+      "id": "commit-reveal-delving",
+      "url": "https://delvingbitcoin.org/t/post-quantum-migrations-via-commit-then-reveal-ala-bip16-an-alternative-to-sunsetting/2467",
+      "path": "sources/upstream/delving/commit-then-reveal-2467.html",
+      "note": "Archive hash is the SHA-256 of the HTML fetched from that URL.",
+      "sha256": {
+        "sources/upstream/delving/commit-then-reveal-2467.html": "f2b410581b1b473158f9e93a93913938c1aea7eba0c5838a260b814dae125966"
+      }
+    },
+    {
+      "id": "stark-delving",
+      "url": "https://delvingbitcoin.org/t/post-quantum-signatures-and-scaling-bitcoin-with-starks/1584",
+      "path": "sources/upstream/delving/post-quantum-signatures-starks-1584.html",
+      "note": "Archive hash is the SHA-256 of the HTML fetched from that URL. The post argues for STARK aggregation; it does not publish a proof-size measurement this repo treats as data.",
+      "sha256": {
+        "sources/upstream/delving/post-quantum-signatures-starks-1584.html": "0121fca45dbf29feb3dae9a662840c86a95424548d39ff2291c4d4d333b0df5a"
+      }
+    },
+    {
+      "id": "qramp-mailing-list",
+      "url": "https://mailing-list.bitcoindevs.xyz/bitcoindev/08a544fa-a29b-45c2-8303-8c5bde8598e7n@googlegroups.com/",
+      "path": "sources/upstream/mailing-list/qramp-agustin-cruz-2025-02-11.html",
+      "note": "Agustin Cruz, bitcoin-dev, 2025-02-11. The message links to github.com/chucrut/bips, which returned 'repository not found' when fetched on 2026-12-05, so there is no pinned commit for that draft.",
+      "sha256": {
+        "sources/upstream/mailing-list/qramp-agustin-cruz-2025-02-11.html": "ba980c2d0b722fc7c7ef25ae991dcf7552f9288fe2d7c58c7d81a2e78da33af4"
+      }
+    },
+    {
+      "id": "nist-csrc-pqc",
+      "url": "https://csrc.nist.gov/projects/post-quantum-cryptography",
+      "path": "sources/upstream/nist/csrc-pqc-projects.html",
+      "note": "States that FIPS 204 and FIPS 205 are published and that Falcon standardization (FIPS 206) is underway. No FIPS 206 PDF was found at the draft URL tried the same day.",
+      "sha256": {
+        "sources/upstream/nist/csrc-pqc-projects.html": "f947dc7c2c172e1fda28f034ffad9e2f276df0fda6d325179fda2e2db77ee3e3"
+      }
+    },
+    {
+      "id": "fips-204",
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf",
+      "path": "sources/upstream/nist/fips204.pdf",
+      "doi": "10.6028/NIST.FIPS.204",
+      "sha256": {
+        "sources/upstream/nist/fips204.pdf": "57239b9f84c03227eda3ca0991204dc7764c79af9ce2e6824eda774918d46b6b"
+      }
+    },
+    {
+      "id": "fips-205",
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf",
+      "path": "sources/upstream/nist/fips205.pdf",
+      "doi": "10.6028/NIST.FIPS.205",
+      "sha256": {
+        "sources/upstream/nist/fips205.pdf": "8ef34228276f3386d23cb0da8c14592b8cfb0db3358016bba64df7a004f8d13d"
+      }
+    },
+    {
+      "id": "nist-ir-8413",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8413.pdf",
+      "path": "sources/upstream/nist/nist-ir8413.pdf",
+      "note": "2022 status report selecting Falcon for standardization. Not a final FIPS 206.",
+      "sha256": {
+        "sources/upstream/nist/nist-ir8413.pdf": "488d61bead4fd81aaa69fd811431e4d87a1b64598fcf668c79bc8c3c2fbfa79e"
+      }
+    },
+    {
+      "id": "bitcoin-core-v32.1",
+      "url": "https://github.com/bitcoin/bitcoin/releases/tag/v32.1",
+      "git_commit": "f0de87f040621468b956f01f526a43a010310501",
+      "git_tag": "v32.1",
+      "tarball_url": "https://bitcoincore.org/bin/bitcoin-core-32.1/bitcoin-32.1-x86_64-linux-gnu.tar.gz",
+      "tarball_sha256": "61545c17c3120fb7412f896d248b11993af04ec8817aad3649c55b2afb044963",
+      "paths": [
+        "sources/upstream/bitcoin-core/v32.1/consensus.h",
+        "sources/upstream/bitcoin-core/v32.1/script.h",
+        "sources/upstream/bitcoin-core/v32.1/policy.h",
+        "sources/upstream/bitcoin-core/v32.1/policy.cpp",
+        "sources/upstream/bitcoin-core/v32.1/interpreter.h",
+        "sources/upstream/bitcoin-core/v32.1/interpreter.cpp",
+        "sources/upstream/bitcoin-core/v32.1/chainparams.cpp",
+        "sources/upstream/bitcoin-core/v32.1/SHA256SUMS"
+      ],
+      "license": "MIT (file headers). Bitcoin Core is not modified.",
+      "sha256": {
+        "sources/upstream/bitcoin-core/v32.1/consensus.h": "aa55254b379a2cc5f1835b506e248f80b4f020120782d2780ce52ff7c8cb827d",
+        "sources/upstream/bitcoin-core/v32.1/script.h": "43e4eb10ee85ac31996e257d0c5dc45cbe3b29b2d61d1a72d101453ba64ded01",
+        "sources/upstream/bitcoin-core/v32.1/policy.h": "5603c99225831190eb87b15aff2206629550e58b9d7d13f24e722a2d3923aa3b",
+        "sources/upstream/bitcoin-core/v32.1/policy.cpp": "09dbc636d841d27a1d876bc179be3061c74d82fdd42a440d26738211637f40c2",
+        "sources/upstream/bitcoin-core/v32.1/interpreter.h": "e22719ed2cdd2cd381ae183bb0b16c8204d7b8b1da103435d0f2e084fa809e96",
+        "sources/upstream/bitcoin-core/v32.1/interpreter.cpp": "57a6f328c7e6202f499e48366a86eb26e09c8ebb78e92eef7e839207230be333",
+        "sources/upstream/bitcoin-core/v32.1/chainparams.cpp": "59b33fb0bcdf65a1d35f6bef01ce861d8ac77484237fd610f3a1cdaa6c879e8c",
+        "sources/upstream/bitcoin-core/v32.1/SHA256SUMS": "8efe242e99fe85d96f6a564a14e41eae6ab903736f0732af4d6c00bf1d92534d"
+      }
+    },
+    {
+      "id": "liboqs-0.16.0",
+      "url": "https://github.com/open-quantum-safe/liboqs/releases/tag/0.16.0",
+      "repo": "https://github.com/open-quantum-safe/liboqs",
+      "git_commit": "5a1a854b0dc9f2141bdc771c555ee60c37950183",
+      "git_tag": "0.16.0",
+      "note": "Not vendored. The benchmark binary reports OQS_version() and the measurement file records it. Rebuild with scripts/build_liboqs.sh."
+    }
+  ],
+  "proposals": [
+    {
+      "id": "bip-360-p2mr",
+      "name": "BIP-360 Pay-to-Merkle-Root (formerly P2QRH, then P2TSH)",
+      "sources": [
+        "bip-360",
+        "bip-341",
+        "bip-342",
+        "bitcoin-core-v32.1"
+      ],
+      "mechanisms": [
+        "Removes the Taproot key-path spend. The pinned text says this resists long-exposure attacks and does not by itself resist short-exposure attacks.",
+        "Script-path execution follows BIP-342. Bitcoin Core v32.1 rejects initial witness elements larger than MAX_SCRIPT_ELEMENT_SIZE before a 0xc0 leaf runs.",
+        "Post-quantum signature opcodes are explicitly deferred."
+      ]
+    },
+    {
+      "id": "commit-reveal",
+      "name": "Commit-then-reveal migration",
+      "sources": [
+        "commit-reveal-delving"
+      ],
+      "mechanisms": [
+        "A hash of the intended migration is confirmed before the public key is revealed.",
+        "Earliest valid commitment binds the destination.",
+        "Does not apply to outputs whose public keys are already exposed."
+      ]
+    },
+    {
+      "id": "qramp",
+      "name": "QRAMP deadline migration",
+      "sources": [
+        "qramp-mailing-list"
+      ],
+      "mechanisms": [
+        "Mandatory migration window, after which legacy ECDSA spends are invalid.",
+        "The pinned message describes a deadline, not a destination-binding commit.",
+        "Unmigrated coins become unspendable. The draft repository named in the message was not available to pin."
+      ]
+    },
+    {
+      "id": "hash-slh-dsa",
+      "name": "SLH-DSA (SPHINCS+), FIPS 205",
+      "sources": [
+        "fips-205",
+        "liboqs-0.16.0",
+        "bip-360"
+      ],
+      "mechanisms": [
+        "Stateless hash-based signatures. Sizes and timings in this repo are measured from liboqs, not copied from FIPS tables.",
+        "No Bitcoin consensus opcode verifies SLH-DSA in the pinned Bitcoin Core tree."
+      ]
+    },
+    {
+      "id": "lattice-ml-dsa",
+      "name": "ML-DSA (Dilithium), FIPS 204",
+      "sources": [
+        "fips-204",
+        "liboqs-0.16.0",
+        "bip-360"
+      ],
+      "mechanisms": [
+        "Module-lattice signatures. Sizes and timings are measured from liboqs.",
+        "No Bitcoin consensus opcode verifies ML-DSA in the pinned Bitcoin Core tree."
+      ]
+    },
+    {
+      "id": "lattice-fn-dsa",
+      "name": "FN-DSA / Falcon",
+      "sources": [
+        "nist-csrc-pqc",
+        "nist-ir-8413",
+        "liboqs-0.16.0"
+      ],
+      "mechanisms": [
+        "The pinned NIST page says Falcon standardization is underway. This repo does not treat any byte length as a final FIPS 206 encoding.",
+        "Measured algorithms are liboqs Falcon-512, Falcon-1024, and the padded variants."
+      ]
+    },
+    {
+      "id": "stark-aggregation",
+      "name": "STARK signature aggregation",
+      "sources": [
+        "stark-delving"
+      ],
+      "mechanisms": [
+        "Block-level aggregation of post-quantum signatures into one transparent proof, as argued on Delving Bitcoin.",
+        "Proof size and verify time are not measured in this repo."
+      ]
+    }
+  ],
+  "unavailable": [
+    {
+      "url": "https://github.com/chucrut/bips",
+      "attempt": "git ls-remote HEAD",
+      "result": "repository not found",
+      "date": "2026-12-05"
+    },
+    {
+      "url": "https://csrc.nist.gov/pubs/fips/206/ipd",
+      "attempt": "HTTP GET",
+      "result": "404",
+      "date": "2026-12-05"
+    }
+  ]
+}

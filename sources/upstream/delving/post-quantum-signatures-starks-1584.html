@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Post Quantum Signatures and Scaling Bitcoin with STARKs - Protocol Design - Delving Bitcoin</title>
+    <meta name="description" content="PQ (Post Quantum) signatures present a problem for Bitcoin: 
+
+
+We can not ignore them. I strongly believe Bitcoin will need to move to PQ signatures in the near future. The rest of this email is premised on this belief. 
+…">
+    <meta name="generator" content="Discourse 2026.10.0-latest - https://github.com/discourse/discourse version 575d631684bf542cce5a1c5bb2e4f9958aee977f">
+<link rel="icon" type="image/svg+xml" href="https://delvingbitcoin.org/uploads/default/optimized/1X/863d31b22a9d4d4072777bffb9b9ded86a1638bc_2_32x32.svg">
+<link rel="apple-touch-icon" type="image/png" href="https://delvingbitcoin.org/uploads/default/optimized/1X/863d31b22a9d4d4072777bffb9b9ded86a1638bc_2_180x180.svg">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111111">
+
+<meta name="color-scheme" content="light dark">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover">
+<link rel="canonical" href="https://delvingbitcoin.org/t/post-quantum-signatures-and-scaling-bitcoin-with-starks/1584" />
+
+<meta name="discourse-track-view-session-id" content="sP2DjKSVnkl6Q6DnIj1cNQyorF3oRGwb">
+  <link rel="search" type="application/opensearchdescription+xml" href="https://delvingbitcoin.org/opensearch.xml" title="Delving Bitcoin Search">
+
+    
+    <link href="/stylesheets/color_definitions_light_7_1_85a28686a17e554f1adf52c3f397b53dd84c107c.css?__ws=delvingbitcoin.org" media="(prefers-color-scheme: light)" rel="stylesheet" class="light-scheme" data-scheme-id="7"/><link href="/stylesheets/color_definitions_dark_1_1_83c4f2652076a10dd92336bfffd1a2e517364bb5.css?__ws=delvingbitcoin.org" media="(prefers-color-scheme: dark)" rel="stylesheet" class="dark-scheme" data-scheme-id="1"/>
+
+<link href="/stylesheets/common_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="common"  />
+
+
+
+  <link href="/stylesheets/automation_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="automation"  />
+  <link href="/stylesheets/boards_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="boards"  />
+  <link href="/stylesheets/checklist_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="checklist"  />
+  <link href="/stylesheets/discourse-cakeday_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-cakeday"  />
+  <link href="/stylesheets/discourse-data-explorer_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-data-explorer"  />
+  <link href="/stylesheets/discourse-details_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-details"  />
+  <link href="/stylesheets/discourse-github_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-github"  />
+  <link href="/stylesheets/discourse-graphviz_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-graphviz"  />
+  <link href="/stylesheets/discourse-lazy-videos_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-lazy-videos"  />
+  <link href="/stylesheets/discourse-local-dates_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-local-dates"  />
+  <link href="/stylesheets/discourse-math_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-math"  />
+  <link href="/stylesheets/discourse-narrative-bot_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-narrative-bot"  />
+  <link href="/stylesheets/discourse-presence_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-presence"  />
+  <link href="/stylesheets/discourse-reactions_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-reactions"  />
+  <link href="/stylesheets/discourse-solved_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-solved"  />
+  <link href="/stylesheets/discourse-templates_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-templates"  />
+  <link href="/stylesheets/discourse-topic-voting_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-topic-voting"  />
+  <link href="/stylesheets/discourse-user-notes_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-user-notes"  />
+  <link href="/stylesheets/discourse-workflows_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-workflows"  />
+  <link href="/stylesheets/docker_manager_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="docker_manager"  />
+  <link href="/stylesheets/footnote_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="footnote"  />
+  <link href="/stylesheets/poll_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="poll"  />
+  <link href="/stylesheets/spoiler-alert_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="spoiler-alert"  />
+  <link href="/stylesheets/discourse-reactions_mobile_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="(width < 40rem)" rel="stylesheet" data-target="discourse-reactions_mobile"  />
+  <link href="/stylesheets/discourse-reactions_desktop_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="(width >= 40rem)" rel="stylesheet" data-target="discourse-reactions_desktop"  />
+  <link href="/stylesheets/poll_desktop_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="(width >= 40rem)" rel="stylesheet" data-target="poll_desktop"  />
+
+  <link href="/stylesheets/common_theme_3_002b4861734b472cf746226352b5b68517ea54ce.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="3" data-theme-name="discotoc"/>
+<link href="/stylesheets/common_theme_6_b13892e1db65bbb7f18c914191a9938a6d6e65d3.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="6" data-theme-name="discourse plotly"/>
+<link href="/stylesheets/common_theme_2_559057a86e96cfa3b805bf67155da2ec373b4c39.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="2" data-theme-name="discourse-mermaid-theme-component"/>
+<link href="/stylesheets/common_theme_1_a193a3921459f36feb80c035fc43cf64f6d140c1.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="1" data-theme-name="default"/>
+  
+  
+
+    
+    
+        <link rel="alternate nofollow" type="application/rss+xml" title="RSS feed of &#39;Post Quantum Signatures and Scaling Bitcoin with STARKs&#39;" href="https://delvingbitcoin.org/t/post-quantum-signatures-and-scaling-bitcoin-with-starks/1584.rss" />
+    <meta property="og:site_name" content="Delving Bitcoin" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="og:image" content="https://delvingbitcoin.org/uploads/default/original/1X/863d31b22a9d4d4072777bffb9b9ded86a1638bc.svg" />
+<meta property="og:url" content="https://delvingbitcoin.org/t/post-quantum-signatures-and-scaling-bitcoin-with-starks/1584" />
+<meta name="twitter:url" content="https://delvingbitcoin.org/t/post-quantum-signatures-and-scaling-bitcoin-with-starks/1584" />
+<meta property="og:title" content="Post Quantum Signatures and Scaling Bitcoin with STARKs" />
+<meta name="twitter:title" content="Post Quantum Signatures and Scaling Bitcoin with STARKs" />
+<meta property="og:description" content="PQ (Post Quantum) signatures present a problem for Bitcoin:    We can not ignore them. I strongly believe Bitcoin will need to move to PQ signatures in the near future. The rest of this email is premised on this belief.    They are large. Of the three proposed in BIP-360 [1], the smallest is 1.5kb for the public key + signature [2]. Without a discount this represents a massive reduction in Bitcoin’s transaction volume due to the increase in transaction size of Bitcoin payment using such signatur..." />
+<meta name="twitter:description" content="PQ (Post Quantum) signatures present a problem for Bitcoin:    We can not ignore them. I strongly believe Bitcoin will need to move to PQ signatures in the near future. The rest of this email is premised on this belief.    They are large. Of the three proposed in BIP-360 [1], the smallest is 1.5kb for the public key + signature [2]. Without a discount this represents a massive reduction in Bitcoin’s transaction volume due to the increase in transaction size of Bitcoin payment using such signatur..." />
+<meta property="og:article:section" content="Protocol Design" />
+<meta property="og:article:section:color" content="0088CC" />
+<meta property="og:article:tag" content="cryptography" />
+<meta property="og:article:tag" content="mempool" />
+<meta property="og:article:tag" content="post-quantum" />
+<meta property="og:article:tag" content="scaling" />
+<meta name="twitter:label1" value="Reading time" />
+<meta name="twitter:data1" value="3 mins 🕑" />
+<meta name="twitter:label2" value="Likes" />
+<meta name="twitter:data2" value="1 ❤" />
+<meta property="article:published_time" content="2025-04-07T16:30:38+00:00" />
+<meta property="og:ignore_canonical" content="true" />
+
+
+    <link rel="alternate" type="text/markdown" href="https://delvingbitcoin.org/t/post-quantum-signatures-and-scaling-bitcoin-with-starks/1584.md">
+    
+  </head>
+  <body class="crawler ">
+    
+    <header>
+  <a href="/">Delving Bitcoin</a>
+</header>
+
+    <div id="main-outlet" class="wrap" role="main">
+        <div id="topic-title">
+    <h1>
+      <a href="/t/post-quantum-signatures-and-scaling-bitcoin-with-starks/1584">Post Quantum Signatures and Scaling Bitcoin with STARKs</a>
+    </h1>
+
+      <div class="topic-category" itemscope itemtype="http://schema.org/BreadcrumbList">
+          <span itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+            <a href="/c/protocol-design/7" class="badge-wrapper bullet" itemprop="item">
+              <span class='badge-category-bg' style='background-color: #0088CC'></span>
+              <span class='badge-category clear-badge'>
+                <span class='category-name' itemprop='name'>Protocol Design</span>
+              </span>
+            </a>
+            <meta itemprop="position" content="1" />
+          </span>
+      </div>
+
+      <div class="topic-category">
+        <div class='discourse-tags list-tags'>
+            <a href='https://delvingbitcoin.org/tag/cryptography' class='discourse-tag' rel="tag">cryptography</a>, 
+            <a href='https://delvingbitcoin.org/tag/mempool' class='discourse-tag' rel="tag">mempool</a>, 
+            <a href='https://delvingbitcoin.org/tag/post-quantum' class='discourse-tag' rel="tag">post-quantum</a>, 
+            <a href='https://delvingbitcoin.org/tag/scaling' class='discourse-tag' rel="tag">scaling</a>
+        </div>
+      </div>
+  </div>
+
+  
+
+    <div itemscope="itemscope" itemtype="http://schema.org/DiscussionForumPosting">
+      <meta itemprop='headline' content='Post Quantum Signatures and Scaling Bitcoin with STARKs'>
+      <link itemprop='url' href='https://delvingbitcoin.org/t/post-quantum-signatures-and-scaling-bitcoin-with-starks/1584'>
+      <meta itemprop='datePublished' content='2025-04-07T16:30:38Z'>
+      <meta itemprop='keywords' content='cryptography, mempool, post-quantum, scaling'>
+          <meta itemprop='articleSection' content='Protocol Design'>
+        <div itemprop='publisher' itemscope itemtype="http://schema.org/Organization">
+          <meta itemprop='name' content='Delving Bitcoin'>
+        </div>
+
+      
+
+
+
+          <div id='post_1'  class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://delvingbitcoin.org/u/EthanHeilman'><span itemprop="name">EthanHeilman</span></a>
+                  <meta itemprop='url' content='https://delvingbitcoin.org/u/EthanHeilman'>
+                
+              </span>
+
+                <link itemprop="mainEntityOfPage" href="https://delvingbitcoin.org/t/post-quantum-signatures-and-scaling-bitcoin-with-starks/1584">
+
+
+              <span class="crawler-post-infos">
+                  <time  datetime='2025-04-07T16:30:38Z' class='post-time'>
+                    April 7, 2025,  4:30pm
+                  </time>
+                  <meta itemprop='dateModified' content='2025-04-07T16:35:48Z'>
+              <span itemprop="position">1</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p>PQ (Post Quantum) signatures present a problem for Bitcoin:</p>
+<ol>
+<li>
+<p>We can not ignore them. I strongly believe Bitcoin will need to move to PQ signatures in the near future. The rest of this email is premised on this belief.</p>
+</li>
+<li>
+<p>They are large. Of the three proposed in BIP-360 <sup class="footnote-ref"><a href="#footnote-4722-1" id="footnote-ref-4722-1">[1]</a></sup>, the smallest is 1.5kb for the public key + signature <sup class="footnote-ref"><a href="#footnote-4722-2" id="footnote-ref-4722-2">[2]</a></sup>. Without a discount this represents a massive reduction in Bitcoin’s transaction volume due to the increase in transaction size of Bitcoin payment using such signatures.</p>
+</li>
+<li>
+<p>Even if we discount PQ signatures and public keys so that the maximum number of transactions that can fit in a block is unchanged we still have the problem that these blocks and transactions will be an order of magnitude bigger. If it is the case that we can handle these extra bytes without degrading performance or decentralization, then consider the head room we are giving up that could be used for scalability.</p>
+</li>
+</ol>
+<p>Beyond this there is also the risk that techniques could be developed to encode JPEGs and other data in these discounted PQ signatures or public keys. BIP-360 takes steps to make an abuse of this discount more difficult by requiring that a PQ signature and public key can only be written to the blockchain if they verify. We do not need PQ Signatures to be completely “JPEG resistant”, they just need PQ signatures to not enable significantly cheaper storage than payments. The degree to which the proposed PQ signature algorithms resist being repurposed as a storage mechanism is an open question and worth investigating.</p>
+<p>If it turned out PQ signatures could be used to encode data very cheaply, then Bitcoin faces the dilemma that if you discount PQ signatures, you make the JPEG problem worse and may price out the payment use case. If you don’t discount PQ, you price out most people from sending payments in Bitcoin since non-PQ witness data can be used for storage.</p>
+<h2><a name="p-4722-non-interactive-transaction-compression-ntc-1" class="anchor" href="#p-4722-non-interactive-transaction-compression-ntc-1" aria-label="Heading link"></a>Non-interactive Transaction Compression (NTC)</h2>
+<p>I want to draw the community’s attention to a solution that could not only address these problems but also increase Bitcoin’s scalability (and privacy):</p>
+<p>Non-interactive Transaction Compression (NTC) for Transactions supporting PQ signatures. This is sometimes called Non-Interactive Witness Aggregation (NIWA) <sup class="footnote-ref"><a href="#footnote-4722-3" id="footnote-ref-4722-3">[3]</a></sup>.</p>
+<p>This would require a new transaction type supporting PQ signatures. The miner of a block would then pull out the signatures and hash pointers from transactions to compress transaction data and non-interactively aggregate all the PQ signatures in all the transactions in a block, replacing them with one big STARK (STARKS are a form of SNARK which is PQ). This would make PQ signatures significantly smaller and cheaper than ECDSA and Schnorr signatures.</p>
+<p>Consider the following back of the envelope math:</p>
+<p><span class="math">2</span> bytes per Input <span class="math">= 2</span> bytes per TXID, <span class="math">0</span> bytes per signature</p>
+<p><span class="math">37</span> bytes per output <span class="math">= 32</span> bytes pubkey hash + <span class="math">5</span> bytes value (max 2.8m BTC per output)</p>
+<p>1-input-2-output transaction would be: <span class="math">2 + 2\times37 = 76</span> bytes</p>
+<p><span class="math">(4,000,000/76)/(60\times10) = ~87</span> txns/sec</p>
+<p>You could shave some bytes off the value, or add some bytes to the TXID. <sup class="footnote-ref"><a href="#footnote-4722-4" id="footnote-ref-4722-4">[4]</a></sup> provides a more detailed estimate, proposing 113.5 weight units (WU) for a 1-input-2-output transaction with no address reuse. However it does not consider TXID compression. An account-based model would take this even further to 12 bytes per transaction per block <sup class="footnote-ref"><a href="#footnote-4722-5" id="footnote-ref-4722-5">[5]</a></sup>. This would enable approximately <span class="math">4,000,000/(12\times60\times10) = 555</span> txns/second.</p>
+<p>A secondary benefit of having on-chain PQ payments only be ~76 bytes in size is that it fundamentally changes the pricing relationship between payments and on-chain JPEG/complex contracts. The problem with on-chain JPEGs is not that they are possible, but that they are price competitive with payments. At ~76 bytes per payment or better yet ~76 bytes per LN channel open/close, JPEGs no longer present the same fee competition to payments as payments become much cheaper.</p>
+<p>Such a system would present scaling issues for the mempool because prior to aggregation and compression, these transactions would be 2kb to 100kb in size and there would be a lot more of them. It is likely parties producing large numbers of transactions would want to pre-aggregate and compress them in one big many input, many output transactions. Aggregating prior to the miner may have privacy benefits but also scalability benefits as it would enable cut-throughs and very cheap consolidation transactions. ~87/txns a second does not include these additional scalability benefits.</p>
+<h3><a name="p-4722-consolidation-and-cut-throughs-2" class="anchor" href="#p-4722-consolidation-and-cut-throughs-2" aria-label="Heading link"></a>Consolidation and Cut-throughs</h3>
+<p>Consider an exchange that receives and sends a large number of transactions. For instance between block confirmations customers send the exchange 10 1-input-2-output transactions in deposits and the exchange sends out 10 1-input-2-output transactions in withdrawals. The exchange could consolidate all of the outputs paying the exchange, including chain outputs, into one output and do the same for inputs. This would reduce not just size, but also validation costs.</p>
+<div class="math">
+
+(10 \times 2 + 20 \times 2 \times 37) + (10 \times 2 + 20 \times 2 \times 37) = 3000 \text{ bytes}
+
+</div>
+<p>becomes</p>
+<div class="math">
+
+(10 \times 2 + 11 \times 2 \times 37) + (2 + 11 \times 2 \times 37) = 1650 \text{ bytes}
+
+</div>
+<h3><a name="p-4722-parallelizing-and-distributing-proof-construction-3" class="anchor" href="#p-4722-parallelizing-and-distributing-proof-construction-3" aria-label="Heading link"></a>Parallelizing and Distributing Proof Construction</h3>
+<p>If constructing these proofs turned out to be as expensive as performing POW, it would make block generation not progress free. Essentially you’d have a two step POW: proof generation and then the actual POW. Such a scenario would be very bad and cause the biggest miner to always be the one that generates blocks. A critical assumption I am making is that such proof generation is not particularly expensive in the scheme of POW. I am optimistic that proof generation will not be this expensive for two reasons</p>
+<p>There are PQ signature schemes which support non-interactive aggregation such as LaBRADOR [5]. Thus, the STARK wouldn’t need to perform the block-wide signature aggregation and would only need to perform transaction compression, cut throughs and consolidation.</p>
+<p>We could make use of recursive STARKs <sup class="footnote-ref"><a href="#footnote-4722-6" id="footnote-ref-4722-6">[6]</a></sup> to allow miners to parallelize proof generation to reduce latency or to decentralize proof generation. Users creating transactions could perform non-interactive coinjoins with other users or settlement/batching. This would not only take proof generation pressure off of the miners and reduce the strain on the mempool but in some circumstances it would provide privacy if used with payjoin techniques like receiver side payment batching <sup class="footnote-ref"><a href="#footnote-4722-7" id="footnote-ref-4722-7">[7]</a></sup>.</p>
+<p>The approach we are proposing treats the STARK the miner produces as free from a blocksize perspective. This is important for bootstrapping because it means that fees are significantly cheaper for a transaction, even if it is the only compressed transaction in the block. This encourages adoption. Adoption helps address the chicken and egg problem of wallets and exchanges not investing engineering resources to support a new transaction type if no one is using it and no one wants to use it because it isn’t well supported. By having a single format, built into the block we both accelerate the switch over and prevent a fragmented ecosystem that might arise from doing this in Bitcoin script. Fragmentation reduces the scalability benefits because validators have to validate multiple STARKs and reduces the privacy benefits because there are many coinjoins, rather than each being a coinjoin.</p>
+<p>Even if our approach here turns out to be infeasible, we need a way to reduce the size of PQ signatures in Bitcoin. The ability to move coins, including the ability to move coins that represent JPEGs, is the main functionality of Bitcoin. If we make storage/JPEG too price competitive with the ability to transfer coins, we destroy that essential functionality and decrease the utility of Bitcoin for everyone. Currently moving coins securely requires at least one 64 byte signature, which is an unfortunate tax on this most vital of all use cases. I believe removing that tax with signature aggregation will be beneficial for all parties.</p>
+<h2><a name="p-4722-closing-thoughts-4" class="anchor" href="#p-4722-closing-thoughts-4" aria-label="Heading link"></a>Closing Thoughts</h2>
+<p>Consider the world of PQ signatures in Bitcoin without STARKs:</p>
+<ul>
+<li>
+<p>The large size of PQ signatures will make it more expensive for users to use them prior to the invention of a CRQC (Cryptographically Relevant Quantum Computer). This means that most outputs will not be protected by PQ signatures. Once a CRQC arises there will be a rush to move funds under the protection of PQ signatures but due to the large size of PQ signatures the fees will be too expensive for most outputs. Users will instead need to move their funds to centralized custodial wallets that can use a small number of outputs. In such a world it will be much harder and expensive to self-custody.</p>
+</li>
+<li>
+<p>Without a solution here the large sizes of PQ signatures will limit Bitcoin’s functionality to move coins using on-chain payments. This will also favor centralized custodians and erode the decentralized nature of Bitcoin.</p>
+</li>
+</ul>
+<p>None of this is an argument against adopting BIP-360 or other PQ signatures schemes into Bitcoin. On the contrary, having PQ signatures in Bitcoin would be a useful stepping stone to PQ transaction compression since it would allow us to gain agreement on which PQ signature schemes to build on. Most importantly, in the event of a CRQC being developed it will be far better to have uncompressed PQ signatures in Bitcoin than none at all.</p>
+<p>Acknowledgements:</p>
+<p>These ideas arose out of correspondence with Hunter Beast. I want to thank Neha Narula, John Light, Eli Ben-Sasson for their feedback, Jonas Nick for his feedback and his idea to use LaBRADOR for signature aggregation, Tadge Dryja for suggesting the term “JPEG resistance” and his ideas around its feasibility. I had a number of fruitful discussions over lunch with members of the MIT DCI and on the Bitcoin PQ working group. These acknowledgements should not be taken as an agreement with or endorsement of the ideas in this email.</p>
+<p>This originally appeared on the bitcoin-dev mailinglist as <a href="https://groups.google.com/g/bitcoindev/c/wKizvPUfO7w" rel="noopener nofollow ugc">Post Quantum Signatures and Scaling Bitcoin (Apr 4, 2025)</a> and is also on my homepage as <a href="https://www.ethanheilman.com/x/32/index.html" rel="noopener nofollow ugc">Some Thoughts on Post Quantum Signatures and Scaling Bitcoin</a>.</p>
+<aside class="onebox allowlistedgeneric" data-onebox-src="https://vitalik.eth.limo/general/2021/01/05/rollup.html">
+  <header class="source">
+
+      <a href="https://vitalik.eth.limo/general/2021/01/05/rollup.html" target="_blank" rel="noopener nofollow ugc">vitalik.eth.limo</a>
+  </header>
+
+  <article class="onebox-body">
+    
+
+<h3><a href="https://vitalik.eth.limo/general/2021/01/05/rollup.html" target="_blank" rel="noopener nofollow ugc">An Incomplete Guide to Rollups</a></h3>
+
+
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+
+<p>[^8] John Tromp, Fee burning and Dynamic Block Size (2018) <a href="https://lists.launchpad.net/mimblewimble/msg00450.html" class="inline-onebox" rel="noopener nofollow ugc">Fee burning and Dynamic Block Size : Mailing list archive : mimblewimble team in Launchpad</a></p>
+<hr class="footnotes-sep">
+
+<ol class="footnotes-list">
+<li id="footnote-4722-1" class="footnote-item"><p>Hunter Beast, BIP-360: QuBit - Pay to Quantum Resistant Hash (2025) <a href="https://github.com/bitcoin/bips/pull/1670/files#" rel="noopener nofollow ugc">https://github.com/bitcoin/bips/pull/1670/files#</a> <a href="#footnote-ref-4722-1" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="footnote-4722-2" class="footnote-item"><p>Benchmark Report: Post-Quantum Cryptography vs secp256k1 <a href="https://github.com/cryptoquick/libbitcoinpqc/blob/0dc6f7e7f09b2c8cbedea3ad2705e423d6716425/benches/REPORT.md" class="inline-onebox" rel="noopener nofollow ugc">libbitcoinpqc/benches/REPORT.md at 0dc6f7e7f09b2c8cbedea3ad2705e423d6716425 · cryptoquick/libbitcoinpqc · GitHub</a> <a href="#footnote-ref-4722-2" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="footnote-4722-3" class="footnote-item"><p>Ruben Somsen, SNARKs and the future of blockchains (2020) <a href="https://medium.com/@RubenSomsen/snarks-and-the-future-of-blockchains-55b82012452b" rel="noopener nofollow ugc">https://medium.com/@RubenSomsen/snarks-and-the-future-of-blockchains-55b82012452b</a> <a href="#footnote-ref-4722-3" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="footnote-4722-4" class="footnote-item"><p>John Light, Validity Rollups on Bitcoin (2022) <a href="https://github.com/john-light/validity-rollups/blob/fecc3433d8e95ab40263db8c2941794e0115d2d5/validity_rollups_on_bitcoin.md" class="inline-onebox" rel="noopener nofollow ugc">validity-rollups/validity_rollups_on_bitcoin.md at fecc3433d8e95ab40263db8c2941794e0115d2d5 · john-light/validity-rollups · GitHub</a> <a href="#footnote-ref-4722-4" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="footnote-4722-5" class="footnote-item"><p>Vitalik Buterin, An Incomplete Guide to Rollups (2021) <a href="#footnote-ref-4722-5" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="footnote-4722-6" class="footnote-item"><p>Gidi Kaempfer, Recursive STARKs (2022) <a href="https://www.starknet.io/blog/recursive-starks/" rel="noopener nofollow ugc">https://www.starknet.io/blog/recursive-starks/</a> <a href="#footnote-ref-4722-6" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="footnote-4722-7" class="footnote-item"><p>Dan Gould, Interactive Payment Batching is Better (2023) <a href="https://payjoin.substack.com/p/interactive-payment-batching-is-better" class="inline-onebox" rel="noopener nofollow ugc">Interactive Payment Batching is Better - by Dan Gould</a> <a href="#footnote-ref-4722-7" class="footnote-backref">↩︎</a></p>
+</li>
+</ol>
+            </div>
+
+              <div itemprop="interactionStatistic" itemscope="itemscope" itemtype="http://schema.org/InteractionCounter">
+                  <meta itemprop="interactionType" content="http://schema.org/LikeAction"/>
+                  <meta itemprop="userInteractionCount" content="1" />
+                <span class='post-likes'>1 Like</span>
+              </div>
+
+                <div class='crawler-linkback-list'>
+                    <div>
+                      <a href="https://delvingbitcoin.org/t/pq-provers-for-p2pkh-outputs/2287/2">PQ provers for P2PKH outputs</a>
+                    </div>
+                    <div>
+                      <a href="https://delvingbitcoin.org/t/pqc-output-type-discussion/2749/5">PQC output type discussion</a>
+                    </div>
+                    <div>
+                      <a href="https://delvingbitcoin.org/t/block-wide-signature-aggregation-via-snarks/2875">Block-wide Signature Aggregation via SNARKs</a>
+                    </div>
+                </div>
+
+            
+
+
+          </div>
+
+    </div>
+
+
+    
+
+
+
+
+    </div>
+    <footer class="container wrap">
+  <nav class='crawler-nav'>
+    <ul>
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/' itemprop="url">Home </a>
+        </span>
+      </li>
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/categories' itemprop="url">Categories </a>
+        </span>
+      </li>
+      
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/guidelines' itemprop="url">Guidelines </a>
+        </span>
+      </li>
+        <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+          <span itemprop='name'>
+            <a href='/tos' itemprop="url">Terms of Service </a>
+          </span>
+        </li>
+        <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+          <span itemprop='name'>
+            <a href='/privacy' itemprop="url">Privacy Policy </a>
+          </span>
+        </li>
+    </ul>
+  </nav>
+  <p class='powered-by-link'>Powered by <a href="https://www.discourse.org">Discourse</a>, best viewed with JavaScript enabled</p>
+</footer>
+
+    
+    
+  </body>
+  
+</html>

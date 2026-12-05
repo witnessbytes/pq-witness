@@ -1,0 +1,25 @@
+{
+  "status": "not_measured",
+  "generated_at_utc": "2026-12-05T02:43:00Z",
+  "requested": "SLH-DSA-SHA2-128s or SLH-DSA-SHAKE-128s verification inside a STARK, N = 1, 16, and 64. Proof size, prove time, and verify time.",
+  "proof_size_bytes": null,
+  "prove_time_ms": null,
+  "verify_time_ms": null,
+  "n_attempted": [],
+  "reason": "No SLH-DSA verification was executed inside a STARK, so there is no proof size or prove/verify time for N = 1, 16, or 64. The Winterfell tree already built here (v0.13.1, commit 2f78ee9bf667a561bdfcdfa68668d0f9b18b8315) has no SHA-256 AIR. crypto/src/hash/sha/mod.rs is SHA3-256 used as the Merkle/FRI hasher, not a circuit that checks a FIPS 205 signature. The measured Lamport+ row in measurements/stark.json is a different statement and is not relabeled. A risc0/sp1/stwo guest that runs the 7856-byte verification was not built on this 4-core host.",
+  "liboqs_parameter_source": {
+    "file": "liboqs src/sig/slh_dsa/slh_dsa_c/slh_sha2.c",
+    "algorithm": "SLH-DSA-SHA2-128s",
+    "n": 16,
+    "h": 63,
+    "d": 7,
+    "hp": 9,
+    "a": 12,
+    "k": 14,
+    "lg_w": 4,
+    "m": 30,
+    "note": "Parameter struct from the liboqs 0.16.0 tree used for measurements/liboqs.json. These are algorithm parameters, not a STARK measurement. Signature length 7856 and public key length 32 are the measured sizes in that file."
+  },
+  "winterfell_hashes_present": ["Blake3_192", "Blake3_256", "Sha3_256", "Rp62_248", "Rp64_256", "RpJive64_256"],
+  "proxy_row": "measurements/stark.json remains a Lamport+ aggregation of 16 signatures."
+}

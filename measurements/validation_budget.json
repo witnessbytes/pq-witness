@@ -1,0 +1,262 @@
+{
+  "status": "measured",
+  "generated_at_utc": "2026-12-05T03:10:53Z",
+  "clock": "CLOCK_MONOTONIC",
+  "cpu_pinned_to_0": true,
+  "message_sha256": "bd921e9db745151125114294a206e4985fc2b446a8cceb486c56e1fe994ba387",
+  "message_note": "Fixed 32-byte message used by every signature benchmark. Not a Bitcoin sighash. Digest kept unchanged for measurement continuity.",
+  "host": {
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.12.3",
+    "cpu": {
+      "model_name": "Intel(R) Xeon(R) Processor"
+    },
+    "isa_flags_of_interest": [
+      "aes",
+      "avx2",
+      "avx512f",
+      "sha_ni"
+    ],
+    "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 57 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  4\nOn-line CPU(s) list:                     0-3\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Xeon(R) Processor\nCPU family:                              6\nModel:                                   207\nThread(s) per core:                      1\nCore(s) per socket:                      4\nSocket(s):                               1\nStepping:                                2\nBogoMIPS:                                4800.00\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc pebs bts rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq dtes64 vmx ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd arat vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid bus_lock_detect cldemote movdiri movdir64b fsrm md_clear serialize tsxldtrk amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities\nVirtualization:                          VT-x\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               192 KiB (4 instances)\nL1i cache:                               128 KiB (4 instances)\nL2 cache:                                8 MiB (4 instances)\nL3 cache:                                320 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-3\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Mitigation; TSX disabled\nVulnerability Vmscape:                   Not affected\n"
+  },
+  "python": "3.12.3",
+  "budget": {
+    "MAX_BLOCK_WEIGHT": 4000000,
+    "VALIDATION_WEIGHT_OFFSET": 50,
+    "VALIDATION_WEIGHT_PER_SIGOP_PASSED": 50,
+    "source": "sources/upstream/bitcoin-core/v32.1/script.h and consensus.h",
+    "core_connectblock": "Bitcoin Core v32.1 validation.cpp sets fCacheResults = fJustCheck with the comment that results are not cached while a block is actually connected. The cache is still consulted. A block of new transactions therefore does not get new signature-cache entries from ConnectBlock.",
+    "core_v28": "Bitcoin Core v28.0 validation.cpp has the same fCacheResults = fJustCheck assignment and comment. script.h in v28.0 has the same 520-byte element limit and the same 50-unit validation weight constants."
+  },
+  "schemes": [
+    {
+      "scheme": "ML-DSA-44",
+      "algorithm": "ML-DSA-44",
+      "median": {
+        "command": "median",
+        "oqs_version": "0.16.0",
+        "algorithm": "ML-DSA-44",
+        "public_key_bytes": 1312,
+        "signature_bytes": 2420,
+        "length_signature_registered": 2420,
+        "runs": 31,
+        "verify_ns_median": 25118,
+        "verify_ns": [
+          21198,
+          21816,
+          21861,
+          21876,
+          21909,
+          21911,
+          21912,
+          21977,
+          21980,
+          23782,
+          23932,
+          24599,
+          25098,
+          25100,
+          25111,
+          25118,
+          25133,
+          25143,
+          25143,
+          25150,
+          25166,
+          25167,
+          25171,
+          25180,
+          25204,
+          25204,
+          25526,
+          25560,
+          25562,
+          25759,
+          26005
+        ]
+      },
+      "schnorr_priced": {
+        "op_cost_units": 50,
+        "repeats_per_input": 79,
+        "witness_bytes": 3933,
+        "inputs_per_block": 976,
+        "verifies_per_block": 77104,
+        "input_formula": "MAX_BLOCK_WEIGHT // (4*(36+1+4) + witness_bytes). Transaction and output bytes are omitted, so this input count is an upper bound."
+      },
+      "length_priced": {
+        "op_cost_units": 3732,
+        "repeats_per_input": 1,
+        "witness_bytes": 3777,
+        "inputs_per_block": 1014,
+        "verifies_per_block": 1014,
+        "input_formula": "MAX_BLOCK_WEIGHT // (4*(36+1+4) + witness_bytes). Transaction and output bytes are omitted, so this input count is an upper bound."
+      },
+      "measured_loops": {
+        "schnorr_priced": {
+          "verifies": 77104,
+          "elapsed_ns": 1354481555,
+          "elapsed_ms": 1354.481555
+        },
+        "length_priced": {
+          "verifies": 1014,
+          "elapsed_ns": 17445236,
+          "elapsed_ms": 17.445236
+        }
+      },
+      "measured_ratio_schnorr_priced_over_length_priced": 77.6419163948255
+    },
+    {
+      "scheme": "Falcon-512",
+      "algorithm": "Falcon-512",
+      "median": {
+        "command": "median",
+        "oqs_version": "0.16.0",
+        "algorithm": "Falcon-512",
+        "public_key_bytes": 897,
+        "signature_bytes": 652,
+        "length_signature_registered": 752,
+        "runs": 31,
+        "verify_ns_median": 35022,
+        "verify_ns": [
+          30085,
+          30115,
+          30137,
+          30138,
+          30165,
+          30169,
+          30181,
+          30194,
+          34150,
+          34876,
+          34914,
+          34938,
+          34940,
+          34974,
+          34979,
+          35022,
+          35031,
+          35035,
+          35046,
+          35049,
+          35056,
+          35062,
+          35070,
+          35090,
+          35125,
+          35128,
+          35217,
+          35237,
+          36348,
+          36436,
+          36904
+        ]
+      },
+      "schnorr_priced": {
+        "op_cost_units": 50,
+        "repeats_per_input": 34,
+        "witness_bytes": 1660,
+        "inputs_per_block": 2192,
+        "verifies_per_block": 74528,
+        "input_formula": "MAX_BLOCK_WEIGHT // (4*(36+1+4) + witness_bytes). Transaction and output bytes are omitted, so this input count is an upper bound."
+      },
+      "length_priced": {
+        "op_cost_units": 1549,
+        "repeats_per_input": 1,
+        "witness_bytes": 1594,
+        "inputs_per_block": 2275,
+        "verifies_per_block": 2275,
+        "input_formula": "MAX_BLOCK_WEIGHT // (4*(36+1+4) + witness_bytes). Transaction and output bytes are omitted, so this input count is an upper bound."
+      },
+      "measured_loops": {
+        "schnorr_priced": {
+          "verifies": 74528,
+          "elapsed_ns": 2357735035,
+          "elapsed_ms": 2357.735035
+        },
+        "length_priced": {
+          "verifies": 2275,
+          "elapsed_ns": 69113180,
+          "elapsed_ms": 69.11318
+        }
+      },
+      "measured_ratio_schnorr_priced_over_length_priced": 34.11411593273527
+    },
+    {
+      "scheme": "SLH-DSA-SHA2-128s",
+      "algorithm": "SLH_DSA_PURE_SHA2_128S",
+      "median": {
+        "command": "median",
+        "oqs_version": "0.16.0",
+        "algorithm": "SLH_DSA_PURE_SHA2_128S",
+        "public_key_bytes": 32,
+        "signature_bytes": 7856,
+        "length_signature_registered": 7856,
+        "runs": 31,
+        "verify_ns_median": 406694,
+        "verify_ns": [
+          406165,
+          406245,
+          406254,
+          406310,
+          406381,
+          406381,
+          406390,
+          406465,
+          406469,
+          406535,
+          406541,
+          406549,
+          406571,
+          406582,
+          406623,
+          406694,
+          406702,
+          406734,
+          406802,
+          406829,
+          406853,
+          406855,
+          407103,
+          407265,
+          408819,
+          409437,
+          409859,
+          409925,
+          410096,
+          410111,
+          447970
+        ]
+      },
+      "schnorr_priced": {
+        "op_cost_units": 50,
+        "repeats_per_input": 166,
+        "witness_bytes": 8261,
+        "inputs_per_block": 474,
+        "verifies_per_block": 78684,
+        "input_formula": "MAX_BLOCK_WEIGHT // (4*(36+1+4) + witness_bytes). Transaction and output bytes are omitted, so this input count is an upper bound."
+      },
+      "length_priced": {
+        "op_cost_units": 7888,
+        "repeats_per_input": 1,
+        "witness_bytes": 7929,
+        "inputs_per_block": 494,
+        "verifies_per_block": 494,
+        "input_formula": "MAX_BLOCK_WEIGHT // (4*(36+1+4) + witness_bytes). Transaction and output bytes are omitted, so this input count is an upper bound."
+      },
+      "measured_loops": {
+        "schnorr_priced": {
+          "verifies": 78684,
+          "elapsed_ns": 31498549001,
+          "elapsed_ms": 31498.549001
+        },
+        "length_priced": {
+          "verifies": 494,
+          "elapsed_ns": 207331064,
+          "elapsed_ms": 207.331064
+        }
+      },
+      "measured_ratio_schnorr_priced_over_length_priced": 151.92392492135187
+    }
+  ]
+}

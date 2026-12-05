@@ -1,0 +1,68 @@
+name: auditor
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the package
+        run: pip install -e ".[dev]"
+      - name: Check pinned sources
+        run: python -m auditor.registry
+      - name: Fetch pinned sitoshi commit
+        run: |
+          git init /tmp/sitoshi-pin
+          git -C /tmp/sitoshi-pin remote add origin https://github.com/legendarymath/sitoshi.git
+          git -C /tmp/sitoshi-pin fetch --depth 1 origin d61d1df22dcef117698560ae2cfe000a470995b3
+          git -C /tmp/sitoshi-pin checkout --detach FETCH_HEAD
+      - name: Unit tests
+        run: python -m pytest -q
+      - name: Compare pinned sitoshi commit
+        run: auditor compare-sitoshi --repo /tmp/sitoshi-pin --out-dir "$RUNNER_TEMP/sitoshi-out"
+      - name: CLI prove and report
+        run: |
+          auditor prove
+          auditor report
+
+  bench-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build tools
+        run: sudo apt-get update && sudo apt-get install -y cmake gcc g++
+      - name: Build liboqs 0.16.0 (ML-DSA and Falcon only)
+        run: OQS_ENABLE_SIG_SLH_DSA=OFF scripts/build_liboqs.sh
+      - name: Reduced benchmark
+        run: python -m auditor.bench.run_oqs --ci
+
+  regtest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install coincurve
+        run: pip install coincurve
+      - name: Download Bitcoin Core 32.1 and check the pinned tarball hash
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/bitcoin"
+          cd "$RUNNER_TEMP/bitcoin"
+          curl -fsSL -o bitcoin-32.1-x86_64-linux-gnu.tar.gz \
+            https://bitcoincore.org/bin/bitcoin-core-32.1/bitcoin-32.1-x86_64-linux-gnu.tar.gz
+          echo "61545c17c3120fb7412f896d248b11993af04ec8817aad3649c55b2afb044963  bitcoin-32.1-x86_64-linux-gnu.tar.gz" | sha256sum -c
+          tar -xzf bitcoin-32.1-x86_64-linux-gnu.tar.gz
+          echo "$RUNNER_TEMP/bitcoin/bitcoin-32.1/bin" >> "$GITHUB_PATH"
+      - name: Regtest standardness
+        run: python -m auditor.regtest

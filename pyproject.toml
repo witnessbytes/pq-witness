@@ -1,0 +1,24 @@
+[project]
+name = "pq-witness"
+version = "0.2.0"
+description = "Measured auditor for post-quantum Bitcoin proposals"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["z3-solver"]
+
+[project.optional-dependencies]
+serve = ["fastapi", "uvicorn"]
+dev = ["pytest", "fastapi", "uvicorn", "httpx", "coincurve"]
+
+[project.scripts]
+auditor = "auditor.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["auditor*"]
+
+[tool.setuptools.package-data]
+auditor = ["web/index.html"]

@@ -1,0 +1,768 @@
+{
+  "status": "measured",
+  "method": "Stream parse of a Bitcoin Core dumptxoutset/assumeutxo file (v32.1 SnapshotMetadata version 2 and Coin compression).",
+  "generated_at_utc": "2026-12-05T02:26:45Z",
+  "snapshot_path": "/tmp/pq-scan/mainnet-965000-utxos.dat",
+  "snapshot_bytes": 9468312119,
+  "header": {
+    "version": 2,
+    "network_magic": "f9beb4d9",
+    "base_blockhash": "00000000000000000001595977e6000ce56129f5c9b4073e31ccc30b90b97da9",
+    "coins_count_header": 165734792
+  },
+  "height_if_blockhash_matches_core_v32_1": 965000,
+  "core_v32_1_assumeutxo_blockhash": "00000000000000000001595977e6000ce56129f5c9b4073e31ccc30b90b97da9",
+  "base_blockhash_matches_core_v32_1": true,
+  "network_magic_is_mainnet": true,
+  "coins_parsed": 165734792,
+  "coins_header_matches_parsed": true,
+  "totals": {
+    "p2pk": {
+      "outputs": 44623,
+      "sats": 171571911582611,
+      "btc": "1715719.11582611",
+      "pubkey_in_output_script": true,
+      "reason": "Output script is a public key plus OP_CHECKSIG (compressed form in the snapshot, or a raw push)."
+    },
+    "p2tr": {
+      "outputs": 54193784,
+      "sats": 22039760876333,
+      "btc": "220397.60876333",
+      "pubkey_in_output_script": true,
+      "reason": "Every P2TR output commits to a 32-byte x-only key (BIP-341 Q), which is a curve point. Includes outputs whose internal key may have been NUMS; the snapshot does not record that."
+    },
+    "bare_multisig": {
+      "outputs": 2466543,
+      "sats": 6022857422,
+      "btc": "60.22857422",
+      "pubkey_in_output_script": true,
+      "reason": "Bare multisig scriptPubKey contains the public keys."
+    },
+    "p2pkh": {
+      "outputs": 44326257,
+      "sats": 456981845020437,
+      "btc": "4569818.45020437",
+      "pubkey_in_output_script": false,
+      "reason": "Output is a HASH160. The snapshot does not say whether a spend has revealed the public key."
+    },
+    "p2wpkh": {
+      "outputs": 49611252,
+      "sats": 825141658113010,
+      "btc": "8251416.58113010",
+      "pubkey_in_output_script": false,
+      "reason": "Output is a witness program hash. Reuse is not in the UTXO snapshot."
+    },
+    "p2sh": {
+      "outputs": 12013694,
+      "sats": 382945418199785,
+      "btc": "3829454.18199785",
+      "pubkey_in_output_script": false,
+      "reason": "Output is a script hash. A P2SH multisig redeem script is revealed only when spent."
+    },
+    "p2wsh": {
+      "outputs": 2785680,
+      "sats": 148840370679788,
+      "btc": "1488403.70679788",
+      "pubkey_in_output_script": false,
+      "reason": "Output is a SHA256 of a script. The script is not in the UTXO set until spend."
+    },
+    "witness_v2": {
+      "outputs": 0,
+      "sats": 0,
+      "btc": "0.00000000",
+      "pubkey_in_output_script": false,
+      "reason": "Witness version 2 program. Not treated as an exposed key."
+    },
+    "op_return": {
+      "outputs": 0,
+      "sats": 0,
+      "btc": "0.00000000",
+      "pubkey_in_output_script": false,
+      "reason": "Unspendable output present in the snapshot, if any."
+    },
+    "other": {
+      "outputs": 292959,
+      "sats": 262813557818,
+      "btc": "2628.13557818",
+      "pubkey_in_output_script": false,
+      "reason": "Did not match P2PK, standard bare multisig (every push is a 33-byte or 65-byte pubkey), or the hashed templates. A sample includes nonstandard multisig that pushes one pubkey and a data blob. Those outputs stay in this bucket and are not in the exposed total."
+    }
+  },
+  "exposed_outputs": 56704950,
+  "exposed_sats": 193617695316366,
+  "exposed_btc": "1936176.95316366",
+  "exposed_definition": "Sum of unspent P2PK, bare multisig, and all P2TR outputs. Hashed outputs are not included, because reuse cannot be read from the UTXO set.",
+  "coverage_gaps": [
+    "Reused P2PKH, P2WPKH, P2SH, and P2WSH outputs are a simple random sample of 120 outputs per type (seed 965000) looked up on mempool.space for a confirmed spend at or before height 965000. Unresolved lookups are excluded. Wilson 95% intervals and a 1000-draw value-share bootstrap are in reuse_sample. They are not added to exposed_sats.",
+    "P2TR is counted in full, including any output whose spend path is script-only. The output key is still a curve point.",
+    "The snapshot height is the base block of the file, not the chain tip on the day the file is parsed.",
+    "Unclassified scripts: 292959 outputs, 2628.13557818 BTC. Not included in the exposed total."
+  ],
+  "top_exposed": {
+    "p2pk": [
+      {
+        "txid": "6bf2fb101058394e3aa7f79c188cd1967ccf76ac1cebc33c3c7fc510272f98aa",
+        "vout": 0,
+        "sats": 323317000000,
+        "btc": "3233.17000000",
+        "height": 40758,
+        "coinbase": false,
+        "type": "p2pk",
+        "id": "p2pk-uncompressed-x-parity0:633280c0a93b45217059013ddadab8d35b9a858336028fecdff64c6a5e068fad"
+      },
+      {
+        "txid": "42bd3ac3e78bdaf69c4c020a695cec9fcfc3f9777be531f2fa0aeb23d884db4c",
+        "vout": 1,
+        "sats": 87500000000,
+        "btc": "875.00000000",
+        "height": 62373,
+        "coinbase": false,
+        "type": "p2pk",
+        "id": "p2pk-uncompressed-x-parity0:69119c7e7d8e8b9f404d70c36cc09cae033e86d259554fd945c9263560fdc9dd"
+      },
+      {
+        "txid": "277951bc92bc86ed75ae4baa2ac5e7d1f3ecd2c951819796ad7d04cda431f430",
+        "vout": 0,
+        "sats": 80000000000,
+        "btc": "800.00000000",
+        "height": 3307,
+        "coinbase": false,
+        "type": "p2pk",
+        "id": "p2pk-uncompressed-x-parity1:a9c9c642db7941be7d9d467786c05b66d13c4fdafeb81d66815fb336e7e19d42"
+      },
+      {
+        "txid": "3edd3677f7a1c25eda6c1d413f613038f880fd922cb4c70face0e652becd70c1",
+        "vout": 0,
+        "sats": 75000000000,
+        "btc": "750.00000000",
+        "height": 50471,
+        "coinbase": false,
+        "type": "p2pk",
+        "id": "p2pk-uncompressed-x-parity1:4da39d1810bb01f7039fa7cdfa3dca6de313bbf2d9db9f24170e87b0206f079a"
+      },
+      {
+        "txid": "44e2654e3d0de45d6c3195d4d77a12318b13547b9cd0160b96babaf0c00a6f50",
+        "vout": 0,
+        "sats": 55000000000,
+        "btc": "550.00000000",
+        "height": 4409,
+        "coinbase": false,
+        "type": "p2pk",
+        "id": "p2pk-uncompressed-x-parity1:2e3d29ccb78680a0da35bac8dc7adf895feb2b8eb9dbc5058400d811f6d7ce46"
+      },
+      {
+        "txid": "3a5c037f79eda4d61925529dd68951b92c11642b224f0ff3230c4a79f117e8f6",
+        "vout": 0,
+        "sats": 50000000000,
+        "btc": "500.00000000",
+        "height": 1586,
+        "coinbase": false,
+        "type": "p2pk",
+        "id": "p2pk-uncompressed-x-parity0:554a9abcde5e79acb2552e6159b287c72c9c31b1a2510a877e3c8dc3cb1780da"
+      },
+      {
+        "txid": "ba25e2b9ff1eee0cb857ec8d4cd7640780f49d51848217ecee1ec94779c734e2",
+        "vout": 0,
+        "sats": 40000000000,
+        "btc": "400.00000000",
+        "height": 72321,
+        "coinbase": false,
+        "type": "p2pk",
+        "id": "p2pk-uncompressed-x-parity1:40052ac1b21256bcaf97362dc1121b023b60c2259695cb8e6ea04285693c6263"
+      },
+      {
+        "txid": "6552f912925b21c02b43f7d55ea0d76cb64dbe0ae31ceac97b97ae41aa9d0878",
+        "vout": 0,
+        "sats": 35004000000,
+        "btc": "350.04000000",
+        "height": 3883,
+        "coinbase": false,
+        "type": "p2pk",
+        "id": "p2pk-uncompressed-x-parity1:ad1a9add887e10bd85e633c98af64bf7dbf55ae8e2e5ee1a52df32a6c66e1550"
+      },
+      {
+        "txid": "39a7cf8a69891b86fabdc779b1e21d7c97522efd2954d7f26632dc0d4ff767df",
+        "vout": 0,
+        "sats": 34000000000,
+        "btc": "340.00000000",
+        "height": 46859,
+        "coinbase": false,
+        "type": "p2pk",
+        "id": "p2pk-uncompressed-x-parity0:f51f8d0c4dc4a5338bef745098e6f6364f8936fee6aa5a9d4ab0c214e7cdd727"
+      },
+      {
+        "txid": "4d6edbeb62735d45ff1565385a8b0045f066055c9425e21540ea7a8060f08bf2",
+        "vout": 0,
+        "sats": 25000000000,
+        "btc": "250.00000000",
+        "height": 586,
+        "coinbase": false,
+        "type": "p2pk",
+        "id": "p2pk-uncompressed-x-parity0:97304efd3ab14d0dcbf1e901045a25f4b5dbaf576d074506fd8ded4122ba6f6b"
+      },
+      {
+        "txid": "c865c713de19288779ddf7d3e0a80a2e912b1cca2c18d5bbdf5e7ef5405953fe",
+        "vout": 0,
+        "sats": 25000000000,
+        "btc": "250.00000000",
+        "height": 49642,
+        "coinbase": false,
+        "type": "p2pk",
+        "id": "p2pk-uncompressed-x-parity1:7ded582e44ac6cdf78b0db18e793f311666519b0f97c32a311d07b7f1e4b394f"
+      },
+      {
+        "txid": "6ee493b6ec06e601c7141f1e768e98bdc07944fed47e50dc47d09fdb4a08d253",
+        "vout": 0,
+        "sats": 25000000000,
+        "btc": "250.00000000",
+        "height": 49642,
+        "coinbase": false,
+        "type": "p2pk",
+        "id": "p2pk-uncompressed-x-parity1:6657f535759c2a22fbfcd75a496fc21cea3df0e5434b1293de6d5936bee2de1b"
+      },
+      {
+        "txid": "558686f320623d674dc8d6dd0c571ab1e6025d37fe0b002ce4b0d90dccd22ef1",
+        "vout": 0,
+        "sats": 20000000000,
+        "btc": "200.00000000",
+        "height": 50716,
+        "coinbase": false,
+        "type": "p2pk",
+        "id": "p2pk-uncompressed-x-parity0:4f34833054efcfa40c13015702ab9e38a0ec5912cf1f4e7590cbdd22dff95b6a"
+      },
+      {
+        "txid": "3800f07be0bf44a9a409f9273f14e086d314519a21e7b83e81e46b6b4ec188d0",
+        "vout": 0,
+        "sats": 20000000000,
+        "btc": "200.00000000",
+        "height": 3936,
+        "coinbase": false,
+        "type": "p2pk",
+        "id": "p2pk-uncompressed-x-parity0:e0cf6bc38a040448bd1cd129ab1f1329b72c5ed70df4a032df7ce18a651126e4"
+      },
+      {
+        "txid": "ff21c5c13081bf836295237b908fcf0c0c28acbd2149f64cc37efb0025cbea9b",
+        "vout": 0,
+        "sats": 19800000000,
+        "btc": "198.00000000",
+        "height": 3309,
+        "coinbase": false,
+        "type": "p2pk",
+        "id": "p2pk-uncompressed-x-parity1:f1da95d0ce732d89eeed84c51424620ec866ad850051ab8cdd92adc4f688ed06"
+      }
+    ],
+    "p2tr": [
+      {
+        "txid": "dea88c6d939bc0e31619822942470ac1322abee0c6f4c8cbb0bed9475a26fb07",
+        "vout": 0,
+        "sats": 433499997304,
+        "btc": "4334.99997304",
+        "height": 874847,
+        "coinbase": false,
+        "type": "p2tr",
+        "id": "bc1ptaz6vkprtjh4dmze9ps32crtkzenqm2nuqtlthpycezrzvu5k04sy7xd9t"
+      },
+      {
+        "txid": "127fda3e1c1867df9f01b845123c5617ef6943a2b048c684b4e395f489fc65aa",
+        "vout": 0,
+        "sats": 243886966771,
+        "btc": "2438.86966771",
+        "height": 964998,
+        "coinbase": false,
+        "type": "p2tr",
+        "id": "bc1pss7kvauf5utmxp3pznz7guc63zujmpwnt9q4znzu4dzhd69yumgs58cjgl"
+      },
+      {
+        "txid": "3c462071ff7e48904217af7f5669f063de84bb2f194589eee234ce4be844dc7d",
+        "vout": 0,
+        "sats": 219403299710,
+        "btc": "2194.03299710",
+        "height": 956331,
+        "coinbase": false,
+        "type": "p2tr",
+        "id": "bc1pdjly0vj5gjcq0wfgulzvlkzg5x6g4s3sxvtqhx48dz4h565amaqqny0l25"
+      },
+      {
+        "txid": "461c93af92a77d795586efedd308c849cfa872cba6934b43fdba096aa04352be",
+        "vout": 0,
+        "sats": 199999846370,
+        "btc": "1999.99846370",
+        "height": 827326,
+        "coinbase": false,
+        "type": "p2tr",
+        "id": "bc1pexf7euvewyggszlq4gkg0ctrkmad0tytzdkrfmaz7rnrygw0gkxsenw2px"
+      },
+      {
+        "txid": "cb8eafcfca2041334df54da73a4c3cb809aa8628f28d19f68dfdc3af3a584c63",
+        "vout": 0,
+        "sats": 165181740000,
+        "btc": "1651.81740000",
+        "height": 952137,
+        "coinbase": false,
+        "type": "p2tr",
+        "id": "bc1pya2p3cz4f7rsrxr05uum4k3a7ettl07ek0rh9ekp62enfdx8vzzqyyzvxl"
+      },
+      {
+        "txid": "1774969c536b2ec1161e07092331971b054457430067912bf29135ebfd3e8a7c",
+        "vout": 1,
+        "sats": 150297540686,
+        "btc": "1502.97540686",
+        "height": 962169,
+        "coinbase": false,
+        "type": "p2tr",
+        "id": "bc1pdwyk4jvgp4js2jdxty842tzrmdu6ugvw7wqxctsqsnhneexscwcs2ucvfx"
+      },
+      {
+        "txid": "48614707313ecf727b837c815bde09de4beb13a55bd5070199ae0447605054a1",
+        "vout": 0,
+        "sats": 143293309417,
+        "btc": "1432.93309417",
+        "height": 793344,
+        "coinbase": false,
+        "type": "p2tr",
+        "id": "bc1psvuefh52rhgwuzyeffnx4md4pcn9j7772vuj5spxg66fv7jy47vs83xwyx"
+      },
+      {
+        "txid": "df8b9b000e0c6efda0ba99b40e8210b41a7e655db46d538fb8800245adf2a792",
+        "vout": 1,
+        "sats": 140666008252,
+        "btc": "1406.66008252",
+        "height": 963297,
+        "coinbase": false,
+        "type": "p2tr",
+        "id": "bc1p79rj0j0scdqg3nfc32x08fqyjrkpk427myhz2lgmx4ur6funzugqt5pfve"
+      },
+      {
+        "txid": "0af6925582e46165ff612ccf736e19911b8aff068d5d085c19fc5dc18c394a17",
+        "vout": 7,
+        "sats": 140553484158,
+        "btc": "1405.53484158",
+        "height": 964445,
+        "coinbase": false,
+        "type": "p2tr",
+        "id": "bc1pdwu79dady576y3fupmm82m3g7p2p9f6hgyeqy0tdg7ztxg7xrayqlkl8j9"
+      },
+      {
+        "txid": "35baaa41b07fc5ffaf669ef54c3cc7caca9b8cddc91d2001a21b255a30455b20",
+        "vout": 0,
+        "sats": 123700000000,
+        "btc": "1237.00000000",
+        "height": 897475,
+        "coinbase": false,
+        "type": "p2tr",
+        "id": "bc1pfc5u7kh2zl53hc5stcx9ds7e76w0hnc9atrpy0xmz3v4f9v0vvcsc8d0hg"
+      },
+      {
+        "txid": "d0991bc4a944d8a545783e6b255132951880403650f2d0526359ecc3585c0ccf",
+        "vout": 0,
+        "sats": 120000000000,
+        "btc": "1200.00000000",
+        "height": 960849,
+        "coinbase": false,
+        "type": "p2tr",
+        "id": "bc1pjcruxng04dqwry7szl348ez4u7zhd9vq98cs8edndjeqerkyq2dsqk3tur"
+      },
+      {
+        "txid": "3c1d0ef3433fd5997b5f8aae0f65de0aa0b860fa8abb85ecb8e356a098599f59",
+        "vout": 0,
+        "sats": 109900000000,
+        "btc": "1099.00000000",
+        "height": 914195,
+        "coinbase": false,
+        "type": "p2tr",
+        "id": "bc1pjkxsx5sr9g6y2psjv680l40kewhf8xpnal96k9cncxgst7806kzqwxq9n4"
+      },
+      {
+        "txid": "9435c958ac46da10fd0891f0bb335e9383d8b3ae6069940960472da16a8b13aa",
+        "vout": 0,
+        "sats": 107499970632,
+        "btc": "1074.99970632",
+        "height": 958351,
+        "coinbase": false,
+        "type": "p2tr",
+        "id": "bc1p3rzxl8nsxetrk8c6rm7g2mpwszcp0f94e3um5stduq0h9rf2j2csg7gvru"
+      },
+      {
+        "txid": "ba81a9a8999dcc15adf8e6caa294660afe95dda44a44554fcf2d2fe4cc648a52",
+        "vout": 0,
+        "sats": 107299376101,
+        "btc": "1072.99376101",
+        "height": 872851,
+        "coinbase": false,
+        "type": "p2tr",
+        "id": "bc1phu44dpjypat5t42sjkh46sszahas6jmauf0tlxcv0239kdts5nequvxc7n"
+      },
+      {
+        "txid": "7cd82885e7e0840e9c010a99753dfcee399a89cf124f625671131e70a33d7b6d",
+        "vout": 0,
+        "sats": 104119133873,
+        "btc": "1041.19133873",
+        "height": 924248,
+        "coinbase": false,
+        "type": "p2tr",
+        "id": "bc1pfnts2zrxrc5aye3ykh72kqg32shfupvrh6kx47cvf429wnfjgjtq6dnecv"
+      }
+    ],
+    "bare_multisig": [
+      {
+        "txid": "64c0fac0e1dbeed86dd09cf5fbd0c8b9bbcd32eed53ad9e4f0f17a039b72a372",
+        "vout": 1,
+        "sats": 185690258,
+        "btc": "1.85690258",
+        "height": 363652,
+        "coinbase": false,
+        "type": "bare_multisig",
+        "id": "bare-multisig-sha256:0798ada39a3f08fc940f56b996fd0a94555700fa17dfd7da0059f675acbfd5de"
+      },
+      {
+        "txid": "dfa8b434ac7772364391608245b14f19cce9e30997c83d346fcf91cebd7f8602",
+        "vout": 1,
+        "sats": 162881620,
+        "btc": "1.62881620",
+        "height": 393847,
+        "coinbase": false,
+        "type": "bare_multisig",
+        "id": "bare-multisig-sha256:0400879c2607ffe9ecff7b5f3ca7f36c4f28dd1c7894c0d50c72a6898c692997"
+      },
+      {
+        "txid": "f90ae2fea7cc3f01840a7c47f975ed234b592642541e6241820ccd33f8d71a16",
+        "vout": 0,
+        "sats": 107249478,
+        "btc": "1.07249478",
+        "height": 366187,
+        "coinbase": false,
+        "type": "bare_multisig",
+        "id": "bare-multisig-sha256:125a0ad4d0bc8409632a23eeccb6c77a00dc3a08636b405365dde6438e66d454"
+      },
+      {
+        "txid": "0dede2283ea4387ef10d97340680ccdef4c543041057c0889aca9d0168a0aa1c",
+        "vout": 0,
+        "sats": 100916635,
+        "btc": "1.00916635",
+        "height": 377446,
+        "coinbase": false,
+        "type": "bare_multisig",
+        "id": "bare-multisig-sha256:daaea20bfcf636dd37cb29176ba899fe873058c62589aef86246683236569b07"
+      },
+      {
+        "txid": "2eadd68ee6a32c8b4128f38936443db9d6cbd4524e23a00cc1d50a60852b7096",
+        "vout": 0,
+        "sats": 70975218,
+        "btc": "0.70975218",
+        "height": 368224,
+        "coinbase": false,
+        "type": "bare_multisig",
+        "id": "bare-multisig-sha256:b4d9ad6ed5f0d6a7871666ab30eb4a723a266766a4bb5c93745d10cc160d018d"
+      },
+      {
+        "txid": "a48ec75f54157579ef5f26b927cf4e7fd9a0ccb09e99b54a42a626bc2ce694bd",
+        "vout": 0,
+        "sats": 49055265,
+        "btc": "0.49055265",
+        "height": 378320,
+        "coinbase": false,
+        "type": "bare_multisig",
+        "id": "bare-multisig-sha256:5868b5a78499d2f58875f11835ff652b56e1668318c5048b4d27235c616074ff"
+      },
+      {
+        "txid": "7d4a841b3bbe853090bb2784420f4fcd4f39f071bf7ae42655b58f7cec5af707",
+        "vout": 1,
+        "sats": 49055265,
+        "btc": "0.49055265",
+        "height": 378320,
+        "coinbase": false,
+        "type": "bare_multisig",
+        "id": "bare-multisig-sha256:8dd63436675ef0565479b645c8c2fac00202c3f15b77732df8d5950f3be3d791"
+      },
+      {
+        "txid": "dcfc6d7a3fb3a4dbce0a0c6bb8b1a70b18789af256d877ca3c977b1fe478554e",
+        "vout": 0,
+        "sats": 48894937,
+        "btc": "0.48894937",
+        "height": 378320,
+        "coinbase": false,
+        "type": "bare_multisig",
+        "id": "bare-multisig-sha256:9bf6cfc4ba49f3ed86eaea66d06ced685f215538222505a25a4c370f3fa215e4"
+      },
+      {
+        "txid": "44caec11a542e277c937db2bbda862c0f63775bdd53bcb3e3f136e560750f4c6",
+        "vout": 1,
+        "sats": 46238430,
+        "btc": "0.46238430",
+        "height": 363275,
+        "coinbase": false,
+        "type": "bare_multisig",
+        "id": "bare-multisig-sha256:c8896e52cd504978fd575559744358cb8c025f4b006e3afe2e3715c4dc4ab5fe"
+      },
+      {
+        "txid": "55241169cbef810ac0d57c4237d3adc972851396fbe652de3a7e709b6959af84",
+        "vout": 0,
+        "sats": 46081727,
+        "btc": "0.46081727",
+        "height": 363272,
+        "coinbase": false,
+        "type": "bare_multisig",
+        "id": "bare-multisig-sha256:11696576618d5c49007d29a6d06fe53667c5b465fe9db3563a0698684a11e2de"
+      },
+      {
+        "txid": "c2763acede3d06264f93cc659a4f25e3b02b4dc986e7fe0e29a0b94c4fbc3bfb",
+        "vout": 0,
+        "sats": 42461002,
+        "btc": "0.42461002",
+        "height": 355065,
+        "coinbase": false,
+        "type": "bare_multisig",
+        "id": "bare-multisig-sha256:2e5e6d948191ff775a1685e7528a8fa00229f8a4cb2b57e7bd047902d8505247"
+      },
+      {
+        "txid": "df3a319d22bc7e7e5d808bbd4feaaa16da7785c8ca3a02f82d1630dd0b06ccf9",
+        "vout": 1,
+        "sats": 38732200,
+        "btc": "0.38732200",
+        "height": 350519,
+        "coinbase": false,
+        "type": "bare_multisig",
+        "id": "bare-multisig-sha256:0400879c2607ffe9ecff7b5f3ca7f36c4f28dd1c7894c0d50c72a6898c692997"
+      },
+      {
+        "txid": "a4186a896967ae16f77a5a6ff0c70493fcc4c0cf05b6750865cc1c0c2af19522",
+        "vout": 1,
+        "sats": 36785372,
+        "btc": "0.36785372",
+        "height": 360607,
+        "coinbase": false,
+        "type": "bare_multisig",
+        "id": "bare-multisig-sha256:ad625b3468dee289d7037f44c19915fe557d145636400f5e601911f25454f5f2"
+      },
+      {
+        "txid": "2a6f1aacf8ad292af97096875cf4681abc38c7f78ae2436cef01345a2735444d",
+        "vout": 0,
+        "sats": 23833660,
+        "btc": "0.23833660",
+        "height": 393364,
+        "coinbase": false,
+        "type": "bare_multisig",
+        "id": "bare-multisig-sha256:404e0ba05d1906b9b8935f7710ca2fbb1e31df5ee8c2d60da69067682c3311b6"
+      },
+      {
+        "txid": "0109e3f8d2d324b8d0c0fdd34d369ebcc69fbcc5a0cabe781f69867a0ba1dd74",
+        "vout": 0,
+        "sats": 23680000,
+        "btc": "0.23680000",
+        "height": 258287,
+        "coinbase": false,
+        "type": "bare_multisig",
+        "id": "bare-multisig-sha256:a99336d52f8e0b997875c098dae286a1fe4890468503f791efa66590bf5eaf69"
+      }
+    ]
+  },
+  "reuse_sample": {
+    "status": "sampled",
+    "method": "Vitter algorithm R simple random sample of outputs in the UTXO snapshot, then a mempool.space lookup of whether that scriptPubKey has a confirmed spend at or before the snapshot height. This is not a census.",
+    "snapshot_height": 965000,
+    "seed": 965000,
+    "per_type_requested": 120,
+    "api": "https://mempool.space/api",
+    "pause_seconds": 0.05,
+    "page_cap": 6,
+    "unresolved_policy": "Excluded from the Wilson interval and the value-share bootstrap. Not counted as exposed or unexposed.",
+    "reveal_rule": "A confirmed input whose prevout scriptpubkey_address equals the output is a reveal of the public key (P2PKH, P2WPKH) or of the redeem/witness script (P2SH, P2WSH). The API does not return the script itself; the spend is the evidence that the script was revealed on chain.",
+    "per_type": {
+      "p2pkh": {
+        "population_outputs": 44326257,
+        "sample_size": 120,
+        "exposed": 47,
+        "not_exposed": 71,
+        "unresolved_excluded": 2,
+        "wilson95": {
+          "k": 47,
+          "n": 118,
+          "phat": 0.3983050847457627,
+          "low": 0.31452541962182934,
+          "high": 0.4884975216396117,
+          "z": 1.96,
+          "method": "Wilson score interval"
+        },
+        "scaled_outputs": {
+          "outputs_low": 13941734,
+          "outputs_high": 21653267,
+          "outputs_point": 17655373.550847456
+        },
+        "value_share": {
+          "reps": 1000,
+          "seed": 965017,
+          "resolved_outputs": 118,
+          "sample_sats": 91671439,
+          "sample_exposed_sats": 15043338,
+          "point_share": 0.16410059844266217,
+          "p2_5": 0.023925734257797874,
+          "p97_5": 0.5786107056211353,
+          "method": "percentile bootstrap of the simple random sample of outputs; the statistic is the value-weighted exposed share"
+        },
+        "population_sats": 456981845020437,
+        "scaled_sats": {
+          "low": 10933626184597,
+          "point": 74990994245286,
+          "high": 264414587803323,
+          "low_btc": "109336.26184597",
+          "point_btc": "749909.94245286",
+          "high_btc": "2644145.87803323",
+          "note": "Census satoshis of this output type times the bootstrap value-share. Not added to exposed_sats."
+        }
+      },
+      "p2wpkh": {
+        "population_outputs": 49611252,
+        "sample_size": 120,
+        "exposed": 40,
+        "not_exposed": 75,
+        "unresolved_excluded": 5,
+        "wilson95": {
+          "k": 40,
+          "n": 115,
+          "phat": 0.34782608695652173,
+          "low": 0.266972286412167,
+          "high": 0.4385180469391173,
+          "z": 1.96,
+          "method": "Wilson score interval"
+        },
+        "scaled_outputs": {
+          "outputs_low": 13244829,
+          "outputs_high": 21755430,
+          "outputs_point": 17256087.652173914
+        },
+        "value_share": {
+          "reps": 1000,
+          "seed": 965017,
+          "resolved_outputs": 115,
+          "sample_sats": 1518131476,
+          "sample_exposed_sats": 556992868,
+          "point_share": 0.3668936958395559,
+          "p2_5": 0.011150616243290997,
+          "p97_5": 0.8377301360041487,
+          "method": "percentile bootstrap of the simple random sample of outputs; the statistic is the value-weighted exposed share"
+        },
+        "population_sats": 825141658113010,
+        "scaled_sats": {
+          "low": 9200837975971,
+          "point": 302739272536262,
+          "high": 691246033473701,
+          "low_btc": "92008.37975971",
+          "point_btc": "3027392.72536262",
+          "high_btc": "6912460.33473701",
+          "note": "Census satoshis of this output type times the bootstrap value-share. Not added to exposed_sats."
+        }
+      },
+      "p2sh": {
+        "population_outputs": 12013694,
+        "sample_size": 120,
+        "exposed": 52,
+        "not_exposed": 63,
+        "unresolved_excluded": 5,
+        "wilson95": {
+          "k": 52,
+          "n": 115,
+          "phat": 0.45217391304347826,
+          "low": 0.36422244366457945,
+          "high": 0.5432173753886812,
+          "z": 1.96,
+          "method": "Wilson score interval"
+        },
+        "scaled_outputs": {
+          "outputs_low": 4375656,
+          "outputs_high": 6526048,
+          "outputs_point": 5432279.026086956
+        },
+        "value_share": {
+          "reps": 1000,
+          "seed": 965017,
+          "resolved_outputs": 115,
+          "sample_sats": 496137963,
+          "sample_exposed_sats": 31214676,
+          "point_share": 0.06291531454528103,
+          "p2_5": 0.005495881254239498,
+          "p97_5": 0.23449373074734092,
+          "method": "percentile bootstrap of the simple random sample of outputs; the statistic is the value-weighted exposed share"
+        },
+        "population_sats": 382945418199785,
+        "scaled_sats": {
+          "low": 2104622545281,
+          "point": 24093131439714,
+          "high": 89798299786268,
+          "low_btc": "21046.22545281",
+          "point_btc": "240931.31439714",
+          "high_btc": "897982.99786268",
+          "note": "Census satoshis of this output type times the bootstrap value-share. Not added to exposed_sats."
+        }
+      },
+      "p2wsh": {
+        "population_outputs": 2785680,
+        "sample_size": 120,
+        "exposed": 16,
+        "not_exposed": 100,
+        "unresolved_excluded": 4,
+        "wilson95": {
+          "k": 16,
+          "n": 116,
+          "phat": 0.13793103448275862,
+          "low": 0.08671766101537676,
+          "high": 0.21235711769251764,
+          "z": 1.96,
+          "method": "Wilson score interval"
+        },
+        "scaled_outputs": {
+          "outputs_low": 241567,
+          "outputs_high": 591559,
+          "outputs_point": 384231.724137931
+        },
+        "value_share": {
+          "reps": 1000,
+          "seed": 965017,
+          "resolved_outputs": 116,
+          "sample_sats": 2105713235,
+          "sample_exposed_sats": 55747816,
+          "point_share": 0.026474552694731007,
+          "p2_5": 0.0003862656191924242,
+          "p97_5": 0.4630046743061946,
+          "method": "percentile bootstrap of the simple random sample of outputs; the statistic is the value-weighted exposed share"
+        },
+        "population_sats": 148840370679788,
+        "scaled_sats": {
+          "low": 57491917941,
+          "point": 3940482236665,
+          "high": 68913787350209,
+          "low_btc": "574.91917941",
+          "point_btc": "39404.82236665",
+          "high_btc": "689137.87350209",
+          "note": "Census satoshis of this output type times the bootstrap value-share. Not added to exposed_sats."
+        }
+      }
+    },
+    "generated_at_utc": "2026-12-05T03:00:35Z",
+    "lookup_date": "2026-12-05",
+    "workers": 4
+  },
+  "source_url": "https://utxo.download/mainnet-965000-utxos.dat",
+  "snapshot_sha256": "89351f7106051c0685880f9c64026e993335308de63ae6980e94ba3fafdc7dda",
+  "snapshot_sha256_note": "SHA-256 of the downloaded file. It matches the size and hash published with the height-965000 torrent (xl=9468312119). The assumeutxo content hash in Core is a different hash of the UTXO set, not of this file.",
+  "file_last_modified_http": "Wed, 09 Sep 2026 06:08:59 GMT",
+  "parser_check": {
+    "parsed_sats": 2007789800887204,
+    "parsed_btc": "20077898.00887204",
+    "subsidy_sats_through_height": 2007812500000000,
+    "subsidy_btc": "20078125.00000000",
+    "sats_not_in_utxo_set": 22699112796,
+    "note": "Subsidy is the consensus schedule for blocks 0 through height-1. The difference is value absent from the UTXO set (spent outputs are not in the snapshot; unspendable outputs are not stored). It is a parser check, not an exposure figure."
+  },
+  "snapshot_block_time_utc": "2026-09-01T06:34:15+00:00",
+  "snapshot_block_time_source": "https://mempool.space/api/block/00000000000000000001595977e6000ce56129f5c9b4073e31ccc30b90b97da9 timestamp 1788244455",
+  "fresher_snapshot": {
+    "checked_utc": "2026-12-05",
+    "listing_url": "https://utxo.download/",
+    "mainnet_files": [
+      "mainnet-935000-utxos.dat",
+      "mainnet-965000-utxos.dat"
+    ],
+    "decision": "kept height 965000",
+    "reason": "The public listing's newest mainnet file is mainnet-965000-utxos.dat. Its base block is 2026-09-01T06:34:15Z. This VM has no Bitcoin chainstate, and a full initial block download followed by dumptxoutset was not run. Height 965000 is the snapshot used below."
+  }
+}

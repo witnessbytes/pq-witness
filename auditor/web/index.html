@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PQ Bitcoin auditor</title>
+<style>
+  :root { color-scheme: light; --ink: #1c1915; --line: #d9d2c5; --paper: #f7f4ee; --mark: #8c2f2f; }
+  body { margin: 0; font: 16px/1.45 "Iowan Old Style", Palatino, Georgia, serif; color: var(--ink); background: var(--paper); }
+  main { max-width: 980px; margin: 0 auto; padding: 2rem 1.2rem 4rem; }
+  h1 { font-weight: 500; font-size: 2rem; margin-bottom: 0.2rem; }
+  h2 { font-size: 1.25rem; margin-top: 2rem; }
+  p.note, .note { color: #4d473f; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { border-bottom: 1px solid var(--line); text-align: left; padding: 0.35rem 0.4rem; vertical-align: top; }
+  th { font-size: 0.8rem; letter-spacing: 0.02em; }
+  code { font-family: ui-monospace, Menlo, monospace; font-size: 0.85em; }
+  form { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.6rem; }
+  label { display: flex; flex-direction: column; font-size: 0.85rem; gap: 0.2rem; }
+  input { font: inherit; padding: 0.3rem 0.4rem; border: 1px solid var(--line); background: white; }
+  button { font: inherit; padding: 0.45rem 0.8rem; background: var(--ink); color: var(--paper); border: 0; cursor: pointer; }
+  .attack { color: var(--mark); font-weight: 600; }
+  pre { white-space: pre-wrap; background: white; border: 1px solid var(--line); padding: 0.8rem; max-height: 28rem; overflow: auto; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Post-quantum Bitcoin auditor</h1>
+  <p class="note">Local view of the committed measurements, the Z3 migration queries, and the UTXO scan. The what-if panel uses the closed form that the test suite checks against Z3. Fee figures use measured conditional vsize. They are not a fee-market quote.</p>
+
+  <h2>Exposed supply</h2>
+  <div id="exposure">Loading.</div>
+
+  <h2>Migration capacity</h2>
+  <p class="note" id="migration-note">Loading.</p>
+  <div id="migration"></div>
+
+  <h2>What-if</h2>
+  <form id="whatif">
+    <label>T_q seconds<input name="T_q" type="number" value="599" min="0"></label>
+    <label>Block min s<input name="B_min" type="number" value="600" min="1"></label>
+    <label>Block max s<input name="B_max" type="number" value="600" min="1"></label>
+    <label>Mempool min s<input name="M_min" type="number" value="0" min="0"></label>
+    <label>Mempool max s<input name="M_max" type="number" value="0" min="0"></label>
+    <label>Commit depth k<input name="k" type="number" value="6" min="0"></label>
+    <label>Reorg budget<input name="R_max" type="number" value="6" min="0"></label>
+    <label>Exposure age s<input name="exposure_age" type="number" value="0" min="0"></label>
+    <label>Freeze at s (blank = none)<input name="freeze_at" type="text" value=""></label>
+    <label>Fee sat/vB<input name="fee_sat_per_vb" type="number" value="10" min="0"></label>
+    <button type="submit">Update</button>
+  </form>
+  <div id="verdicts"></div>
+  <div id="fees"></div>
+  <div id="whatif-migration"></div>
+
+  <h2>Recorded Z3 attacks</h2>
+  <div id="attacks"></div>
+
+  <h2>Scorecard</h2>
+  <pre id="scorecard"></pre>
+</main>
+<script>
+const form = document.getElementById("whatif");
+
+function cell(verdict) {
+  const cls = verdict === "attack" || verdict === "owner_cannot_spend" ? "attack" : "";
+  return `<td class="${cls}">${verdict}</td>`;
+}
+
+async function load() {
+  const exposure = await fetch("/api/exposure").then(r => r.json());
+  const box = document.getElementById("exposure");
+  if (exposure.status !== "measured" || exposure.exposed_btc == null) {
+    box.textContent = exposure.reason || "Exposure is not measured.";
+  } else {
+    const rows = Object.entries(exposure.totals || {}).map(([k, v]) =>
+      `<tr><td>${k}</td><td>${v.outputs}</td><td>${v.btc}</td><td>${v.pubkey_in_output_script}</td></tr>`).join("");
+    const reuse = exposure.reuse_sample;
+    let reuseHtml = "";
+    if (reuse && reuse.status === "sampled") {
+      const lines = Object.entries(reuse.per_type || {}).map(([k, v]) => {
+        const w = v.wilson95 || {};
+        const sats = v.scaled_sats || {};
+        const share = v.value_share ? v.value_share.point_share.toFixed(4) : "n/a";
+        const low = w.low == null ? "n/a" : w.low.toFixed(4);
+        const high = w.high == null ? "n/a" : w.high.toFixed(4);
+        return `<tr><td>${k}</td><td>${v.exposed}/${v.exposed + v.not_exposed}</td><td>${low}–${high}</td><td>${share}</td><td>${sats.point_btc || "n/a"} [${sats.low_btc || "n/a"}, ${sats.high_btc || "n/a"}]</td></tr>`;
+      }).join("");
+      reuseHtml = `<p>Reused-address sample at height ${reuse.snapshot_height}, seed ${reuse.seed}. Not a census. Unresolved lookups are excluded. Scaled BTC is the census value of that type times the bootstrap value-share; the interval is wide.</p>
+        <table><tr><th>Type</th><th>Exposed / resolved</th><th>Wilson 95%</th><th>Value share</th><th>Scaled BTC</th></tr>${lines}</table>`;
+    }
+    box.innerHTML = `<p>${exposure.exposed_btc} BTC in ${exposure.exposed_outputs} outputs whose script contains a public key, at height ${exposure.height_if_blockhash_matches_core_v32_1}. ${exposure.exposed_definition}</p>
+      <table><tr><th>Type</th><th>Outputs</th><th>BTC</th><th>Key in script</th></tr>${rows}</table>
+      ${reuseHtml}
+      <ul>${(exposure.coverage_gaps || []).map(g => `<li>${g}</li>`).join("")}</ul>`;
+  }
+  const z3 = await fetch("/api/z3").then(r => r.json());
+  const attacks = (z3.results || []).filter(r => r.verdict === "attack");
+  document.getElementById("attacks").innerHTML = `<table><tr><th>Case</th><th>Scenario</th><th>Model</th></tr>` +
+    attacks.map(r => `<tr><td>${r.case}</td><td>${r.scenario}</td><td><code>${JSON.stringify(r.model)}</code></td></tr>`).join("") +
+    `</table>`;
+  document.getElementById("scorecard").textContent = await fetch("/api/scorecard").then(r => r.text());
+  const migration = await fetch("/api/migration").then(r => r.json());
+  const note = document.getElementById("migration-note");
+  const box = document.getElementById("migration");
+  if (!migration.rows) {
+    note.textContent = "Migration capacity is not computed.";
+    box.textContent = "";
+  } else {
+    const assumptions = migration.assumptions || {};
+    note.textContent = `${assumptions.witness_note || ""} ${assumptions.consensus_note || ""} ${assumptions.fee_note || ""} ${assumptions.block_interval_note || ""}`;
+    const lines = [];
+    for (const row of migration.rows) {
+      for (const [pop, plans] of Object.entries(row.plans)) {
+        for (const [batch, fills] of Object.entries(plans)) {
+          for (const [fill, plan] of Object.entries(fills)) {
+            const fees = plan.fees_sat || {};
+            const days = plan.days_at_600s_target == null ? "n/a" : Number(plan.days_at_600s_target).toFixed(2);
+            lines.push(`<tr><td>${row.id}</td><td>${pop}</td><td>${batch}</td><td>${fill}%</td><td>${plan.blocks}</td><td>${days}</td><td>${fees["5"]}</td><td>${fees["10"]}</td><td>${fees["50"]}</td></tr>`);
+          }
+        }
+      }
+    }
+    box.innerHTML = `<table><tr><th>Scheme</th><th>Population</th><th>Batch</th><th>Fill</th><th>Blocks</th><th>Days</th><th>5 sat/vB</th><th>10</th><th>50</th></tr>${lines.join("")}</table>`;
+  }
+  form.requestSubmit();
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const data = Object.fromEntries(new FormData(form).entries());
+  const body = {};
+  for (const [key, value] of Object.entries(data)) {
+    if (key === "freeze_at") {
+      body[key] = value === "" ? null : Number(value);
+    } else {
+      body[key] = Number(value);
+    }
+  }
+  const result = await fetch("/api/whatif", {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify(body)}).then(r => r.json());
+  document.getElementById("verdicts").innerHTML = `<table><tr><th>Case</th><th>Class</th><th>Verdict</th></tr>` +
+    result.verdicts.map(r => `<tr><td>${r.case}</td><td>${r.coin_class}</td>${cell(r.verdict)}</tr>`).join("") + `</table>`;
+  document.getElementById("fees").innerHTML = `<table><tr><th>Scheme</th><th>Conditional vsize</th><th>Fee sat</th></tr>` +
+    result.fees.map(r => `<tr><td>${r.id}</td><td>${r.vsize}</td><td>${r.fee_sat}</td></tr>`).join("") + `</table>`;
+  const moved = result.migration || [];
+  document.getElementById("whatif-migration").innerHTML = `<p class="note">${result.migration_assumptions || ""}</p><table><tr><th>Scheme</th><th>Population</th><th>Batch</th><th>Fill</th><th>Blocks</th><th>Days</th><th>Fee sat</th></tr>` +
+    moved.map(r => `<tr><td>${r.id}</td><td>${r.population}</td><td>${r.batch}</td><td>${r.fill_percent}%</td><td>${r.blocks}</td><td>${r.days_at_600s_target == null ? "n/a" : Number(r.days_at_600s_target).toFixed(2)}</td><td>${r.fee_sat}</td></tr>`).join("") +
+    `</table>`;
+});
+
+load();
+</script>
+</body>
+</html>

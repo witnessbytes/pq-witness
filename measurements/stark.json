@@ -1,0 +1,59 @@
+{
+  "status": "measured",
+  "generated_at_utc": "2026-12-05T02:14:30Z",
+  "circuit": "Winterfell v0.13.1 example lamport-a with -n 16: one STARK that 16 Lamport+ one-time signatures verify. Hash-based, not SLH-DSA, not Schnorr, and not a Bitcoin block proof.",
+  "n_signatures": 16,
+  "command": "/tmp/winterfell-src/target/release/winterfell lamport-a -n 16",
+  "proof_size_bytes": 59529,
+  "proof_size_kb_printed": 58.1,
+  "proof_hash_blake3": "c93966257995d1daada861085eb6bc39d6fe546b1720fd8197f48102ad55395c",
+  "proof_size_identical_across_runs": true,
+  "prove_time_ms_samples": [
+    1361,
+    1337,
+    1345,
+    1397,
+    1346,
+    1369,
+    1335
+  ],
+  "verify_time_ms_samples": [
+    0.8,
+    0.7,
+    0.7,
+    0.9,
+    0.8,
+    0.7,
+    0.7
+  ],
+  "verify_ms_median": 0.7,
+  "verify_ms_p95": 0.87,
+  "prove_ms_median": 1346.0,
+  "verify_time_note": "Seven runs on this host. The example prints verify time to 0.1 ms, so the samples are those printed figures. Median is the middle sample (0.7). p95 is linear interpolation on rank 0.95*(n-1) of the printed figures.",
+  "conjectured_security_bits": 99,
+  "proven_security_list_decoding_bits": 57,
+  "proven_security_unique_decoding_bits": 39,
+  "winterfell_git": {
+    "commit": "2f78ee9bf667a561bdfcdfa68668d0f9b18b8315",
+    "describe": "v0.13.1"
+  },
+  "instrumentation": "The local build prints 'Proof bytes: <len>' in addition to upstream's one-decimal KB line. 59529 is that integer. The KB figure 58.1 is the tool's own print of len/1024.",
+  "hash_fn": "blake3_256",
+  "grinding_factor": 16,
+  "folding_factor": 8,
+  "num_queries_reported_by_log": 28,
+  "host": {
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.12.3",
+    "cpu": {
+      "model_name": "Intel(R) Xeon(R) Processor"
+    },
+    "isa_flags_of_interest": [
+      "aes",
+      "avx2",
+      "avx512f",
+      "sha_ni"
+    ]
+  }
+}

@@ -1,0 +1,256 @@
+From 9806aa1257b4d06c90455e5af3ec051bafcfeee2 Mon Sep 17 00:00:00 2001
+From: pq-witness <auditor@localhost>
+Date: Sat, 5 Dec 2026 02:41:57 +0000
+Subject: [PATCH] Pin BIP-360 and FIPS 204/205 instead of the local PDF hash.
+
+The release audits no longer treat SHA-256 of this repository's own PDF as the specification identity. specs/upstream-pins.json records the external documents, and a pin that points at this project or repeats the local PDF digest is rejected.
+---
+ .../formal/first_use_input_budget_z3.py       |  7 +--
+ .../formal/release_oversize_accounting_z3.py  |  9 ++--
+ .../formal/release_spend_scope_z3.py          | 10 ++--
+ implementation/formal/test_upstream_pins.py   | 42 +++++++++++++++
+ implementation/formal/upstream_pins.py        | 54 +++++++++++++++++++
+ specs/upstream-pins.json                      | 22 ++++++++
+ 6 files changed, 132 insertions(+), 12 deletions(-)
+ create mode 100644 implementation/formal/test_upstream_pins.py
+ create mode 100644 implementation/formal/upstream_pins.py
+ create mode 100644 specs/upstream-pins.json
+
+diff --git a/implementation/formal/first_use_input_budget_z3.py b/implementation/formal/first_use_input_budget_z3.py
+index 957c9bf..6bd2c9d 100644
+--- a/implementation/formal/first_use_input_budget_z3.py
++++ b/implementation/formal/first_use_input_budget_z3.py
+@@ -14,11 +14,12 @@ import tempfile
+ 
+ import z3
+ 
++from upstream_pins import require_upstream_pins
++
+ 
+ ROOT = Path(__file__).resolve().parents[2]
+ DRAFT = ROOT / 'specs/drafts/SIT-BIP-0001.typ'
+ PUBLIC = ROOT / 'specs/releases/Sitoshi-PQ-BTC-v0.1.pdf'
+-PUBLIC_SHA = '3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018'
+ # Bitcoin Core decoder output in Turn 9, in size, weight, vsize order.
+ CORE_RECEIPTS = {'full_key_per_input': (30283, 31390, 7848),
+                  'first_use_key': (25023, 26130, 6533)}
+@@ -103,10 +104,10 @@ def audit():
+     omitted = full['carried_keys'] - first['carried_keys']
+     saved = CORE_RECEIPTS['full_key_per_input'][1] - CORE_RECEIPTS['first_use_key'][1]
+     require(saved == omitted * (prefix_width(PK) + PK) == 5260, 'weight replay mismatch')
+-    require(hashlib.sha256(PUBLIC.read_bytes()).hexdigest() == PUBLIC_SHA, 'v0.1 digest mismatch')
++    pins = require_upstream_pins()
+     return {'z3_version': z3.get_version_string(), 'source': 'Turn 9 interleaved Core decoder receipts',
+             'full': full, 'first_use': first, 'weight_saved_WU': saved,
+-            'verified_v01_sha256': PUBLIC_SHA}
++            'upstream_pins': [pin['id'] for pin in pins]}
+ 
+ 
+ def archival_section(result):
+diff --git a/implementation/formal/release_oversize_accounting_z3.py b/implementation/formal/release_oversize_accounting_z3.py
+index c0b62d8..90c01af 100644
+--- a/implementation/formal/release_oversize_accounting_z3.py
++++ b/implementation/formal/release_oversize_accounting_z3.py
+@@ -10,10 +10,11 @@ import tempfile
+ 
+ from z3 import And, Int, Not, Or, Solver, Sum, sat, unsat
+ 
++from upstream_pins import require_upstream_pins
++
+ ROOT = Path(__file__).resolve().parents[2]
+ DRAFT = ROOT / 'specs/drafts/SIT-BIP-0001.typ'
+ PUBLIC = ROOT / 'specs/releases/Sitoshi-PQ-BTC-v0.1.pdf'
+-V01_SHA = '3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018'
+ PROFILES = {'ML-DSA-44': (1312, 2420), 'Falcon-padded-512': (897, 666), 'SLH-DSA-SHA2-128s': (32, 7856)}
+ WIDTHS = sorted({width for pair in PROFILES.values() for width in pair if width > 520})
+ 
+@@ -166,10 +167,8 @@ def main():
+     parser.add_argument('--stage-draft', action='store_true')
+     args = parser.parse_args()
+     report = {'z3': accounting(), 'turn_9_weight_replay': replay_weight()}
+-    digest = hashlib.sha256(PUBLIC.read_bytes()).hexdigest()
+-    if digest != V01_SHA:
+-        raise RuntimeError(f'Public v0.1 digest mismatch: {digest}')
+-    report['verified_public_v01_sha256'] = digest
++    pins = require_upstream_pins()
++    report['upstream_pins'] = [pin['id'] for pin in pins]
+     if args.stage_draft:
+         report['privately_compiled_typst_source_sha256'] = stage_draft()
+     print(json.dumps(report, indent=2))
+diff --git a/implementation/formal/release_spend_scope_z3.py b/implementation/formal/release_spend_scope_z3.py
+index c8e6d34..1118867 100644
+--- a/implementation/formal/release_spend_scope_z3.py
++++ b/implementation/formal/release_spend_scope_z3.py
+@@ -17,10 +17,11 @@ from time import perf_counter_ns
+ 
+ import z3
+ 
++from upstream_pins import require_upstream_pins
++
+ ROOT = Path(__file__).resolve().parents[2]
+ DRAFT = ROOT / 'specs/drafts/SIT-BIP-0001.typ'
+ PDF = ROOT / 'specs/releases/Sitoshi-PQ-BTC-v0.1.pdf'
+-V01_SHA = '3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018'
+ BEGIN = '// BEGIN generated release-editor spend-scope record'
+ END = '// END generated release-editor spend-scope record'
+ 
+@@ -163,8 +164,7 @@ def manuscript(results, rows, oqs_version):
+ 
+ 
+ def refresh(results):
+-    if hashlib.sha256(PDF.read_bytes()).hexdigest() != V01_SHA:
+-        raise ValueError('published v0.1 PDF digest mismatch')
++    require_upstream_pins()
+     original = DRAFT.read_bytes()
+     source = original.decode('utf-8')
+     if source.count(BEGIN) != source.count(END) or source.count(BEGIN) > 1:
+@@ -195,7 +195,9 @@ def refresh(results):
+     finally:
+         if staged.exists():
+             staged.unlink()
+-    return dict(liboqs=str(oqs_version), measurements=rows, verified_v01_sha256=V01_SHA,
++    pins = require_upstream_pins()
++    return dict(liboqs=str(oqs_version), measurements=rows,
++                upstream_pins=[pin['id'] for pin in pins],
+                 draft_sha256=hashlib.sha256(updated.encode('utf-8')).hexdigest())
+ 
+ 
+diff --git a/implementation/formal/test_upstream_pins.py b/implementation/formal/test_upstream_pins.py
+new file mode 100644
+index 0000000..edc15c2
+--- /dev/null
++++ b/implementation/formal/test_upstream_pins.py
+@@ -0,0 +1,42 @@
++"""Upstream pins must not be a hash of this repository's own PDF."""
++
++import hashlib
++import importlib.util
++from pathlib import Path
++
++
++def _load():
++    path = Path(__file__).resolve().parent / "upstream_pins.py"
++    spec = importlib.util.spec_from_file_location("upstream_pins", path)
++    module = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(module)
++    return module
++
++
++def test_committed_pins_are_external():
++    module = _load()
++    pins = module.require_upstream_pins()
++    ids = {pin["id"] for pin in pins}
++    assert {"bip-360", "fips-204", "fips-205"} <= ids
++
++
++def test_local_pdf_digest_is_rejected():
++    module = _load()
++    local = hashlib.sha256(module.LOCAL_PDF.read_bytes()).hexdigest()
++    pins = [
++        {"id": "bip-360", "url": "https://github.com/legendarymath/sitoshi/blob/main/specs/releases/Sitoshi-PQ-BTC-v0.1.pdf", "sha256": local},
++        {"id": "fips-204", "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf", "sha256": "abc"},
++        {"id": "fips-205", "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf", "sha256": "def"},
++    ]
++    try:
++        module.validate_pins(pins, local)
++    except ValueError as exc:
++        assert "this project" in str(exc) or "local release PDF" in str(exc)
++    else:
++        raise AssertionError("self-pin was accepted")
++
++
++if __name__ == "__main__":
++    test_committed_pins_are_external()
++    test_local_pdf_digest_is_rejected()
++    print("ok")
+diff --git a/implementation/formal/upstream_pins.py b/implementation/formal/upstream_pins.py
+new file mode 100644
+index 0000000..5cf1496
+--- /dev/null
++++ b/implementation/formal/upstream_pins.py
+@@ -0,0 +1,54 @@
++"""Pins of specifications this repository does not author.
++
++specs/releases/SHA256SUMS.txt hashes the PDF published from this repository.
++Matching that file against a constant stored next to it does not identify
++BIP-360 or FIPS 204/205. require_upstream_pins() checks the external pin
++file and rejects a pin that points at this project or that repeats the
++local release PDF digest.
++"""
++
++import hashlib
++import json
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[2]
++PIN_PATH = ROOT / "specs" / "upstream-pins.json"
++LOCAL_PDF = ROOT / "specs" / "releases" / "Sitoshi-PQ-BTC-v0.1.pdf"
++SELF_MARKERS = ("github.com/legendarymath/sitoshi", "sitoshi.org")
++
++
++def load_pins(path=PIN_PATH):
++    data = json.loads(Path(path).read_text(encoding="utf-8"))
++    return data["pins"]
++
++
++def validate_pins(pins, local_pdf_sha=None):
++    if not pins:
++        raise ValueError("no upstream pins")
++    ids = set()
++    for pin in pins:
++        url = pin.get("url") or ""
++        if not url.startswith("https://"):
++            raise ValueError(f"{pin.get('id')}: pin URL must be https")
++        lowered = url.lower()
++        for marker in SELF_MARKERS:
++            if marker in lowered:
++                raise ValueError(f"{pin.get('id')}: pin points at this project")
++        digest = pin.get("sha256")
++        commit = pin.get("git_commit")
++        if not digest and not commit:
++            raise ValueError(f"{pin.get('id')}: pin needs a sha256 or a git commit")
++        if digest and local_pdf_sha and digest == local_pdf_sha:
++            raise ValueError(f"{pin.get('id')}: digest matches the local release PDF")
++        if pin.get("id") in ids:
++            raise ValueError("duplicate pin id")
++        ids.add(pin.get("id"))
++    missing = {"bip-360", "fips-204", "fips-205"} - ids
++    if missing:
++        raise ValueError(f"missing pins: {sorted(missing)}")
++    return pins
++
++
++def require_upstream_pins():
++    local = hashlib.sha256(LOCAL_PDF.read_bytes()).hexdigest() if LOCAL_PDF.is_file() else None
++    return validate_pins(load_pins(), local)
+diff --git a/specs/upstream-pins.json b/specs/upstream-pins.json
+new file mode 100644
+index 0000000..f3b1811
+--- /dev/null
++++ b/specs/upstream-pins.json
+@@ -0,0 +1,22 @@
++{
++  "note": "These documents are not authored in this repository. SHA256SUMS.txt hashes this repository's own PDF and is not one of these pins.",
++  "pins": [
++    {
++      "id": "bip-360",
++      "url": "https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0360.mediawiki",
++      "repository": "https://github.com/bitcoin/bips",
++      "git_commit": "c597d68e983096f623817c9feb1692d46722eb89",
++      "sha256": "d010d3ec60bc04a049960b62939433a75301c57d88c9e77ecc9a48f4fd0cafcd"
++    },
++    {
++      "id": "fips-204",
++      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf",
++      "sha256": "57239b9f84c03227eda3ca0991204dc7764c79af9ce2e6824eda774918d46b6b"
++    },
++    {
++      "id": "fips-205",
++      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf",
++      "sha256": "8ef34228276f3386d23cb0da8c14592b8cfb0db3358016bba64df7a004f8d13d"
++    }
++  ]
++}
+-- 
+2.43.0
+

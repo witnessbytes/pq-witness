@@ -1,0 +1,405 @@
+{
+  "status": "measured",
+  "generated_at_utc": "2026-12-05T02:03:13Z",
+  "bitcoind_version_line": "Bitcoin Core daemon version v32.1.0 bitcoind",
+  "message_note": "Witness bytes are length-matched to measurements. They are not valid PQ signatures. bd921e9db745151125114294a206e4985fc2b446a8cceb486c56e1fe994ba387",
+  "nodes": {
+    "standard_acceptnonstdtxn_0": {
+      "acceptnonstdtxn": 0,
+      "bitcoind_subversion": "/Satoshi:32.1.0/",
+      "protocol_version": 70017,
+      "max_op_drop_item": {
+        "max_accepted_bytes": 80,
+        "first_reject_above": {
+          "size": 81,
+          "allowed": false,
+          "reject_reason": "bad-witness-nonstandard",
+          "vsize": null,
+          "item_lengths": [
+            81
+          ],
+          "witness_script_hex": "7551"
+        },
+        "search_cap": 200000,
+        "script": "OP_DROP OP_TRUE"
+      },
+      "schemes": [
+        {
+          "algorithm": "ML-DSA-44",
+          "signature_bytes": 2420,
+          "public_key_bytes": 1312,
+          "allowed": false,
+          "reject_reason": "bad-witness-nonstandard",
+          "vsize": null,
+          "item_lengths": [
+            2420,
+            1312
+          ],
+          "witness_script_hex": "6d51"
+        },
+        {
+          "algorithm": "ML-DSA-65",
+          "signature_bytes": 3309,
+          "public_key_bytes": 1952,
+          "allowed": false,
+          "reject_reason": "bad-witness-nonstandard",
+          "vsize": null,
+          "item_lengths": [
+            3309,
+            1952
+          ],
+          "witness_script_hex": "6d51"
+        },
+        {
+          "algorithm": "ML-DSA-87",
+          "signature_bytes": 4627,
+          "public_key_bytes": 2592,
+          "allowed": false,
+          "reject_reason": "bad-witness-nonstandard",
+          "vsize": null,
+          "item_lengths": [
+            4627,
+            2592
+          ],
+          "witness_script_hex": "6d51"
+        },
+        {
+          "algorithm": "Falcon-512",
+          "signature_bytes": 658,
+          "public_key_bytes": 897,
+          "allowed": false,
+          "reject_reason": "bad-witness-nonstandard",
+          "vsize": null,
+          "item_lengths": [
+            658,
+            897
+          ],
+          "witness_script_hex": "6d51"
+        },
+        {
+          "algorithm": "Falcon-1024",
+          "signature_bytes": 1275,
+          "public_key_bytes": 1793,
+          "allowed": false,
+          "reject_reason": "bad-witness-nonstandard",
+          "vsize": null,
+          "item_lengths": [
+            1275,
+            1793
+          ],
+          "witness_script_hex": "6d51"
+        },
+        {
+          "algorithm": "Falcon-padded-512",
+          "signature_bytes": 666,
+          "public_key_bytes": 897,
+          "allowed": false,
+          "reject_reason": "bad-witness-nonstandard",
+          "vsize": null,
+          "item_lengths": [
+            666,
+            897
+          ],
+          "witness_script_hex": "6d51"
+        },
+        {
+          "algorithm": "Falcon-padded-1024",
+          "signature_bytes": 1280,
+          "public_key_bytes": 1793,
+          "allowed": false,
+          "reject_reason": "bad-witness-nonstandard",
+          "vsize": null,
+          "item_lengths": [
+            1280,
+            1793
+          ],
+          "witness_script_hex": "6d51"
+        },
+        {
+          "algorithm": "SLH_DSA_PURE_SHA2_128F",
+          "signature_bytes": 17088,
+          "public_key_bytes": 32,
+          "allowed": false,
+          "reject_reason": "bad-witness-nonstandard",
+          "vsize": null,
+          "item_lengths": [
+            17088,
+            32
+          ],
+          "witness_script_hex": "6d51"
+        },
+        {
+          "algorithm": "SLH_DSA_PURE_SHA2_128S",
+          "signature_bytes": 7856,
+          "public_key_bytes": 32,
+          "allowed": false,
+          "reject_reason": "bad-witness-nonstandard",
+          "vsize": null,
+          "item_lengths": [
+            7856,
+            32
+          ],
+          "witness_script_hex": "6d51"
+        },
+        {
+          "algorithm": "SLH_DSA_PURE_SHA2_192S",
+          "signature_bytes": 16224,
+          "public_key_bytes": 48,
+          "allowed": false,
+          "reject_reason": "bad-witness-nonstandard",
+          "vsize": null,
+          "item_lengths": [
+            16224,
+            48
+          ],
+          "witness_script_hex": "6d51"
+        },
+        {
+          "algorithm": "SLH_DSA_PURE_SHA2_256S",
+          "signature_bytes": 29792,
+          "public_key_bytes": 64,
+          "allowed": false,
+          "reject_reason": "bad-witness-nonstandard",
+          "vsize": null,
+          "item_lengths": [
+            29792,
+            64
+          ],
+          "witness_script_hex": "6d51"
+        }
+      ],
+      "op_success80": {
+        "item_80": {
+          "item_length": 80,
+          "allowed": false,
+          "reject_reason": "mempool-script-verify-flag-failed (OP_SUCCESSx reserved for soft-fork upgrades)",
+          "leaf": "OP_SUCCESS80"
+        },
+        "item_520": {
+          "item_length": 520,
+          "allowed": false,
+          "reject_reason": "bad-witness-nonstandard",
+          "leaf": "OP_SUCCESS80"
+        },
+        "item_521": {
+          "item_length": 521,
+          "allowed": false,
+          "reject_reason": "bad-witness-nonstandard",
+          "leaf": "OP_SUCCESS80"
+        },
+        "item_2420": {
+          "item_length": 2420,
+          "allowed": false,
+          "reject_reason": "bad-witness-nonstandard",
+          "leaf": "OP_SUCCESS80"
+        }
+      },
+      "op_success_block": null
+    },
+    "consensus_acceptnonstdtxn_1": {
+      "acceptnonstdtxn": 1,
+      "bitcoind_subversion": "/Satoshi:32.1.0/",
+      "protocol_version": 70017,
+      "max_op_drop_item": {
+        "max_accepted_bytes": 520,
+        "first_reject_above": {
+          "size": 521,
+          "allowed": false,
+          "reject_reason": "mempool-script-verify-flag-failed (Push value size limit exceeded)",
+          "vsize": null,
+          "item_lengths": [
+            521
+          ],
+          "witness_script_hex": "7551"
+        },
+        "search_cap": 200000,
+        "script": "OP_DROP OP_TRUE"
+      },
+      "schemes": [
+        {
+          "algorithm": "ML-DSA-44",
+          "signature_bytes": 2420,
+          "public_key_bytes": 1312,
+          "allowed": false,
+          "reject_reason": "mempool-script-verify-flag-failed (Push value size limit exceeded)",
+          "vsize": null,
+          "item_lengths": [
+            2420,
+            1312
+          ],
+          "witness_script_hex": "6d51"
+        },
+        {
+          "algorithm": "ML-DSA-65",
+          "signature_bytes": 3309,
+          "public_key_bytes": 1952,
+          "allowed": false,
+          "reject_reason": "mempool-script-verify-flag-failed (Push value size limit exceeded)",
+          "vsize": null,
+          "item_lengths": [
+            3309,
+            1952
+          ],
+          "witness_script_hex": "6d51"
+        },
+        {
+          "algorithm": "ML-DSA-87",
+          "signature_bytes": 4627,
+          "public_key_bytes": 2592,
+          "allowed": false,
+          "reject_reason": "mempool-script-verify-flag-failed (Push value size limit exceeded)",
+          "vsize": null,
+          "item_lengths": [
+            4627,
+            2592
+          ],
+          "witness_script_hex": "6d51"
+        },
+        {
+          "algorithm": "Falcon-512",
+          "signature_bytes": 658,
+          "public_key_bytes": 897,
+          "allowed": false,
+          "reject_reason": "mempool-script-verify-flag-failed (Push value size limit exceeded)",
+          "vsize": null,
+          "item_lengths": [
+            658,
+            897
+          ],
+          "witness_script_hex": "6d51"
+        },
+        {
+          "algorithm": "Falcon-1024",
+          "signature_bytes": 1275,
+          "public_key_bytes": 1793,
+          "allowed": false,
+          "reject_reason": "mempool-script-verify-flag-failed (Push value size limit exceeded)",
+          "vsize": null,
+          "item_lengths": [
+            1275,
+            1793
+          ],
+          "witness_script_hex": "6d51"
+        },
+        {
+          "algorithm": "Falcon-padded-512",
+          "signature_bytes": 666,
+          "public_key_bytes": 897,
+          "allowed": false,
+          "reject_reason": "mempool-script-verify-flag-failed (Push value size limit exceeded)",
+          "vsize": null,
+          "item_lengths": [
+            666,
+            897
+          ],
+          "witness_script_hex": "6d51"
+        },
+        {
+          "algorithm": "Falcon-padded-1024",
+          "signature_bytes": 1280,
+          "public_key_bytes": 1793,
+          "allowed": false,
+          "reject_reason": "mempool-script-verify-flag-failed (Push value size limit exceeded)",
+          "vsize": null,
+          "item_lengths": [
+            1280,
+            1793
+          ],
+          "witness_script_hex": "6d51"
+        },
+        {
+          "algorithm": "SLH_DSA_PURE_SHA2_128F",
+          "signature_bytes": 17088,
+          "public_key_bytes": 32,
+          "allowed": false,
+          "reject_reason": "mempool-script-verify-flag-failed (Push value size limit exceeded)",
+          "vsize": null,
+          "item_lengths": [
+            17088,
+            32
+          ],
+          "witness_script_hex": "6d51"
+        },
+        {
+          "algorithm": "SLH_DSA_PURE_SHA2_128S",
+          "signature_bytes": 7856,
+          "public_key_bytes": 32,
+          "allowed": false,
+          "reject_reason": "mempool-script-verify-flag-failed (Push value size limit exceeded)",
+          "vsize": null,
+          "item_lengths": [
+            7856,
+            32
+          ],
+          "witness_script_hex": "6d51"
+        },
+        {
+          "algorithm": "SLH_DSA_PURE_SHA2_192S",
+          "signature_bytes": 16224,
+          "public_key_bytes": 48,
+          "allowed": false,
+          "reject_reason": "mempool-script-verify-flag-failed (Push value size limit exceeded)",
+          "vsize": null,
+          "item_lengths": [
+            16224,
+            48
+          ],
+          "witness_script_hex": "6d51"
+        },
+        {
+          "algorithm": "SLH_DSA_PURE_SHA2_256S",
+          "signature_bytes": 29792,
+          "public_key_bytes": 64,
+          "allowed": false,
+          "reject_reason": "mempool-script-verify-flag-failed (Push value size limit exceeded)",
+          "vsize": null,
+          "item_lengths": [
+            29792,
+            64
+          ],
+          "witness_script_hex": "6d51"
+        }
+      ],
+      "op_success80": {
+        "item_80": {
+          "item_length": 80,
+          "allowed": false,
+          "reject_reason": "mempool-script-verify-flag-failed (OP_SUCCESSx reserved for soft-fork upgrades)",
+          "leaf": "OP_SUCCESS80"
+        },
+        "item_520": {
+          "item_length": 520,
+          "allowed": false,
+          "reject_reason": "mempool-script-verify-flag-failed (OP_SUCCESSx reserved for soft-fork upgrades)",
+          "leaf": "OP_SUCCESS80"
+        },
+        "item_521": {
+          "item_length": 521,
+          "allowed": false,
+          "reject_reason": "mempool-script-verify-flag-failed (OP_SUCCESSx reserved for soft-fork upgrades)",
+          "leaf": "OP_SUCCESS80"
+        },
+        "item_2420": {
+          "item_length": 2420,
+          "allowed": false,
+          "reject_reason": "mempool-script-verify-flag-failed (OP_SUCCESSx reserved for soft-fork upgrades)",
+          "leaf": "OP_SUCCESS80"
+        }
+      },
+      "op_success_block": {
+        "leaf": "tapscript OP_SUCCESS80",
+        "item_length": 2420,
+        "mempool": {
+          "allowed": false,
+          "reject_reason": "mempool-script-verify-flag-failed (OP_SUCCESSx reserved for soft-fork upgrades)"
+        },
+        "submitted_block": {
+          "accepted": true,
+          "reject_reason": null,
+          "nonce": 0
+        },
+        "note": "submitblock bypasses mempool standardness. A discourage-flag reject in the mempool can still be consensus-valid."
+      }
+    }
+  }
+}

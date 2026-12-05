@@ -1,0 +1,138 @@
+# pq-witness
+
+## Quickstart
+
+```bash
+pip install -e ".[serve,dev]"
+auditor prove          # Z3 migration queries, cores and counterexamples
+auditor report         # report/SCORECARD.md from measurements/
+auditor serve          # http://127.0.0.1:8080  scorecard, exposure, live what-if
+```
+
+Docker, from this directory:
+
+```bash
+docker build -t pq-auditor .
+docker run --rm -p 8080:8080 pq-auditor
+```
+
+The image serves the committed measurements. It does not download the chain or rebuild liboqs.
+
+```bash
+auditor bench --ci     # 3 measured ML-DSA-44 iterations, after liboqs is built
+auditor regtest        # stock bitcoind on PATH
+auditor scan --snapshot /path/to/mainnet-965000-utxos.dat
+auditor scan --snapshot /path/to/mainnet-965000-utxos.dat --reuse-sample 120
+auditor compare-sitoshi --repo /path/to/sitoshi
+auditor stark --bin /path/to/winterfell --signatures 16
+```
+
+`auditor scan` reads a Bitcoin Core assumeutxo/dumptxoutset file. The file checked for Core v32.1 height 965000 is `https://utxo.download/mainnet-965000-utxos.dat` (about 9.5 GB, no account). The parser checks the snapshot block hash against the hash in the vendored `chainparams.cpp`.
+
+Reproducible auditor for post-quantum Bitcoin proposals. Private repository.
+No token, no website, no published measurements outside this tree.
+
+This is a ground-up replacement for the approach in
+[sitoshi](https://github.com/legendarymath/sitoshi) (MIT). Sitoshi is credited
+in [NOTICE](NOTICE). None of its source files were copied. The five gaps below
+are what this tree measures or proves instead of asserting.
+
+| sitoshi gap | what this repo does |
+| --- | --- |
+| Z3 defines `T_q` and never constrains it, so a fast quantum attacker and a slow one are the same `k > R` check | `auditor/formal/z3model.py` puts `T_q` in the arithmetic. `tests/test_z3_tq.py` requires the verdict to flip between `T_q = 599` and `T_q = 600` seconds, and requires `ax_T_q` in the unsat core of the safe case |
+| STARK row uses 48 kB and 0.008 ms, which the project's own notes treat as assumptions | `measurements/stark.json` is a measured Winterfell Lamport+ proof of 16 signatures (59,529 bytes, verify median 0.7 ms). It is not SLH-DSA. `measurements/slh_stark.json` says SLH-DSA-in-a-STARK was not measured |
+| "Five autonomous agents" are prompted CLI sessions whose debate output is not checked | There is no agent council. Properties are pytest assertions and Z3 sat/unsat results |
+| Bitcoin Core is only started in regtest, with standardness off by default | `auditor/regtest.py` starts stock `bitcoind` twice, once with `-acceptnonstdtxn=0` and once with `-acceptnonstdtxn=1`, and records `testmempoolaccept` reject reasons for measured witness sizes. Bitcoin Core is not modified |
+| SHA-256 "verified specs" are checked against hashes in the same repo | Upstream bytes are vendored under `sources/upstream/` and `python -m auditor.registry` recomputes SHA-256 against `sources/registry.json`, which also records the git commit or the URL the bytes were fetched from |
+
+## Proposals
+
+The registry is `sources/registry.json`. Each entry has a URL and either a git
+commit or the SHA-256 of the fetched bytes.
+
+- BIP-360 Pay-to-Merkle-Root (the draft previously titled P2QRH, then P2TSH), pinned to `bitcoin/bips` commit `c597d68e983096f623817c9feb1692d46722eb89`
+- Commit-then-reveal migration, Delving Bitcoin topic 2467
+- QRAMP, bitcoin-dev message from Agustin Cruz (2025-02-11). The GitHub draft named in that message returned "repository not found" on 2026-12-05, so it is not pinned
+- SLH-DSA / SPHINCS+, FIPS 205, sizes and timings from liboqs
+- ML-DSA / Dilithium, FIPS 204, sizes and timings from liboqs
+- FN-DSA / Falcon. FIPS 206 was not published at the URL this repo tried. Timings are liboqs Falcon, including the padded variants. They are not labeled as a final FIPS encoding
+- STARK aggregation, Delving Bitcoin topic 1584. Not measured
+
+## Reproduce
+
+Python 3.12, `gcc`, `cmake`, and `z3-solver`. Bitcoin Core 32.1 is only
+required for `make regtest`.
+
+```bash
+pip install z3-solver pytest coincurve
+
+# confirm vendored sources match the pin file
+python -m auditor.registry
+
+# unit tests, including the T_q flip
+make test
+
+# rebuild liboqs 0.16.0 (writes .deps/liboqs) and re-time every scheme
+scripts/build_liboqs.sh
+make bench
+
+# scorecard from measurements/ plus a fresh Z3 run
+make report
+
+# stock bitcoind, two regtest nodes, standardness on and off
+# tarball SHA-256 is in sources/registry.json
+make regtest
+make report
+```
+
+CI (`.github/workflows/ci.yml`) runs the unit tests, regenerates the scorecard,
+builds liboqs and runs a 3-iteration ML-DSA-44 benchmark, and runs the regtest
+harness against Bitcoin Core 32.1.
+
+`make bench-ci` is the reduced benchmark: ML-DSA-44, 3 measured iterations
+after 2 discarded warmup iterations.
+
+## What a number means
+
+- `measurements/liboqs.json` holds every sample from the C harness
+  (`auditor/bench/oqs_bench.c`, `CLOCK_MONOTONIC`, CPU 0). Medians and p95
+  values are recomputed with linear interpolation on rank `p*(n-1)`.
+- `measurements/schnorr.json` is BIP-340 via coincurve. The samples include
+  cffi overhead. Do not rank them against the liboqs C samples.
+- Both sign the same 32-byte SHA-256 of a fixed label. That is not a Bitcoin
+  sighash.
+- Block-weight rows in `report/SCORECARD.md` use those measured lengths.
+  Conditional vsize assumes a consensus change that admits the witness items.
+  Current tx/block is 0 when an item exceeds the 520-byte initial-stack limit
+  parsed from the vendored Bitcoin Core v32.1 `script.h`.
+- The 1-byte PQ leaf is a lower bound. BIP-360 does not specify a PQ opcode.
+- Fee rates of 1, 10, and 100 sat/vB, and every `T_q` and mempool bound in the
+  Z3 section, are scenario inputs.
+- The Lamport+ STARK proof size and verify time are the printed Winterfell
+  samples in `measurements/stark.json`. SLH-DSA verification inside a STARK
+  is not measured. FIPS 206 encodings are not measured.
+- Key-in-script exposure is a census of the height 965000 snapshot.
+  Reused P2PKH, P2WPKH, P2SH, and P2WSH outputs are a labeled sample with a
+  Wilson interval, not a census, and are not added to that total.
+- Migration block counts use the serializer, measured witness lengths, and
+  the 600-second protocol target. Fee rates of 5, 10, and 50 sat/vB in that
+  table are scenario inputs. PQ rows whose witness exceeds 520 bytes are
+  capacity after a consensus change. Current-rules capacity for those rows
+  is zero.
+
+## Layout
+
+```text
+auditor/formal/z3model.py    migration race
+auditor/migration.py         block-space and fee capacity
+auditor/consensus/           header parser, serializer, block weight
+upstream/                    local patch kit for sitoshi; not submitted
+auditor/bench/               liboqs C harness, Schnorr, STARK status
+auditor/regtest.py           stock bitcoind standardness
+auditor/report.py            scorecard
+sources/upstream/            fetched BIP, NIST, Delving, mailing-list, and Core files
+sources/registry.json        commits and SHA-256 pins
+measurements/                samples
+report/SCORECARD.md          generated
+tests/                       property tests
+```

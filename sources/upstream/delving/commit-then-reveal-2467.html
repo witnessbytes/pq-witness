@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Post-Quantum Migrations via Commit-then-Reveal (ala BIP16) - An Alternative to Sunsetting - Protocol Design - Delving Bitcoin</title>
+    <meta name="description" content="Summary:
+Current post-quantum (PQ) migration strategies (like BIP 361) focus on address “sunsetting,” but they leave users vulnerable to a “mempool race” where a quantum attacker could front-run a migration transaction t…">
+    <meta name="generator" content="Discourse 2026.10.0-latest - https://github.com/discourse/discourse version 575d631684bf542cce5a1c5bb2e4f9958aee977f">
+<link rel="icon" type="image/svg+xml" href="https://delvingbitcoin.org/uploads/default/optimized/1X/863d31b22a9d4d4072777bffb9b9ded86a1638bc_2_32x32.svg">
+<link rel="apple-touch-icon" type="image/png" href="https://delvingbitcoin.org/uploads/default/optimized/1X/863d31b22a9d4d4072777bffb9b9ded86a1638bc_2_180x180.svg">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111111">
+
+<meta name="color-scheme" content="light dark">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover">
+<link rel="canonical" href="https://delvingbitcoin.org/t/post-quantum-migrations-via-commit-then-reveal-ala-bip16-an-alternative-to-sunsetting/2467" />
+
+<meta name="discourse-track-view-session-id" content="GPER2THjpgu0p1U2znbq9uGfUmcCRZno">
+  <link rel="search" type="application/opensearchdescription+xml" href="https://delvingbitcoin.org/opensearch.xml" title="Delving Bitcoin Search">
+
+    
+    <link href="/stylesheets/color_definitions_light_7_1_85a28686a17e554f1adf52c3f397b53dd84c107c.css?__ws=delvingbitcoin.org" media="(prefers-color-scheme: light)" rel="stylesheet" class="light-scheme" data-scheme-id="7"/><link href="/stylesheets/color_definitions_dark_1_1_83c4f2652076a10dd92336bfffd1a2e517364bb5.css?__ws=delvingbitcoin.org" media="(prefers-color-scheme: dark)" rel="stylesheet" class="dark-scheme" data-scheme-id="1"/>
+
+<link href="/stylesheets/common_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="common"  />
+
+
+
+  <link href="/stylesheets/automation_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="automation"  />
+  <link href="/stylesheets/boards_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="boards"  />
+  <link href="/stylesheets/checklist_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="checklist"  />
+  <link href="/stylesheets/discourse-cakeday_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-cakeday"  />
+  <link href="/stylesheets/discourse-data-explorer_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-data-explorer"  />
+  <link href="/stylesheets/discourse-details_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-details"  />
+  <link href="/stylesheets/discourse-github_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-github"  />
+  <link href="/stylesheets/discourse-graphviz_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-graphviz"  />
+  <link href="/stylesheets/discourse-lazy-videos_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-lazy-videos"  />
+  <link href="/stylesheets/discourse-local-dates_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-local-dates"  />
+  <link href="/stylesheets/discourse-math_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-math"  />
+  <link href="/stylesheets/discourse-narrative-bot_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-narrative-bot"  />
+  <link href="/stylesheets/discourse-presence_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-presence"  />
+  <link href="/stylesheets/discourse-reactions_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-reactions"  />
+  <link href="/stylesheets/discourse-solved_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-solved"  />
+  <link href="/stylesheets/discourse-templates_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-templates"  />
+  <link href="/stylesheets/discourse-topic-voting_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-topic-voting"  />
+  <link href="/stylesheets/discourse-user-notes_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-user-notes"  />
+  <link href="/stylesheets/discourse-workflows_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="discourse-workflows"  />
+  <link href="/stylesheets/docker_manager_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="docker_manager"  />
+  <link href="/stylesheets/footnote_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="footnote"  />
+  <link href="/stylesheets/poll_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="poll"  />
+  <link href="/stylesheets/spoiler-alert_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="spoiler-alert"  />
+  <link href="/stylesheets/discourse-reactions_mobile_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="(width < 40rem)" rel="stylesheet" data-target="discourse-reactions_mobile"  />
+  <link href="/stylesheets/discourse-reactions_desktop_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="(width >= 40rem)" rel="stylesheet" data-target="discourse-reactions_desktop"  />
+  <link href="/stylesheets/poll_desktop_fc4242c393c25cd5a00adbc3ed045ab6ddb445d9.css?__ws=delvingbitcoin.org" media="(width >= 40rem)" rel="stylesheet" data-target="poll_desktop"  />
+
+  <link href="/stylesheets/common_theme_3_002b4861734b472cf746226352b5b68517ea54ce.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="3" data-theme-name="discotoc"/>
+<link href="/stylesheets/common_theme_6_b13892e1db65bbb7f18c914191a9938a6d6e65d3.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="6" data-theme-name="discourse plotly"/>
+<link href="/stylesheets/common_theme_2_559057a86e96cfa3b805bf67155da2ec373b4c39.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="2" data-theme-name="discourse-mermaid-theme-component"/>
+<link href="/stylesheets/common_theme_1_a193a3921459f36feb80c035fc43cf64f6d140c1.css?__ws=delvingbitcoin.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="1" data-theme-name="default"/>
+  
+  
+
+    
+    
+        <link rel="alternate nofollow" type="application/rss+xml" title="RSS feed of &#39;Post-Quantum Migrations via Commit-then-Reveal (ala BIP16) - An Alternative to Sunsetting&#39;" href="https://delvingbitcoin.org/t/post-quantum-migrations-via-commit-then-reveal-ala-bip16-an-alternative-to-sunsetting/2467.rss" />
+    <meta property="og:site_name" content="Delving Bitcoin" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="og:image" content="https://delvingbitcoin.org/uploads/default/original/1X/863d31b22a9d4d4072777bffb9b9ded86a1638bc.svg" />
+<meta property="og:url" content="https://delvingbitcoin.org/t/post-quantum-migrations-via-commit-then-reveal-ala-bip16-an-alternative-to-sunsetting/2467" />
+<meta name="twitter:url" content="https://delvingbitcoin.org/t/post-quantum-migrations-via-commit-then-reveal-ala-bip16-an-alternative-to-sunsetting/2467" />
+<meta property="og:title" content="Post-Quantum Migrations via Commit-then-Reveal (ala BIP16) - An Alternative to Sunsetting" />
+<meta name="twitter:title" content="Post-Quantum Migrations via Commit-then-Reveal (ala BIP16) - An Alternative to Sunsetting" />
+<meta property="og:description" content="Summary: Current post-quantum (PQ) migration strategies (like BIP 361) focus on address “sunsetting,” but they leave users vulnerable to a “mempool race” where a quantum attacker could front-run a migration transaction the moment the public key is revealed, particularly for users who do not migrate in time (prior to quantum computers being able to effect an attack in less than 10 minutes).  This proposal introduces a Commit-then-Reveal soft-fork. It allows users to anchor a hash of their intende..." />
+<meta name="twitter:description" content="Summary: Current post-quantum (PQ) migration strategies (like BIP 361) focus on address “sunsetting,” but they leave users vulnerable to a “mempool race” where a quantum attacker could front-run a migration transaction the moment the public key is revealed, particularly for users who do not migrate in time (prior to quantum computers being able to effect an attack in less than 10 minutes).  This proposal introduces a Commit-then-Reveal soft-fork. It allows users to anchor a hash of their intende..." />
+<meta property="og:article:section" content="Protocol Design" />
+<meta property="og:article:section:color" content="0088CC" />
+<meta property="og:article:tag" content="softfork" />
+<meta property="article:published_time" content="2026-04-29T20:27:59+00:00" />
+<meta property="og:ignore_canonical" content="true" />
+
+
+    <link rel="alternate" type="text/markdown" href="https://delvingbitcoin.org/t/post-quantum-migrations-via-commit-then-reveal-ala-bip16-an-alternative-to-sunsetting/2467.md">
+    
+  </head>
+  <body class="crawler ">
+    
+    <header>
+  <a href="/">Delving Bitcoin</a>
+</header>
+
+    <div id="main-outlet" class="wrap" role="main">
+        <div id="topic-title">
+    <h1>
+      <a href="/t/post-quantum-migrations-via-commit-then-reveal-ala-bip16-an-alternative-to-sunsetting/2467">Post-Quantum Migrations via Commit-then-Reveal (ala BIP16) - An Alternative to Sunsetting</a>
+    </h1>
+
+      <div class="topic-category" itemscope itemtype="http://schema.org/BreadcrumbList">
+          <span itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+            <a href="/c/protocol-design/7" class="badge-wrapper bullet" itemprop="item">
+              <span class='badge-category-bg' style='background-color: #0088CC'></span>
+              <span class='badge-category clear-badge'>
+                <span class='category-name' itemprop='name'>Protocol Design</span>
+              </span>
+            </a>
+            <meta itemprop="position" content="1" />
+          </span>
+      </div>
+
+      <div class="topic-category">
+        <div class='discourse-tags list-tags'>
+            <a href='https://delvingbitcoin.org/tag/softfork' class='discourse-tag' rel="tag">softfork</a>
+        </div>
+      </div>
+  </div>
+
+  
+
+    <div itemscope="itemscope" itemtype="http://schema.org/DiscussionForumPosting">
+      <meta itemprop='headline' content='Post-Quantum Migrations via Commit-then-Reveal (ala BIP16) - An Alternative to Sunsetting'>
+      <link itemprop='url' href='https://delvingbitcoin.org/t/post-quantum-migrations-via-commit-then-reveal-ala-bip16-an-alternative-to-sunsetting/2467'>
+      <meta itemprop='datePublished' content='2026-04-29T20:27:59Z'>
+      <meta itemprop='keywords' content='softfork'>
+          <meta itemprop='articleSection' content='Protocol Design'>
+        <div itemprop='publisher' itemscope itemtype="http://schema.org/Organization">
+          <meta itemprop='name' content='Delving Bitcoin'>
+        </div>
+
+      
+
+
+
+          <div id='post_1'  class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://delvingbitcoin.org/u/jsalser'><span itemprop="name">jsalser</span></a>
+                  <meta itemprop='url' content='https://delvingbitcoin.org/u/jsalser'>
+                
+              </span>
+
+                <link itemprop="mainEntityOfPage" href="https://delvingbitcoin.org/t/post-quantum-migrations-via-commit-then-reveal-ala-bip16-an-alternative-to-sunsetting/2467">
+
+
+              <span class="crawler-post-infos">
+                  <time  datetime='2026-04-29T20:27:59Z' class='post-time'>
+                    April 29, 2026,  8:27pm
+                  </time>
+                  <meta itemprop='dateModified' content='2026-04-29T20:27:59Z'>
+              <span itemprop="position">1</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <h3><a name="p-7423-summary-1" class="anchor" href="#p-7423-summary-1" aria-label="Heading link"></a><strong>Summary</strong>:</h3>
+<p>Current post-quantum (PQ) migration strategies (like BIP 361) focus on address “sunsetting,” but they leave users vulnerable to a “mempool race” where a quantum attacker could front-run a migration transaction the moment the public key is revealed, particularly for users who do not migrate in time (prior to quantum computers being able to effect an attack in less than 10 minutes).</p>
+<p>This proposal introduces a <strong>Commit-then-Reveal</strong> soft-fork. It allows users to anchor a hash of their intended migration (the “assertion”) via separate on-chain transaction. By the time the owner reveals the public key and signs the move to a QR destination, the “truth” of the destination is already immutable and deep in the chain. This effectively neutralizes Shor’s algorithm by replacing a real-time race with a historical audit.</p>
+<h3><a name="p-7423-proposal-2" class="anchor" href="#p-7423-proposal-2" aria-label="Heading link"></a><strong>Proposal</strong>:</h3>
+<h4><a name="p-7423-the-problem-the-ecdsa-reveal-window-3" class="anchor" href="#p-7423-the-problem-the-ecdsa-reveal-window-3" aria-label="Heading link"></a>The Problem: The ECDSA Reveal Window</h4>
+<p>Even if we provide quantum-resistant (QR) addresses (e.g., Witness v3 ML-DSA), moving legacy P2PKH/P2PK funds requires revealing the public key in the mempool. Current estimates (April 2026) suggest a 9–15 minute window where a quantum-capable attacker could derive the private key and broadcast a competing transaction with a higher fee, hijacking the migration.</p>
+<h4><a name="p-7423-the-mechanism-stealth-claims-4" class="anchor" href="#p-7423-the-mechanism-stealth-claims-4" aria-label="Heading link"></a>The Mechanism: Stealth Claims</h4>
+<p>The proposal splits the migration into two distinct asynchronous phases:</p>
+<p><em>Phase 1: The Commitment (The Stealth Claim)</em></p>
+<p>The user creates a migration transaction to a QR address but does not broadcast it. Instead, they broadcast only a hash of that transaction.</p>
+<p>These hashes are included in an additional on-chain “anchoring” transaction. This would be done as a separate transaction from a QR address with hash data in the OP_RETURN. This would contain two parts - a reserved space for the first N hex characters of the HASH160 to aid with lookup and the remainder for the SIGHASH_ALL digest (with an above market fee, as something like CPFP would allow a malicious mining pool to crack then republish a transaction and give it all to themselves as a fee, theoretically).</p>
+<p>Because only a hash is on-chain, no public key is revealed except the anchoring transaction (presumably from a QR address). An attacker has no target with a known/plausible decipher mechanism.</p>
+<p>To prevent UTXO set bloat, the standard would be to drop the assertions after a month if unused. Best practice would be to publish this transaction preimage mere days before migrating.</p>
+<p><em>Phase 2: The Reveal</em></p>
+<p>After the hash is anchored by <em>N</em> blocks (say, 100, ensuring re-org protection), the user broadcasts the full data: the transaction preimage (from which the Sighash is derived), the ECDSA public key, and the signature.</p>
+<h4><a name="p-7423-consensus-rule-earliest-assertion-5" class="anchor" href="#p-7423-consensus-rule-earliest-assertion-5" aria-label="Heading link"></a>Consensus Rule: Earliest Assertion</h4>
+<p>The soft-fork establishes a new validation rule: “The earliest valid commitment for a UTXO defines its only valid spend path.”</p>
+<p>If an attacker cracks the key after the Reveal and tries to send the funds to a different address, the nodes will reject it.</p>
+<p>The network will only honor the transaction that matches the hash previously anchored in Phase 1 (if present). This allows indefinite backwards compatibility if no anchor is present and existing on-chain users to safely sit idle until this soft-fork is activated.</p>
+<h4><a name="p-7423-technical-precedent-and-parallels-6" class="anchor" href="#p-7423-technical-precedent-and-parallels-6" aria-label="Heading link"></a>Technical Precedent and Parallels</h4>
+<p>This logic is a direct extension of BIP 16 (P2SH) and the recently proposed BIP 360 (P2MR). In both cases, the network accepts a hash as a “commitment” to future conditions. This proposal simply applies that logic to the migration of legacy UTXOs - as one possible option for those who choose to use it - to ensure that the owner’s intent is timestamped before their key is exposed.</p>
+<h4><a name="p-7423-key-advantages-7" class="anchor" href="#p-7423-key-advantages-7" aria-label="Heading link"></a>Key Advantages</h4>
+<p>Neutralizes Front-Running: Attackers cannot “race” the owner because the owner’s destination was decided many blocks ago.</p>
+<p>Reduces “Q-Day” Panic: Cold storage users can “lock in” their migration path any time without actually moving the coins yet or can simply wait indefinitely if they have never re-used an address.</p>
+<p>Non-Confiscatory: Unlike a mandatory freeze, this is a voluntary tool that preserves property rights while enhancing security.</p>
+<h4><a name="p-7423-disadvantages-8" class="anchor" href="#p-7423-disadvantages-8" aria-label="Heading link"></a>Disadvantages</h4>
+<p>This requires an additional transaction from an unrelated address.</p>
+<p>More data in the UTXO set.</p>
+<p>Requires pre-committing to a fee with a future 1-shot / must-settle migration attempt.</p>
+            </div>
+
+              <div itemprop="interactionStatistic" itemscope="itemscope" itemtype="http://schema.org/InteractionCounter">
+                  <meta itemprop="interactionType" content="http://schema.org/LikeAction"/>
+                  <meta itemprop="userInteractionCount" content="0" />
+                <span class='post-likes'></span>
+              </div>
+
+
+            
+
+
+          </div>
+
+    </div>
+
+
+    
+
+
+
+
+    </div>
+    <footer class="container wrap">
+  <nav class='crawler-nav'>
+    <ul>
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/' itemprop="url">Home </a>
+        </span>
+      </li>
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/categories' itemprop="url">Categories </a>
+        </span>
+      </li>
+      
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/guidelines' itemprop="url">Guidelines </a>
+        </span>
+      </li>
+        <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+          <span itemprop='name'>
+            <a href='/tos' itemprop="url">Terms of Service </a>
+          </span>
+        </li>
+        <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+          <span itemprop='name'>
+            <a href='/privacy' itemprop="url">Privacy Policy </a>
+          </span>
+        </li>
+    </ul>
+  </nav>
+  <p class='powered-by-link'>Powered by <a href="https://www.discourse.org">Discourse</a>, best viewed with JavaScript enabled</p>
+</footer>
+
+    
+    
+  </body>
+  
+</html>
