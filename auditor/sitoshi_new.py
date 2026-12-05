@@ -301,7 +301,7 @@ def checks_0412(entry: dict, check: CheckFn) -> list[dict]:
     return rows
 
 
-def checks_0413(entry: dict, check: CheckFn, regtest: dict, sitoshi_repo: Path | None) -> list[dict]:
+def checks_0413(entry: dict, check: CheckFn, regtest: dict, sitoshi_repo: Path | None, restore: dict | None = None) -> list[dict]:
     pid = entry["id"]
     rows = []
     cases = {c["case"]: c for c in regtest.get("cases") or []}
@@ -346,9 +346,43 @@ def checks_0413(entry: dict, check: CheckFn, regtest: dict, sitoshi_repo: Path |
         rows.append(check(pid, "TRUC and package limits used by R3", "R3 constants: TRUC 10,000 vB parent and 1,000 vB child (11,000 vB), 100,000 vB standard transaction, 101,000 vB package", ours, "holds" if same and len(theirs) == 4 else "breaks"))
     else:
         rows.append(check(pid, "TRUC and package limits used by R3", "R3 draft constants", "R3 draft or vendored truc_policy.h not found", "unverifiable"))
-    rows.append(check(pid, "one-time signature restoration", (entry.get("verdict_summary") or "")[:300],
-                      "This repository did not build or run SQIsign or a one-time hash signature, so the restoration results are not reproduced here.", "unverifiable"))
+    rows.append(_restoration_check(pid, entry, check, restore))
     return rows
+
+
+_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10, "twelve": 12, "sixteen": 16}
+
+
+def _count(word: str) -> int | None:
+    return int(word) if word.isdigit() else _WORDS.get(word.lower())
+
+
+def _restoration_check(pid: str, entry: dict, check: CheckFn, restore: dict | None) -> dict:
+    """Turn 1034's indexed-seed SQIsign restoration, against auditor/rebuild/sqisign_restore.py (written from the spec text)."""
+    name = "one-time signature restoration"
+    said = entry.get("verdict_summary") or ""
+    m = re.search(r"restored all (\w+) SQIsign authorizations.*?indexed (\d+)-byte wallet seeds.*?(\w+) wrong-seed and (\w+) wrong-index controls stopped", said, re.S)
+    if not m:
+        return check(pid, name, said[:300], "The catalog no longer states the Turn 1034 SQIsign restoration counts, so there is nothing to rebuild against.", "unverifiable")
+    theirs = m.group(0)
+    want = [_count(m.group(1)), int(m.group(2)), _count(m.group(3)), _count(m.group(4))]
+    if not restore or restore.get("status") != "measured":
+        return check(pid, name, theirs, "measurements/sqisign_restore.json absent (run python -m auditor.rebuild.sqisign_restore).", "unverifiable")
+    got = [restore["verified_restores"], 32, restore["wrong_seed_stops"], restore["wrong_index_stops"]]
+    same_keys = restore.get("matches_their_published_keys")
+    lib = restore.get("liboqs") or {}
+    ours = (f"Rebuilt from the profile-v1 text in their receipt script (SHAKE256 entropy stream keyed by a 32-byte seed and a 4-byte index; "
+            f"sitoshi code not run) against this repository's own liboqs {lib.get('version')} build (main {str(lib.get('commit'))[:7]}). "
+            f"{restore['verified_restores']} of 8 restores regenerated the enrolled {restore['mechanism']} key and signed a message that verified, "
+            f"was rejected on the other funding branch and under the other wallet's key; {restore['wrong_seed_stops']} wrong-seed and "
+            f"{restore['wrong_index_stops']} wrong-index restores stopped before signing. Each key generation drew "
+            f"{', '.join(map(str, restore['entropy_bytes_per_keygen']))} bytes from the stream. The SHA-256 of the four public keys in order is "
+            f"{restore['ordered_public_keys_sha256'][:16]}…, {'the same digest' if same_keys else 'not the digest'} their Turn 1034 receipt prints "
+            f"({restore['their_ordered_public_keys_sha256'][:16]}…)"
+            + (", so the same keys come out of a separate build of the same liboqs development line. Restoration across liboqs versions "
+               "or other SQIsign implementations is still untested, as the entry says." if same_keys else "."))
+    ok = got == want and same_keys and not restore.get("failures")
+    return check(pid, name, theirs, ours, "holds" if ok else "breaks")
 
 
 def checks_0501(entry: dict, check: CheckFn, standard_tx_weight: int, sitoshi_repo: Path | None = None) -> list[dict]:

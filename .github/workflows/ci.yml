@@ -83,6 +83,8 @@ jobs:
         run: sh scripts/build_additional.sh
       - name: Sizes and SQIsign tamper rejection match the committed measurement
         run: python -m auditor.bench.additional --check
+      - name: SIT-BIP-0413 SQIsign indexed-seed restoration rebuild matches the committed measurement
+        run: python -m auditor.rebuild.sqisign_restore --check
 
   lattice:
     # malb/lattice-estimator at the pinned commit in the official SageMath image (by digest), no network inside.

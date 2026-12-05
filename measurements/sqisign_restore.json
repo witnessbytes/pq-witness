@@ -1,0 +1,117 @@
+{
+ "enrollments": 4,
+ "entropy_bytes_per_keygen": [
+  48
+ ],
+ "failures": [],
+ "lengths": {
+  "public_key": 83,
+  "signature_max": 200
+ },
+ "liboqs": {
+  "build": "scripts/build_additional.sh (liboqs main, OQS_DIST_BUILD=OFF)",
+  "commit": "c6afe364978323eedd045038c94035ecb00cec38",
+  "version": "0.18.0-dev"
+ },
+ "matches_their_published_keys": true,
+ "mechanism": "SQIsign-p324-3",
+ "ordered_public_keys_sha256": "82ae8cb4b3ad5d85a42f0eb6a3da942c19bb45164b83ce17653ec56cef9182d8",
+ "restores": [
+  {
+   "branch": "old",
+   "index": 0,
+   "keygen_entropy_bytes": 48,
+   "rejected_on_other_funding": true,
+   "rejected_under_other_wallet_key": true,
+   "same_key": true,
+   "signature_bytes": 200,
+   "verifies": true,
+   "wallet": 0
+  },
+  {
+   "branch": "reissued",
+   "index": 0,
+   "keygen_entropy_bytes": 48,
+   "rejected_on_other_funding": true,
+   "rejected_under_other_wallet_key": true,
+   "same_key": true,
+   "signature_bytes": 200,
+   "verifies": true,
+   "wallet": 0
+  },
+  {
+   "branch": "old",
+   "index": 1,
+   "keygen_entropy_bytes": 48,
+   "rejected_on_other_funding": true,
+   "rejected_under_other_wallet_key": true,
+   "same_key": true,
+   "signature_bytes": 200,
+   "verifies": true,
+   "wallet": 0
+  },
+  {
+   "branch": "reissued",
+   "index": 1,
+   "keygen_entropy_bytes": 48,
+   "rejected_on_other_funding": true,
+   "rejected_under_other_wallet_key": true,
+   "same_key": true,
+   "signature_bytes": 200,
+   "verifies": true,
+   "wallet": 0
+  },
+  {
+   "branch": "old",
+   "index": 0,
+   "keygen_entropy_bytes": 48,
+   "rejected_on_other_funding": true,
+   "rejected_under_other_wallet_key": true,
+   "same_key": true,
+   "signature_bytes": 200,
+   "verifies": true,
+   "wallet": 1
+  },
+  {
+   "branch": "reissued",
+   "index": 0,
+   "keygen_entropy_bytes": 48,
+   "rejected_on_other_funding": true,
+   "rejected_under_other_wallet_key": true,
+   "same_key": true,
+   "signature_bytes": 200,
+   "verifies": true,
+   "wallet": 1
+  },
+  {
+   "branch": "old",
+   "index": 1,
+   "keygen_entropy_bytes": 48,
+   "rejected_on_other_funding": true,
+   "rejected_under_other_wallet_key": true,
+   "same_key": true,
+   "signature_bytes": 200,
+   "verifies": true,
+   "wallet": 1
+  },
+  {
+   "branch": "reissued",
+   "index": 1,
+   "keygen_entropy_bytes": 48,
+   "rejected_on_other_funding": true,
+   "rejected_under_other_wallet_key": true,
+   "same_key": true,
+   "signature_bytes": 200,
+   "verifies": true,
+   "wallet": 1
+  }
+ ],
+ "scope": "One x86_64 Linux host, this repository's liboqs main build (not the build sitoshi used). Fixture seeds are public. Key timing is not recorded as a claim. This tests determinism of the stated stream-to-key mapping and the enrollment gate, not SQIsign security or wallet backup.",
+ "status": "measured",
+ "system_rng_control_distinct_keys": 2,
+ "their_ordered_public_keys_sha256": "82ae8cb4b3ad5d85a42f0eb6a3da942c19bb45164b83ce17653ec56cef9182d8",
+ "verified_restores": 8,
+ "what": "Independent rebuild of sitoshi's SQIsign indexed-seed restoration (SIT-BIP-0413, Turn 1034) from the spec text in implementation/crypto/sqisign_indexed_recovery_seed_receipt.py. sitoshi code is read, never run.",
+ "wrong_index_stops": 4,
+ "wrong_seed_stops": 4
+}

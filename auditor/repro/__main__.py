@@ -335,6 +335,22 @@ def item_additional_sigs():
     return items
 
 
+def item_rebuilds():
+    """Independent rebuilds of sitoshi models (auditor/rebuild/). Each reruns from its spec and must equal the
+    committed measurement exactly. They need the liboqs builds from scripts/build_additional.sh."""
+    mods = [("rebuild_sqisign_restore", "SIT-BIP-0413 SQIsign indexed-seed restoration", "auditor.rebuild.sqisign_restore",
+             ".deps/liboqs-main")]
+    items = []
+    for item, title, mod, dep in mods:
+        if not (WORK / dep / "lib").exists():
+            items.append(_ok(item, title, "exact", "skipped", reason=f"{dep} from scripts/build_additional.sh is not in this image"))
+            continue
+        r = _run([sys.executable, "-m", mod, "--check"])
+        items.append(_ok(item, title, "exact", "match" if r.returncode == 0 else "mismatch", exit_code=r.returncode,
+                         output=(r.stdout + r.stderr)[-600:]))
+    return items
+
+
 def item_lattice():
     """Lattice report rebuilt from the committed estimator run (exact). The estimator itself needs the SageMath image,
     which this image does not contain, so the rerun is reported as skipped here and run by the CI lattice job."""
@@ -604,7 +620,7 @@ def main(argv=None) -> None:
     steps = [item_registry, item_hashlock_pins]
     if not a.skip_tests:
         steps.append(item_pytest)
-    steps += [item_z3, item_scorecard, item_sitoshi, item_census, item_ecdsa_len, item_migration_cost, item_additional_sigs, item_lattice, item_lean_fixture, item_hashlock, item_regtest, item_sitoshi_regtest,
+    steps += [item_z3, item_scorecard, item_sitoshi, item_census, item_ecdsa_len, item_migration_cost, item_additional_sigs, item_rebuilds, item_lattice, item_lean_fixture, item_hashlock, item_regtest, item_sitoshi_regtest,
               _named("liboqs", lambda: item_liboqs(a.timing)), _named("budget_falcon", lambda: item_budget_falcon(a.timing))]
     if a.timing:
         steps += [item_schnorr, item_grind]

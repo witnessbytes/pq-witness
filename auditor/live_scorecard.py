@@ -90,6 +90,7 @@ OUR_FILES = (
     "report/z3-results.json",
     "measurements/sitoshi_regtest.json",
     "measurements/ecdsa_der_lengths.json",
+    "measurements/sqisign_restore.json",
     "sources/upstream/bitcoin-core/v32.1/policy.h",
     "sources/upstream/bitcoin-core/v32.1/truc_policy.h",
     "sources/upstream/liboqs/0.16.0/sig.h",

@@ -420,7 +420,8 @@ def build_checks(catalog: list[dict], repo: Path) -> list[dict]:
     if "sit-bip-0412-witness-backed-reserve-ladder" in by_id:
         checks.extend(sitoshi_new.checks_0412(by_id["sit-bip-0412-witness-backed-reserve-ladder"], _check))
     if "sit-bip-0413-position-free-ots-sighash" in by_id:
-        checks.extend(sitoshi_new.checks_0413(by_id["sit-bip-0413-position-free-ots-sighash"], _check, sit_regtest, repo))
+        checks.extend(sitoshi_new.checks_0413(by_id["sit-bip-0413-position-free-ots-sighash"], _check, sit_regtest, repo,
+                                                  _load(ROOT / "measurements" / "sqisign_restore.json")))
     if "sit-bip-0501-scalar-public-seed-recovery" in by_id:
         checks.extend(sitoshi_new.checks_0501(by_id["sit-bip-0501-scalar-public-seed-recovery"], _check, 400_000, repo))
     if "sit-bip-0304-falcon-evaluation-committed-key" in by_id:
