@@ -1,0 +1,14 @@
+# Debian trixie frozen at one snapshot.debian.org timestamp (@SNAPSHOT@ is replaced at build time).
+Types: deb
+URIs: https://snapshot.debian.org/archive/debian/@SNAPSHOT@
+Suites: trixie trixie-updates
+Components: main
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+Check-Valid-Until: no
+
+Types: deb
+URIs: https://snapshot.debian.org/archive/debian-security/@SNAPSHOT@
+Suites: trixie-security
+Components: main
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+Check-Valid-Until: no

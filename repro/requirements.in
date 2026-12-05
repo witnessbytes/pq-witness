@@ -1,0 +1,8 @@
+# Direct dependencies of the auditor and its test suite, at the versions the committed measurements were made with.
+# Compile with repro/lock.sh (pip-tools inside the pinned Python image); do not edit requirements.lock by hand.
+z3-solver==5.5.0.0
+coincurve==21.0.0
+pytest==9.2.0
+fastapi==0.165.2
+uvicorn==0.55.0
+httpx==0.29.0

@@ -240,10 +240,11 @@ def findanddelete_case(node) -> dict:
 
     sig_der = None
     order = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141
-    k = coincurve.PrivateKey()
+    # Fixed (r, s) so the case, its sizes and its verdict are the same on every run.
+    k = coincurve.PrivateKey(hashlib.sha256(b"pq-witness hashlock FindAndDelete r").digest())
     R = k.public_key.format(compressed=True)
     r = int.from_bytes(R[1:], "big") % order
-    s = int.from_bytes(os.urandom(32), "big") % (order // 2) or 1
+    s = int.from_bytes(hashlib.sha256(b"pq-witness hashlock FindAndDelete s").digest(), "big") % (order // 2) or 1
 
     def der(x):
         b = x.to_bytes(32, "big").lstrip(b"\x00") or b"\x00"

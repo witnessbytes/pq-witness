@@ -1,7 +1,7 @@
 PYTHON ?= python3
 export PYTHONPATH := $(CURDIR)
 
-.PHONY: test report bench bench-ci regtest registry exposure stark hashlock
+.PHONY: test report bench bench-ci regtest registry exposure stark hashlock repro repro-timing repro-risc0
 
 test:
 	$(PYTHON) -m pytest -q
@@ -30,3 +30,13 @@ exposure:
 
 hashlock:
 	scripts/hashlock.sh
+
+# Pinned-container rerun of the tests and every deterministic measurement (docs/REPRODUCE.md).
+repro:
+	scripts/repro.sh
+
+repro-timing:
+	scripts/repro.sh --timing
+
+repro-risc0:
+	scripts/repro.sh --risc0

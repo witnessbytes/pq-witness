@@ -1,0 +1,94 @@
+# Reproduction image for pq-witness. Every input is pinned:
+#   base image by digest; Debian packages by version from one snapshot.debian.org timestamp; Python packages by hash
+#   (repro/requirements.lock); liboqs by git commit; Bitcoin Core by SHA-256 plus GPG signatures from the
+#   bitcoin-core/guix.sigs builder keys at a pinned commit; sitoshi by git commit.
+# Build and run through scripts/repro.sh, which builds from `git archive HEAD` so the image holds the committed tree.
+# Targets: `repro` (default, fast and timing paths) and `risc0` (adds the RISC Zero toolchain; heavy, optional).
+
+ARG PYTHON_IMAGE=docker.io/library/python:3.12-slim-trixie@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
+
+FROM ${PYTHON_IMAGE} AS base
+ARG DEBIAN_SNAPSHOT=20261201T000000Z
+COPY repro/apt/snapshot.sources /tmp/snapshot.sources
+RUN set -eux; \
+    rm -f /etc/apt/sources.list /etc/apt/sources.list.d/*; \
+    sed "s/@SNAPSHOT@/${DEBIAN_SNAPSHOT}/" /tmp/snapshot.sources > /etc/apt/sources.list.d/snapshot.sources; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends \
+      ca-certificates=20250419+deb13u1 \
+      curl=8.14.1-2+deb13u7 \
+      git=1:2.47.3-0+deb13u1 \
+      gnupg=2.4.7-21+deb13u1 \
+      gcc=4:14.2.0-1 \
+      g++=4:14.2.0-1 \
+      make=4.4.1-2 \
+      cmake=3.31.6-2 \
+      libc6-dev=2.41-12+deb13u5; \
+    rm -rf /var/lib/apt/lists/*; \
+    dpkg-query -W -f '${Package}=${Version}\n' > /etc/repro-dpkg.txt
+
+FROM base AS liboqs
+ARG LIBOQS_TAG=0.16.0
+ARG LIBOQS_COMMIT=5a1a854b0dc9f2141bdc771c555ee60c37950183
+COPY scripts/build_liboqs.sh /tmp/build_liboqs.sh
+RUN set -eux; \
+    git init -q /tmp/liboqs; \
+    git -C /tmp/liboqs fetch -q --depth 1 https://github.com/open-quantum-safe/liboqs "refs/tags/${LIBOQS_TAG}"; \
+    test "$(git -C /tmp/liboqs rev-parse 'FETCH_HEAD^{commit}')" = "${LIBOQS_COMMIT}"; \
+    git -C /tmp/liboqs -c advice.detachedHead=false checkout -q FETCH_HEAD; \
+    LIBOQS_SRC=/tmp/liboqs LIBOQS_PREFIX=/opt/liboqs sh /tmp/build_liboqs.sh; \
+    printf '{"liboqs_tag": "%s", "liboqs_commit": "%s"}\n' "${LIBOQS_TAG}" "${LIBOQS_COMMIT}" > /opt/liboqs/BUILD-INFO.json
+
+FROM base AS bitcoin
+ARG BITCOIN_VERSION=32.1
+ARG BITCOIN_TARBALL_SHA256=61545c17c3120fb7412f896d248b11993af04ec8817aad3649c55b2afb044963
+ARG GUIX_SIGS_COMMIT=15aa366609653998c5254acc697cf04c373ed8c5
+ARG BUILDER_KEYS_TREE=c8cf32590d9c8fbb085c49b8076b1c72ec19ca0d
+ARG MIN_GOOD_SIGS=5
+COPY sources/upstream/bitcoin-core/v32.1/SHA256SUMS /pins/SHA256SUMS
+COPY repro/verify_bitcoin.sh /usr/local/bin/verify_bitcoin.sh
+RUN BITCOIN_VERSION=${BITCOIN_VERSION} BITCOIN_TARBALL_SHA256=${BITCOIN_TARBALL_SHA256} GUIX_SIGS_COMMIT=${GUIX_SIGS_COMMIT} \
+    BUILDER_KEYS_TREE=${BUILDER_KEYS_TREE} MIN_GOOD_SIGS=${MIN_GOOD_SIGS} verify_bitcoin.sh
+
+FROM base AS sitoshi
+ARG SITOSHI_COMMIT=d61d1df22dcef117698560ae2cfe000a470995b3
+RUN set -eux; \
+    git init -q /opt/sitoshi; \
+    git -C /opt/sitoshi remote add origin https://github.com/legendarymath/sitoshi.git; \
+    git -C /opt/sitoshi fetch -q --depth 1 origin "${SITOSHI_COMMIT}"; \
+    git -C /opt/sitoshi -c advice.detachedHead=false checkout -q FETCH_HEAD; \
+    test "$(git -C /opt/sitoshi rev-parse HEAD)" = "${SITOSHI_COMMIT}"
+
+FROM base AS repro
+COPY repro/requirements.lock /tmp/requirements.lock
+RUN pip install --no-cache-dir --disable-pip-version-check --require-hashes --no-deps -r /tmp/requirements.lock \
+    && pip freeze --all > /etc/repro-pip.txt
+COPY --from=liboqs /opt/liboqs /opt/liboqs
+COPY --from=bitcoin /opt/bitcoin /opt/bitcoin
+COPY --from=sitoshi /opt/sitoshi /opt/sitoshi
+ENV PATH=/opt/bitcoin/bin:$PATH \
+    LIBOQS_PREFIX=/opt/liboqs \
+    LD_LIBRARY_PATH=/opt/liboqs/lib \
+    BITCOIN_BIN=/opt/bitcoin/bin \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONHASHSEED=0 \
+    TZ=UTC
+COPY . /ref
+RUN chmod +x /ref/repro/entrypoint.sh && useradd -m -u 1000 repro
+USER repro
+ENTRYPOINT ["/ref/repro/entrypoint.sh"]
+
+FROM repro AS risc0
+USER root
+ARG RZUP_VERSION=0.6.0
+ARG RZUP_SHA256=2cbb8081730ca42acac6818a279c7f218878b571a7f9ff76970f60688f54ddf5
+ARG RISC0_VERSION=3.1.0
+ARG RISC0_RUST=1.97.0
+COPY repro/install_risc0.sh /usr/local/bin/install_risc0.sh
+RUN su repro -c "RZUP_VERSION=${RZUP_VERSION} RZUP_SHA256=${RZUP_SHA256} RISC0_VERSION=${RISC0_VERSION} RISC0_RUST=${RISC0_RUST} sh /usr/local/bin/install_risc0.sh"
+# Prebuild host and guest from the committed Cargo.lock files so the run needs no network.
+ENV RISC0_ZK_DIR=/home/repro/zk RISC0_RUST=${RISC0_RUST}
+RUN su repro -c "set -eu; cp -a /ref/zkvm/slh-dsa-risc0 /home/repro/zk; cd /home/repro/zk; \
+    PATH=/home/repro/.risc0/toolchains/v${RISC0_RUST}-rust-x86_64-unknown-linux-gnu/bin:/home/repro/.risc0/bin:\$PATH \
+    cargo build --release --locked"
+USER repro
