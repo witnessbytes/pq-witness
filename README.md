@@ -29,8 +29,8 @@ the network disabled, and compares each result with the committed files. See [do
 | Audit | Result | Where |
 | --- | --- | --- |
 | Hash-locked spends without a soft fork (QSB, PQSB) | 14 claims: 9 hold, 3 break, 2 unverifiable | [`reports/hashlock_scorecard.md`](reports/hashlock_scorecard.md), [`docs/hashlock-audit.md`](docs/hashlock-audit.md) |
-| sitoshi catalog at pinned commit `d61d1df` | 25 checks: 12 hold, 3 break, 10 unverifiable | [`reports/sitoshi_scorecard.md`](reports/sitoshi_scorecard.md) |
-| sitoshi catalog at its latest `main`, rerun every 6 hours | see the badge above and the dated record | [`reports/live/latest.md`](reports/live/latest.md), [series](reports/live/series.json), [history](reports/live/history/) |
+| sitoshi catalog at pinned commit `d61d1df` | 35 checks: 21 hold, 3 break, 11 unverifiable | [`reports/sitoshi_scorecard.md`](reports/sitoshi_scorecard.md) |
+| sitoshi catalog at its latest `main`, rerun every 6 hours | every catalog entry has a check (21 of 21 at `6d577cd`: 44 checks, 28 hold, 3 break, 13 unverifiable); see the badge for the current count. The six newer entries are covered in [`docs/sitoshi-checks.md`](docs/sitoshi-checks.md) | [`reports/live/latest.md`](reports/live/latest.md), [series](reports/live/series.json), [history](reports/live/history/) |
 | Migration cost: block space and fees to move exposed coins, and to spend them under each PQ witness | 56.7 M census-exposed outputs: 6,439 full blocks (178.8 days at 25% of each block), 643.73 BTC at 10 sat/vB (scenario); into a bare QSB lock: 88x the space | [`reports/migration_cost.md`](reports/migration_cost.md), [`docs/migration-cost.md`](docs/migration-cost.md) |
 | Proposal scorecard (Z3 migration model, sizes, timings) | recomputed from `measurements/` | [`report/SCORECARD.md`](report/SCORECARD.md) |
 | Independent rerun in the pinned container | 18 of 18 exact items match; 61 tests pass; timings reported against a band, not gated | [`reports/repro_report.md`](reports/repro_report.md), [`measurements/repro_run_2026-12-05.json`](measurements/repro_run_2026-12-05.json) |
@@ -42,7 +42,8 @@ Measured on one 8-core Intel Xeon VM. Timings depend on the host; sizes, counts,
 
 [`.github/workflows/live-scorecard.yml`](.github/workflows/live-scorecard.yml) clones sitoshi's public `main` every 6 hours
 (read-only), reruns the same checks as `auditor compare-sitoshi`, and commits `reports/live/` only when an input to those
-checks changed: sitoshi's catalog, the sitoshi files the checks read, or this repository's measurement files.
+checks changed: sitoshi's catalog, the sitoshi files the checks read, or this repository's measurement files and
+check code. Each history file says which side changed.
 
 - Each record in [`series.json`](reports/live/series.json) names the exact sitoshi commit SHA, its commit time, the
   hold/break/unverifiable counts, every verdict, and SHA-256 digests of the inputs.
@@ -244,6 +245,8 @@ auditor/bench/               liboqs C harness, Schnorr, STARK status, SLH-DSA zk
 zkvm/slh-dsa-risc0/          RISC Zero guest and host for one SLH-DSA-SHA2-128s verification
 docs/slh-dsa-stark-plan.md   what was measured and the estimated plan for the rest
 auditor/regtest.py           stock bitcoind standardness
+auditor/sitoshi_new.py       checks for sitoshi's newer catalog entries (docs/sitoshi-checks.md)
+auditor/sitoshi_regtest.py   stock bitcoind 32.1 cases behind them (hash types, leaf version, TRUC limits)
 auditor/hashlock/            QSB/PQSB model, Core limits, tx parser, regtest limits, grind timing, claims scorecard
 docs/hashlock-audit.md       hash-lock audit method, citations and results
 scripts/hashlock.sh          one command for the hash-lock audit

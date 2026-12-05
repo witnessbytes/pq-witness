@@ -115,6 +115,7 @@
         "sources/upstream/bitcoin-core/v32.1/interpreter.h",
         "sources/upstream/bitcoin-core/v32.1/interpreter.cpp",
         "sources/upstream/bitcoin-core/v32.1/chainparams.cpp",
+        "sources/upstream/bitcoin-core/v32.1/truc_policy.h",
         "sources/upstream/bitcoin-core/v32.1/SHA256SUMS"
       ],
       "license": "MIT (file headers). Bitcoin Core is not modified.",
@@ -126,6 +127,7 @@
         "sources/upstream/bitcoin-core/v32.1/interpreter.h": "e22719ed2cdd2cd381ae183bb0b16c8204d7b8b1da103435d0f2e084fa809e96",
         "sources/upstream/bitcoin-core/v32.1/interpreter.cpp": "57a6f328c7e6202f499e48366a86eb26e09c8ebb78e92eef7e839207230be333",
         "sources/upstream/bitcoin-core/v32.1/chainparams.cpp": "59b33fb0bcdf65a1d35f6bef01ce861d8ac77484237fd610f3a1cdaa6c879e8c",
+        "sources/upstream/bitcoin-core/v32.1/truc_policy.h": "aa7e555c575baad07c219b933352f13ffb466e2080e0dd137364cde64a24497c",
         "sources/upstream/bitcoin-core/v32.1/SHA256SUMS": "8efe242e99fe85d96f6a564a14e41eae6ab903736f0732af4d6c00bf1d92534d"
       }
     },
@@ -135,7 +137,13 @@
       "repo": "https://github.com/open-quantum-safe/liboqs",
       "git_commit": "5a1a854b0dc9f2141bdc771c555ee60c37950183",
       "git_tag": "0.16.0",
-      "note": "Not vendored. The benchmark binary reports OQS_version() and the measurement file records it. Rebuild with scripts/build_liboqs.sh."
+      "paths": [
+        "sources/upstream/liboqs/0.16.0/sig.h"
+      ],
+      "note": "Only src/sig/sig.h is vendored, for the public signature API. The benchmark binary reports OQS_version() and the measurement file records it. Rebuild with scripts/build_liboqs.sh.",
+      "sha256": {
+        "sources/upstream/liboqs/0.16.0/sig.h": "9d0117a246f97f79e3d76c5d6527a2a560c65addb8b82cd3712687db7717b8b9"
+      }
     }
   ],
   "proposals": [

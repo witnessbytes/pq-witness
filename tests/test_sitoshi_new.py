@@ -1,0 +1,137 @@
+"""Checks for the catalog entries added after the pinned sitoshi commit (auditor/sitoshi_new.py)."""
+
+import hashlib
+import hmac
+from pathlib import Path
+
+import pytest
+
+from auditor import sitoshi_new as sn
+from auditor.compare_sitoshi import _check
+from auditor.sitoshi_regtest import NUMS_X, taproot_single_leaf
+
+
+def test_sha512_compression_counts_match_a_real_run():
+    for n in (0, 1, 111, 112, 239, 240, 500):
+        digest, count = sn._sha512_counted(b"\x00" * n)
+        assert digest == hashlib.sha512(b"\x00" * n).digest()
+        assert count == sn.sha512_compressions(n)
+
+
+def test_bip32_master_key_needs_two_secret_compressions_for_bip32_seed_lengths():
+    assert [sn.bip32_master_secret_compressions(n)["total_secret"] for n in (16, 32, 64, 111)] == [2, 2, 2, 2]
+    assert sn.bip32_master_secret_compressions(112)["total_secret"] == 3
+
+
+def test_point_multiplication_counts_for_b3():
+    assert sn.point_multiplications([False] * 8) == 10
+    assert sn.point_multiplications([True, True, True, False, False]) == 4  # m/86'/0'/0'/0/i
+    assert sn.point_multiplications([False, False]) == 4  # from the account scalar
+    with pytest.raises(ValueError):
+        sn.point_multiplications([False, True])
+
+
+def test_input_weights():
+    assert sn.p2tr_keypath_input_wu(65) == 231 and sn.p2tr_keypath_input_wu(64) == 230
+    # R6.8's honest H values are exactly the [sig, pk]-only input with liboqs lengths.
+    assert sn.honest_checks_per_block(2420, 1312) == (3903, 1024)
+    assert sn.honest_checks_per_block(666, 897) == (1734, 2306)
+    assert sn.honest_checks_per_block(7856, 32) == (8057, 496)
+    # With R6.8's leaf (35 B) and control block (33 B).
+    assert sn.honest_checks_per_block(2420, 1312, (35, 33)) == (3973, 1006)
+
+
+def test_taproot_commitment_matches_bip341_wallet_vector():
+    script = bytes.fromhex("20d85a959b0290bf19bb89ed43c916be835475d013da4b362117393e25a48229b8ac")
+    internal = bytes.fromhex("187791b6f712a8ea41c8ecdd0ee77fab3e85263b37e1ec18a3651926b3a6cf27")
+    spk, control = taproot_single_leaf(script, 0xC0, internal)
+    assert spk.hex() == "5120147c9c57132f6e7ecddba9800bb0c4449251c92a1e60371ee77557b6620f3ea3"
+    assert control.hex() == "c1" + internal.hex()
+    assert taproot_single_leaf(script, 0xC0)[1][1:] == NUMS_X
+
+
+T0412 = ("In 9,616 padding cases across 16 depths, the largest accepted challenge was exactly bare(d)+462 WU (1,017 to 1,497 WU), "
+         "so a pin is capped at 375 vB. Across 32,000 fee points, the worst owner bound was 572/197 = 2.904×, at depth 0.")
+
+
+def _verdicts(rows):
+    return {r["check"]: r["verdict"] for r in rows}
+
+
+def test_0412_holds_breaks_and_missing_text():
+    v = _verdicts(sn.checks_0412({"id": "x", "verdict_summary": T0412}, _check))
+    assert v["challenge weight cap arithmetic"] == "holds" and v["owner bound ratio"] == "holds"
+    assert v["witness-indexed recovery extension"] == "unverifiable"
+    v = _verdicts(sn.checks_0412({"id": "x", "verdict_summary": T0412.replace("375 vB", "374 vB").replace("2.904", "2.95")}, _check))
+    assert v["challenge weight cap arithmetic"] == "breaks" and v["owner bound ratio"] == "breaks"
+    v = _verdicts(sn.checks_0412({"id": "x", "verdict_summary": "rewritten"}, _check))
+    assert v["challenge weight cap arithmetic"] == "unverifiable"
+
+
+T0501 = {
+    "id": "x", "sig_bytes": 3073567,
+    "verdict_summary": "Each reference input then costs 10 secp256k1 multiplications for 202 WU, against 4 for 190 WU on the costliest honest BIP-86 reference. That is about 2.35×, above the 1.2× bound.",
+    "pros": ["reduces to the minimum of 2 secret compressions at r=0"],
+    "risks": ["The proof is about 100× over the 30 KB target with the prover"],
+}
+
+
+def test_0501_rows():
+    v = _verdicts(sn.checks_0501(T0501, _check, 400_000))
+    assert set(v.values()) == {"holds"} and len(v) == 3
+    bad = dict(T0501, verdict_summary=T0501["verdict_summary"].replace("2.35×", "2.50×"), sig_bytes=1_000_000)
+    v = _verdicts(sn.checks_0501(bad, _check, 400_000))
+    assert v["reference-record work ratio (blocker B3)"] == "breaks" and v["proof size against the 30 KB target"] == "breaks"
+    v = _verdicts(sn.checks_0501({"id": "x"}, _check, 400_000))
+    assert set(v.values()) == {"unverifiable"}
+
+
+def test_0303_reads_draft_as_text_and_never_forces_the_bound(tmp_path: Path):
+    d = tmp_path / "specs" / "drafts"
+    d.mkdir(parents=True)
+    (d / "sit_bip_0002_r68_static_charge.py").write_text(
+        "raise SystemExit('must not run')\nALGS = {\n    0x01: {'name': 'ML-DSA-44', 'pk': 1312, 'sig': 2420, 'honest': 1024},\n"
+        "    0x02: {'name': 'Falcon-padded-512', 'pk': 897, 'sig': 666, 'honest': 2306},\n"
+        "    0x03: {'name': 'SLH-DSA-SHA2-128s', 'pk': 32, 'sig': 7856, 'honest': 496},\n}\n", encoding="utf-8")
+    entry = {"id": "x", "assumption": "liboqs exposes no expanded-key cache. At most 1.2x.",
+             "verdict_summary": "The ceiling formula C = ⌈5·4,000,000/(6·H)⌉ gives 3,256 / 1,446 / 6,721 WU."}
+    sizes = {"ML-DSA-44": (2420, 1312), "Falcon-padded-512": (666, 897), "SLH_DSA_PURE_SHA2_128S": (7856, 32)}
+    v = _verdicts(sn.checks_0303(entry, _check, sizes, tmp_path))
+    assert v == {"check-charge floor arithmetic": "holds", "1.2x worst-case bound": "unverifiable", "no expanded-key API in liboqs": "holds"}
+    entry["verdict_summary"] = entry["verdict_summary"].replace("1,446", "1,445")
+    assert _verdicts(sn.checks_0303(entry, _check, sizes, tmp_path))["check-charge floor arithmetic"] == "breaks"
+
+
+def test_0401_rows_from_exposure_file():
+    import json
+
+    exposure = json.loads((Path(__file__).resolve().parents[1] / "measurements" / "exposure.json").read_text())
+    entry = {"id": "x", "assumption": "recoverable from a v1 output key, including NUMS internal keys, but",
+             "risks": ["Keys exposed only by earlier spends (reused P2PKH/P2WPKH/P2SH/P2WSH, revealed P2TR leaves) are invisible to a prevout classifier",
+                       "One exposed input per block throttles the entire non-migrated Taproot set after activation"]}
+    rows = sn.checks_0401(entry, _check, exposure)
+    assert _verdicts(rows) == {"keys exposed by earlier spends": "holds", "Taproot throttle": "holds", "NUMS internal keys are exposed": "holds"}
+    assert "54,193,784 blocks" in rows[1]["our_result"]
+
+
+def test_0413_regtest_rows():
+    reg = {
+        "bitcoind": "/Satoshi:32.1.0/",
+        "cases": [
+            {"case": "tapscript leaf 0xc0, hash type OTS-ANY 0x40", "spend": {"allowed": False, "reject_reason": "x (Invalid Schnorr signature hash type)", "mined_by_generateblock": False, "generateblock_error": "Invalid Schnorr signature hash type"}},
+            {"case": "tapscript leaf 0xc0, SIGHASH_ALL 0x01", "spend": {"allowed": False, "reject_reason": "x (Invalid Schnorr signature)", "mined_by_generateblock": False, "generateblock_error": "Invalid Schnorr signature"}},
+            {"case": "unknown leaf version 0xc2", "spend": {"allowed": False, "reject_reason": "x (Taproot version reserved for soft-fork upgrades)", "mined_by_generateblock": True, "generateblock_error": None}},
+        ],
+    }
+    v = _verdicts(sn.checks_0413({"id": "x"}, _check, reg, None))
+    assert v["hash types 0x40/0x41 need a new leaf or key version"] == "holds"
+    reg["cases"][0]["spend"]["mined_by_generateblock"] = True
+    reg["cases"][0]["spend"]["generateblock_error"] = None
+    assert _verdicts(sn.checks_0413({"id": "x"}, _check, reg, None))["hash types 0x40/0x41 need a new leaf or key version"] == "breaks"
+    assert _verdicts(sn.checks_0413({"id": "x"}, _check, {}, None))["hash types 0x40/0x41 need a new leaf or key version"] == "unverifiable"
+
+
+def test_vendored_truc_constants():
+    root = Path(__file__).resolve().parents[1] / "sources" / "upstream" / "bitcoin-core" / "v32.1"
+    t = (root / "truc_policy.h").read_text()
+    assert "TRUC_MAX_VSIZE{10'000}" in t and "TRUC_CHILD_MAX_VSIZE{1000}" in t

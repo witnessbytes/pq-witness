@@ -66,3 +66,5 @@ jobs:
           echo "$RUNNER_TEMP/bitcoin/bitcoin-32.1/bin" >> "$GITHUB_PATH"
       - name: Regtest standardness
         run: python -m auditor.regtest
+      - name: Regtest cases behind the newer sitoshi checks (hash types 0x40/0x41, leaf version, TRUC limits)
+        run: python -m auditor.sitoshi_regtest --check

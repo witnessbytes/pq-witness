@@ -11,6 +11,7 @@ import json
 import subprocess
 from pathlib import Path
 
+from auditor import sitoshi_new
 from auditor.proxy_label import PROXY_LABEL, PROXY_SHORT
 from auditor.sitoshi_pin import SITOSHI_COMMIT, SITOSHI_URL
 from auditor.util import ROOT, percentile_linear
@@ -271,8 +272,9 @@ def build_checks(catalog: list[dict], repo: Path) -> list[dict]:
                 "stark-sig-aggregation",
                 "proof size and verify time",
                 (
-                    f"catalog sig_bytes {stark_entry.get('sig_bytes')}, verify_ms_est {stark_entry.get('verify_ms_est')}. "
-                    "The catalog verdict text itself labels the 45,000-byte case a scenario and says a verdict needs an actual proof over ordered input authorizations, "
+                    (f"Catalog status {stark_entry['status']}. " if stark_entry.get("status") else "")
+                    + f"catalog sig_bytes {stark_entry.get('sig_bytes')}, verify_ms_est {stark_entry.get('verify_ms_est')}. "
+                    + "The catalog verdict text itself labels the 45,000-byte case a scenario and says a verdict needs an actual proof over ordered input authorizations, "
                     "a verifying implementation, soundness parameters, and prover-resource measurements. That caution is correct."
                 ),
                 (
@@ -370,7 +372,7 @@ def build_checks(catalog: list[dict], repo: Path) -> list[dict]:
             _check(
                 pid,
                 "fixture result named in the catalog",
-                (entry.get("verdict_summary") or "")[:400],
+                (f"Catalog status {entry['status']}. " if entry.get("status") else "") + (entry.get("verdict_summary") or "")[:400],
                 "This repository did not replay that fixture. Core 32.1 still rejects a 2420-byte witness item under current tapscript limits; see the ML-DSA-44 regtest row.",
                 "unverifiable",
             )
@@ -387,6 +389,40 @@ def build_checks(catalog: list[dict], repo: Path) -> list[dict]:
                 "holds" if (falcon.get("classification") or {}).get("classification") == "encoding_malleability" else "unverifiable",
             )
         )
+
+    # Entries added to the catalog after the pinned commit. See auditor/sitoshi_new.py.
+    shared = by_id.get("sit-bip-0103-distinct-schnorr-shared-mldsa")
+    if shared:
+        pid = shared["id"]
+        size_check(pid, "ML-DSA-44", int(shared["pubkey_bytes"]), int(shared["sig_bytes"]))
+        time_check(pid, "ML-DSA-44", float(shared["verify_ms_est"]))
+        consensus_check(pid, "ML-DSA-44")
+    sizes = {}
+    for row in liboqs.get("results") or []:
+        sigs = row.get("signature_bytes") or []
+        if row.get("algorithm") and row.get("length_public_key") and sigs:
+            sizes[row["algorithm"]] = (max(sigs), row["length_public_key"])
+    sit_regtest = _load(ROOT / "measurements" / "sitoshi_regtest.json") or {}
+    if "sit-bip-0303-floored-reference-debit" in by_id:
+        checks.extend(sitoshi_new.checks_0303(by_id["sit-bip-0303-floored-reference-debit"], _check, sizes, repo))
+    if "sit-bip-0401-exposed-key-rate-limit" in by_id:
+        entry = by_id["sit-bip-0401-exposed-key-rate-limit"]
+        checks.extend(sitoshi_new.checks_0401(entry, _check, exposure))
+        ecdsa = _load(ROOT / "measurements" / "ecdsa_der_lengths.json") or {}
+        top = (ecdsa.get("all") or {}).get("max")
+        if top is not None:
+            checks.append(_check(
+                entry["id"], "secp256k1 key and signature length",
+                f"catalog pubkey_bytes {entry.get('pubkey_bytes')}, sig_bytes {entry.get('sig_bytes')}",
+                f"measurements/ecdsa_der_lengths.json: {ecdsa.get('n'):,} low-S libsecp256k1 signatures, longest DER encoding plus hash-type byte {top} bytes "
+                f"({(ecdsa.get('low_r') or {}).get('max')} for a wallet that grinds low R); a compressed public key is 33 bytes.",
+                "holds" if entry.get("pubkey_bytes") == 33 and entry.get("sig_bytes") == top else "breaks"))
+    if "sit-bip-0412-witness-backed-reserve-ladder" in by_id:
+        checks.extend(sitoshi_new.checks_0412(by_id["sit-bip-0412-witness-backed-reserve-ladder"], _check))
+    if "sit-bip-0413-position-free-ots-sighash" in by_id:
+        checks.extend(sitoshi_new.checks_0413(by_id["sit-bip-0413-position-free-ots-sighash"], _check, sit_regtest, repo))
+    if "sit-bip-0501-scalar-public-seed-recovery" in by_id:
+        checks.extend(sitoshi_new.checks_0501(by_id["sit-bip-0501-scalar-public-seed-recovery"], _check, 400_000))
 
     return checks
 

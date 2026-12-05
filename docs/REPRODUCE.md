@@ -66,6 +66,7 @@ output there, and compares it with the committed file (`/ref` in the container i
 | hashlock_regtest | `measurements/hashlock_regtest.json` on stock bitcoind 32.1 | exact, see exclusions |
 | hashlock_scorecard | `reports/hashlock_scorecard.json` | exact |
 | regtest | `measurements/regtest.json` on stock bitcoind 32.1 | exact, see exclusions |
+| sitoshi_regtest | `measurements/sitoshi_regtest.json` on stock bitcoind 32.1: hash types 0x40/0x41, leaf version 0xc2, TRUC 10,000/10,001 vB | exact, see exclusions |
 | liboqs_sizes | key and signature sizes, NIST level and EUF-CMA flag of 11 liboqs schemes | exact |
 | budget_ratios | validation-budget plans of `measurements/validation_budget.json` | exact |
 | falcon_strip | Falcon-padded-512 trailing-zero strip: 64 signed, 64/64 stripped accepted, gate 64, classification | exact |

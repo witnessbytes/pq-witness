@@ -147,3 +147,32 @@ def test_recovery_after_error_and_history_rewrite(sitoshi: Path, tmp_path: Path)
     assert latest["record"]["previous_commit_in_history"] is False
     assert {"id": "ml-dsa-44", "field": "status", "before": "UNDER_REVIEW", "after": "ADOPTED"} in latest["changes"]["catalog_field_changes"]
     assert first != sha
+
+
+def test_same_sitoshi_commit_with_new_checks_here_is_a_new_record(sitoshi: Path, tmp_path: Path, monkeypatch):
+    import auditor.live_scorecard as ls
+
+    ours = tmp_path / "ours"
+    (ours / "auditor").mkdir(parents=True)
+    (ours / "auditor" / "check.py").write_text("v1", encoding="utf-8")
+    monkeypatch.setattr(ls, "ROOT", ours)
+    monkeypatch.setattr(ls, "OUR_FILES", ("auditor/check.py",))
+    out = tmp_path / "live"
+    assert run(sitoshi, out, now="2026-12-05T00:00:00Z") == 0
+    assert run(sitoshi, out, now="2026-12-05T01:00:00Z") == 0
+    assert len(json.loads((out / "series.json").read_text())["records"]) == 1
+    (ours / "auditor" / "check.py").write_text("v2", encoding="utf-8")
+    assert run(sitoshi, out, now="2026-12-05T02:00:00Z") == 0
+    series = json.loads((out / "series.json").read_text())
+    assert len(series["records"]) == 2
+    assert series["records"][1]["change_summary"]["inputs_changed"] == 1
+    latest = (out / "latest.md").read_text()
+    assert "only this repository changed" in latest and "pq-witness `auditor/check.py`: changed" in latest
+
+
+def test_new_catalog_ids_are_checked():
+    from auditor.live_scorecard import CHECKED_IDS
+
+    for pid in ("sit-bip-0103-distinct-schnorr-shared-mldsa", "sit-bip-0303-floored-reference-debit", "sit-bip-0401-exposed-key-rate-limit",
+                "sit-bip-0412-witness-backed-reserve-ladder", "sit-bip-0413-position-free-ots-sighash", "sit-bip-0501-scalar-public-seed-recovery"):
+        assert pid in CHECKED_IDS

@@ -102,6 +102,7 @@ SOURCES: list[dict[str, Any]] = [
             "sources/upstream/bitcoin-core/v32.1/interpreter.h",
             "sources/upstream/bitcoin-core/v32.1/interpreter.cpp",
             "sources/upstream/bitcoin-core/v32.1/chainparams.cpp",
+            "sources/upstream/bitcoin-core/v32.1/truc_policy.h",
             "sources/upstream/bitcoin-core/v32.1/SHA256SUMS",
         ],
         "license": "MIT (file headers). Bitcoin Core is not modified.",
@@ -112,7 +113,8 @@ SOURCES: list[dict[str, Any]] = [
         "repo": "https://github.com/open-quantum-safe/liboqs",
         "git_commit": "5a1a854b0dc9f2141bdc771c555ee60c37950183",
         "git_tag": "0.16.0",
-        "note": "Not vendored. The benchmark binary reports OQS_version() and the measurement file records it. Rebuild with scripts/build_liboqs.sh.",
+        "paths": ["sources/upstream/liboqs/0.16.0/sig.h"],
+        "note": "Only src/sig/sig.h is vendored, for the public signature API. The benchmark binary reports OQS_version() and the measurement file records it. Rebuild with scripts/build_liboqs.sh.",
     },
 ]
 

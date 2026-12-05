@@ -56,6 +56,12 @@ CHECKED_IDS = (
     "slh-dsa-128s",
     "stark-sig-aggregation",
     "xmss-stateful-hash",
+    "sit-bip-0103-distinct-schnorr-shared-mldsa",
+    "sit-bip-0303-floored-reference-debit",
+    "sit-bip-0401-exposed-key-rate-limit",
+    "sit-bip-0412-witness-backed-reserve-ladder",
+    "sit-bip-0413-position-free-ots-sighash",
+    "sit-bip-0501-scalar-public-seed-recovery",
 )
 NUMERIC_IDS = ("slh-dsa-128s", "ml-dsa-44", "fn-dsa-512")
 NUMERIC_FIELDS = ("pubkey_bytes", "sig_bytes", "verify_ms_est")
@@ -66,6 +72,9 @@ SITOSHI_FILES = (
     CATALOG,
     Path("implementation/formal/migration_race_z3.py"),
     Path("benchmarks/block_weight_baseline.json"),
+    # Read as text by auditor/sitoshi_new.py (never imported or executed).
+    Path("specs/drafts/sit_bip_0002_r68_static_charge.py"),
+    Path("specs/drafts/sit_bip_0413_r3_truc_bound_hashtype.py"),
 )
 OUR_FILES = (
     "measurements/liboqs.json",
@@ -76,6 +85,15 @@ OUR_FILES = (
     "measurements/stark.json",
     "measurements/slh_stark.json",
     "report/z3-results.json",
+    "measurements/sitoshi_regtest.json",
+    "measurements/ecdsa_der_lengths.json",
+    "sources/upstream/bitcoin-core/v32.1/policy.h",
+    "sources/upstream/bitcoin-core/v32.1/truc_policy.h",
+    "sources/upstream/liboqs/0.16.0/sig.h",
+    # The checks themselves: a change in wording or logic is a new record too.
+    "auditor/compare_sitoshi.py",
+    "auditor/sitoshi_new.py",
+    "auditor/proxy_label.py",
 )
 
 
@@ -164,12 +182,26 @@ def _catalog_fields(catalog: list[dict]) -> dict:
     return {row["id"]: {f: row.get(f) for f in TRACKED_FIELDS} for row in catalog}
 
 
-def diff(prev: dict | None, checks: list[dict], catalog: list[dict]) -> dict:
-    """Which verdicts changed between the last good result and this one, and the text behind each."""
+def changed_inputs(prev_digests: dict | None, digests: dict | None) -> list[dict]:
+    """Which recorded inputs differ from the previous record, labelled by side (sitoshi or pq-witness)."""
+    if not prev_digests or not digests:
+        return []
+    out = []
+    for side, key in (("sitoshi", "sitoshi_inputs"), ("pq-witness", "our_inputs")):
+        a, b = prev_digests.get(key) or {}, digests.get(key) or {}
+        for name in sorted(set(a) | set(b)):
+            if a.get(name) != b.get(name):
+                state = "newly tracked" if name not in a else "no longer tracked" if name not in b else "removed" if b.get(name) is None else "added" if a.get(name) is None else "changed"
+                out.append({"side": side, "file": name, "state": state})
+    return out
+
+
+def diff(prev: dict | None, checks: list[dict], catalog: list[dict], digests: dict | None = None) -> dict:
+    """Which verdicts changed between the last good result and this one, the text behind each, and which inputs moved."""
     now = {_key(r): r for r in checks}
     cat_now = _catalog_fields(catalog)
     if prev is None:
-        return {"first_record": True, "verdict_changes": [], "checks_added": sorted(now), "checks_removed": [], "catalog_ids_added": sorted(cat_now), "catalog_ids_removed": [], "catalog_field_changes": []}
+        return {"first_record": True, "inputs_changed": [], "verdict_changes": [], "checks_added": sorted(now), "checks_removed": [], "catalog_ids_added": sorted(cat_now), "catalog_ids_removed": [], "catalog_field_changes": []}
     before = {_key(r): r for r in prev.get("checks") or []}
     cat_before = prev.get("catalog_fields") or {}
     changes = []
@@ -196,6 +228,7 @@ def diff(prev: dict | None, checks: list[dict], catalog: list[dict]) -> dict:
                 field_changes.append({"id": pid, "field": f, "before": cat_before[pid].get(f), "after": cat_now[pid].get(f)})
     return {
         "first_record": False,
+        "inputs_changed": changed_inputs(prev.get("digests"), digests),
         "verdict_changes": changes,
         "checks_added": sorted(set(now) - set(before)),
         "checks_removed": sorted(set(before) - set(now)),
@@ -229,6 +262,15 @@ def _render_changes(d: dict) -> list[str]:
     if d.get("first_record"):
         out.append("First record in this series. Nothing to compare against.")
         return out
+    moved = d.get("inputs_changed") or []
+    if moved:
+        theirs = [m for m in moved if m["side"] == "sitoshi"]
+        ours = [m for m in moved if m["side"] == "pq-witness"]
+        cause = "sitoshi's tree and this repository both changed" if theirs and ours else "only sitoshi's tree changed" if theirs else "only this repository changed (checks or measurements); sitoshi's tracked files did not"
+        out.append(f"Why this record exists: {cause}.")
+        for m in moved:
+            out.append(f"- {m['side']} `{m['file']}`: {m['state']}")
+        out.append("")
     if not any(d[k] for k in ("verdict_changes", "checks_added", "checks_removed", "catalog_ids_added", "catalog_ids_removed", "catalog_field_changes")):
         out.append("No check, verdict or tracked catalog field changed. A recorded input changed in a way the checks do not read.")
         return out
@@ -304,10 +346,12 @@ def run(repo: Path, out_dir: Path = LIVE_DIR, now: str | None = None, commit_mes
     records = series["records"]
     last = records[-1] if records else None
 
-    if status.get("state") in (None, "ok") and last and last["sitoshi_commit"] == sha:
+    early = input_digests(repo)
+    # Skip only when neither side moved: the same sitoshi commit with new checks or measurements here is a new record.
+    if status.get("state") in (None, "ok") and last and last["sitoshi_commit"] == sha and last.get("inputs_sha256") == early["combined"]:
         print(f"unchanged: sitoshi {sha[:12]} is already the latest record")
         return 0
-    if status.get("state") == "error" and status.get("sitoshi_commit") == sha:
+    if status.get("state") == "error" and status.get("sitoshi_commit") == sha and status.get("inputs_sha256") == early["combined"]:
         print(f"unchanged: sitoshi {sha[:12]} already recorded as failing ({status.get('code')})")
         return 2
 
@@ -326,8 +370,8 @@ def run(repo: Path, out_dir: Path = LIVE_DIR, now: str | None = None, commit_mes
             raise ExtractionError("no_checks", "the catalog parsed but produced no checks")
     except ExtractionError as err:
         last_good = {"sitoshi_commit": last["sitoshi_commit"], "counts": last["counts"], "recorded_at_utc": last["recorded_at_utc"]} if last else None
-        new_status = {"state": "error", "code": err.code, "message": err.message, "sitoshi_commit": sha, "sitoshi_commit_time_utc": commit_time, "first_seen_utc": now, "last_good": last_good}
-        same = status.get("state") == "error" and status.get("code") == err.code and status.get("message") == err.message
+        new_status = {"state": "error", "code": err.code, "message": err.message, "sitoshi_commit": sha, "sitoshi_commit_time_utc": commit_time, "first_seen_utc": now, "last_good": last_good, "inputs_sha256": early["combined"]}
+        same = status.get("state") == "error" and status.get("code") == err.code and status.get("message") == err.message and status.get("inputs_sha256") == early["combined"]
         if not same:
             _write_json(status_path, new_status)
             _write_json(out_dir / "badge.json", _badge("error", None, sha))
@@ -350,7 +394,7 @@ def run(repo: Path, out_dir: Path = LIVE_DIR, now: str | None = None, commit_mes
     if last:
         in_history = subprocess.run(["git", "-C", str(repo), "merge-base", "--is-ancestor", last["sitoshi_commit"], sha], capture_output=True).returncode == 0
 
-    d = diff(prev, checks, catalog)
+    d = diff(prev, checks, catalog, digests)
     rec = {
         "recorded_at_utc": now,
         "sitoshi_commit": sha,
@@ -372,6 +416,7 @@ def run(repo: Path, out_dir: Path = LIVE_DIR, now: str | None = None, commit_mes
             "catalog_ids_added": len(d["catalog_ids_added"]),
             "catalog_ids_removed": len(d["catalog_ids_removed"]),
             "catalog_field_changes": len(d["catalog_field_changes"]),
+            "inputs_changed": len(d["inputs_changed"]),
         },
     }
     records.append(rec)

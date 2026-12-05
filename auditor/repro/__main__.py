@@ -327,6 +327,20 @@ def item_regtest():
     return res
 
 
+def item_sitoshi_regtest():
+    from auditor.sitoshi_regtest import verdicts
+
+    r = _run([sys.executable, "-m", "auditor.sitoshi_regtest"], timeout=900)
+    rel = "measurements/sitoshi_regtest.json"
+    _keep(rel)
+    ref, new = _load(REF / rel), _load(WORK / rel)
+    res = _exact("sitoshi_regtest", "Stock bitcoind 32.1: hash types 0x40/0x41, unknown leaf version, TRUC 10,000/10,001 vB (sitoshi SIT-BIP-0413 checks)",
+                 _txid_free(strip(ref, {"generated_at_utc"})), _txid_free(strip(new, {"generated_at_utc"})), [rel])
+    res["verdicts_match"] = verdicts(ref) == verdicts(new)
+    res["exit_code"] = r.returncode
+    return res
+
+
 def item_hashlock():
     from auditor.hashlock import claims, run
 
@@ -545,7 +559,7 @@ def main(argv=None) -> None:
     steps = [item_registry, item_hashlock_pins]
     if not a.skip_tests:
         steps.append(item_pytest)
-    steps += [item_z3, item_scorecard, item_sitoshi, item_census, item_ecdsa_len, item_migration_cost, item_hashlock, item_regtest,
+    steps += [item_z3, item_scorecard, item_sitoshi, item_census, item_ecdsa_len, item_migration_cost, item_hashlock, item_regtest, item_sitoshi_regtest,
               _named("liboqs", lambda: item_liboqs(a.timing)), _named("budget_falcon", lambda: item_budget_falcon(a.timing))]
     if a.timing:
         steps += [item_schnorr, item_grind]

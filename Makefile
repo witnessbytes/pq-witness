@@ -1,7 +1,7 @@
 PYTHON ?= python3
 export PYTHONPATH := $(CURDIR)
 
-.PHONY: live migration-cost ecdsa-len test report bench bench-ci regtest registry exposure stark hashlock repro repro-timing repro-risc0
+.PHONY: sitoshi-regtest live migration-cost ecdsa-len test report bench bench-ci regtest registry exposure stark hashlock repro repro-timing repro-risc0
 
 test:
 	$(PYTHON) -m pytest -q
@@ -21,6 +21,9 @@ bench-ci:
 
 regtest:
 	$(PYTHON) -m auditor.regtest
+
+sitoshi-regtest:
+	$(PYTHON) -m auditor.sitoshi_regtest
 
 stark:
 	$(PYTHON) -m auditor.bench.stark

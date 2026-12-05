@@ -1,0 +1,92 @@
+{
+ "status": "measured",
+ "generated_at_utc": "2026-12-05T18:47:02Z",
+ "policy": "default relay policy; mining with generateblock (consensus checks only)",
+ "bitcoind": "/Satoshi:32.1.0/",
+ "cases": [
+  {
+   "case": "tapscript leaf 0xc0, 65-byte signature with hash type OTS-ANY 0x40",
+   "leaf_version": "0xc0",
+   "script_hex": "202bafb1d98ccb739b0935dfb834b05176cf962e266ea5912794ff32c808d55a7aac",
+   "stack_item_bytes": [
+    65
+   ],
+   "funding_mined": true,
+   "spend": {
+    "allowed": false,
+    "reject_reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature hash type)",
+    "mined_by_generateblock": false,
+    "generateblock_error": "generateblock: {'code': -25, 'message': 'TestBlockValidity failed: block-script-verify-flag-failed (Invalid Schnorr signature hash type), input 0 of fdb4ac492f0c78c997a39a6fd65d45927abe3e38d26f8657cea",
+    "vsize": 117,
+    "weight": 466
+   }
+  },
+  {
+   "case": "tapscript leaf 0xc0, 65-byte signature with hash type OTS-TRUC 0x41",
+   "leaf_version": "0xc0",
+   "script_hex": "202bafb1d98ccb739b0935dfb834b05176cf962e266ea5912794ff32c808d55a7aac",
+   "stack_item_bytes": [
+    65
+   ],
+   "funding_mined": true,
+   "spend": {
+    "allowed": false,
+    "reject_reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature hash type)",
+    "mined_by_generateblock": false,
+    "generateblock_error": "generateblock: {'code': -25, 'message': 'TestBlockValidity failed: block-script-verify-flag-failed (Invalid Schnorr signature hash type), input 0 of 465dd9f7873fe7b45b1e8105792c589546d7012ba3773680559",
+    "vsize": 117,
+    "weight": 466
+   }
+  },
+  {
+   "case": "tapscript leaf 0xc0, 65-byte signature with hash type SIGHASH_ALL 0x01, random signature (control)",
+   "leaf_version": "0xc0",
+   "script_hex": "202bafb1d98ccb739b0935dfb834b05176cf962e266ea5912794ff32c808d55a7aac",
+   "stack_item_bytes": [
+    65
+   ],
+   "funding_mined": true,
+   "spend": {
+    "allowed": false,
+    "reject_reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)",
+    "mined_by_generateblock": false,
+    "generateblock_error": "generateblock: {'code': -25, 'message': 'TestBlockValidity failed: block-script-verify-flag-failed (Invalid Schnorr signature), input 0 of 70382b10e4666299b6c92952a9013a277824cbdf5624149b02eac930fd16a",
+    "vsize": 117,
+    "weight": 466
+   }
+  },
+  {
+   "case": "unknown leaf version 0xc2, same script, no signature",
+   "leaf_version": "0xc2",
+   "script_hex": "202bafb1d98ccb739b0935dfb834b05176cf962e266ea5912794ff32c808d55a7aac",
+   "stack_item_bytes": [],
+   "funding_mined": true,
+   "spend": {
+    "allowed": false,
+    "reject_reason": "mempool-script-verify-flag-failed (Taproot version reserved for soft-fork upgrades)",
+    "mined_by_generateblock": true,
+    "generateblock_error": null,
+    "vsize": 100,
+    "weight": 400
+   }
+  }
+ ],
+ "truc": [
+  {
+   "case": "version-3 transaction of 10,000 vB",
+   "version": 3,
+   "vsize": 10000,
+   "weight": 39997,
+   "allowed": true,
+   "reject_reason": null
+  },
+  {
+   "case": "version-3 transaction of 10,001 vB",
+   "version": 3,
+   "vsize": 10001,
+   "weight": 40001,
+   "allowed": false,
+   "reject_reason": "TRUC-violation"
+  }
+ ]
+}
