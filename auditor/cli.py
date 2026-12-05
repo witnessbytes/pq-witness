@@ -178,6 +178,13 @@ def _lattice(args: argparse.Namespace) -> None:
     report.main(["--sitoshi", args.sitoshi] if args.sitoshi else [])
 
 
+def _bip360(args: argparse.Namespace) -> None:
+    from auditor import bip360
+
+    argv = (["--check"] if args.check else []) + (["--sitoshi", args.sitoshi] if args.sitoshi else [])
+    sys.exit(bip360.main(argv))
+
+
 def _lean(args: argparse.Namespace) -> None:
     from auditor import lean_audit
 
@@ -289,6 +296,11 @@ def main(argv: list[str] | None = None) -> None:
     lat.add_argument("--run", action="store_true", help="rerun the estimator in the pinned SageMath image (podman or docker) first")
     lat.add_argument("--sitoshi", default="", help="sitoshi checkout to scan for lattice security-bit claims")
     lat.set_defaults(func=_lattice)
+
+    b360 = sub.add_parser("bip360", help="BIP-360 (P2MR) conformance: extract the pinned spec's rules, replay its vectors, check our assumptions (reports/bip360.*)")
+    b360.add_argument("--check", action="store_true", help="regenerate and compare with the committed reports/bip360.*")
+    b360.add_argument("--sitoshi", default="", help="sitoshi checkout: also print its P2MR claims checked against the rules (read as text)")
+    b360.set_defaults(func=_bip360)
 
     args = parser.parse_args(argv)
     args.func(args)

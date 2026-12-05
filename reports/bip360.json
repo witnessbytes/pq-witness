@@ -1,0 +1,1633 @@
+{
+ "own_checks": [
+  {
+   "bip_clause": "Specification / ScriptPubKey",
+   "bip_says": "OP_2 OP_PUSHBYTES_32 <hash>",
+   "id": "own-spk-34",
+   "our_assumption": "A P2MR output is 34 bytes (migration_cost.P2MR_SPK)",
+   "result": "1 + 1 + 32 = 34; migration_cost.P2MR_SPK = 34",
+   "verdict": "holds",
+   "where": "auditor/migration_cost.py:46"
+  },
+  {
+   "bip_clause": "Specification / ScriptPubKey",
+   "bip_says": "witness version 2, 32-byte program",
+   "id": "own-spk-bytes",
+   "our_assumption": "tx.p2mr_scriptpubkey builds OP_2 PUSH32 <root> (0x52 0x20)",
+   "result": "bytes 5220 + 32-byte root; OP_2 is 0x52",
+   "verdict": "holds",
+   "where": "auditor/consensus/tx.py:95"
+  },
+  {
+   "bip_clause": "ScriptPubKey; Transaction Size and Fees",
+   "bip_says": "All P2MR and P2TR outputs are always the same size",
+   "id": "own-output-43",
+   "our_assumption": "The destination output serializes to 43 bytes (8 value + 1 length + 34 script)",
+   "result": "43 bytes for P2MR; P2TR 0x51 0x20 + 32 gives 43",
+   "verdict": "holds",
+   "where": "auditor/migration_cost.py (output weight 4 x 43)"
+  },
+  {
+   "bip_clause": "Transaction Size and Fees",
+   "bip_says": "depth-1 tree: 135 bytes",
+   "id": "own-witness-135",
+   "our_assumption": "The BIP's depth-1 Schnorr worked example weighs 135 witness bytes (auditor/consensus/weight.py)",
+   "result": "count 1 + 65 (64-byte signature item) + 35 (34-byte script item) + 34 (33-byte control block item) = 135",
+   "verdict": "holds",
+   "where": "auditor/consensus/weight.py, tests/test_limits_and_weight.py"
+  },
+  {
+   "bip_clause": "Transaction Size and Fees",
+   "bip_says": "general case 103 + 32*m bytes",
+   "id": "own-witness-general",
+   "our_assumption": "A P2MR leaf witness grows by 32 bytes per tree level",
+   "result": "serialized size equals 103 + 32m for m = 0..7 (mismatches: none); m = 7 to 8 adds 34 because the control-block length prefix grows from 1 to 3 bytes",
+   "verdict": "holds",
+   "where": "auditor/consensus/weight.py"
+  },
+  {
+   "bip_clause": "Comparison with P2TR script path spend",
+   "bip_says": "32 bytes smaller, except 34 at m = 7",
+   "id": "own-saving-vs-p2tr",
+   "our_assumption": "A P2MR script-path witness is 32 bytes smaller than P2TR's (34 at m = 7)",
+   "result": "recomputed for m = 0..11: [32, 34], exception at m = [7]",
+   "verdict": "holds",
+   "where": "docs/bip360.md"
+  },
+  {
+   "bip_clause": "Comparison with P2TR key path spend",
+   "bip_says": "135 - 66 = 69",
+   "id": "own-vs-keypath",
+   "our_assumption": "A depth-1 P2MR witness is 69 bytes larger than a P2TR key-path witness",
+   "result": "135 - 66 = 69",
+   "verdict": "holds",
+   "where": "docs/bip360.md"
+  },
+  {
+   "bip_clause": "Script Validation",
+   "bip_says": "control block length 1 + 32*m, m between 0 and 128; depth zero is anyone-can-spend",
+   "id": "own-control-33",
+   "our_assumption": "Post-quantum spends are priced with a 33-byte control block (depth-1 tree, m = 1)",
+   "result": "1 + 32*1 = 33 bytes at m = 1; m = 0 would be 1 byte but the BIP says that tree is anyone-can-spend, so m = 1 is the smallest safe depth",
+   "verdict": "holds",
+   "where": "auditor/migration_cost.py:193, auditor/additional_cost.py"
+  },
+  {
+   "bip_clause": "Introduction; Security Considerations for Post-Quantum Signature Schemes",
+   "bip_says": "the proposal does not include the introduction of post-quantum signature schemes",
+   "id": "own-no-pq-opcode",
+   "our_assumption": "The 1-byte post-quantum leaf script is a lower bound, not a specified opcode",
+   "result": "post-quantum opcodes named in the BIP text: none",
+   "verdict": "holds",
+   "where": "auditor/migration_cost.py:193, auditor/consensus/weight.py:7"
+  },
+  {
+   "bip_clause": "Long Exposure vs Short Exposure Attacks (table: P2MR No*)",
+   "bip_says": "P2MR outputs do not reveal a key in the script; they become exposed when a spend reveals one",
+   "id": "own-v2-census",
+   "our_assumption": "Witness-version-2 outputs are not counted as exposed keys in the UTXO census",
+   "result": "the census classifies a 0x52 0x20 <32 bytes> output as `witness_v2`, not exposed (auditor/scan_utxo.py:338)",
+   "verdict": "holds",
+   "where": "auditor/scan_utxo.py"
+  },
+  {
+   "bip_clause": "Compatibility with BIP 141",
+   "bip_says": "anyone-can-spend at consensus; not relayed or mined by default",
+   "id": "own-core-p2mr",
+   "our_assumption": "Stock Core 32.1 does not execute a P2MR spend (compare_sitoshi: `P2MR spend on Core 32.1`, unverifiable)",
+   "result": "measured on bitcoind 32.1: the v2 output is standard to create (allowed=True); every spend is refused by relay (bad-txns-nonstandard-inputs) and mined by consensus, including 8 spends this validator rejects; so nothing is executed. The statement holds; the older explanation (probes reject oversized witness items) described P2TR tapscript, not P2MR",
+   "verdict": "holds",
+   "where": "auditor/compare_sitoshi.py (P2MR spend on Core 32.1)"
+  },
+  {
+   "bip_clause": "Script Validation (initial stack as in BIP-342); Compatibility with BIP 141",
+   "bip_says": "0xc0 leaves execute under BIP-342 (initial stack items at most 520 bytes unless OP_SUCCESSx); nodes that do not know witness version 2 treat the output as anyone-can-spend",
+   "id": "own-current-column",
+   "our_assumption": "The `current tx/block = 0` column for post-quantum rows is what 'current rules' do to a P2MR spend",
+   "result": "the 0 is right for BIP-360 plus BIP-342 once P2MR is active (limit verified on a P2TR 0xc0 leaf, measurements/regtest.json). It is not what stock Core 32.1 does with a P2MR output: a spend with a 2,420-byte initial stack item, which BIP-342 rejects under a plain `<key> OP_CHECKSIG` leaf, is mined by stock Core 32.1 because witness version 2 is unknown (case `INVALID under the BIP: 2,420-byte ...`, measurements/bip360_regtest.json; relay refuses it). The column label `current` therefore needs the qualifier added in report/SCORECARD.md",
+   "verdict": "breaks",
+   "where": "auditor/consensus/weight.py, auditor/report.py"
+  }
+ ],
+ "pin": {
+  "bip_version": "0.12.1",
+  "bips_commit": "c597d68e983096f623817c9feb1692d46722eb89",
+  "file": "sources/upstream/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0360.mediawiki",
+  "last_commit_touching_bip360": "5fd96e901f0e92c94ed22d6f8e38222384fede09",
+  "layer": "Consensus (soft fork)",
+  "repo": "https://github.com/bitcoin/bips",
+  "sha256": "d010d3ec60bc04a049960b62939433a75301c57d88c9e77ecc9a48f4fd0cafcd",
+  "status": "Draft"
+ },
+ "regtest": {
+  "bip360_commit": "c597d68e983096f623817c9feb1692d46722eb89",
+  "generated_at_utc": "2026-12-05T23:55:08Z",
+  "policies": {
+   "acceptnonstdtxn_0": {
+    "address": {
+     "address": "bcrt1z82v848rpvvkfwh35mrd7qqpc69rl9g89w8rkuxlcydsyywvqceuq8cke4x",
+     "isvalid": true,
+     "matches_p2mr_spk": true,
+     "scriptPubKey": "52203a987a9c61632c975e34d8dbe00038d147f2a0e571c76e1bf82360423980c678",
+     "witness_program": "3a987a9c61632c975e34d8dbe00038d147f2a0e571c76e1bf82360423980c678",
+     "witness_version": 2
+    },
+    "bitcoind": "/Satoshi:32.1.0/",
+    "creation": [
+     {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true,
+      "output": "witness v2, 32-byte program (the P2MR shape)",
+      "spk_hex": "52203a987a9c61632c975e34d8dbe00038d147f2a0e571c76e1bf82360423980c678"
+     },
+     {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true,
+      "output": "witness v2, 31-byte program",
+      "spk_hex": "521f3a987a9c61632c975e34d8dbe00038d147f2a0e571c76e1bf82360423980c6"
+     },
+     {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true,
+      "output": "witness v2, 33-byte program",
+      "spk_hex": "52213a987a9c61632c975e34d8dbe00038d147f2a0e571c76e1bf82360423980c67800"
+     },
+     {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true,
+      "output": "witness v3, 32-byte program (earlier BIP-360 drafts)",
+      "spk_hex": "53203a987a9c61632c975e34d8dbe00038d147f2a0e571c76e1bf82360423980c678"
+     }
+    ],
+    "spends": [
+     {
+      "bip360": {
+       "reason": null,
+       "valid": true
+      },
+      "case": "valid P2MR script-path spend: leaf 0xc0 `<key> OP_CHECKSIG`, depth 1, control byte 0xc1 (the signature is random, so a real P2MR node would reject it; this case is about structure)",
+      "core": {
+       "generateblock_error": null,
+       "mempool_allowed": false,
+       "mempool_reject_reason": "bad-txns-nonstandard-inputs",
+       "mined_by_generateblock": true
+      },
+      "funding": {
+       "mempool_allowed": true,
+       "mempool_reject_reason": null,
+       "mined": true
+      },
+      "note": "structure valid; signature not valid",
+      "script_sig_bytes": 0,
+      "witness_items": [
+       64,
+       34,
+       33
+      ]
+     },
+     {
+      "bip360": {
+       "reason": null,
+       "valid": true
+      },
+      "case": "valid structure through the unknown leaf version 0xfa at depth 1 (script OP_RETURN, never executed): valid under the BIP",
+      "core": {
+       "generateblock_error": null,
+       "mempool_allowed": false,
+       "mempool_reject_reason": "bad-txns-nonstandard-inputs",
+       "mined_by_generateblock": true
+      },
+      "funding": {
+       "mempool_allowed": true,
+       "mempool_reject_reason": null,
+       "mined": true
+      },
+      "script_sig_bytes": 0,
+      "witness_items": [
+       1,
+       33
+      ]
+     },
+     {
+      "bip360": {
+       "reason": null,
+       "valid": true
+      },
+      "case": "depth-0 tree: control block is the single byte 0xc1 and the script is not executed: anyone-can-spend under the BIP",
+      "core": {
+       "generateblock_error": null,
+       "mempool_allowed": false,
+       "mempool_reject_reason": "bad-txns-nonstandard-inputs",
+       "mined_by_generateblock": true
+      },
+      "funding": {
+       "mempool_allowed": true,
+       "mempool_reject_reason": null,
+       "mined": true
+      },
+      "script_sig_bytes": 0,
+      "witness_items": [
+       1,
+       1
+      ]
+     },
+     {
+      "bip360": {
+       "reason": null,
+       "valid": true
+      },
+      "case": "sitoshi-shaped leaf: `0x20 <32-byte commitment> 0xbb` (OP_SUCCESS187), leaf version 0xc0, depth 1",
+      "core": {
+       "generateblock_error": null,
+       "mempool_allowed": false,
+       "mempool_reject_reason": "bad-txns-nonstandard-inputs",
+       "mined_by_generateblock": true
+      },
+      "funding": {
+       "mempool_allowed": true,
+       "mempool_reject_reason": null,
+       "mined": true
+      },
+      "script_sig_bytes": 0,
+      "witness_items": [
+       64,
+       34,
+       33
+      ]
+     },
+     {
+      "bip360": {
+       "reason": "initial stack item over 520 bytes",
+       "valid": false
+      },
+      "case": "INVALID under the BIP: 2,420-byte initial stack item under a 0xc0 `<key> OP_CHECKSIG` leaf (BIP-342 caps initial stack items at 520 bytes)",
+      "core": {
+       "generateblock_error": null,
+       "mempool_allowed": false,
+       "mempool_reject_reason": "bad-txns-nonstandard-inputs",
+       "mined_by_generateblock": true
+      },
+      "funding": {
+       "mempool_allowed": true,
+       "mempool_reject_reason": null,
+       "mined": true
+      },
+      "script_sig_bytes": 0,
+      "witness_items": [
+       2420,
+       34,
+       33
+      ]
+     },
+     {
+      "bip360": {
+       "reason": null,
+       "valid": true
+      },
+      "case": "valid under the BIP: 2,420-byte signature and 1,312-byte key items under a leaf containing OP_SUCCESS187 (BIP-342 runs the OP_SUCCESSx scan before the stack-size check)",
+      "core": {
+       "generateblock_error": null,
+       "mempool_allowed": false,
+       "mempool_reject_reason": "bad-txns-nonstandard-inputs",
+       "mined_by_generateblock": true
+      },
+      "funding": {
+       "mempool_allowed": true,
+       "mempool_reject_reason": null,
+       "mined": true
+      },
+      "script_sig_bytes": 0,
+      "witness_items": [
+       2420,
+       1312,
+       34,
+       33
+      ]
+     },
+     {
+      "bip360": {
+       "reason": "invalid control byte",
+       "valid": false
+      },
+      "case": "INVALID under the BIP: control byte low bit 0 (0xc0)",
+      "core": {
+       "generateblock_error": null,
+       "mempool_allowed": false,
+       "mempool_reject_reason": "bad-txns-nonstandard-inputs",
+       "mined_by_generateblock": true
+      },
+      "funding": {
+       "mempool_allowed": true,
+       "mempool_reject_reason": null,
+       "mined": true
+      },
+      "script_sig_bytes": 0,
+      "witness_items": [
+       64,
+       34,
+       33
+      ]
+     },
+     {
+      "bip360": {
+       "reason": "witness program mismatch",
+       "valid": false
+      },
+      "case": "INVALID under the BIP: one bit of the Merkle path flipped",
+      "core": {
+       "generateblock_error": null,
+       "mempool_allowed": false,
+       "mempool_reject_reason": "bad-txns-nonstandard-inputs",
+       "mined_by_generateblock": true
+      },
+      "funding": {
+       "mempool_allowed": true,
+       "mempool_reject_reason": null,
+       "mined": true
+      },
+      "script_sig_bytes": 0,
+      "witness_items": [
+       64,
+       34,
+       33
+      ]
+     },
+     {
+      "bip360": {
+       "reason": "fewer than two witness elements",
+       "valid": false
+      },
+      "case": "INVALID under the BIP: a single witness element",
+      "core": {
+       "generateblock_error": null,
+       "mempool_allowed": false,
+       "mempool_reject_reason": "bad-txns-nonstandard-inputs",
+       "mined_by_generateblock": true
+      },
+      "funding": {
+       "mempool_allowed": true,
+       "mempool_reject_reason": null,
+       "mined": true
+      },
+      "script_sig_bytes": 0,
+      "witness_items": [
+       34
+      ]
+     },
+     {
+      "bip360": {
+       "reason": "invalid control block size",
+       "valid": false
+      },
+      "case": "INVALID under the BIP: 34-byte control block (not 1 + 32m)",
+      "core": {
+       "generateblock_error": null,
+       "mempool_allowed": false,
+       "mempool_reject_reason": "bad-txns-nonstandard-inputs",
+       "mined_by_generateblock": true
+      },
+      "funding": {
+       "mempool_allowed": true,
+       "mempool_reject_reason": null,
+       "mined": true
+      },
+      "script_sig_bytes": 0,
+      "witness_items": [
+       64,
+       34,
+       34
+      ]
+     },
+     {
+      "bip360": {
+       "reason": "invalid control block size",
+       "valid": false
+      },
+      "case": "INVALID under the BIP: control block with 129 levels (m > 128)",
+      "core": {
+       "generateblock_error": null,
+       "mempool_allowed": false,
+       "mempool_reject_reason": "bad-txns-nonstandard-inputs",
+       "mined_by_generateblock": true
+      },
+      "funding": {
+       "mempool_allowed": true,
+       "mempool_reject_reason": null,
+       "mined": true
+      },
+      "script_sig_bytes": 0,
+      "witness_items": [
+       64,
+       34,
+       4129
+      ]
+     },
+     {
+      "bip360": {
+       "reason": "empty witness",
+       "valid": false
+      },
+      "case": "INVALID under the BIP: empty witness",
+      "core": {
+       "generateblock_error": null,
+       "mempool_allowed": false,
+       "mempool_reject_reason": "bad-txns-nonstandard-inputs",
+       "mined_by_generateblock": true
+      },
+      "funding": {
+       "mempool_allowed": true,
+       "mempool_reject_reason": null,
+       "mined": true
+      },
+      "script_sig_bytes": 0,
+      "witness_items": []
+     },
+     {
+      "bip360": {
+       "reason": "invalid hash type",
+       "valid": false
+      },
+      "case": "INVALID under the BIP: undefined hash type 0x80 on the signature",
+      "core": {
+       "generateblock_error": null,
+       "mempool_allowed": false,
+       "mempool_reject_reason": "bad-txns-nonstandard-inputs",
+       "mined_by_generateblock": true
+      },
+      "funding": {
+       "mempool_allowed": true,
+       "mempool_reject_reason": null,
+       "mined": true
+      },
+      "script_sig_bytes": 0,
+      "witness_items": [
+       65,
+       34,
+       33
+      ]
+     },
+     {
+      "case": "any program, non-empty scriptSig: native witness programs require an empty scriptSig",
+      "core": {
+       "generateblock_error": "block-script-verify-flag-failed (Witness requires empty scriptSig)",
+       "mempool_allowed": false,
+       "mempool_reject_reason": "bad-txns-nonstandard-inputs",
+       "mined_by_generateblock": false
+      },
+      "funding": {
+       "mempool_allowed": true,
+       "mempool_reject_reason": null,
+       "mined": true
+      },
+      "note": "consensus rule for every witness program, not specific to P2MR",
+      "script_sig_bytes": 1,
+      "witness_items": [
+       64,
+       34,
+       33
+      ]
+     }
+    ]
+   },
+   "acceptnonstdtxn_1": {
+    "address": {
+     "address": "bcrt1z82v848rpvvkfwh35mrd7qqpc69rl9g89w8rkuxlcydsyywvqceuq8cke4x",
+     "isvalid": true,
+     "matches_p2mr_spk": true,
+     "scriptPubKey": "52203a987a9c61632c975e34d8dbe00038d147f2a0e571c76e1bf82360423980c678",
+     "witness_program": "3a987a9c61632c975e34d8dbe00038d147f2a0e571c76e1bf82360423980c678",
+     "witness_version": 2
+    },
+    "bitcoind": "/Satoshi:32.1.0/",
+    "creation": [
+     {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true,
+      "output": "witness v2, 32-byte program (the P2MR shape)",
+      "spk_hex": "52203a987a9c61632c975e34d8dbe00038d147f2a0e571c76e1bf82360423980c678"
+     },
+     {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true,
+      "output": "witness v2, 31-byte program",
+      "spk_hex": "521f3a987a9c61632c975e34d8dbe00038d147f2a0e571c76e1bf82360423980c6"
+     },
+     {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true,
+      "output": "witness v2, 33-byte program",
+      "spk_hex": "52213a987a9c61632c975e34d8dbe00038d147f2a0e571c76e1bf82360423980c67800"
+     },
+     {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true,
+      "output": "witness v3, 32-byte program (earlier BIP-360 drafts)",
+      "spk_hex": "53203a987a9c61632c975e34d8dbe00038d147f2a0e571c76e1bf82360423980c678"
+     }
+    ],
+    "spends": [
+     {
+      "bip360": {
+       "reason": null,
+       "valid": true
+      },
+      "case": "valid P2MR script-path spend: leaf 0xc0 `<key> OP_CHECKSIG`, depth 1, control byte 0xc1 (the signature is random, so a real P2MR node would reject it; this case is about structure)",
+      "core": {
+       "generateblock_error": null,
+       "mempool_allowed": false,
+       "mempool_reject_reason": "mempool-script-verify-flag-failed (Witness version reserved for soft-fork upgrades)",
+       "mined_by_generateblock": true
+      },
+      "funding": {
+       "mempool_allowed": true,
+       "mempool_reject_reason": null,
+       "mined": true
+      },
+      "note": "structure valid; signature not valid",
+      "script_sig_bytes": 0,
+      "witness_items": [
+       64,
+       34,
+       33
+      ]
+     },
+     {
+      "bip360": {
+       "reason": null,
+       "valid": true
+      },
+      "case": "valid structure through the unknown leaf version 0xfa at depth 1 (script OP_RETURN, never executed): valid under the BIP",
+      "core": {
+       "generateblock_error": null,
+       "mempool_allowed": false,
+       "mempool_reject_reason": "mempool-script-verify-flag-failed (Witness version reserved for soft-fork upgrades)",
+       "mined_by_generateblock": true
+      },
+      "funding": {
+       "mempool_allowed": true,
+       "mempool_reject_reason": null,
+       "mined": true
+      },
+      "script_sig_bytes": 0,
+      "witness_items": [
+       1,
+       33
+      ]
+     },
+     {
+      "bip360": {
+       "reason": null,
+       "valid": true
+      },
+      "case": "depth-0 tree: control block is the single byte 0xc1 and the script is not executed: anyone-can-spend under the BIP",
+      "core": {
+       "generateblock_error": null,
+       "mempool_allowed": false,
+       "mempool_reject_reason": "mempool-script-verify-flag-failed (Witness version reserved for soft-fork upgrades)",
+       "mined_by_generateblock": true
+      },
+      "funding": {
+       "mempool_allowed": true,
+       "mempool_reject_reason": null,
+       "mined": true
+      },
+      "script_sig_bytes": 0,
+      "witness_items": [
+       1,
+       1
+      ]
+     },
+     {
+      "bip360": {
+       "reason": null,
+       "valid": true
+      },
+      "case": "sitoshi-shaped leaf: `0x20 <32-byte commitment> 0xbb` (OP_SUCCESS187), leaf version 0xc0, depth 1",
+      "core": {
+       "generateblock_error": null,
+       "mempool_allowed": false,
+       "mempool_reject_reason": "mempool-script-verify-flag-failed (Witness version reserved for soft-fork upgrades)",
+       "mined_by_generateblock": true
+      },
+      "funding": {
+       "mempool_allowed": true,
+       "mempool_reject_reason": null,
+       "mined": true
+      },
+      "script_sig_bytes": 0,
+      "witness_items": [
+       64,
+       34,
+       33
+      ]
+     },
+     {
+      "bip360": {
+       "reason": "initial stack item over 520 bytes",
+       "valid": false
+      },
+      "case": "INVALID under the BIP: 2,420-byte initial stack item under a 0xc0 `<key> OP_CHECKSIG` leaf (BIP-342 caps initial stack items at 520 bytes)",
+      "core": {
+       "generateblock_error": null,
+       "mempool_allowed": false,
+       "mempool_reject_reason": "mempool-script-verify-flag-failed (Witness version reserved for soft-fork upgrades)",
+       "mined_by_generateblock": true
+      },
+      "funding": {
+       "mempool_allowed": true,
+       "mempool_reject_reason": null,
+       "mined": true
+      },
+      "script_sig_bytes": 0,
+      "witness_items": [
+       2420,
+       34,
+       33
+      ]
+     },
+     {
+      "bip360": {
+       "reason": null,
+       "valid": true
+      },
+      "case": "valid under the BIP: 2,420-byte signature and 1,312-byte key items under a leaf containing OP_SUCCESS187 (BIP-342 runs the OP_SUCCESSx scan before the stack-size check)",
+      "core": {
+       "generateblock_error": null,
+       "mempool_allowed": false,
+       "mempool_reject_reason": "mempool-script-verify-flag-failed (Witness version reserved for soft-fork upgrades)",
+       "mined_by_generateblock": true
+      },
+      "funding": {
+       "mempool_allowed": true,
+       "mempool_reject_reason": null,
+       "mined": true
+      },
+      "script_sig_bytes": 0,
+      "witness_items": [
+       2420,
+       1312,
+       34,
+       33
+      ]
+     },
+     {
+      "bip360": {
+       "reason": "invalid control byte",
+       "valid": false
+      },
+      "case": "INVALID under the BIP: control byte low bit 0 (0xc0)",
+      "core": {
+       "generateblock_error": null,
+       "mempool_allowed": false,
+       "mempool_reject_reason": "mempool-script-verify-flag-failed (Witness version reserved for soft-fork upgrades)",
+       "mined_by_generateblock": true
+      },
+      "funding": {
+       "mempool_allowed": true,
+       "mempool_reject_reason": null,
+       "mined": true
+      },
+      "script_sig_bytes": 0,
+      "witness_items": [
+       64,
+       34,
+       33
+      ]
+     },
+     {
+      "bip360": {
+       "reason": "witness program mismatch",
+       "valid": false
+      },
+      "case": "INVALID under the BIP: one bit of the Merkle path flipped",
+      "core": {
+       "generateblock_error": null,
+       "mempool_allowed": false,
+       "mempool_reject_reason": "mempool-script-verify-flag-failed (Witness version reserved for soft-fork upgrades)",
+       "mined_by_generateblock": true
+      },
+      "funding": {
+       "mempool_allowed": true,
+       "mempool_reject_reason": null,
+       "mined": true
+      },
+      "script_sig_bytes": 0,
+      "witness_items": [
+       64,
+       34,
+       33
+      ]
+     },
+     {
+      "bip360": {
+       "reason": "fewer than two witness elements",
+       "valid": false
+      },
+      "case": "INVALID under the BIP: a single witness element",
+      "core": {
+       "generateblock_error": null,
+       "mempool_allowed": false,
+       "mempool_reject_reason": "mempool-script-verify-flag-failed (Witness version reserved for soft-fork upgrades)",
+       "mined_by_generateblock": true
+      },
+      "funding": {
+       "mempool_allowed": true,
+       "mempool_reject_reason": null,
+       "mined": true
+      },
+      "script_sig_bytes": 0,
+      "witness_items": [
+       34
+      ]
+     },
+     {
+      "bip360": {
+       "reason": "invalid control block size",
+       "valid": false
+      },
+      "case": "INVALID under the BIP: 34-byte control block (not 1 + 32m)",
+      "core": {
+       "generateblock_error": null,
+       "mempool_allowed": false,
+       "mempool_reject_reason": "mempool-script-verify-flag-failed (Witness version reserved for soft-fork upgrades)",
+       "mined_by_generateblock": true
+      },
+      "funding": {
+       "mempool_allowed": true,
+       "mempool_reject_reason": null,
+       "mined": true
+      },
+      "script_sig_bytes": 0,
+      "witness_items": [
+       64,
+       34,
+       34
+      ]
+     },
+     {
+      "bip360": {
+       "reason": "invalid control block size",
+       "valid": false
+      },
+      "case": "INVALID under the BIP: control block with 129 levels (m > 128)",
+      "core": {
+       "generateblock_error": null,
+       "mempool_allowed": false,
+       "mempool_reject_reason": "mempool-script-verify-flag-failed (Witness version reserved for soft-fork upgrades)",
+       "mined_by_generateblock": true
+      },
+      "funding": {
+       "mempool_allowed": true,
+       "mempool_reject_reason": null,
+       "mined": true
+      },
+      "script_sig_bytes": 0,
+      "witness_items": [
+       64,
+       34,
+       4129
+      ]
+     },
+     {
+      "bip360": {
+       "reason": "empty witness",
+       "valid": false
+      },
+      "case": "INVALID under the BIP: empty witness",
+      "core": {
+       "generateblock_error": null,
+       "mempool_allowed": false,
+       "mempool_reject_reason": "mempool-script-verify-flag-failed (Witness version reserved for soft-fork upgrades)",
+       "mined_by_generateblock": true
+      },
+      "funding": {
+       "mempool_allowed": true,
+       "mempool_reject_reason": null,
+       "mined": true
+      },
+      "script_sig_bytes": 0,
+      "witness_items": []
+     },
+     {
+      "bip360": {
+       "reason": "invalid hash type",
+       "valid": false
+      },
+      "case": "INVALID under the BIP: undefined hash type 0x80 on the signature",
+      "core": {
+       "generateblock_error": null,
+       "mempool_allowed": false,
+       "mempool_reject_reason": "mempool-script-verify-flag-failed (Witness version reserved for soft-fork upgrades)",
+       "mined_by_generateblock": true
+      },
+      "funding": {
+       "mempool_allowed": true,
+       "mempool_reject_reason": null,
+       "mined": true
+      },
+      "script_sig_bytes": 0,
+      "witness_items": [
+       65,
+       34,
+       33
+      ]
+     },
+     {
+      "case": "any program, non-empty scriptSig: native witness programs require an empty scriptSig",
+      "core": {
+       "generateblock_error": "block-script-verify-flag-failed (Witness requires empty scriptSig)",
+       "mempool_allowed": false,
+       "mempool_reject_reason": "mempool-script-verify-flag-failed (Witness requires empty scriptSig)",
+       "mined_by_generateblock": false
+      },
+      "funding": {
+       "mempool_allowed": true,
+       "mempool_reject_reason": null,
+       "mined": true
+      },
+      "note": "consensus rule for every witness program, not specific to P2MR",
+      "script_sig_bytes": 1,
+      "witness_items": [
+       64,
+       34,
+       33
+      ]
+     }
+    ]
+   }
+  },
+  "status": "measured"
+ },
+ "rules_extracted": {
+  "missing": [],
+  "rules": [
+   {
+    "clause": "",
+    "found": true,
+    "id": "title",
+    "quote": "Title: Pay-to-Merkle-Root (P2MR)",
+    "topic": "BIP title",
+    "value": "Pay-to-Merkle-Root (P2MR)"
+   },
+   {
+    "clause": "",
+    "found": true,
+    "id": "version",
+    "quote": "Version: 0.12.1",
+    "topic": "Document version",
+    "value": "0.12.1"
+   },
+   {
+    "clause": "",
+    "found": true,
+    "id": "status",
+    "quote": "Status: Draft",
+    "topic": "Status",
+    "value": "Draft"
+   },
+   {
+    "clause": "",
+    "found": true,
+    "id": "layer",
+    "quote": "Layer: Consensus (soft fork)",
+    "topic": "Layer",
+    "value": "Consensus (soft fork)"
+   },
+   {
+    "clause": "",
+    "found": true,
+    "id": "requires",
+    "quote": "Requires: 340, 341, 342",
+    "topic": "Requires",
+    "value": [
+     340,
+     341,
+     342
+    ]
+   },
+   {
+    "clause": "Specification",
+    "found": true,
+    "id": "witness_version",
+    "quote": "A P2MR output is then a SegWit version 2 byte followed by the Merkle root of the script tree as the witness program.",
+    "topic": "SegWit witness version of a P2MR output",
+    "value": 2
+   },
+   {
+    "clause": "ScriptPubKey",
+    "found": true,
+    "id": "spk_form",
+    "quote": "OP_2 OP_PUSHBYTES_32 <hash>",
+    "topic": "scriptPubKey template",
+    "value": {
+     "opcode": 2,
+     "push": 32
+    }
+   },
+   {
+    "clause": "ScriptPubKey",
+    "found": true,
+    "id": "program_commitment",
+    "quote": "* <hash> is the 32-byte Merkle root of the script tree.",
+    "topic": "What the 32-byte program commits to",
+    "value": 32
+   },
+   {
+    "clause": "Address Format",
+    "found": true,
+    "id": "address_prefix",
+    "quote": "P2MR outputs use SegWit version 2, resulting in mainnet addresses that start with bc1z, following BIP 173 and BIP 350. Bech32m encoding maps version 2 to the prefix z.",
+    "topic": "Mainnet address prefix and encoding",
+    "value": {
+     "encoding": "bech32m (BIP-350)",
+     "prefix": "bc1z"
+    }
+   },
+   {
+    "clause": "Script Validation",
+    "found": true,
+    "id": "min_witness_elements",
+    "quote": "* Fail if the witness stack does not have two or more elements.",
+    "topic": "Minimum witness stack size",
+    "value": 2
+   },
+   {
+    "clause": "Script Validation",
+    "found": true,
+    "id": "annex_two_elements",
+    "quote": "* Fail if the witness stack has exactly two elements and the first byte of the last element is 0x50.",
+    "topic": "Annex with exactly two elements fails",
+    "value": 80
+   },
+   {
+    "clause": "Script Validation",
+    "found": true,
+    "id": "annex_three_plus",
+    "quote": "* If there are at least three witness elements, and the first byte of the last element is 0x50, this last element is called annex a and is removed from the witness stack. The annex (or the lack thereof) is always covered by the signature and contributes to transaction weight, but is otherwise ignored during P2MR validation.",
+    "topic": "Annex removed when at least three elements",
+    "value": {
+     "min_elements": 3,
+     "prefix": 80
+    }
+   },
+   {
+    "clause": "Script Validation",
+    "found": true,
+    "id": "control_block_length",
+    "quote": "** The last stack element is called the control block c, and must have length 1 + 32 * m, for a value of m that is an integer between 0 and 128, inclusive. Fail if it does not have such a length.",
+    "topic": "Control block length 1 + 32m and the range of m",
+    "value": {
+     "base": 1,
+     "m_max": 128,
+     "m_min": 0,
+     "per_level": 32
+    }
+   },
+   {
+    "clause": "Script Validation",
+    "found": true,
+    "id": "leaf_version",
+    "quote": "** Let v = c[0] & 0xfe be the leaf version (as defined in BIP 341). To maintain leaf version encoding compatibility the last bit of c[0] is unused and must be 1.",
+    "topic": "Leaf version from the control byte",
+    "value": {
+     "mask": 254
+    }
+   },
+   {
+    "clause": "Script Validation",
+    "found": true,
+    "id": "control_low_bit",
+    "quote": "** Let v = c[0] & 0xfe be the leaf version (as defined in BIP 341). To maintain leaf version encoding compatibility the last bit of c[0] is unused and must be 1.",
+    "topic": "Low bit of the control byte",
+    "value": 1
+   },
+   {
+    "clause": "Script Validation",
+    "found": true,
+    "id": "merkle_order",
+    "quote": "**** If kj < ej: kj+1 = hashTapBranch(kj || ej).",
+    "topic": "Merkle path hashing order",
+    "value": "lexicographically smaller child first, TapBranch tagged hash"
+   },
+   {
+    "clause": "Script Validation",
+    "found": true,
+    "id": "root_compare",
+    "quote": "** If q != r, fail.",
+    "topic": "Merkle root must equal the program",
+    "value": true
+   },
+   {
+    "clause": "Script Validation",
+    "found": true,
+    "id": "depth_zero",
+    "quote": "** If m = 0, succeed immediately.",
+    "topic": "m = 0",
+    "value": "succeed immediately; the script is not executed"
+   },
+   {
+    "clause": "P2MR Trade-Offs",
+    "found": true,
+    "id": "depth_zero_note",
+    "quote": "The only major difference is that in P2TR, a sender can reveal and enforce a script at depth zero to spend, while in P2MR depth-zero trees are discouraged because they are anyone-can-spend.",
+    "topic": "Depth-zero trees are anyone-can-spend",
+    "value": true
+   },
+   {
+    "clause": "Script Validation",
+    "found": true,
+    "id": "leaf_0xc0",
+    "quote": "** Execute the script, according to the script rules specified in BIP 342, using the witness stack elements excluding the script s, the control block c, and the annex a if present, as initial stack. This implies that for the future leaf versions (non-0xC0) the execution must succeed.",
+    "topic": "Leaf version 0xc0 runs under BIP-342",
+    "value": 192
+   },
+   {
+    "clause": "Script Validation",
+    "found": true,
+    "id": "future_leaf_versions",
+    "quote": "** Execute the script, according to the script rules specified in BIP 342, using the witness stack elements excluding the script s, the control block c, and the annex a if present, as initial stack. This implies that for the future leaf versions (non-0xC0) the execution must succeed.",
+    "topic": "Other leaf versions",
+    "value": "succeed"
+   },
+   {
+    "clause": "Common Signature Message Construction",
+    "found": true,
+    "id": "sigmsg",
+    "quote": "The common signature message construction for P2MR outputs is exactly the same procedure as defined in BIP342 Common Signature Message.",
+    "topic": "Signature message",
+    "value": "BIP-342 common signature message"
+   },
+   {
+    "clause": "Specification",
+    "found": true,
+    "id": "no_key_path",
+    "quote": "A P2MR output is similar to a P2TR output (as defined in BIP 341); however, unlike P2TR outputs, we disable the key path spend for the benefit of quantum resistance by omitting the internal key and the tap tweak step.",
+    "topic": "No key path",
+    "value": true
+   },
+   {
+    "clause": "Comparison with P2TR key path spend",
+    "found": true,
+    "id": "witness_general",
+    "quote": "P2MR witness, general case (103 + 32*m bytes):",
+    "topic": "Witness size of a one-signature OP_CHECKSIG leaf",
+    "value": {
+     "constant": 103,
+     "per_level": 32
+    }
+   },
+   {
+    "clause": "Comparison with P2TR key path spend",
+    "found": true,
+    "id": "witness_depth1",
+    "quote": "P2MR witness for a depth-1 tree (135 bytes):",
+    "topic": "Worked example, depth-1 tree",
+    "value": 135
+   },
+   {
+    "clause": "Comparison with P2TR script path spend",
+    "found": true,
+    "id": "vs_p2tr_script_path",
+    "quote": "A P2MR witness will be smaller than the witness to an equivalent P2TR script path spend. This is because P2MR does not require inclusion of an internal public key in the control block to unlock and spend an output. For this reason, a P2MR witness will be 32 bytes smaller than an equivalent P2TR script path spend witness, except at m = 7, where the two control blocks fall on opposite sides of the compact size boundary",
+    "topic": "Saving against a P2TR script-path witness",
+    "value": {
+     "m_exception": 7,
+     "saving": 32,
+     "saving_at_exception": 34
+    }
+   },
+   {
+    "clause": "Comparison with P2TR key path spend",
+    "found": true,
+    "id": "vs_p2tr_key_path",
+    "quote": "Thus, the P2MR witness would be 135 - 66 = 69 bytes larger than a P2TR key path spend witness.",
+    "topic": "Extra witness bytes against a P2TR key-path witness",
+    "value": {
+     "delta": 69,
+     "p2mr": 135,
+     "p2tr_key_path": 66
+    }
+   },
+   {
+    "clause": "Security Considerations for Post-Quantum Signature Schemes",
+    "found": true,
+    "id": "no_pq_scheme",
+    "quote": "While this proposal does not include the introduction of post-quantum signature schemes, we think it's worth commenting on security considerations related to this possibility.",
+    "topic": "No post-quantum signature scheme is introduced",
+    "value": true
+   },
+   {
+    "clause": "Abstract",
+    "found": true,
+    "id": "pq_deferred",
+    "quote": "Protection against more sophisticated quantum attacks, including protection against private key recovery from public keys exposed in the mempool while a transaction is waiting to be confirmed (a.k.a. \"short exposure attacks\"), may require the introduction of post-quantum signatures in Bitcoin. We believe it's worth considering this path in the future and intend to offer a separate proposal for this purpose upon furth",
+    "topic": "Post-quantum opcodes deferred to a separate proposal",
+    "value": true
+   },
+   {
+    "clause": "Compatibility with BIP 141",
+    "found": true,
+    "id": "old_nodes",
+    "quote": "By adhering to the SegWit transaction structure and versioning, P2MR outputs are compatible with existing transaction processing rules. Nodes that do not recognize SegWit version 2 will treat these outputs as anyone-can-spend but generally will not relay or mine such transactions.",
+    "topic": "Behaviour of nodes that do not know witness version 2",
+    "value": "anyone-can-spend at consensus; not relayed or mined by default"
+   },
+   {
+    "clause": "Security",
+    "found": true,
+    "id": "security_hash",
+    "quote": "P2MR uses a 256-bit hash output, providing 128 bits of collision resistance and 256 bits of preimage resistance. This is the same level of security as P2WSH specified in BIP 141, which also uses a 256-bit hash output.",
+    "topic": "Hash strength",
+    "value": {
+     "collision_bits": 128,
+     "preimage_bits": 256
+    }
+   },
+   {
+    "clause": "Changelog",
+    "found": true,
+    "id": "rename_p2tsh",
+    "quote": "* __0.10.0__ (2025-09-17) - Rewrote BIP for clarity and renamed from P2QRH to P2TSH",
+    "topic": "BIP renamed from P2QRH to P2TSH",
+    "value": {
+     "date": "2025-09-17",
+     "version": "0.10.0"
+    }
+   },
+   {
+    "clause": "Changelog",
+    "found": true,
+    "id": "rename_p2mr",
+    "quote": "* __0.11.0__ (2026-02-10) - Rename BIP from Pay-to-Tapscript-Hash (P2TSH) to Pay-to-Merkle-Root (P2MR)",
+    "topic": "BIP renamed from P2TSH to P2MR",
+    "value": {
+     "date": "2026-02-10",
+     "version": "0.11.0"
+    }
+   },
+   {
+    "clause": "Changelog",
+    "found": true,
+    "id": "rename_history",
+    "quote": "* __0.9.0__ (2025-07-20) - Changed the Witness Version from 3 to 2.",
+    "topic": "Version in which the witness version moved from 3 to 2",
+    "value": {
+     "date": "2025-07-20",
+     "version": "0.9.0"
+    }
+   }
+  ],
+  "rules_found": 34,
+  "rules_total": 34,
+  "scan": {
+   "numeric_size_limits_stated": [],
+   "opcodes_named": [
+    "OP_2",
+    "OP_CAT",
+    "OP_CHECKSIG",
+    "OP_PUSHBYTES_32"
+   ],
+   "post_quantum_opcodes_named": [],
+   "standardness_policy_lines": []
+  }
+ },
+ "schema": "pq-witness/bip360/1",
+ "vectors": {
+  "construction": [
+   {
+    "error_expected": "P2MR does not support internal pubkeys",
+    "fields_compared": [
+     "error"
+    ],
+    "file": "p2mr_construction.json",
+    "id": "p2mr_misuse_v2_witness_version_with_pubkey_error"
+   },
+   {
+    "error_expected": "P2MR requires a script tree with at least one leaf",
+    "fields_compared": [
+     "error"
+    ],
+    "file": "p2mr_construction.json",
+    "id": "p2mr_null_or_missing_script_tree_error"
+   },
+   {
+    "error_expected": null,
+    "fields_compared": [
+     "merkleRoot",
+     "leafHashes",
+     "scriptPubKey",
+     "bip350Address",
+     "scriptPathControlBlocks",
+     "address decodes to the program"
+    ],
+    "file": "p2mr_construction.json",
+    "id": "p2mr_single_leaf_script_tree"
+   },
+   {
+    "error_expected": null,
+    "fields_compared": [
+     "merkleRoot",
+     "leafHashes",
+     "scriptPubKey",
+     "bip350Address",
+     "scriptPathControlBlocks",
+     "address decodes to the program"
+    ],
+    "file": "p2mr_construction.json",
+    "id": "p2mr_different_version_leaves"
+   },
+   {
+    "error_expected": null,
+    "fields_compared": [
+     "merkleRoot",
+     "leafHashes",
+     "scriptPubKey",
+     "bip350Address",
+     "scriptPathControlBlocks",
+     "address decodes to the program"
+    ],
+    "file": "p2mr_construction.json",
+    "id": "p2mr_simple_lightning_contract"
+   },
+   {
+    "error_expected": null,
+    "fields_compared": [
+     "merkleRoot",
+     "leafHashes",
+     "scriptPubKey",
+     "bip350Address",
+     "scriptPathControlBlocks",
+     "address decodes to the program"
+    ],
+    "file": "p2mr_construction.json",
+    "id": "p2mr_two_leaf_same_version"
+   },
+   {
+    "error_expected": null,
+    "fields_compared": [
+     "merkleRoot",
+     "leafHashes",
+     "scriptPubKey",
+     "bip350Address",
+     "scriptPathControlBlocks",
+     "address decodes to the program"
+    ],
+    "file": "p2mr_construction.json",
+    "id": "p2mr_three_leaf_complex"
+   },
+   {
+    "error_expected": null,
+    "fields_compared": [
+     "merkleRoot",
+     "leafHashes",
+     "scriptPubKey",
+     "bip350Address",
+     "scriptPathControlBlocks",
+     "address decodes to the program"
+    ],
+    "file": "p2mr_construction.json",
+    "id": "p2mr_three_leaf_alternative"
+   },
+   {
+    "error_expected": null,
+    "fields_compared": [
+     "merkleRoot",
+     "leafHashes",
+     "scriptPubKey",
+     "bip350Address",
+     "scriptPathControlBlocks",
+     "address decodes to the program"
+    ],
+    "file": "p2mr_construction.json",
+    "id": "p2mr_duplicate_leaves"
+   },
+   {
+    "error_expected": "P2MR requires a script tree with at least one leaf",
+    "fields_compared": [
+     "error"
+    ],
+    "file": "p2mr_pqc_construction.json",
+    "id": "p2mr_missing_leaf_script_tree_error"
+   },
+   {
+    "error_expected": null,
+    "fields_compared": [
+     "merkleRoot",
+     "leafHashes",
+     "scriptPubKey",
+     "bip350Address",
+     "scriptPathControlBlocks",
+     "address decodes to the program"
+    ],
+    "file": "p2mr_pqc_construction.json",
+    "id": "p2mr_single_leaf_script_tree"
+   },
+   {
+    "error_expected": null,
+    "fields_compared": [
+     "merkleRoot",
+     "leafHashes",
+     "scriptPubKey",
+     "bip350Address",
+     "scriptPathControlBlocks",
+     "address decodes to the program"
+    ],
+    "file": "p2mr_pqc_construction.json",
+    "id": "p2mr_different_version_leaves"
+   },
+   {
+    "error_expected": null,
+    "fields_compared": [
+     "merkleRoot",
+     "leafHashes",
+     "scriptPubKey",
+     "bip350Address",
+     "scriptPathControlBlocks",
+     "address decodes to the program"
+    ],
+    "file": "p2mr_pqc_construction.json",
+    "id": "p2mr_simple_lightning_contract"
+   },
+   {
+    "error_expected": null,
+    "fields_compared": [
+     "merkleRoot",
+     "leafHashes",
+     "scriptPubKey",
+     "bip350Address",
+     "scriptPathControlBlocks",
+     "address decodes to the program"
+    ],
+    "file": "p2mr_pqc_construction.json",
+    "id": "p2mr_two_leaf_same_version"
+   },
+   {
+    "error_expected": null,
+    "fields_compared": [
+     "merkleRoot",
+     "leafHashes",
+     "scriptPubKey",
+     "bip350Address",
+     "scriptPathControlBlocks",
+     "address decodes to the program"
+    ],
+    "file": "p2mr_pqc_construction.json",
+    "id": "p2mr_three_leaf_complex"
+   },
+   {
+    "error_expected": null,
+    "fields_compared": [
+     "merkleRoot",
+     "leafHashes",
+     "scriptPubKey",
+     "bip350Address",
+     "scriptPathControlBlocks",
+     "address decodes to the program"
+    ],
+    "file": "p2mr_pqc_construction.json",
+    "id": "p2mr_three_leaf_alternative"
+   }
+  ],
+  "counts": {
+   "construction_vectors": 16,
+   "invalid_spends": 10,
+   "mismatches": 0,
+   "valid_inputs": 12
+  },
+  "mismatches": [],
+  "spending_invalid": [
+   {
+    "accepted": false,
+    "expected": "invalid signature",
+    "id": "p2mr_spend_invalid_signature",
+    "ours": "invalid signature"
+   },
+   {
+    "accepted": false,
+    "expected": "witness program mismatch",
+    "id": "p2mr_spend_tampered_merkle_path",
+    "ours": "witness program mismatch"
+   },
+   {
+    "accepted": false,
+    "expected": "invalid control byte",
+    "id": "p2mr_spend_control_byte_low_bit_zero",
+    "ours": "invalid control byte"
+   },
+   {
+    "accepted": false,
+    "expected": "fewer than two witness elements",
+    "id": "p2mr_spend_single_witness_element",
+    "ours": "fewer than two witness elements"
+   },
+   {
+    "accepted": false,
+    "expected": "annex with fewer than two remaining witness elements",
+    "id": "p2mr_spend_two_elements_ending_in_annex",
+    "ours": "annex with fewer than two remaining witness elements"
+   },
+   {
+    "accepted": false,
+    "expected": "invalid control block size",
+    "id": "p2mr_spend_control_block_too_deep",
+    "ours": "invalid control block size"
+   },
+   {
+    "accepted": false,
+    "expected": "empty witness",
+    "id": "p2mr_spend_empty_witness",
+    "ours": "empty witness"
+   },
+   {
+    "accepted": false,
+    "expected": "invalid control block size",
+    "id": "p2mr_spend_empty_control_block",
+    "ours": "invalid control block size"
+   },
+   {
+    "accepted": false,
+    "expected": "invalid control block size",
+    "id": "p2mr_spend_control_block_bad_length",
+    "ours": "invalid control block size"
+   },
+   {
+    "accepted": false,
+    "expected": "invalid hash type",
+    "id": "p2mr_spend_undefined_hash_type",
+    "ours": "invalid hash type"
+   }
+  ],
+  "spending_valid": [
+   {
+    "accepted": true,
+    "checked": [
+     "merkleRoot",
+     "leafHash",
+     "controlBlock",
+     "sigMsg",
+     "sigHash",
+     "validate_input"
+    ],
+    "control_block_bytes": 33,
+    "id": "input 0: two-leaf tree, depth-1 leaf, SIGHASH_DEFAULT",
+    "witness_items": 3
+   },
+   {
+    "accepted": true,
+    "checked": [
+     "merkleRoot",
+     "leafHash",
+     "controlBlock",
+     "sigMsg",
+     "sigHash",
+     "validate_input"
+    ],
+    "control_block_bytes": 65,
+    "id": "input 1: three-leaf tree, depth-2 leaf, SIGHASH_ALL",
+    "witness_items": 3
+   },
+   {
+    "accepted": true,
+    "checked": [
+     "merkleRoot",
+     "leafHash",
+     "controlBlock",
+     "sigMsg",
+     "sigHash",
+     "validate_input"
+    ],
+    "control_block_bytes": 11,
+    "id": "input 2: annex present: last witness element, covered by the signature",
+    "witness_items": 4
+   },
+   {
+    "accepted": true,
+    "checked": [
+     "merkleRoot",
+     "leafHash",
+     "controlBlock",
+     "validate_input"
+    ],
+    "control_block_bytes": 1,
+    "id": "input 3: p2mr_single_leaf_script_tree: depth-0, script execution is skipped, no",
+    "witness_items": 2
+   },
+   {
+    "accepted": true,
+    "checked": [
+     "merkleRoot",
+     "leafHash",
+     "controlBlock",
+     "validate_input"
+    ],
+    "control_block_bytes": 33,
+    "id": "input 4: p2mr_different_version_leaves through the 0xfa leaf: unknown leaf vers",
+    "witness_items": 2
+   },
+   {
+    "accepted": true,
+    "checked": [
+     "merkleRoot",
+     "leafHash",
+     "controlBlock",
+     "sigMsg",
+     "sigHash",
+     "validate_input"
+    ],
+    "control_block_bytes": 4097,
+    "id": "input 5: depth-128 leaf: the control block is exactly the maximum 1 + 32*128 by",
+    "witness_items": 3
+   },
+   {
+    "accepted": true,
+    "checked": [
+     "merkleRoot",
+     "leafHash",
+     "controlBlock",
+     "sigMsg",
+     "sigHash",
+     "validate_input"
+    ],
+    "control_block_bytes": 33,
+    "id": "input 0: two-leaf tree, depth-1 leaf, SIGHASH_SINGLE: commits to output 0, the ",
+    "witness_items": 3
+   },
+   {
+    "accepted": true,
+    "checked": [
+     "merkleRoot",
+     "leafHash",
+     "controlBlock",
+     "sigMsg",
+     "sigHash",
+     "validate_input"
+    ],
+    "control_block_bytes": 65,
+    "id": "input 1: three-leaf tree, depth-2 leaf, SIGHASH_SINGLE|ANYONECANPAY: commits to",
+    "witness_items": 3
+   },
+   {
+    "accepted": true,
+    "checked": [
+     "merkleRoot",
+     "leafHash",
+     "controlBlock",
+     "sigMsg",
+     "sigHash",
+     "validate_input"
+    ],
+    "control_block_bytes": 33,
+    "id": "input 2: two-leaf tree, depth-1 leaf, SIGHASH_NONE: commits to no output",
+    "witness_items": 3
+   },
+   {
+    "accepted": true,
+    "checked": [
+     "merkleRoot",
+     "leafHash",
+     "controlBlock",
+     "sigMsg",
+     "sigHash",
+     "validate_input"
+    ],
+    "control_block_bytes": 33,
+    "id": "input 3: three-leaf tree, depth-1 leaf, SIGHASH_NONE|ANYONECANPAY: commits to t",
+    "witness_items": 3
+   },
+   {
+    "accepted": true,
+    "checked": [
+     "merkleRoot",
+     "leafHash",
+     "controlBlock",
+     "sigMsg",
+     "sigHash",
+     "validate_input"
+    ],
+    "control_block_bytes": 65,
+    "id": "input 4: three-leaf tree, depth-2 leaf, SIGHASH_ALL|ANYONECANPAY: commits to ev",
+    "witness_items": 3
+   },
+   {
+    "accepted": true,
+    "checked": [
+     "merkleRoot",
+     "leafHash",
+     "controlBlock",
+     "validate_input"
+    ],
+    "control_block_bytes": 33,
+    "id": "input 0: unknown leaf version 0xfa at depth 1 whose script is OP_RETURN, so the",
+    "witness_items": 2
+   }
+  ]
+ }
+}

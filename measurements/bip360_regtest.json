@@ -1,0 +1,747 @@
+{
+ "status": "measured",
+ "generated_at_utc": "2026-12-05T23:55:08Z",
+ "bip360_commit": "c597d68e983096f623817c9feb1692d46722eb89",
+ "policies": {
+  "acceptnonstdtxn_0": {
+   "bitcoind": "/Satoshi:32.1.0/",
+   "creation": [
+    {
+     "output": "witness v2, 32-byte program (the P2MR shape)",
+     "spk_hex": "52203a987a9c61632c975e34d8dbe00038d147f2a0e571c76e1bf82360423980c678",
+     "mempool_allowed": true,
+     "mempool_reject_reason": null,
+     "mined": true
+    },
+    {
+     "output": "witness v2, 31-byte program",
+     "spk_hex": "521f3a987a9c61632c975e34d8dbe00038d147f2a0e571c76e1bf82360423980c6",
+     "mempool_allowed": true,
+     "mempool_reject_reason": null,
+     "mined": true
+    },
+    {
+     "output": "witness v2, 33-byte program",
+     "spk_hex": "52213a987a9c61632c975e34d8dbe00038d147f2a0e571c76e1bf82360423980c67800",
+     "mempool_allowed": true,
+     "mempool_reject_reason": null,
+     "mined": true
+    },
+    {
+     "output": "witness v3, 32-byte program (earlier BIP-360 drafts)",
+     "spk_hex": "53203a987a9c61632c975e34d8dbe00038d147f2a0e571c76e1bf82360423980c678",
+     "mempool_allowed": true,
+     "mempool_reject_reason": null,
+     "mined": true
+    }
+   ],
+   "address": {
+    "address": "bcrt1z82v848rpvvkfwh35mrd7qqpc69rl9g89w8rkuxlcydsyywvqceuq8cke4x",
+    "isvalid": true,
+    "witness_version": 2,
+    "witness_program": "3a987a9c61632c975e34d8dbe00038d147f2a0e571c76e1bf82360423980c678",
+    "scriptPubKey": "52203a987a9c61632c975e34d8dbe00038d147f2a0e571c76e1bf82360423980c678",
+    "matches_p2mr_spk": true
+   },
+   "spends": [
+    {
+     "case": "valid P2MR script-path spend: leaf 0xc0 `<key> OP_CHECKSIG`, depth 1, control byte 0xc1 (the signature is random, so a real P2MR node would reject it; this case is about structure)",
+     "witness_items": [
+      64,
+      34,
+      33
+     ],
+     "script_sig_bytes": 0,
+     "funding": {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true
+     },
+     "core": {
+      "mempool_allowed": false,
+      "mempool_reject_reason": "bad-txns-nonstandard-inputs",
+      "mined_by_generateblock": true,
+      "generateblock_error": null
+     },
+     "bip360": {
+      "valid": true,
+      "reason": null
+     },
+     "note": "structure valid; signature not valid"
+    },
+    {
+     "case": "valid structure through the unknown leaf version 0xfa at depth 1 (script OP_RETURN, never executed): valid under the BIP",
+     "witness_items": [
+      1,
+      33
+     ],
+     "script_sig_bytes": 0,
+     "funding": {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true
+     },
+     "core": {
+      "mempool_allowed": false,
+      "mempool_reject_reason": "bad-txns-nonstandard-inputs",
+      "mined_by_generateblock": true,
+      "generateblock_error": null
+     },
+     "bip360": {
+      "valid": true,
+      "reason": null
+     }
+    },
+    {
+     "case": "depth-0 tree: control block is the single byte 0xc1 and the script is not executed: anyone-can-spend under the BIP",
+     "witness_items": [
+      1,
+      1
+     ],
+     "script_sig_bytes": 0,
+     "funding": {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true
+     },
+     "core": {
+      "mempool_allowed": false,
+      "mempool_reject_reason": "bad-txns-nonstandard-inputs",
+      "mined_by_generateblock": true,
+      "generateblock_error": null
+     },
+     "bip360": {
+      "valid": true,
+      "reason": null
+     }
+    },
+    {
+     "case": "sitoshi-shaped leaf: `0x20 <32-byte commitment> 0xbb` (OP_SUCCESS187), leaf version 0xc0, depth 1",
+     "witness_items": [
+      64,
+      34,
+      33
+     ],
+     "script_sig_bytes": 0,
+     "funding": {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true
+     },
+     "core": {
+      "mempool_allowed": false,
+      "mempool_reject_reason": "bad-txns-nonstandard-inputs",
+      "mined_by_generateblock": true,
+      "generateblock_error": null
+     },
+     "bip360": {
+      "valid": true,
+      "reason": null
+     }
+    },
+    {
+     "case": "INVALID under the BIP: 2,420-byte initial stack item under a 0xc0 `<key> OP_CHECKSIG` leaf (BIP-342 caps initial stack items at 520 bytes)",
+     "witness_items": [
+      2420,
+      34,
+      33
+     ],
+     "script_sig_bytes": 0,
+     "funding": {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true
+     },
+     "core": {
+      "mempool_allowed": false,
+      "mempool_reject_reason": "bad-txns-nonstandard-inputs",
+      "mined_by_generateblock": true,
+      "generateblock_error": null
+     },
+     "bip360": {
+      "valid": false,
+      "reason": "initial stack item over 520 bytes"
+     }
+    },
+    {
+     "case": "valid under the BIP: 2,420-byte signature and 1,312-byte key items under a leaf containing OP_SUCCESS187 (BIP-342 runs the OP_SUCCESSx scan before the stack-size check)",
+     "witness_items": [
+      2420,
+      1312,
+      34,
+      33
+     ],
+     "script_sig_bytes": 0,
+     "funding": {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true
+     },
+     "core": {
+      "mempool_allowed": false,
+      "mempool_reject_reason": "bad-txns-nonstandard-inputs",
+      "mined_by_generateblock": true,
+      "generateblock_error": null
+     },
+     "bip360": {
+      "valid": true,
+      "reason": null
+     }
+    },
+    {
+     "case": "INVALID under the BIP: control byte low bit 0 (0xc0)",
+     "witness_items": [
+      64,
+      34,
+      33
+     ],
+     "script_sig_bytes": 0,
+     "funding": {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true
+     },
+     "core": {
+      "mempool_allowed": false,
+      "mempool_reject_reason": "bad-txns-nonstandard-inputs",
+      "mined_by_generateblock": true,
+      "generateblock_error": null
+     },
+     "bip360": {
+      "valid": false,
+      "reason": "invalid control byte"
+     }
+    },
+    {
+     "case": "INVALID under the BIP: one bit of the Merkle path flipped",
+     "witness_items": [
+      64,
+      34,
+      33
+     ],
+     "script_sig_bytes": 0,
+     "funding": {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true
+     },
+     "core": {
+      "mempool_allowed": false,
+      "mempool_reject_reason": "bad-txns-nonstandard-inputs",
+      "mined_by_generateblock": true,
+      "generateblock_error": null
+     },
+     "bip360": {
+      "valid": false,
+      "reason": "witness program mismatch"
+     }
+    },
+    {
+     "case": "INVALID under the BIP: a single witness element",
+     "witness_items": [
+      34
+     ],
+     "script_sig_bytes": 0,
+     "funding": {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true
+     },
+     "core": {
+      "mempool_allowed": false,
+      "mempool_reject_reason": "bad-txns-nonstandard-inputs",
+      "mined_by_generateblock": true,
+      "generateblock_error": null
+     },
+     "bip360": {
+      "valid": false,
+      "reason": "fewer than two witness elements"
+     }
+    },
+    {
+     "case": "INVALID under the BIP: 34-byte control block (not 1 + 32m)",
+     "witness_items": [
+      64,
+      34,
+      34
+     ],
+     "script_sig_bytes": 0,
+     "funding": {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true
+     },
+     "core": {
+      "mempool_allowed": false,
+      "mempool_reject_reason": "bad-txns-nonstandard-inputs",
+      "mined_by_generateblock": true,
+      "generateblock_error": null
+     },
+     "bip360": {
+      "valid": false,
+      "reason": "invalid control block size"
+     }
+    },
+    {
+     "case": "INVALID under the BIP: control block with 129 levels (m > 128)",
+     "witness_items": [
+      64,
+      34,
+      4129
+     ],
+     "script_sig_bytes": 0,
+     "funding": {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true
+     },
+     "core": {
+      "mempool_allowed": false,
+      "mempool_reject_reason": "bad-txns-nonstandard-inputs",
+      "mined_by_generateblock": true,
+      "generateblock_error": null
+     },
+     "bip360": {
+      "valid": false,
+      "reason": "invalid control block size"
+     }
+    },
+    {
+     "case": "INVALID under the BIP: empty witness",
+     "witness_items": [],
+     "script_sig_bytes": 0,
+     "funding": {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true
+     },
+     "core": {
+      "mempool_allowed": false,
+      "mempool_reject_reason": "bad-txns-nonstandard-inputs",
+      "mined_by_generateblock": true,
+      "generateblock_error": null
+     },
+     "bip360": {
+      "valid": false,
+      "reason": "empty witness"
+     }
+    },
+    {
+     "case": "INVALID under the BIP: undefined hash type 0x80 on the signature",
+     "witness_items": [
+      65,
+      34,
+      33
+     ],
+     "script_sig_bytes": 0,
+     "funding": {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true
+     },
+     "core": {
+      "mempool_allowed": false,
+      "mempool_reject_reason": "bad-txns-nonstandard-inputs",
+      "mined_by_generateblock": true,
+      "generateblock_error": null
+     },
+     "bip360": {
+      "valid": false,
+      "reason": "invalid hash type"
+     }
+    },
+    {
+     "case": "any program, non-empty scriptSig: native witness programs require an empty scriptSig",
+     "witness_items": [
+      64,
+      34,
+      33
+     ],
+     "script_sig_bytes": 1,
+     "funding": {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true
+     },
+     "core": {
+      "mempool_allowed": false,
+      "mempool_reject_reason": "bad-txns-nonstandard-inputs",
+      "mined_by_generateblock": false,
+      "generateblock_error": "block-script-verify-flag-failed (Witness requires empty scriptSig)"
+     },
+     "note": "consensus rule for every witness program, not specific to P2MR"
+    }
+   ]
+  },
+  "acceptnonstdtxn_1": {
+   "bitcoind": "/Satoshi:32.1.0/",
+   "creation": [
+    {
+     "output": "witness v2, 32-byte program (the P2MR shape)",
+     "spk_hex": "52203a987a9c61632c975e34d8dbe00038d147f2a0e571c76e1bf82360423980c678",
+     "mempool_allowed": true,
+     "mempool_reject_reason": null,
+     "mined": true
+    },
+    {
+     "output": "witness v2, 31-byte program",
+     "spk_hex": "521f3a987a9c61632c975e34d8dbe00038d147f2a0e571c76e1bf82360423980c6",
+     "mempool_allowed": true,
+     "mempool_reject_reason": null,
+     "mined": true
+    },
+    {
+     "output": "witness v2, 33-byte program",
+     "spk_hex": "52213a987a9c61632c975e34d8dbe00038d147f2a0e571c76e1bf82360423980c67800",
+     "mempool_allowed": true,
+     "mempool_reject_reason": null,
+     "mined": true
+    },
+    {
+     "output": "witness v3, 32-byte program (earlier BIP-360 drafts)",
+     "spk_hex": "53203a987a9c61632c975e34d8dbe00038d147f2a0e571c76e1bf82360423980c678",
+     "mempool_allowed": true,
+     "mempool_reject_reason": null,
+     "mined": true
+    }
+   ],
+   "address": {
+    "address": "bcrt1z82v848rpvvkfwh35mrd7qqpc69rl9g89w8rkuxlcydsyywvqceuq8cke4x",
+    "isvalid": true,
+    "witness_version": 2,
+    "witness_program": "3a987a9c61632c975e34d8dbe00038d147f2a0e571c76e1bf82360423980c678",
+    "scriptPubKey": "52203a987a9c61632c975e34d8dbe00038d147f2a0e571c76e1bf82360423980c678",
+    "matches_p2mr_spk": true
+   },
+   "spends": [
+    {
+     "case": "valid P2MR script-path spend: leaf 0xc0 `<key> OP_CHECKSIG`, depth 1, control byte 0xc1 (the signature is random, so a real P2MR node would reject it; this case is about structure)",
+     "witness_items": [
+      64,
+      34,
+      33
+     ],
+     "script_sig_bytes": 0,
+     "funding": {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true
+     },
+     "core": {
+      "mempool_allowed": false,
+      "mempool_reject_reason": "mempool-script-verify-flag-failed (Witness version reserved for soft-fork upgrades)",
+      "mined_by_generateblock": true,
+      "generateblock_error": null
+     },
+     "bip360": {
+      "valid": true,
+      "reason": null
+     },
+     "note": "structure valid; signature not valid"
+    },
+    {
+     "case": "valid structure through the unknown leaf version 0xfa at depth 1 (script OP_RETURN, never executed): valid under the BIP",
+     "witness_items": [
+      1,
+      33
+     ],
+     "script_sig_bytes": 0,
+     "funding": {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true
+     },
+     "core": {
+      "mempool_allowed": false,
+      "mempool_reject_reason": "mempool-script-verify-flag-failed (Witness version reserved for soft-fork upgrades)",
+      "mined_by_generateblock": true,
+      "generateblock_error": null
+     },
+     "bip360": {
+      "valid": true,
+      "reason": null
+     }
+    },
+    {
+     "case": "depth-0 tree: control block is the single byte 0xc1 and the script is not executed: anyone-can-spend under the BIP",
+     "witness_items": [
+      1,
+      1
+     ],
+     "script_sig_bytes": 0,
+     "funding": {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true
+     },
+     "core": {
+      "mempool_allowed": false,
+      "mempool_reject_reason": "mempool-script-verify-flag-failed (Witness version reserved for soft-fork upgrades)",
+      "mined_by_generateblock": true,
+      "generateblock_error": null
+     },
+     "bip360": {
+      "valid": true,
+      "reason": null
+     }
+    },
+    {
+     "case": "sitoshi-shaped leaf: `0x20 <32-byte commitment> 0xbb` (OP_SUCCESS187), leaf version 0xc0, depth 1",
+     "witness_items": [
+      64,
+      34,
+      33
+     ],
+     "script_sig_bytes": 0,
+     "funding": {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true
+     },
+     "core": {
+      "mempool_allowed": false,
+      "mempool_reject_reason": "mempool-script-verify-flag-failed (Witness version reserved for soft-fork upgrades)",
+      "mined_by_generateblock": true,
+      "generateblock_error": null
+     },
+     "bip360": {
+      "valid": true,
+      "reason": null
+     }
+    },
+    {
+     "case": "INVALID under the BIP: 2,420-byte initial stack item under a 0xc0 `<key> OP_CHECKSIG` leaf (BIP-342 caps initial stack items at 520 bytes)",
+     "witness_items": [
+      2420,
+      34,
+      33
+     ],
+     "script_sig_bytes": 0,
+     "funding": {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true
+     },
+     "core": {
+      "mempool_allowed": false,
+      "mempool_reject_reason": "mempool-script-verify-flag-failed (Witness version reserved for soft-fork upgrades)",
+      "mined_by_generateblock": true,
+      "generateblock_error": null
+     },
+     "bip360": {
+      "valid": false,
+      "reason": "initial stack item over 520 bytes"
+     }
+    },
+    {
+     "case": "valid under the BIP: 2,420-byte signature and 1,312-byte key items under a leaf containing OP_SUCCESS187 (BIP-342 runs the OP_SUCCESSx scan before the stack-size check)",
+     "witness_items": [
+      2420,
+      1312,
+      34,
+      33
+     ],
+     "script_sig_bytes": 0,
+     "funding": {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true
+     },
+     "core": {
+      "mempool_allowed": false,
+      "mempool_reject_reason": "mempool-script-verify-flag-failed (Witness version reserved for soft-fork upgrades)",
+      "mined_by_generateblock": true,
+      "generateblock_error": null
+     },
+     "bip360": {
+      "valid": true,
+      "reason": null
+     }
+    },
+    {
+     "case": "INVALID under the BIP: control byte low bit 0 (0xc0)",
+     "witness_items": [
+      64,
+      34,
+      33
+     ],
+     "script_sig_bytes": 0,
+     "funding": {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true
+     },
+     "core": {
+      "mempool_allowed": false,
+      "mempool_reject_reason": "mempool-script-verify-flag-failed (Witness version reserved for soft-fork upgrades)",
+      "mined_by_generateblock": true,
+      "generateblock_error": null
+     },
+     "bip360": {
+      "valid": false,
+      "reason": "invalid control byte"
+     }
+    },
+    {
+     "case": "INVALID under the BIP: one bit of the Merkle path flipped",
+     "witness_items": [
+      64,
+      34,
+      33
+     ],
+     "script_sig_bytes": 0,
+     "funding": {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true
+     },
+     "core": {
+      "mempool_allowed": false,
+      "mempool_reject_reason": "mempool-script-verify-flag-failed (Witness version reserved for soft-fork upgrades)",
+      "mined_by_generateblock": true,
+      "generateblock_error": null
+     },
+     "bip360": {
+      "valid": false,
+      "reason": "witness program mismatch"
+     }
+    },
+    {
+     "case": "INVALID under the BIP: a single witness element",
+     "witness_items": [
+      34
+     ],
+     "script_sig_bytes": 0,
+     "funding": {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true
+     },
+     "core": {
+      "mempool_allowed": false,
+      "mempool_reject_reason": "mempool-script-verify-flag-failed (Witness version reserved for soft-fork upgrades)",
+      "mined_by_generateblock": true,
+      "generateblock_error": null
+     },
+     "bip360": {
+      "valid": false,
+      "reason": "fewer than two witness elements"
+     }
+    },
+    {
+     "case": "INVALID under the BIP: 34-byte control block (not 1 + 32m)",
+     "witness_items": [
+      64,
+      34,
+      34
+     ],
+     "script_sig_bytes": 0,
+     "funding": {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true
+     },
+     "core": {
+      "mempool_allowed": false,
+      "mempool_reject_reason": "mempool-script-verify-flag-failed (Witness version reserved for soft-fork upgrades)",
+      "mined_by_generateblock": true,
+      "generateblock_error": null
+     },
+     "bip360": {
+      "valid": false,
+      "reason": "invalid control block size"
+     }
+    },
+    {
+     "case": "INVALID under the BIP: control block with 129 levels (m > 128)",
+     "witness_items": [
+      64,
+      34,
+      4129
+     ],
+     "script_sig_bytes": 0,
+     "funding": {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true
+     },
+     "core": {
+      "mempool_allowed": false,
+      "mempool_reject_reason": "mempool-script-verify-flag-failed (Witness version reserved for soft-fork upgrades)",
+      "mined_by_generateblock": true,
+      "generateblock_error": null
+     },
+     "bip360": {
+      "valid": false,
+      "reason": "invalid control block size"
+     }
+    },
+    {
+     "case": "INVALID under the BIP: empty witness",
+     "witness_items": [],
+     "script_sig_bytes": 0,
+     "funding": {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true
+     },
+     "core": {
+      "mempool_allowed": false,
+      "mempool_reject_reason": "mempool-script-verify-flag-failed (Witness version reserved for soft-fork upgrades)",
+      "mined_by_generateblock": true,
+      "generateblock_error": null
+     },
+     "bip360": {
+      "valid": false,
+      "reason": "empty witness"
+     }
+    },
+    {
+     "case": "INVALID under the BIP: undefined hash type 0x80 on the signature",
+     "witness_items": [
+      65,
+      34,
+      33
+     ],
+     "script_sig_bytes": 0,
+     "funding": {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true
+     },
+     "core": {
+      "mempool_allowed": false,
+      "mempool_reject_reason": "mempool-script-verify-flag-failed (Witness version reserved for soft-fork upgrades)",
+      "mined_by_generateblock": true,
+      "generateblock_error": null
+     },
+     "bip360": {
+      "valid": false,
+      "reason": "invalid hash type"
+     }
+    },
+    {
+     "case": "any program, non-empty scriptSig: native witness programs require an empty scriptSig",
+     "witness_items": [
+      64,
+      34,
+      33
+     ],
+     "script_sig_bytes": 1,
+     "funding": {
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "mined": true
+     },
+     "core": {
+      "mempool_allowed": false,
+      "mempool_reject_reason": "mempool-script-verify-flag-failed (Witness requires empty scriptSig)",
+      "mined_by_generateblock": false,
+      "generateblock_error": "block-script-verify-flag-failed (Witness requires empty scriptSig)"
+     },
+     "note": "consensus rule for every witness program, not specific to P2MR"
+    }
+   ]
+  }
+ }
+}
