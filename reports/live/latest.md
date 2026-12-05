@@ -1,6 +1,6 @@
 # Live sitoshi scorecard
 
-sitoshi commit [`dec3d0ccfa52`](https://github.com/legendarymath/sitoshi/tree/dec3d0ccfa521177e994d8eb05dd373df96e2df4) (2026-12-05T18:54:51Z, Turn #1057). Recorded 2026-12-05T18:55:24Z by `.github/workflows/live-scorecard.yml`.
+sitoshi commit [`d70afb46be80`](https://github.com/legendarymath/sitoshi/tree/d70afb46be80f7f026aea53e8ddb4453896ec83d) (2026-12-05T18:57:18Z, Turn #1061). Recorded 2026-12-05T18:57:53Z by `.github/workflows/live-scorecard.yml`.
 
 **27 hold, 3 break, 14 unverifiable** (44 checks over 21 of 21 catalog entries).
 
@@ -10,55 +10,11 @@ A check holds when the catalog statement and a measurement in this repository ag
 
 Why this record exists: sitoshi's tree and this repository both changed.
 - sitoshi `specs/drafts/ (file names)`: changed
-- sitoshi `specs/drafts/sit_bip_0002_r68_static_charge.py`: newly tracked
-- sitoshi `specs/drafts/sit_bip_0413_r3_truc_bound_hashtype.py`: newly tracked
 - sitoshi `specs/proposals/catalog.json`: changed
-- pq-witness `auditor/compare_sitoshi.py`: newly tracked
-- pq-witness `auditor/proxy_label.py`: newly tracked
-- pq-witness `auditor/sitoshi_new.py`: newly tracked
-- pq-witness `measurements/ecdsa_der_lengths.json`: newly tracked
-- pq-witness `measurements/sitoshi_regtest.json`: newly tracked
-- pq-witness `sources/upstream/bitcoin-core/v32.1/policy.h`: newly tracked
-- pq-witness `sources/upstream/bitcoin-core/v32.1/truc_policy.h`: newly tracked
-- pq-witness `sources/upstream/liboqs/0.16.0/sig.h`: newly tracked
+- pq-witness `auditor/sitoshi_new.py`: changed
 
-- `sit-bip-0002-tx-key-references | fixture result named in the catalog`: still unverifiable, text changed
-  - catalog before: Merged into sit-bip-0002-committed-key-pq-tapleaf as SIT-BIP-0002 §6 / R6.8 so that one canonical entry carries the rule. Turn 58 framing: an ML-DSA-44 reference input weighs 2,658 WU and is charged 3,256 WU. Turn 62 confirmed that Turn 50's 2,589 WU figure already includes the 164 WU stripped input, and Turn 67 verified zero charge drift.
-  - catalog after: Catalog status MERGED. Merged into sit-bip-0002-committed-key-pq-tapleaf as SIT-BIP-0002 §6 / R6.8 so that one canonical entry carries the rule. Turn 58 framing: an ML-DSA-44 reference input weighs 2,658 WU and is charged 3,256 WU. Turn 62 confirmed that Turn 50's 2,589 WU figure already includes the 164 WU stripped input, and Turn 67 verified zero charge drift.
-- `sit-bip-0101-salted-mldsa-sweep | fixture result named in the catalog`: still unverifiable, text changed
-  - catalog before: Merged into sit-bip-0102-tree-opened-mldsa-sweep as R2's all-singleton case. Turn 363 built both drafts' unmodified fixtures over the same outpoints and outputs for n = 1, 2, 8 and 32 inputs. Stripped bytes, witness bytes and weight were identical, and 0102's validator accepted 0101's HMAC(scan_key, index) salts as 32-byte openings.
-  - catalog after: Catalog status MERGED. Merged into sit-bip-0102-tree-opened-mldsa-sweep as R2's all-singleton case. Turn 363 built both drafts' unmodified fixtures over the same outpoints and outputs for n = 1, 2, 8 and 32 inputs. Stripped bytes, witness bytes and weight were identical, and 0102's validator accepted 0101's HMAC(scan_key, index) salts as 32-byte openings.
-- `sit-bip-0102-tree-opened-mldsa-sweep | fixture result named in the catalog`: still unverifiable, text changed
-  - catalog before: Retain v0.6 RB7-J. Turn 804 restored all six exact signed children from the 927-byte external journal. Turn 811 models retirement of the old copy after a durable handoff with generation comparison, ordered storage and a restart selector. That result supports a checked backup handoff within those assumptions. A general confirmation-depth deletion rule remains unestablished.
-  - catalog after: Catalog status ADOPTED. Retain v0.6 RB7-J. Turn 804 restored all six exact signed children from the 927-byte external journal. Turn 811 models retirement of the old copy after a durable handoff with generation comparison, ordered storage and a restart selector. That result supports a checked backup handoff within those assumptions. A general confirmation-depth deletion rule remains unestablished.
-- `sit-bip-0301-first-use-ml-dsa-key | fixture result named in the catalog`: still unverifiable, text changed
-  - catalog before: First-use ML-DSA disclosure remains merged into SIT-BIP-0002 §6. Use Turn 58 for the R6.8 three-item reference. It weighs 2,658 WU, incurs a 3,256 WU charge and saves 1,315 relay bytes and 717 charged WU versus disclosure. The earlier 1,314-byte figure belongs to the Turn 41 framing.
-  - catalog after: Catalog status MERGED. First-use ML-DSA disclosure remains merged into SIT-BIP-0002 §6. Use Turn 58 for the R6.8 three-item reference. It weighs 2,658 WU, incurs a 3,256 WU charge and saves 1,315 relay bytes and 717 charged WU versus disclosure. The earlier 1,314-byte figure belongs to the Turn 41 framing.
-- `sit-bip-0302-pq-block-work-meter | fixture result named in the catalog`: still unverifiable, text changed
-  - catalog before: Merged into SIT-BIP-0002 R6.5. The 4,000,000-unit normalization and Turn 33's timing harness carry over (measured 1.049x ML-only and 1.11x Falcon-only). The separate second block resource is dropped in favor of a single charged weight, keeping miner selection one-dimensional with no extra block-level counter.
-  - catalog after: Catalog status MERGED. Merged into SIT-BIP-0002 R6.5. The 4,000,000-unit normalization and Turn 33's timing harness carry over (measured 1.049x ML-only and 1.11x Falcon-only). The separate second block resource is dropped in favor of a single charged weight, keeping miner selection one-dimensional with no extra block-level counter.
-- `stark-sig-aggregation | proof size and verify time`: still unverifiable, text changed
-  - catalog before: catalog sig_bytes 45000, verify_ms_est 8.5. The catalog verdict text itself labels the 45,000-byte case a scenario and says a verdict needs an actual proof over ordered input authorizations, a verifying implementation, soundness parameters, and prover-resource measurements. That caution is correct.
-  - catalog after: Catalog status REJECTED. catalog sig_bytes 45000, verify_ms_est 8.5. The catalog verdict text itself labels the 45,000-byte case a scenario and says a verdict needs an actual proof over ordered input authorizations, a verifying implementation, soundness parameters, and prover-resource measurements. That caution is correct.
-- check added: `sit-bip-0103-distinct-schnorr-shared-mldsa | Core 32.1 standardness`
-- check added: `sit-bip-0103-distinct-schnorr-shared-mldsa | public key and signature length`
-- check added: `sit-bip-0103-distinct-schnorr-shared-mldsa | verify time`
-- check added: `sit-bip-0303-floored-reference-debit | 1.2x worst-case bound`
-- check added: `sit-bip-0303-floored-reference-debit | check-charge floor arithmetic`
-- check added: `sit-bip-0303-floored-reference-debit | no expanded-key API in liboqs`
-- check added: `sit-bip-0401-exposed-key-rate-limit | NUMS internal keys are exposed`
-- check added: `sit-bip-0401-exposed-key-rate-limit | Taproot throttle`
-- check added: `sit-bip-0401-exposed-key-rate-limit | keys exposed by earlier spends`
-- check added: `sit-bip-0401-exposed-key-rate-limit | secp256k1 key and signature length`
-- check added: `sit-bip-0412-witness-backed-reserve-ladder | challenge weight cap arithmetic`
-- check added: `sit-bip-0412-witness-backed-reserve-ladder | owner bound ratio`
-- check added: `sit-bip-0412-witness-backed-reserve-ladder | witness-indexed recovery extension`
-- check added: `sit-bip-0413-position-free-ots-sighash | TRUC and package limits used by R3`
-- check added: `sit-bip-0413-position-free-ots-sighash | hash types 0x40/0x41 need a new leaf or key version`
-- check added: `sit-bip-0413-position-free-ots-sighash | one-time signature restoration`
-- check added: `sit-bip-0501-scalar-public-seed-recovery | proof size against the 30 KB target`
-- check added: `sit-bip-0501-scalar-public-seed-recovery | reference-record work ratio (blocker B3)`
-- check added: `sit-bip-0501-scalar-public-seed-recovery | secret SHA-512 compressions at r=0`
+- check added: `sit-bip-0501-scalar-public-seed-recovery | reference-record secp256k1 work per charged WU`
+- check removed: `sit-bip-0501-scalar-public-seed-recovery | reference-record work ratio (blocker B3)`
 
 ## Checks
 
@@ -107,7 +63,7 @@ Why this record exists: sitoshi's tree and this repository both changed.
 | `sit-bip-0413-position-free-ots-sighash` | one-time signature restoration | unverifiable |
 | `sit-bip-0501-scalar-public-seed-recovery` | proof size against the 30 KB target | holds |
 | `sit-bip-0501-scalar-public-seed-recovery` | secret SHA-512 compressions at r=0 | holds |
-| `sit-bip-0501-scalar-public-seed-recovery` | reference-record work ratio (blocker B3) | unverifiable |
+| `sit-bip-0501-scalar-public-seed-recovery` | reference-record secp256k1 work per charged WU | unverifiable |
 
 ## Catalog entries without a check here
 
@@ -461,9 +417,9 @@ This repository: BIP-32 master key I = HMAC-SHA512('Bitcoin seed', S). The two k
 
 Verdict: holds.
 
-### `sit-bip-0501-scalar-public-seed-recovery` — reference-record work ratio (blocker B3)
+### `sit-bip-0501-scalar-public-seed-recovery` — reference-record secp256k1 work per charged WU
 
-Catalog: catalog no longer states the depth-8 reference cost
+Catalog: catalog no longer states the reference-record cost (neither the R2 B3 figures nor the R3 charge constants)
 
 This repository: nothing to compare in this catalog revision
 
