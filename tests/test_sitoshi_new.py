@@ -207,3 +207,14 @@ def test_0304_rows_use_measurements():
     assert ev["evaluation-commitment length"] == "unverifiable" and ev["first-disclosure weight vs FD-1"] == "unverifiable"
     bad = _verdicts(sn.checks_0304(dict(T0304, pubkey_bytes=897, sig_bytes=665), _check, liboqs, falcon, reg))
     assert bad["evaluation-commitment length"] == "breaks" and bad["signature width"] == "breaks"
+
+
+def test_0501_r2_record_weights_rebuilt():
+    assert (sn.r2_reference_record_bytes(8), sn.r2_reference_input_wu(8)) == (36, 202)
+    assert (sn.r2_reference_record_bytes(5), sn.r2_reference_input_wu(5)) == (24, 190)
+    assert sn.r2_reference_input_wu(8, root=True) == 234
+    wrong = dict(T0501, verdict_summary=T0501["verdict_summary"].replace("for 202 WU", "for 201 WU").replace("2.35×", "2.36×"))
+    row = next(r for r in sn.checks_0501(wrong, _check, 400_000) if r["check"].startswith("reference-record"))
+    assert row["verdict"] == "breaks"
+    row = next(r for r in sn.checks_0501(T0501, _check, 400_000) if r["check"].startswith("reference-record"))
+    assert row["verdict"] == "holds" and "202 WU" in row["our_result"]

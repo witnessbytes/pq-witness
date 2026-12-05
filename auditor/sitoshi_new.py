@@ -499,6 +499,16 @@ def r3_minimal_constants(base_pmul: int = 2, base_wu: int = 178, bound: Fraction
     return {"one_less_breaks": one_less_breaks, "hit_wu": hit_wu, "hit_pmul": hit_pmul, "miss_pmul": miss_pmul, "D": D, "S": S, "F": F, "limit_pmul_per_wu": limit}
 
 
+def r2_reference_record_bytes(steps: int, root: bool = False) -> int:
+    """SIT-BIP-0501 R2 SR-2b reference record: 0x02 | ref_index(1) | L(1) | L x ser32 | flag(1) [| root(32)]."""
+    return 1 + 1 + 1 + 4 * steps + 1 + (32 if root else 0)
+
+
+def r2_reference_input_wu(steps: int, root: bool = False) -> int:
+    """A reference input: 41 non-witness bytes x 4, witness item count, CompactSize length, record."""
+    n = r2_reference_record_bytes(steps, root)
+    return NON_WITNESS_INPUT_WU + 1 + (1 if n < 253 else 3) + n
+
 def _reference_work_check(pid: str, text: str, check: CheckFn, repo: Path | None = None) -> dict:
     name = "reference-record secp256k1 work per charged WU"
     # R2 text (Turn 1047, blocker B3).
@@ -509,10 +519,14 @@ def _reference_work_check(pid: str, text: str, check: CheckFn, repo: Path | None
         honest = point_multiplications([True, True, True, False, False])  # m/86'/0'/0'/0/i from the master scalar
         honest_r3 = point_multiplications([False, False])  # from the account scalar
         got = Fraction(a_m, a_w) / Fraction(h_m, h_w)
+        w_attack, w_honest = r2_reference_input_wu(8), r2_reference_input_wu(5)
         ours = (f"Counting fixed-base multiplications from a revealed scalar (one for the first public key, one I_L*G per non-hardened step, one for the Taproot tweak): "
                 f"eight non-hardened steps cost {attack}; BIP-86 m/86'/0'/0'/0/i costs {honest} from the master scalar and {honest_r3} from the account scalar. "
-                f"({a_m}/{a_w}) / ({h_m}/{h_w}) = {float(got):.3f}x > {bound}. The 202 and 190 WU record weights are sitoshi's encoding and were not rebuilt here.")
-        ok = attack == a_m and honest == h_m == honest_r3 and round(float(got), 2) == ratio and got > Fraction(str(bound))
+                f"Record weights rebuilt from R2's SR-2b layout (0x02 | ref_index | L | L x ser32 | flag, no root): an 8-step record is {r2_reference_record_bytes(8)} bytes, "
+                f"so the input weighs 4 x 41 + 1 + 1 + {r2_reference_record_bytes(8)} = {w_attack} WU; the 5-step BIP-86 record is {r2_reference_record_bytes(5)} bytes, "
+                f"{w_honest} WU. ({a_m}/{a_w}) / ({h_m}/{h_w}) = {float(got):.3f}x > {bound}.")
+        ok = (attack == a_m and honest == h_m == honest_r3 and (w_attack, w_honest) == (a_w, h_w)
+              and round(float(got), 2) == ratio and got > Fraction(str(bound)))
         return check(pid, name, m3.group(0), ours, "holds" if ok else "breaks")
     # R3 and later (Turn 1057 on): charge constants. The wording moves between turns, so each constant is found on its own.
     dm = re.search(r"(\d+) WU (?:charge )?per cache miss", text)
@@ -542,7 +556,7 @@ def _reference_work_check(pid: str, text: str, check: CheckFn, repo: Path | None
         ok = (base_m, base_w) == (c["hit_pmul"], c["hit_wu"]) and (D, S, F) == (c["D"], c["S"], c["F"]) and c["one_less_breaks"]
         return check(pid, name, theirs, ours, "holds" if ok else "breaks")
     return check(pid, name, "catalog no longer states the reference-record cost (neither the R2 B3 figures nor the R3 charge constants)",
-                 "Searched the catalog assumption, verdict, pros and risks for the R2 B3 figures and the R3 constants (119 WU per cache miss, 68 WU per non-hardened step, 742 WU primary floor). None of those numbers, and no rewording of them, is in this revision. The R3 draft still contains the constants, but this check only compares what the catalog states.", "unverifiable")
+                 "Searched the catalog assumption, verdict, pros and risks for the R2 B3 figures and the R3 constants (119 WU per cache miss, 68 WU per non-hardened step, 742 WU primary floor). None of those numbers, and no rewording of them, is in this revision. The R2 drafts still state 202/190 WU, and both weights are rebuilt here from R2's SR-2b record layout (8-step record 36 B, 202 WU; 5-step BIP-86 record 24 B, 190 WU). The R3 draft still contains the constants. But this check only compares what the catalog states, and the current entry is about proof size, so there is no claim to give a verdict on.", "unverifiable")
 
 
 R3_DRAFT = Path("specs/drafts/sit_bip_0501_r3_charged_reference_records.py")

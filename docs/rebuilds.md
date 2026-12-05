@@ -10,6 +10,7 @@ Each one writes a committed measurement, has a `--check` mode that reruns it and
 | SIT-BIP-0413 one-time signature restoration (Turn 1034) | `auditor/rebuild/sqisign_restore.py` | `measurements/sqisign_restore.json` | holds |
 | SIT-BIP-0412 owner bound ratio (R6.1 fee model) | `auditor/rebuild/reserve_fee.py` | `measurements/reserve_fee.json` | holds |
 | SIT-BIP-0412 witness-indexed recovery extension | `auditor/rebuild/reserve_roster.py` | `measurements/reserve_roster.json` | holds, with one observation |
+| SIT-BIP-0501 R2 reference-record weights (202/190 WU) | `auditor/sitoshi_new.py` `r2_reference_input_wu` | arithmetic | rebuilt; the live row stays unverifiable because the catalog no longer states the claim |
 
 ## SIT-BIP-0413: SQIsign indexed-seed restoration
 
@@ -72,3 +73,12 @@ One observation is not in the entry. The slots are witness data, and the SIGHASH
 - So a relay race or a miner can leave a paid publication unindexed. The marker still prevents a different list from being indexed.
 
 Not covered: the cost of indexing, consensus integration and real CR-R4 openings. The entry lists all three for review.
+
+## SIT-BIP-0501: R2 reference-record weights
+
+R2's SR-2b layout is `0x02 | ref_index | L | L × ser32 | flag [| root]`.
+
+- An 8-step record is 36 bytes. The input weighs 4·41 + 1 + 1 + 36 = 202 WU.
+- The 5-step BIP-86 record is 24 bytes, which gives 190 WU.
+
+Both match the Turn 1047 B3 figures, and the R2 branch of the check now compares them. The current catalog entry (Turn 1273 on) states neither the B3 figures nor R3's charge constants, so the live row stays unverifiable. What is missing is a claim in the catalog, not data.
