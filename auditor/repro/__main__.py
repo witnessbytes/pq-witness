@@ -412,6 +412,33 @@ def item_sitoshi_regtest():
     return res
 
 
+def item_bip360():
+    """auditor bip360: rules extracted from the pinned BIP-360 text, vector replay and own-assumption checks. Exact, byte for byte."""
+    r = _run([sys.executable, "-m", "auditor.cli", "bip360"])
+    rels = ["reports/bip360.json", "reports/bip360.md"]
+    for rel in rels:
+        _keep(rel)
+    same = all((REF / rel).read_bytes() == (WORK / rel).read_bytes() for rel in rels)
+    res = _ok("bip360", "BIP-360 rules, 38 vectors and own-assumption checks at the pinned bips commit", "exact", "match" if same else "mismatch", files=rels, exit_code=r.returncode)
+    if not same:
+        res["differences"] = diff(_load(REF / rels[0]), _load(WORK / rels[0]))
+    return res
+
+
+def item_bip360_regtest():
+    from auditor.bip360_regtest import verdicts
+
+    r = _run([sys.executable, "-m", "auditor.bip360_regtest"], timeout=900)
+    rel = "measurements/bip360_regtest.json"
+    _keep(rel)
+    ref, new = _load(REF / rel), _load(WORK / rel)
+    res = _exact("bip360_regtest", "Stock bitcoind 32.1: creation and spend of a P2MR (witness v2) output, standard and consensus outcomes",
+                 _txid_free(strip(ref, {"generated_at_utc"})), _txid_free(strip(new, {"generated_at_utc"})), [rel])
+    res["verdicts_match"] = verdicts(ref) == verdicts(new)
+    res["exit_code"] = r.returncode
+    return res
+
+
 def item_hashlock():
     from auditor.hashlock import claims, run
 
@@ -630,7 +657,7 @@ def main(argv=None) -> None:
     steps = [item_registry, item_hashlock_pins]
     if not a.skip_tests:
         steps.append(item_pytest)
-    steps += [item_z3, item_scorecard, item_sitoshi, item_census, item_ecdsa_len, item_migration_cost, item_additional_sigs, item_rebuilds, item_lattice, item_lean_fixture, item_hashlock, item_regtest, item_sitoshi_regtest,
+    steps += [item_z3, item_scorecard, item_sitoshi, item_census, item_ecdsa_len, item_migration_cost, item_additional_sigs, item_rebuilds, item_lattice, item_lean_fixture, item_hashlock, item_regtest, item_sitoshi_regtest, item_bip360, item_bip360_regtest,
               _named("liboqs", lambda: item_liboqs(a.timing)), _named("budget_falcon", lambda: item_budget_falcon(a.timing))]
     if a.timing:
         steps += [item_schnorr, item_grind]

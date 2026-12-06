@@ -67,6 +67,8 @@ output there, and compares it with the committed file (`/ref` in the container i
 | hashlock_scorecard | `reports/hashlock_scorecard.json` | exact |
 | regtest | `measurements/regtest.json` on stock bitcoind 32.1 | exact, see exclusions |
 | sitoshi_regtest | `measurements/sitoshi_regtest.json` on stock bitcoind 32.1: hash types 0x40/0x41, leaf version 0xc2, TRUC 10,000/10,001 vB | exact, see exclusions |
+| bip360 | `reports/bip360.{json,md}` from `sources/upstream/bips/<commit>/`: 34 rules extracted from the pinned BIP-360 text, 16 construction vectors, 22 spending vectors, own-assumption checks | exact, byte for byte |
+| bip360_regtest | `measurements/bip360_regtest.json` on stock bitcoind 32.1: creation and spend of a P2MR output under `-acceptnonstdtxn=0` and `=1`, standard (`testmempoolaccept`) and consensus (`generateblock`) outcomes | exact, see exclusions |
 | additional_sigs | `reports/additional_sigs.{json,md}` (MAYO, CROSS, SQIsign block space) from the committed `measurements/additional_sigs.json` | exact, byte for byte |
 | additional_sigs_sizes | fresh MAYO/CROSS/SQIsign sizes; needs `scripts/build_additional.sh` builds, which the image does not include | skipped in the image |
 | lattice_report | `reports/lattice_estimates.{json,md}` from the committed estimator run | exact, byte for byte |
@@ -99,6 +101,12 @@ verify times (band). With `--snapshot FILE`:
     the wallet-signed funding transactions (ECDSA signatures vary by a byte) is recorded but not compared. The
     spends under test are fixed bytes and are compared, vsize included. The proof-of-work `nonce` of the
     `op_success` block in `regtest.json` is dropped.
+  - `bip360_regtest.json`: the spends under test are fixed bytes, funded from a regtest wallet whose signatures vary
+    by a byte. Transaction and witness-transaction ids inside error strings become `<txid>`, so the comparison covers
+    case names, output standardness, reject reasons (for example `bad-txns-nonstandard-inputs` and `Witness version
+    reserved for soft-fork upgrades`), the `generateblock` outcome (only the `TestBlockValidity failed: <reason>`
+    part of the error is kept) and the validator verdict for each case. `reports/bip360.*` carries no
+    timestamps and compares byte for byte.
   - Falcon signing is randomized: `partial_strip_tried` and `max_trailing_zero_bytes` vary; the accept counts do not.
   - Falcon-512 (compressed) signatures have random length. Its plans are recomputed exactly from the committed
     signature size, and the fresh size is checked against the registered maximum (752 bytes). Fixed-length
