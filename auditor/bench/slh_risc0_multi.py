@@ -169,13 +169,36 @@ def projections(execs: list[dict], proofs: list[dict], ns: list[int]) -> list[di
                "peak_rss_note": "segments are proved one at a time at a fixed po2, so peak memory is set by the segment size, not by N"}
         if ref.get("succinct_receipt_bytes"):
             c_per_seg = ref["succinct_compress_ms"] / 1000 / ref["segments"]
-            row["succinct_receipt_bytes"] = ref["succinct_receipt_bytes"]
-            row["succinct_note"] = "succinct receipt size was constant across the measured N, so the same size is projected"
+            row["succinct_receipt_bytes"] = ref["succinct_receipt_bytes"] + (e["journal_bytes"] - ref["journal_bytes"])
+            row["succinct_note"] = (f"the succinct seal is one recursion receipt whose size does not depend on N; projected as the measured "
+                                    f"N={ref['n']} receipt plus the journal growth ({e['journal_bytes'] - ref['journal_bytes']} bytes)")
             row["succinct_compress_s"] = round(c_per_seg * e["segments"])
         row["per_signature"] = per_signature({"n": n, "composite_receipt_bytes": comp_bytes,
                                               "succinct_receipt_bytes": row.get("succinct_receipt_bytes")})
         out.append(row)
     return out
+
+
+def break_even(proofs: list[dict]) -> dict | None:
+    """Smallest N at which a succinct receipt of the measured size is smaller per signature than each reference.
+    Arithmetic on the measured size; treats the size as constant in N (the journal grows by 4 bytes per signature)."""
+    ok = [p for p in proofs if p.get("succinct_receipt_bytes")]
+    if not ok:
+        return None
+    ref = max(ok, key=lambda p: p["n"])
+    b0 = ref["succinct_receipt_bytes"] - 4 * ref["n"]  # size with the per-signature journal entries removed
+
+    def first(limit_bytes_per_sig: float) -> int:
+        n = 1
+        while (b0 + 4 * n) / n >= limit_bytes_per_sig:
+            n += 1
+        return n
+
+    return {"kind": "arithmetic on measured sizes", "succinct_receipt_bytes_basis": ref["succinct_receipt_bytes"], "basis_n": ref["n"],
+            "n_below_raw_slh_signature_7856_bytes": first(SLH_SIG_BYTES),
+            "n_below_slh_p2mr_spend_2077_vb_as_witness": first(SLH_P2MR_SPEND_VB * 4),
+            "n_below_p2tr_keypath_spend_111_vb_as_witness": first(P2TR_KEYPATH_SPEND_VB * 4),
+            "note": "the keys and messages still have to be carried and hashed on chain; only the signatures are replaced"}
 
 
 def machine(rss: dict | None) -> dict:
@@ -228,6 +251,7 @@ def build_record(run_dir: Path, segment_po2: int = 19, project_ns: tuple[int, ..
                        "sources": ["measurements/liboqs.json", "reports/migration_cost.json", "docs/migration-cost.md"]},
         "scaling": scaling(execs, proofs),
         "projections": proj,
+        "break_even": break_even(proofs),
         "not_measured": [f"a proof at N={r['n']} (see projections)" for r in proj] + [
             "more than one prove run per N", "a proof of the tampered input (executor only)",
             "a Groth16/STARK-to-SNARK wrap (needs the x86 Docker or GPU path; not attempted)",

@@ -155,3 +155,12 @@ def test_vectors_distinct_keys_and_messages():
     assert all(len(bytes.fromhex(l[2])) == 7856 and len(bytes.fromhex(l[0])) == 32 for l in lines)
     for i, l in enumerate(lines):
         assert l[1] == hashlib.sha256(b"pq-witness slh-dsa-multi msg " + i.to_bytes(4, "big")).hexdigest()
+
+
+def test_break_even_arithmetic():
+    be = m.break_even([{"n": 4, "succinct_receipt_bytes": 223_538}])
+    b0 = 223_538 - 16
+    n = be["n_below_raw_slh_signature_7856_bytes"]
+    assert (b0 + 4 * n) / n < 7856 <= (b0 + 4 * (n - 1)) / (n - 1)
+    assert be["n_below_slh_p2mr_spend_2077_vb_as_witness"] <= n
+    assert m.break_even([{"n": 4, "succinct_receipt_bytes": None}]) is None
