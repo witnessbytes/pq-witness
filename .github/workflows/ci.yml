@@ -24,6 +24,8 @@ jobs:
           git -C /tmp/sitoshi-pin checkout --detach FETCH_HEAD
       - name: Unit tests
         run: python -m pytest -q
+      - name: SIT-BIP-0501 SR-1 floors, query sizes, round-8 inversion and out-of-domain gate rebuild matches the committed measurement
+        run: python -m auditor.rebuild.sr1_floors --check
       - name: Compare pinned sitoshi commit
         run: auditor compare-sitoshi --repo /tmp/sitoshi-pin --out-dir "$RUNNER_TEMP/sitoshi-out"
       - name: CLI prove and report
@@ -97,6 +99,10 @@ jobs:
         run: python -m auditor.rebuild.falcon_fe1 --check
       - name: SIT-BIP-0303 honest baseline H and 1.2x bound rebuild matches the committed measurement
         run: python -m auditor.rebuild.honest_baseline --check
+      - name: Build liboqs 0.16.0 Falcon twice (native-double AVX2 and integer-emulated)
+        run: sh scripts/build_falcon_modes.sh
+      - name: Falcon keys and signatures under the four rounding modes match the committed measurement
+        run: python -m auditor.rebuild.falcon_rounding --check
 
   lattice:
     # malb/lattice-estimator at the pinned commit in the official SageMath image (by digest), no network inside.

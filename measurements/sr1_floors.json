@@ -1,0 +1,237 @@
+{
+ "columns": {
+  "p": 2013265921,
+  "p_is_2_31_minus_2_27_plus_1": true,
+  "log2_p": 30.906890596,
+  "sixteen_cells_bits": 494.5102,
+  "sixteen_cells_bits_floor": 494,
+  "p16_less_than_2_512": true,
+  "p17_at_least_2_512": true,
+  "min_cells": 17,
+  "shortfall_bits_at_16": 17.49,
+  "values_missing_factor_log2": 17.49,
+  "seventeen_cells_bits": 525.417,
+  "eight_cells_bits": 247.255,
+  "constraint_window_to_cells_per_row": {
+   "2": {
+    "min_separator_rows": 1,
+    "cells_per_row_needed": 17
+   },
+   "3": {
+    "min_separator_rows": 2,
+    "cells_per_row_needed": 9
+   },
+   "4": {
+    "min_separator_rows": 3,
+    "cells_per_row_needed": 6
+   },
+   "5": {
+    "min_separator_rows": 4,
+    "cells_per_row_needed": 5
+   }
+  },
+  "assumption": "The 17-cell floor needs two things: (1) the row at the round-8 boundary carries the whole 512-bit state, and (2) the constraints read only rows x and g*x (a window of 2), so that one row separates earlier from later rows. Both are properties of the layout (sitoshi's assumption A1), not of SHA-512 or of the 512-bit secret. A window of 3 rows needs 9 cells per row; the information floor is only that the separator as a whole holds 512 bits."
+ },
+ "queries": {
+  "budget_kib_bytes": 30720,
+  "budget_kb_bytes": 30000,
+  "radix4": {
+   "queries": 121,
+   "openings_per_column": 484,
+   "bits": 247808,
+   "floor_bytes": 30976,
+   "over_30_KiB": true,
+   "over_30_KB": true,
+   "ratio_to_30_KiB": 1.0083,
+   "max_queries_that_fit_30_KiB": 120,
+   "max_queries_that_fit_30_KB": 117,
+   "two_offset_floor_bytes": 61952,
+   "seventeen_cells_31_bit_packed_bytes": 31884
+  },
+  "single_point": {
+   "floor_bytes": 7744,
+   "is": "a lower bound on opened trace rows only (121 x 64 B); no Merkle paths, FRI layers, out-of-domain values or masks",
+   "is_a_measured_proof": false,
+   "fraction_of_30_KiB": 0.2521,
+   "merkle_tree_leaves": 524288,
+   "merkle_expected_hashes": 1355.02,
+   "merkle_monte_carlo": {
+    "draws": 2000,
+    "mean": 1354.891,
+    "min": 1290,
+    "max": 1401
+   },
+   "merkle_bytes_expected": 43360.7,
+   "rows_plus_merkle_expected_bytes": 51104.7,
+   "rows_plus_merkle_over_30_KiB": true,
+   "turn_1299_wire_hashes_within_mc_range": true,
+   "turn_1299_measured_bytes_is_hashes_times_32": true,
+   "hash_bytes_that_would_fit_with_rows": 16.96
+  },
+  "batch": {
+   "stated_total_bytes_by_batch_size": {
+    "2": 244136,
+    "3": 252808,
+    "4": 259928,
+    "8": 290112,
+    "16": 352208
+   },
+   "shared_bytes_by_batch_size": {
+    "2": 228648,
+    "3": 229576,
+    "4": 228952,
+    "8": 228160,
+    "16": 228304
+   },
+   "shared_bytes_range": [
+    228160,
+    229576
+   ],
+   "fitted_marginal_bytes_per_statement": 7682.7,
+   "marginal_equals_rows_per_recovery_within": 61.3,
+   "n_min_from_stated_bytes": [
+    10,
+    10
+   ],
+   "spare_bytes_at_n_min_worst_panel": 184,
+   "per_recovery_bytes_at_n_min_worst_panel": 30701.6,
+   "bytes_per_statement_at_16": 22013,
+   "bytes_per_statement_at_n_min_minus_1_worst": 33252.4
+  },
+  "catalog_figure_for_comparison": {
+   "catalog_sig_bytes": 3073567,
+   "over_30_KiB": 100.05,
+   "over_30_KB": 102.45,
+   "over_single_point_floor": 396.9,
+   "note": "the catalog's figure for the Turn 1019 MPC-in-the-head prover; this repository does arithmetic on it and has not measured it"
+  }
+ },
+ "hmac": {
+  "own_sha512_matches_hashlib": true,
+  "inversions": 2560,
+  "real_seeds_recovered": 2048,
+  "of_real_seeds": 2048,
+  "arbitrary_states_round_trip": 512,
+  "of_arbitrary_states": 512,
+  "control_wrong_chaining_value_differs": 64,
+  "control_digest_treated_as_round8_state_differs": 64,
+  "controls": 64,
+  "rounds_with_unknown_message_word_between_round8_and_digest": 72,
+  "of_which_schedule_words_not_equal_to_seed_or_padding": 64,
+  "reading": "Given the public chaining value and the 512-bit state after round 8, the 64-byte seed is the unique solution: the map seed -> state is a bijection of 512-bit values. The inversion needs that internal state. From the HMAC output alone an attacker would also have to undo 72 more rounds whose message words (from round 16 on, schedule words that depend on the whole seed) are unknown, so this is not a preimage attack on HMAC-SHA512. It is what makes the round-8 row of a trace carry 512 bits."
+ },
+ "ood": {
+  "gate_formula": "h >= |S| * (4q + 10k), |S| = 2, q = 121",
+  "gate_k0": 968,
+  "gate_k1": 988,
+  "attacks": {
+   "k=-49, masks=0": {
+    "r711": "ok",
+    "r712": "ok",
+    "r713": "type",
+    "gate_in_r711": -12,
+    "real_need": 968,
+    "leaks_if_accepted_by_r712": true
+   },
+   "k=-1, masks=948": {
+    "r711": "ok",
+    "r712": "ok",
+    "r713": "type",
+    "gate_in_r711": 948,
+    "real_need": 968,
+    "leaks_if_accepted_by_r712": true
+   },
+   "k=NaN, masks=0": {
+    "r711": "ok",
+    "r712": "ok",
+    "r713": "type",
+    "gate_in_r711": "NaN",
+    "real_need": 968,
+    "leaks_if_accepted_by_r712": true
+   },
+   "k=-inf, masks=0": {
+    "r711": "ok",
+    "r712": "ok",
+    "r713": "type",
+    "gate_in_r711": -Infinity,
+    "real_need": 968,
+    "leaks_if_accepted_by_r712": true
+   },
+   "masks=NaN": {
+    "r711": "ok",
+    "r712": "degree",
+    "r713": "type",
+    "gate_in_r711": 968,
+    "real_need": 968,
+    "leaks_if_accepted_by_r712": false
+   },
+   "k=True (a bool), masks=988": {
+    "r711": "ok",
+    "r712": "ok",
+    "r713": "type",
+    "gate_in_r711": 988,
+    "real_need": 988,
+    "leaks_if_accepted_by_r712": false
+   },
+   "k=1.0 (a float), masks=988": {
+    "r711": "ok",
+    "r712": "ok",
+    "r713": "type",
+    "gate_in_r711": 988.0,
+    "real_need": 988,
+    "leaks_if_accepted_by_r712": false
+   },
+   "k='1' (a string), masks=988": {
+    "r711": "TypeError(TypeError)",
+    "r712": "TypeError(TypeError)",
+    "r713": "type",
+    "gate_in_r711": "TypeError",
+    "real_need": 968,
+    "leaks_if_accepted_by_r712": false
+   },
+   "k=1, masks=987 (honest gate miss)": {
+    "r711": "mask",
+    "r712": "mask",
+    "r713": "mask",
+    "gate_in_r711": 988,
+    "real_need": 988,
+    "leaks_if_accepted_by_r712": false
+   }
+  },
+  "agreement_with_r712_on_nonnegative_integers": {
+   "descriptors": 80,
+   "same_verdict": 80,
+   "differences": []
+  },
+  "fuzz": {
+   "descriptors": 40000,
+   "accepted_by_r713": 1028,
+   "accepted_but_leaking_or_not_a_nonnegative_int": 0
+  },
+  "r713_accepts_none_of_the_listed_descriptors": true,
+  "r711_r712_accept_every_negative_nan_attack": true
+ },
+ "their": {
+  "babybear_16_col_bits": 494.5,
+  "min_cells": 17,
+  "radix4_floor_bytes": 30976,
+  "single_point_floor_bytes": 7744,
+  "merkle_expected_hashes": 1355.02,
+  "turn_1299_measured_hashes": 1351,
+  "turn_1299_measured_bytes": 43232,
+  "hmac_inversions": 2560,
+  "r7_11_gate_k1": 988,
+  "negative_gate_k49": -12,
+  "negative_gate_k1": 948,
+  "turn_1310_measured_total_bytes_by_batch_size": {
+   "2": 244136,
+   "3": 252808,
+   "4": 259928,
+   "8": 290112,
+   "16": 352208
+  },
+  "per_recovery_bytes": 7744,
+  "n_min": 10,
+  "turn_1310_bytes_per_statement_at_16": 22013
+ }
+}
