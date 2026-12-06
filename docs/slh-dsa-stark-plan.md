@@ -33,6 +33,11 @@ accelerated SHA-256 patch, CPU proving only.
 | Plonky3 / stwo | Apache-2.0 | cargo | Same gap: they are proof systems, not SLH-DSA verifiers. Not attempted |
 | SP1 | MIT / Apache-2.0 | Not tried | Would be a comparison to RISC Zero, not a different kind of result |
 
+## Update
+
+Items 1 and 2 below now have measurements: see `docs/slh-dsa-stark-aggregation.md` and
+`measurements/slh_stark_multi.json` (succinct receipt 223,538 B at N = 4; N = 16 and 64 cycles measured by the executor).
+
 ## Plan (estimates, not run)
 
 1. Succinct receipt: the same guest with `ProverOpts::succinct()` should give a

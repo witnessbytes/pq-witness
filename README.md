@@ -39,6 +39,7 @@ the network disabled, and compares each result with the committed files. See [do
 | Proposal scorecard (Z3 migration model, sizes, timings) | recomputed from `measurements/` | [`report/SCORECARD.md`](report/SCORECARD.md) |
 | Independent rerun in the pinned container | 18 of 18 exact items match; 61 tests pass; timings reported against a band, not gated | [`reports/repro_report.md`](reports/repro_report.md), [`measurements/repro_run_2026-12-05.json`](measurements/repro_run_2026-12-05.json) |
 | SLH-DSA-SHA2-128s verified in the RISC Zero zkVM (N = 1) | proof 2,681,836 bytes; prove 993.9 s, one CPU run | [`measurements/slh_stark.json`](measurements/slh_stark.json) |
+| N SLH-DSA-SHA2-128s signatures (distinct keys and messages) in one RISC Zero proof | N = 4: composite 9,920,798 B, succinct (recursed) 223,538 B verifying in 12.4 ms; N = 64 projected | [`measurements/slh_stark_multi.json`](measurements/slh_stark_multi.json), [`docs/slh-dsa-stark-aggregation.md`](docs/slh-dsa-stark-aggregation.md) |
 
 Measured on one 8-core Intel Xeon VM. Timings depend on the host; sizes, counts, verdicts and cycle counts do not.
 
@@ -124,6 +125,7 @@ Two separate records, never merged:
 
 - `measurements/stark.json`: Winterfell proof that 16 Lamport+ one-time signatures verify. This is a Lamport+ hash-based proxy, NOT an SLH-DSA STARK. Its numbers are proxy estimates. The CLI (`auditor stark`, `auditor report`, `auditor compare-sitoshi`) and every scorecard row that uses it say so.
 - `measurements/slh_stark.json`: a real but partial result. One SLH-DSA-SHA2-128s signature (made by liboqs 0.16.0) verified by the RustCrypto `slh-dsa` 0.1.0 crate inside the RISC Zero zkVM, with a composite receipt: 2,681,836 bytes, prove 993.9 s (one run, CPU), verify median 168.6 ms (7 runs). Scope limits: N = 1 only, a general-purpose zkVM and an unaudited verifier crate, not a hand-written AIR, not an aggregation, no succinct receipt. Source and rerun steps are in `zkvm/slh-dsa-risc0/`; the plan for the rest is in `docs/slh-dsa-stark-plan.md` (estimates are labeled).
+- `measurements/slh_stark_multi.json`: N signatures, each under its own key and message, in one proof, with both a composite and a succinct receipt from RISC Zero's recursion. Measured at N = 4 (composite 9,920,798 B; succinct 223,538 B, compress 903.8 s, verify 12.4 ms; 4.83 GB peak). The succinct receipt does not grow with N, so per signature it is smaller than a raw 7,856-byte SLH-DSA signature from N = 29 (arithmetic). N = 64 is a projection (about 20 h on this host). Details and labels: `docs/slh-dsa-stark-aggregation.md`.
 
 The sitoshi comparison marks its STARK row `unverifiable`. The catalog itself calls the 45,000-byte figure a scenario and says a verdict needs an actual proof, and that caution is correct. A proxy figure cannot confirm or refute it.
 
@@ -174,7 +176,7 @@ Independent rerun in a pinned container (base image by digest, packages by versi
 by commit, Bitcoin Core 32.1 by SHA-256 and builder GPG signatures), network disabled during the run:
 
 ```bash
-scripts/repro.sh          # or make repro; add --timing, --risc0, --snapshot FILE
+scripts/repro.sh          # or make repro; add --timing, --risc0, --risc0-multi, --snapshot FILE
 ```
 
 It reruns the tests and every deterministic measurement and compares them with the committed files: exact for
@@ -254,6 +256,7 @@ auditor/consensus/           header parser, serializer, block weight
 upstream/                    local patch kit for sitoshi; not submitted
 auditor/bench/               liboqs C harness, Schnorr, STARK status, SLH-DSA zkVM record
 zkvm/slh-dsa-risc0/          RISC Zero guest and host for one SLH-DSA-SHA2-128s verification
+zkvm/slh-dsa-risc0-multi/    RISC Zero guest and host for N verifications, composite and succinct receipts
 docs/slh-dsa-stark-plan.md   what was measured and the estimated plan for the rest
 auditor/regtest.py           stock bitcoind standardness
 auditor/sitoshi_new.py       checks for sitoshi's newer catalog entries (docs/sitoshi-checks.md)
