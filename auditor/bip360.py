@@ -719,7 +719,7 @@ def own_checks(ex: dict[str, Any]) -> list[dict[str, Any]]:
         spends = {x["case"]: x for x in p0["spends"]}
         bad = [x for x in p0["spends"] if x["case"].startswith("INVALID under the BIP") and not x["core"]["mined_by_generateblock"]]
         valid = next(x for k, x in spends.items() if k.startswith("valid P2MR script-path spend"))
-        chk("own-core-p2mr", "Stock Core 32.1 does not execute a P2MR spend (compare_sitoshi: `P2MR spend on Core 32.1`, unverifiable)", "Compatibility with BIP 141",
+        chk("own-core-p2mr", "Stock Core 32.1 does not execute a P2MR spend (the earlier compare_sitoshi check `P2MR spend on Core 32.1`, recorded as unverifiable)", "Compatibility with BIP 141",
             r.get("old_nodes", ""),
             f"measured on bitcoind 32.1: the v2 output is standard to create (allowed={p0['creation'][0]['mempool_allowed']}); every spend is refused by relay "
             f"({valid['core']['mempool_reject_reason']}) and mined by consensus, including {sum(1 for x in p0['spends'] if x['case'].startswith('INVALID under the BIP') and x['core']['mined_by_generateblock'])} "

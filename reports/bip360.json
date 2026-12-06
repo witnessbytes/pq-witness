@@ -94,7 +94,7 @@
    "bip_clause": "Compatibility with BIP 141",
    "bip_says": "anyone-can-spend at consensus; not relayed or mined by default",
    "id": "own-core-p2mr",
-   "our_assumption": "Stock Core 32.1 does not execute a P2MR spend (compare_sitoshi: `P2MR spend on Core 32.1`, unverifiable)",
+   "our_assumption": "Stock Core 32.1 does not execute a P2MR spend (the earlier compare_sitoshi check `P2MR spend on Core 32.1`, recorded as unverifiable)",
    "result": "measured on bitcoind 32.1: the v2 output is standard to create (allowed=True); every spend is refused by relay (bad-txns-nonstandard-inputs) and mined by consensus, including 8 spends this validator rejects; so nothing is executed. The statement holds; the older explanation (probes reject oversized witness items) described P2TR tapscript, not P2MR",
    "verdict": "holds",
    "where": "auditor/compare_sitoshi.py (P2MR spend on Core 32.1)"
