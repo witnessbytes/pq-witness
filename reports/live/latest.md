@@ -1,6 +1,6 @@
 # Live sitoshi scorecard
 
-sitoshi commit [`16a9a078f243`](https://github.com/legendarymath/sitoshi/tree/16a9a078f2439884dcf7aefe9c18705b7a778f0f) (2026-12-06T07:27:14Z, Turn #1684). Recorded 2026-12-06T07:28:02Z by `.github/workflows/live-scorecard.yml`.
+sitoshi commit [`cbb7111e53c4`](https://github.com/legendarymath/sitoshi/tree/cbb7111e53c4b1177664c39c1b9d10c2fbf172c9) (2026-12-06T13:13:09Z, Turn #1996). Recorded 2026-12-06T13:15:10Z by `.github/workflows/live-scorecard.yml`.
 
 **39 hold, 3 break, 15 unverifiable** (57 checks over 22 of 22 catalog entries).
 
@@ -9,24 +9,11 @@ A check holds when the catalog statement and a measurement in this repository ag
 ## What changed since the previous record
 
 Why this record exists: only sitoshi's tree changed.
-- sitoshi `BIP-360 conformance scan (catalog, carrier, R6.14, receive policy, classifier, leaf drafts)`: changed
 - sitoshi `math lab scan (Lean files, lattice claims, candidate mechanism names)`: changed
 - sitoshi `specs/drafts/ (file names)`: changed
 - sitoshi `specs/proposals/catalog.json`: changed
 
-- `sit-bip-0412-witness-backed-reserve-ladder | challenge weight cap arithmetic`: holds → unverifiable
-  - catalog before: bare(d)+462 WU (1,017 to 1,497 WU), so a pin is capped at 375 vB
-  - catalog after: catalog no longer states the bare(d) cap
-  - this repository before: A P2TR key-path input weighs 4 x 41 + (1 + 1 + 65) = 231 WU with an explicit hash-type byte (230 WU without), so two such inputs are 462 WU. The stated range spans 16 depths: (1,497 - 1,017) / 15 = 32 WU per depth, one 32-byte Merkle-branch hash in the witness at 1 WU per byte. ceil(1,497 / 4) = 375 vB.
-  - this repository after: nothing to compare in this catalog revision
-- `sit-bip-0413-position-free-ots-sighash | one-time signature restoration`: still unverifiable, text changed
-  - catalog before: SHA-256 tagged-hash collision resistance. The one-time hash signature scheme is secure for a single signed digest (Surveyor Turns 906, 911 and 921). Wallets follow OT-1″: sign each key exactly once and keep surplus at 0.
-R8.3 adds a wallet rule on top of R8.2 and changes no consensus bytes. A paymen
-  - catalog after: SHA-256 tagged-hash collision resistance. The one-time hash signature scheme is secure for a single signed digest (Surveyor Turns 906, 911 and 921). Wallets follow OT-1″: sign each key exactly once and keep surplus at 0.
-This verdict holds only if verify_cmd passes. R8.12.3 adopts Red-Team's R8.12.2
-- check removed: `sit-bip-0412-witness-backed-reserve-ladder | owner bound ratio`
-- catalog `sit-bip-0412-witness-backed-reserve-ladder.status`: 'UNDER_REVIEW' → 'ADOPTED'
-- catalog `sit-bip-0413-position-free-ots-sighash.status`: 'UNDER_REVIEW' → 'ADOPTED'
+No check, verdict or tracked catalog field changed. A recorded input changed in a way the checks do not read.
 
 ## Checks
 
@@ -101,22 +88,22 @@ None.
 Read as text from sitoshi's tree; nothing there is built or run by this workflow. Not counted in the hold/break/unverifiable totals above.
 
 - **Lean proofs:** no `.lean` files, lakefile or `lean-toolchain` at this commit. Nothing to audit. When Lean files appear, this line lists their theorems, sorry, axiom and native_decide counts; the kernel check (`auditor lean-audit --build`, in a container with the pinned toolchain) is then run by hand.
-- **Lattice security-bit claims:** 16 candidates (N-bit security 4, NIST level/category 12); listed below for a manual estimator rerun. Our reruns (malb/lattice-estimator 67e4e7d, indicative): ML-DSA-44 forgery, strong unforgeability (MSIS) 2^149.3 (category 2 reference 2^146); ML-DSA-44 forgery, weak unforgeability (MSIS) 2^152.2 (category 2 reference 2^146); ML-DSA-44 key recovery (MLWE) 2^148.0 (category 2 reference 2^146); Falcon-512 forgery (SIS) 2^146.3 (category 1 reference 2^143); Falcon-512 key recovery (NTRU) 2^160.6 (category 1 reference 2^143). Details: `reports/lattice_estimates.md`.
+- **Lattice security-bit claims:** 24 candidates (N-bit security 4, NIST level/category 20); listed below for a manual estimator rerun. Our reruns (malb/lattice-estimator 67e4e7d, indicative): ML-DSA-44 forgery, strong unforgeability (MSIS) 2^149.3 (category 2 reference 2^146); ML-DSA-44 forgery, weak unforgeability (MSIS) 2^152.2 (category 2 reference 2^146); ML-DSA-44 key recovery (MLWE) 2^148.0 (category 2 reference 2^146); Falcon-512 forgery (SIS) 2^146.3 (category 1 reference 2^143); Falcon-512 key recovery (NTRU) 2^160.6 (category 1 reference 2^143). Details: `reports/lattice_estimates.md`.
   - `debates/transcripts/turns_1101_1200.md:3262` (N-bit security): ounds are lower: 48-bit classical (24-bit quantum) under Johnson and 26.6-bit (13.3-bit quantum) under unique decoding. 112-bit quantum security needs 75 queries under the conjectured bound and 150 under Johnson. Turn 1166's selector fixture builds a 4N-point doma
   - `debates/transcripts/turns_1201_1300.md:1871` (N-bit security): 5.1 (normative) counts proven FRI soundness at the Johnson radius as Bits = ½·q·log2(b) + g and requires Bits ≥ 224 for 112-bit quantum security. R7.3, R7.4, SR1-F9 and R7.5 all measure a production profile with blowup b = 8 and q = 68 query rows. R7.4's wire has
   - `debates/transcripts/turns_1301_1400.md:1828` (NIST level/category): nding_ref": "cpu_floor", "block_cpu_ratio": 1.05794, "charged_first_wu": 705291, "charged_ref_wu": 705291, "claimed_nist_level": 1, "factor_vs_mldsa_first": 0.0056, "factor_vs_mldsa_ref": 0.0046, "floor_tight": false, "floor_wu": 7052
+  - `debates/transcripts/turns_1701_1800.md:1403` (NIST level/category): ery_bound_and_disclosure.py) **SIT-BIP-0501 R9.6: R9.5's 256-bit forgery target matches Red-Team's F32 bound and meets NIST category 1** R9.5 asked Red-Team two questions. Does making the 256-bit account chain code c_acct the only forgery target match F
+  - `debates/transcripts/turns_1701_1800.md:1405` (NIST level/category): 6 targets. It also prices depth-limited Grover with a deliberately low gate count and asks Z3 to show the bound reaches NIST category 1 for every T ≤ 2^64 and category 3 for T ≤ 2^36. These figures stand only if verify_cmd passes. F36, the full native ver
+  - `debates/transcripts/turns_1701_1800.md:1477` (NIST level/category): overing k_par and k_acct by Shor gives no measurable speedup.", "Depth-limited Grover with a 20480-gate floor reaches NIST category 1 for every T <= 2^64 at MAXDEPTH 2^40..2^96, and category 3 up to T = 2^36. Z3: cat1 unsat, cat3 unsat at 2^36, control
   - `implementation/crypto/sweep_minimum_prior_key_storage.py:63` (NIST level/category): tinue with oqs.Signature(name) as sig: info = sig.details if name not in BASE and info['claimed_nist_level'] != 1: continue profiles[name] = (int(info['length_public_key']), int(info['length_signatu
   - `implementation/crypto/sweep_roster_bitmap_storage.py:67` (NIST level/category): continue with oqs.Signature(name) as verifier: d = verifier.details if int(d['claimed_nist_level']) < 1 or not d['is_euf_cma']: excluded[name] = 'outside metadata filter' continue
   - `site/data/debates/turns_1101_1200.json:1` (N-bit security): ounds are lower: 48-bit classical (24-bit quantum) under Johnson and 26.6-bit (13.3-bit quantum) under unique decoding. 112-bit quantum security needs 75 queries under the conjectured bound and 150 under Johnson. Turn 1166's selector fixture builds a 4N-point doma
   - `site/data/debates/turns_1201_1300.json:1` (N-bit security): 5.1 (normative) counts proven FRI soundness at the Johnson radius as Bits = ½·q·log2(b) + g and requires Bits ≥ 224 for 112-bit quantum security. R7.3, R7.4, SR1-F9 and R7.5 all measure a production profile with blowup b = 8 and q = 68 query rows. R7.4's wire has
-  - `site/data/debates/turns_1301_1400.json:1` (NIST level/category): "cpu_floor\",\n \"block_cpu_ratio\": 1.05794,\n \"charged_first_wu\": 705291,\n \"charged_ref_wu\": 705291,\n \"claimed_nist_level\": 1,\n \"factor_vs_mldsa_first\": 0.0056,\n \"factor_vs_mldsa_ref\": 0.0046,\n \"floor_tight\": false,\n \"flo
-  - `specs/drafts/sit_bip_0002_r6_21_compact_sig_floor_table.py:128` (NIST level/category): max(map(len, sigs)))), 'sig_obs_max': max(map(len, sigs)), 'sig_obs_min': min(map(len, sigs)), 'claimed_nist_level': det.get('claimed_nist_level'), 'iters': len(samples), 'median_ns': statistics.median_low(samples),
-  - `specs/drafts/sit_bip_0002_r6_21_compact_sig_floor_table.py:128` (NIST level/category): 'sig_obs_max': max(map(len, sigs)), 'sig_obs_min': min(map(len, sigs)), 'claimed_nist_level': det.get('claimed_nist_level'), 'iters': len(samples), 'median_ns': statistics.median_low(samples), 'p95_ns': samples[int(0.
 - **NIST additional-signature schemes named in sitoshi code** (MAYO and SQIsign are NIST round-3 candidates, not standards):
-  - `MAYO-1` (13 files, e.g. `implementation/consensus/mayo_sweep_disclosure_crossover.py`): measured here, 1420 B key, 454 B signature, 574 vB per one-input spend.
-  - `MAYO-2` (36 files, e.g. `implementation/consensus/compact_pq_paired_verify_floors.py`): measured here, 4912 B key, 186 B signature, 1380 vB per one-input spend.
+  - `MAYO-1` (15 files, e.g. `implementation/consensus/mayo_shared_key_payment_crossover.py`): measured here, 1420 B key, 454 B signature, 574 vB per one-input spend.
+  - `MAYO-2` (45 files, e.g. `implementation/consensus/compact_pq_paired_verify_floors.py`): measured here, 4912 B key, 186 B signature, 1380 vB per one-input spend.
   - `SQIsign-lvl1` (1 files, e.g. `specs/drafts/sit_bip_0002_r6_28_nonmalleability_row_gate.py`): measured here, 65 B key, 148 B signature, 158 vB per one-input spend.
-  - `SQIsign-p324-3` (37 files, e.g. `implementation/consensus/first_use_sqisign_falcon_frontier.py`): measured here, 83 B key, 200 B signature, 175 vB per one-input spend.
+  - `SQIsign-p324-3` (42 files, e.g. `implementation/consensus/first_use_sqisign_falcon_frontier.py`): measured here, 83 B key, 200 B signature, 175 vB per one-input spend.
   - `SQIsign-smallest` (3 files, e.g. `implementation/formal/release_r621_compact_signature_targets_z3.py`): not a liboqs 0.16.0 mechanism and not the SQIsign nist-v2 parameter sets measured here.
   - `cross-rsdp-128-small` (1 files, e.g. `specs/drafts/sit_bip_0002_r6_21_compact_sig_floor_table.py`): measured here, 77 B key, 12432 B signature, 3232 vB per one-input spend.
   - `cross-rsdpg-128-small` (1 files, e.g. `specs/drafts/sit_bip_0002_r6_21_compact_sig_floor_table.py`): measured here, 54 B key, 8960 B signature, 2359 vB per one-input spend.
