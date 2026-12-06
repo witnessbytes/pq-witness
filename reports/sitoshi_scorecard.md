@@ -2,7 +2,7 @@
 
 Pinned commit `d61d1df22dcef117698560ae2cfe000a470995b3` of https://github.com/legendarymath/sitoshi. Tree read: `d61d1df22dcef117698560ae2cfe000a470995b3`.
 
-Checks: 22 hold, 3 break, 10 unverifiable.
+Checks: 23 hold, 3 break, 9 unverifiable.
 
 Proxy notice: PROXY: this is a Lamport+ hash-based proxy, NOT an SLH-DSA STARK. Numbers derived from it are proxy estimates, not SLH-DSA measurements. A proxy figure is never counted as a measured result in this scorecard; a check that would rest on one is marked unverifiable.
 

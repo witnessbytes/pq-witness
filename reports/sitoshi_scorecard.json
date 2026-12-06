@@ -10,9 +10,9 @@
     "what_changes": "The budget arithmetic does not change between those Core versions. Verify times do change with the host and the liboqs build. Figures below use this host and liboqs 0.16.0. They are not adjusted to the EPYC or 0.18 numbers."
   },
   "counts": {
-    "holds": 22,
+    "holds": 23,
     "breaks": 3,
-    "unverifiable": 10
+    "unverifiable": 9
   },
   "proxy_notice": "PROXY: this is a Lamport+ hash-based proxy, NOT an SLH-DSA STARK. Numbers derived from it are proxy estimates, not SLH-DSA measurements.",
   "checks": [
