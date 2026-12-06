@@ -1,7 +1,7 @@
 PYTHON ?= python3
 export PYTHONPATH := $(CURDIR)
 
-.PHONY: additional-sigs additional-sigs-measure lean-audit-fixture lattice sitoshi-regtest live migration-cost ecdsa-len test report bench bench-ci regtest registry exposure stark hashlock repro repro-timing repro-risc0
+.PHONY: bip360 additional-sigs additional-sigs-measure lean-audit-fixture lattice sitoshi-regtest live migration-cost ecdsa-len test report bench bench-ci regtest registry exposure stark hashlock repro repro-timing repro-risc0
 
 test:
 	$(PYTHON) -m pytest -q
@@ -24,6 +24,10 @@ regtest:
 
 sitoshi-regtest:
 	$(PYTHON) -m auditor.sitoshi_regtest
+
+bip360:
+	$(PYTHON) -m auditor.cli bip360
+	$(PYTHON) -m auditor.bip360_regtest
 
 stark:
 	$(PYTHON) -m auditor.bench.stark

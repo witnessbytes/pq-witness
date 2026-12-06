@@ -68,6 +68,10 @@ jobs:
         run: python -m auditor.regtest
       - name: Regtest cases behind the newer sitoshi checks (hash types 0x40/0x41, leaf version, TRUC limits)
         run: python -m auditor.sitoshi_regtest --check
+      - name: BIP-360 regtest on stock Core 32.1 (P2MR output creation and spends) matches the committed measurement
+        run: python -m auditor.bip360_regtest --check
+      - name: BIP-360 rules, vectors and own-assumption checks match the committed reports
+        run: python -m auditor.cli bip360 --check
       - name: SIT-BIP-0412 rebuilds (R6.1 owner fee bound, roster carrier and recovery index) match the committed measurements
         run: |
           python -m auditor.rebuild.reserve_fee --check
