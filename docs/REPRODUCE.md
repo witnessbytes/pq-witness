@@ -83,7 +83,10 @@ With `--timing`: `liboqs_timing` (keygen, sign, verify medians of all 11 schemes
 `schnorr_timing`, and `hashlock_grind_timing` (QSB inner loop rate). With `--risc0`: `risc0_cycles` (exact: user cycles, segments,
 padded total, and the tampered-message run that must return `accepted = false`), and with `--risc0-prove` the
 composite receipt (exact: receipt, seal and journal bytes, cycles), its guest image id (info) and the prove and
-verify times (band). With `--snapshot FILE`:
+verify times (band). With `--risc0-multi`: `risc0_multi_cycles` (exact: user cycles, segments, journal bytes and
+input digest for every N in `measurements/slh_stark_multi.json`, plus the tampered runs), and with `--risc0-multi-prove`
+the N=4 composite and succinct receipts (cycles and receipt sizes exact, peak memory bounded at 1.5x, times band);
+the rule is `auditor.bench.slh_risc0_multi.compare`. With `--snapshot FILE`:
 `census_rescan` rereads the 9.5 GB UTXO snapshot and compares totals exactly.
 
 ## Tolerance policy

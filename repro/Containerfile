@@ -91,4 +91,8 @@ ENV RISC0_ZK_DIR=/home/repro/zk RISC0_RUST=${RISC0_RUST}
 RUN su repro -c "set -eu; cp -a /ref/zkvm/slh-dsa-risc0 /home/repro/zk; cd /home/repro/zk; \
     PATH=/home/repro/.risc0/toolchains/v${RISC0_RUST}-rust-x86_64-unknown-linux-gnu/bin:/home/repro/.risc0/bin:\$PATH \
     cargo build --release --locked"
+ENV RISC0_MULTI_DIR=/home/repro/zk-multi
+RUN su repro -c "set -eu; cp -a /ref/zkvm/slh-dsa-risc0-multi /home/repro/zk-multi; cd /home/repro/zk-multi; \
+    PATH=/home/repro/.risc0/toolchains/v${RISC0_RUST}-rust-x86_64-unknown-linux-gnu/bin:/home/repro/.risc0/bin:\$PATH \
+    cargo build --release --locked"
 USER repro

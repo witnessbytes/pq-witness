@@ -1,7 +1,7 @@
 PYTHON ?= python3
 export PYTHONPATH := $(CURDIR)
 
-.PHONY: bip360 additional-sigs additional-sigs-measure lean-audit-fixture lattice sitoshi-regtest live migration-cost ecdsa-len test report bench bench-ci regtest registry exposure stark hashlock repro repro-timing repro-risc0
+.PHONY: bip360 additional-sigs additional-sigs-measure lean-audit-fixture lattice sitoshi-regtest live migration-cost ecdsa-len test report bench bench-ci regtest registry exposure stark hashlock repro repro-timing repro-risc0 repro-risc0-multi repro-risc0-multi-prove
 
 test:
 	$(PYTHON) -m pytest -q
@@ -47,6 +47,13 @@ repro-timing:
 
 repro-risc0:
 	scripts/repro.sh --risc0
+
+# N-signature SLH-DSA zkVM (docs/slh-dsa-stark-aggregation.md): cycles exact; the -prove target reruns N=4 (about 1 h)
+repro-risc0-multi:
+	scripts/repro.sh --risc0-multi
+
+repro-risc0-multi-prove:
+	scripts/repro.sh --risc0-multi-prove
 
 # Rerun the sitoshi checks on a local clone: make live SITOSHI=/path/to/sitoshi
 live:

@@ -5,6 +5,8 @@
 #   scripts/repro.sh --timing           also rerun the timing benchmarks (reported against bands, never gated)
 #   scripts/repro.sh --risc0            build the risc0 target and compare zkVM executor cycles (slow first build)
 #   scripts/repro.sh --risc0-prove      also produce the composite proof (about 17 min and 9 GB RAM on 8 cores)
+#   scripts/repro.sh --risc0-multi      N-signature SLH-DSA zkVM: executor cycles for every recorded N (exact)
+#   scripts/repro.sh --risc0-multi-prove  also the N=4 composite + succinct proof (about 1 h, 4.5 GB; sizes exact, times banded)
 #   scripts/repro.sh --snapshot FILE    also rescan a mounted UTXO snapshot (utxo-965000.dat, 9.5 GB)
 #   scripts/repro.sh --no-container     same runner in a local venv (needs LIBOQS_PREFIX, BITCOIN_BIN, /tmp/sitoshi-pin)
 #   scripts/repro.sh --runtime docker   pick the runtime (default: podman if present, else docker)
@@ -24,12 +26,14 @@ while [ $# -gt 0 ]; do
     --timing) ARGS+=(--timing) ;;
     --risc0) TARGET=risc0; ARGS+=(--risc0) ;;
     --risc0-prove) TARGET=risc0; ARGS+=(--risc0-prove) ;;
+    --risc0-multi) TARGET=risc0; ARGS+=(--risc0-multi) ;;
+    --risc0-multi-prove) TARGET=risc0; ARGS+=(--risc0-multi-prove) ;;
     --snapshot) SNAPSHOT="$(realpath "$2")"; shift ;;
     --no-container) CONTAINER=0 ;;
     --runtime) RUNTIME="$2"; shift ;;
     --no-record) RECORD=0 ;;
     --out) OUT_ARG="$2"; shift ;;
-    -h|--help) sed -n '2,16p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,18p' "$0"; exit 0 ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;
   esac
   shift

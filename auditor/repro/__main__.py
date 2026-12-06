@@ -560,6 +560,57 @@ def item_risc0(prove: bool):
     return items
 
 
+def item_risc0_multi(prove: bool):
+    """N-signature SLH-DSA zkVM run (measurements/slh_stark_multi.json). Executor cycles, segments, journal and
+    input digest for every recorded N are exact; with prove, the N=4 composite and succinct receipts are rerun:
+    cycles and receipt sizes exact, peak memory bounded, times in a band. Rule: auditor.bench.slh_risc0_multi.compare."""
+    from auditor.bench import slh_risc0_multi as mm
+
+    zk = Path(os.environ.get("RISC0_MULTI_DIR") or WORK / "zkvm" / "slh-dsa-risc0-multi")
+    env = dict(os.environ)
+    home = Path(os.environ.get("HOME", "/home/repro"))
+    rust = os.environ.get("RISC0_RUST", "1.97.0")
+    env["PATH"] = f"{home}/.risc0/toolchains/v{rust}-rust-x86_64-unknown-linux-gnu/bin:{home}/.risc0/bin:{env['PATH']}"
+    if not (REF / "measurements" / "slh_stark_multi.json").is_file():
+        return [_ok("risc0_multi", "RISC Zero zkVM: N SLH-DSA verifications", "exact", "skipped", reason="measurements/slh_stark_multi.json not committed yet")]
+    ref = _load(REF / "measurements" / "slh_stark_multi.json")
+    env["SEGMENT_PO2"] = str(ref.get("segment_limit_po2") or 19)
+    env.pop("RISC0_DEV_MODE", None)
+    host = zk / "target" / "release" / "host"
+    if not host.exists():
+        b = subprocess.run(["cargo", "build", "--release", "--locked"], cwd=zk, env=env, capture_output=True, text=True, timeout=7200)
+        if b.returncode != 0:
+            return [_ok("risc0_multi", "RISC Zero zkVM: N SLH-DSA verifications", "exact", "mismatch", build_error=b.stderr[-2000:])]
+    vec = WORK / "zkvm" / "slh-dsa-risc0-multi" / "vectors.txt"
+    run_dir = OUT / "risc0_multi"
+    run_dir.mkdir(parents=True, exist_ok=True)
+    for e in ref["executor"]:
+        args = [str(host), str(vec), str(e["n"]), "exec"] + (["tamper"] if e["tamper"] else [])
+        p = subprocess.run(args, cwd=zk, env=env, capture_output=True, text=True, timeout=3600)
+        (run_dir / f"exec_{'tamper_' if e['tamper'] else ''}{e['n']}.json").write_text(p.stdout)
+    if prove:
+        subprocess.run([str(zk / "run_prove.sh"), "4", str(run_dir / "n4")], cwd=zk, env=env, capture_output=True, text=True, timeout=4 * 3600)
+    try:
+        fresh = {"executor": [mm.exec_row(mm.parse_host_output(q.read_text())) for q in sorted(run_dir.glob("exec_*.json"))],
+                 "proofs": []}
+        if prove:
+            rss = run_dir / "n4.rss"
+            fresh["proofs"] = [mm.proof_row(mm.parse_host_output((run_dir / "n4.json").read_text()),
+                                            json.loads(rss.read_text()) if rss.is_file() else None)]
+    except (ValueError, KeyError, SystemExit) as exc:
+        return [_ok("risc0_multi", "RISC Zero zkVM: N SLH-DSA verifications", "exact", "mismatch", error=str(exc)[:600])]
+    res = mm.compare(ref, fresh)
+    items = [_ok("risc0_multi_cycles", f"RISC Zero zkVM executor: N SLH-DSA-SHA2-128s verifications, N in {ref['n_executed']}, and tampered runs",
+                 "exact", "match" if not res["exact_mismatches"] and res["compared_rows"] else "mismatch",
+                 files=["measurements/slh_stark_multi.json"], differences=res["exact_mismatches"][:25])]
+    if prove:
+        items.append(_ok("risc0_multi_memory", "RISC Zero N=4 proof: peak resident memory (bounded)", "bounded",
+                         "match" if not res["bounded_violations"] else "mismatch", violations=res["bounded_violations"]))
+        items.append(_ok("risc0_multi_timing", "RISC Zero N=4 prove, compress and verify time", "band", "reported",
+                         bands=res["timing_bands"].get("4", {})))
+    return items
+
+
 # ------------------------------------------------------------------------------------------------ report
 def host_info() -> dict:
     cpu = ""
@@ -651,6 +702,8 @@ def main(argv=None) -> None:
     ap.add_argument("--timing", action="store_true", help="also run the timing benchmarks (reported, not gated)")
     ap.add_argument("--risc0", action="store_true", help="RISC Zero executor cycles (needs the risc0 image target)")
     ap.add_argument("--risc0-prove", action="store_true", help="also the composite proof (about 17 min and 4.5 GB at po2 19)")
+    ap.add_argument("--risc0-multi", action="store_true", help="N-signature SLH-DSA executor cycles (needs the risc0 image target)")
+    ap.add_argument("--risc0-multi-prove", action="store_true", help="also the N=4 composite and succinct proof (about 1 h, 4.5 GB at po2 19)")
     ap.add_argument("--snapshot", type=Path, default=None, help="re-read a mounted UTXO snapshot")
     ap.add_argument("--skip-tests", action="store_true")
     a = ap.parse_args(argv)
@@ -669,6 +722,8 @@ def main(argv=None) -> None:
         steps.append(_named("census_rescan", lambda: item_census_rescan(a.snapshot)))
     if a.risc0 or a.risc0_prove:
         steps.append(_named("risc0", lambda: item_risc0(a.risc0_prove)))
+    if a.risc0_multi or a.risc0_multi_prove:
+        steps.append(_named("risc0_multi", lambda: item_risc0_multi(a.risc0_multi_prove)))
     items = []
     for step in steps:
         name = getattr(step, "__name__", "step").removeprefix("item_")
@@ -694,7 +749,7 @@ def main(argv=None) -> None:
     rep = {
         "schema": "pq-witness/repro-report/1",
         "repo_commit": commit,
-        "mode": "+".join(m for m, on in (("fast", True), ("timing", a.timing), ("risc0", a.risc0 or a.risc0_prove), ("snapshot", bool(a.snapshot))) if on),
+        "mode": "+".join(m for m, on in (("fast", True), ("timing", a.timing), ("risc0", a.risc0 or a.risc0_prove), ("risc0-multi", a.risc0_multi or a.risc0_multi_prove), ("snapshot", bool(a.snapshot))) if on),
         "started_utc": started.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "seconds": round(time.time() - t0, 1),
         "image": json.loads(os.environ["REPRO_IMAGE_JSON"]) if os.environ.get("REPRO_IMAGE_JSON") else {},
