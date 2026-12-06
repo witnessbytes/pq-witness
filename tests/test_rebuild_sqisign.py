@@ -41,3 +41,16 @@ def test_restoration_verdicts():
     assert _row(dict(d, matches_their_published_keys=False))["verdict"] == "breaks"
     assert _row(None)["verdict"] == "unverifiable"
     assert _row(d, said="Something else.")["verdict"] == "unverifiable"
+
+
+SHORT = ("Turn 1034 restored eight same-build SQIsign authorizations. Turn 1323 ran zero cross-build archive cases because the pinned 0.16.0 header lacked "
+         "the exact algorithm identifier. Its 200-byte figure is buffer capacity. Cross-build funded-key recovery remains open.")
+
+
+def test_the_shorter_catalog_wording_is_checked_against_the_restore_count():
+    d = json.loads((ROOT / "measurements" / "sqisign_restore.json").read_text())
+    r = _row(d, said=SHORT)
+    assert r["verdict"] == "holds" and "ran no cross-build archive cases" in r["our_result"]
+    assert _row(dict(d, verified_restores=7), said=SHORT)["verdict"] == "breaks"
+    assert _row(d, said=SHORT.replace("eight", "nine"))["verdict"] == "breaks"
+    assert _row(d, said="Turn 1034 restored some authorizations.")["verdict"] == "unverifiable"

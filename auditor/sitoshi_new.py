@@ -435,15 +435,20 @@ def _count(word: str) -> int | None:
 def _restoration_check(pid: str, entry: dict, check: CheckFn, restore: dict | None) -> dict:
     """Turn 1034's indexed-seed SQIsign restoration, against auditor/rebuild/sqisign_restore.py (written from the spec text)."""
     name = "one-time signature restoration"
-    said = entry.get("verdict_summary") or ""
+    said = _text(entry)
     m = re.search(r"restored all (\w+) SQIsign authorizations.*?indexed (\d+)-byte wallet seeds.*?(\w+) wrong-seed and (\w+) wrong-index controls stopped", said, re.S)
-    if not m:
+    m2 = None if m else re.search(r"Turn 1034 restored (\w+) same-build SQIsign authorizations", said)
+    if not m and not m2:
         return check(pid, name, said[:300], "The catalog no longer states the Turn 1034 SQIsign restoration counts, so there is nothing to rebuild against.", "unverifiable")
-    theirs = m.group(0)
-    want = [_count(m.group(1)), int(m.group(2)), _count(m.group(3)), _count(m.group(4))]
+    if m:
+        theirs = m.group(0)
+        want = [_count(m.group(1)), int(m.group(2)), _count(m.group(3)), _count(m.group(4))]
+    else:   # the shorter wording (Turn 1323 onward) states only the number of same-build restores
+        theirs = m2.group(0) + ("; " + c.group(0) if (c := re.search(r"Turn 1323 ran zero cross-build archive cases[^.]*\.", said)) else "")
+        want = [_count(m2.group(1))]
     if not restore or restore.get("status") != "measured":
         return check(pid, name, theirs, "measurements/sqisign_restore.json absent (run python -m auditor.rebuild.sqisign_restore).", "unverifiable")
-    got = [restore["verified_restores"], 32, restore["wrong_seed_stops"], restore["wrong_index_stops"]]
+    got = [restore["verified_restores"], 32, restore["wrong_seed_stops"], restore["wrong_index_stops"]][:len(want)]
     same_keys = restore.get("matches_their_published_keys")
     lib = restore.get("liboqs") or {}
     ours = (f"Rebuilt from the profile-v1 text in their receipt script (SHAKE256 entropy stream keyed by a 32-byte seed and a 4-byte index; "
@@ -455,7 +460,8 @@ def _restoration_check(pid: str, entry: dict, check: CheckFn, restore: dict | No
             f"{restore['ordered_public_keys_sha256'][:16]}…, {'the same digest' if same_keys else 'not the digest'} their Turn 1034 receipt prints "
             f"({restore['their_ordered_public_keys_sha256'][:16]}…)"
             + (", so the same keys come out of a separate build of the same liboqs development line. Restoration across liboqs versions "
-               "or other SQIsign implementations is still untested, as the entry says." if same_keys else "."))
+               "or other SQIsign implementations is still untested, as the entry says." if same_keys else ".")
+            + (" Their Turn 1323 ran no cross-build archive cases, so this digest match against a separate build of the same development line is a check they did not have." if m2 and same_keys and "zero cross-build" in theirs else ""))
     ok = got == want and same_keys and not restore.get("failures")
     return check(pid, name, theirs, ours, "holds" if ok else "breaks")
 
