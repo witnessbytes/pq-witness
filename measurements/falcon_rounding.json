@@ -37,10 +37,8 @@
      "sig_len": 654,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -50,14 +48,12 @@
      "outcome": "completed",
      "pk": "0132b4cb393025c9eb5b9661a9897015b353cbe9a0a65fbd93a01e5d4f0809fa",
      "sk": "1cadb5832d82a52e433c41270a6885d047c93c4f1a3e1be88fa392215486a6bf",
-     "sig": "bbb6761f1f67ff4748dea0f96632f9932df6cf0e280d8852c485de8707838410",
-     "sig_len": 654,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -67,14 +63,12 @@
      "outcome": "completed",
      "pk": "0132b4cb393025c9eb5b9661a9897015b353cbe9a0a65fbd93a01e5d4f0809fa",
      "sk": "1cadb5832d82a52e433c41270a6885d047c93c4f1a3e1be88fa392215486a6bf",
-     "sig": "dd5a11f3f1e0ddbf71ff6cd66ffa48d915a7e596bb3798ca730285601ddaea16",
-     "sig_len": 654,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -84,14 +78,12 @@
      "outcome": "completed",
      "pk": "0132b4cb393025c9eb5b9661a9897015b353cbe9a0a65fbd93a01e5d4f0809fa",
      "sk": "1cadb5832d82a52e433c41270a6885d047c93c4f1a3e1be88fa392215486a6bf",
-     "sig": "c8e40fdc1c00b7c9b0d765b6287b80de00b5f1a6633a2a8500512c94791fe76f",
-     "sig_len": 654,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     }
    },
@@ -104,10 +96,8 @@
      "sig_len": 652,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -117,14 +107,12 @@
      "outcome": "completed",
      "pk": "569d9ed6d2c18041d835e5a6c935052c1e6be74efd4a97a7d0ad4e7103f3ae6f",
      "sk": "4a4e3f15f134f486e32987dcbfc76138a24421f722f6953411ae65689d10357b",
-     "sig": "b6989347f5d177d425217565ee4853f5dce1d36fcf026effdaf6105202b74144",
-     "sig_len": 652,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -134,14 +122,12 @@
      "outcome": "completed",
      "pk": "569d9ed6d2c18041d835e5a6c935052c1e6be74efd4a97a7d0ad4e7103f3ae6f",
      "sk": "4a4e3f15f134f486e32987dcbfc76138a24421f722f6953411ae65689d10357b",
-     "sig": "a5aa73c211d289cd805e6b9cd645cd9a166aa66c47e4b2bfb956a465f69dac3c",
-     "sig_len": 651,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -151,14 +137,12 @@
      "outcome": "completed",
      "pk": "569d9ed6d2c18041d835e5a6c935052c1e6be74efd4a97a7d0ad4e7103f3ae6f",
      "sk": "4a4e3f15f134f486e32987dcbfc76138a24421f722f6953411ae65689d10357b",
-     "sig": "7cf80009e486dce5d7e079415ae6e01e554dabcc9080fe67ed24d810d6283351",
-     "sig_len": 651,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     }
    },
@@ -171,10 +155,8 @@
      "sig_len": 656,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -184,14 +166,12 @@
      "outcome": "completed",
      "pk": "50dec173ce2947053c46757400a683af7ed11374b96e7eef60845fccac8830ef",
      "sk": "426ff422e877b641d6aa5f30d8e418667a344f2fe06cb6695a40d3f7c1a45061",
-     "sig": "7d02f908f3b75e232ca4bfc728ee0d9f64c5af5fe80de73827f861809a0b92ef",
-     "sig_len": 656,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -201,14 +181,12 @@
      "outcome": "completed",
      "pk": "50dec173ce2947053c46757400a683af7ed11374b96e7eef60845fccac8830ef",
      "sk": "426ff422e877b641d6aa5f30d8e418667a344f2fe06cb6695a40d3f7c1a45061",
-     "sig": "abaaaa46547746f5dc4d1432315bfb797aa090cfe8fffeca5b60e25c7a70941e",
-     "sig_len": 656,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -218,14 +196,12 @@
      "outcome": "completed",
      "pk": "50dec173ce2947053c46757400a683af7ed11374b96e7eef60845fccac8830ef",
      "sk": "426ff422e877b641d6aa5f30d8e418667a344f2fe06cb6695a40d3f7c1a45061",
-     "sig": "6f022c827fba8990274dff00d1a0ed9b39401b8c521fc598478b2f28d20daee1",
-     "sig_len": 656,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     }
    },
@@ -238,10 +214,8 @@
      "sig_len": 655,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -251,14 +225,12 @@
      "outcome": "completed",
      "pk": "672362e4b55ec3da88a74cef6a7356d63b92712339990849d0fe81db237f7a4e",
      "sk": "49d484b7d8481c0dfa65e6d5a8fccecd8fedd240cc570fac919bc064fb75c3b8",
-     "sig": "531994f4f4d24b996b04438649622b52c624274b586427fbba5820c58cf8d5d1",
-     "sig_len": 655,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -268,14 +240,12 @@
      "outcome": "completed",
      "pk": "672362e4b55ec3da88a74cef6a7356d63b92712339990849d0fe81db237f7a4e",
      "sk": "49d484b7d8481c0dfa65e6d5a8fccecd8fedd240cc570fac919bc064fb75c3b8",
-     "sig": "e14ec710e21577143a0b1cbc1bbab10fcea080d79bbccf402ef1bd9ad77a7446",
-     "sig_len": 655,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -285,14 +255,12 @@
      "outcome": "completed",
      "pk": "672362e4b55ec3da88a74cef6a7356d63b92712339990849d0fe81db237f7a4e",
      "sk": "49d484b7d8481c0dfa65e6d5a8fccecd8fedd240cc570fac919bc064fb75c3b8",
-     "sig": "90e1c4ff5003aa7d9a94b4bd9045e01d2f880492ea3187a230140e127db567d2",
-     "sig_len": 655,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     }
    },
@@ -305,10 +273,8 @@
      "sig_len": 654,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -318,14 +284,12 @@
      "outcome": "completed",
      "pk": "71f9e03096fe56997148f2401d4b59d0b17ba6b2eee82b461254cfdd4c43668c",
      "sk": "8983dd604d78878d2d06714c7ce89694649fa92e98fbe3a0e7ba1ea1c7d40bed",
-     "sig": "97934ddbb7234bd92477eaf114e75f47de54a2f4cbe4f72768a12993a490a3b9",
-     "sig_len": 654,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -335,14 +299,12 @@
      "outcome": "completed",
      "pk": "71f9e03096fe56997148f2401d4b59d0b17ba6b2eee82b461254cfdd4c43668c",
      "sk": "8983dd604d78878d2d06714c7ce89694649fa92e98fbe3a0e7ba1ea1c7d40bed",
-     "sig": "437d882838c3bd4be4d36b0f255002ff52d42481a796d5b1897accbf53ccd6ac",
-     "sig_len": 654,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -352,14 +314,12 @@
      "outcome": "completed",
      "pk": "71f9e03096fe56997148f2401d4b59d0b17ba6b2eee82b461254cfdd4c43668c",
      "sk": "8983dd604d78878d2d06714c7ce89694649fa92e98fbe3a0e7ba1ea1c7d40bed",
-     "sig": "7e3fe7a713adad75de0b47c56f444ced79b50eb5582d84265494f85db0eba583",
-     "sig_len": 654,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     }
    },
@@ -372,10 +332,8 @@
      "sig_len": 654,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -385,14 +343,12 @@
      "outcome": "completed",
      "pk": "cbee16bc8287f6b423abaf50ef173a7ccea5899f7036a957be1352e1ac09535d",
      "sk": "6b3e361038c376142857ab6cb2539efc8933cd9b0ace8ef005d0cc4f7d6e7295",
-     "sig": "c597d611e5c4b938454168fff5505a8fc7a95b6bef4f43afd6c3a3c1f260f52a",
-     "sig_len": 654,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -402,14 +358,12 @@
      "outcome": "completed",
      "pk": "cbee16bc8287f6b423abaf50ef173a7ccea5899f7036a957be1352e1ac09535d",
      "sk": "6b3e361038c376142857ab6cb2539efc8933cd9b0ace8ef005d0cc4f7d6e7295",
-     "sig": "4382ea62affe2b35f5c976a1b10ebe686dd2418b18bbc84c4bd6f46e7e35ca2e",
-     "sig_len": 654,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -419,14 +373,12 @@
      "outcome": "completed",
      "pk": "cbee16bc8287f6b423abaf50ef173a7ccea5899f7036a957be1352e1ac09535d",
      "sk": "6b3e361038c376142857ab6cb2539efc8933cd9b0ace8ef005d0cc4f7d6e7295",
-     "sig": "016c77cd3cd88f9a336453e27f500fa6944a05d5d52a0c7f288236a834df76a7",
-     "sig_len": 654,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     }
    },
@@ -439,10 +391,8 @@
      "sig_len": 656,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -452,14 +402,12 @@
      "outcome": "completed",
      "pk": "27fb2c9f6dafa7941ec36635c2c8ad079f8485dedff919403ad45a006b65654f",
      "sk": "c8040eb228c2c612b791aaf09320d89b6e3e253720815437ea8169ffd698e32f",
-     "sig": "07948a36ff4006e28da724d1ed845d6c3660ba4f0599ba918e1b9725fe2a4599",
-     "sig_len": 656,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -469,14 +417,12 @@
      "outcome": "completed",
      "pk": "27fb2c9f6dafa7941ec36635c2c8ad079f8485dedff919403ad45a006b65654f",
      "sk": "c8040eb228c2c612b791aaf09320d89b6e3e253720815437ea8169ffd698e32f",
-     "sig": "9a26218a5f0faa425d8de49b6851997936ca56d86e3fbfa5058253988629c22f",
-     "sig_len": 656,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -486,14 +432,12 @@
      "outcome": "completed",
      "pk": "27fb2c9f6dafa7941ec36635c2c8ad079f8485dedff919403ad45a006b65654f",
      "sk": "c8040eb228c2c612b791aaf09320d89b6e3e253720815437ea8169ffd698e32f",
-     "sig": "ceb3c43647437203346f54f79a47e5269d2c3a6287e84b7f5542e687a1238c91",
-     "sig_len": 656,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     }
    },
@@ -506,10 +450,8 @@
      "sig_len": 656,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -519,14 +461,12 @@
      "outcome": "completed",
      "pk": "3406ff7d04c1fbf752583f555ca5fcadb0520dd085dbd87eaed600a51c4f5750",
      "sk": "44f632aba21a7d6d97c98d0e5cd454616a9823b0e0298bbb33d108aa8afe1422",
-     "sig": "e912c935a069631e05f5e3c81bb34d3685e0a7e2e25d5c586748dc0710bc5889",
-     "sig_len": 656,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -536,14 +476,12 @@
      "outcome": "completed",
      "pk": "3406ff7d04c1fbf752583f555ca5fcadb0520dd085dbd87eaed600a51c4f5750",
      "sk": "44f632aba21a7d6d97c98d0e5cd454616a9823b0e0298bbb33d108aa8afe1422",
-     "sig": "cccf22b62554e66084937e106f914b492bf1b9700de004578cf0d8405cd30c74",
-     "sig_len": 656,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -553,14 +491,12 @@
      "outcome": "completed",
      "pk": "3406ff7d04c1fbf752583f555ca5fcadb0520dd085dbd87eaed600a51c4f5750",
      "sk": "44f632aba21a7d6d97c98d0e5cd454616a9823b0e0298bbb33d108aa8afe1422",
-     "sig": "98a9dd9ba77e9ddf45a23e62d038cb3c20af8d38bc5a892d62715d6dce037fa2",
-     "sig_len": 655,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     }
    }
@@ -575,10 +511,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -588,14 +522,12 @@
      "outcome": "completed",
      "pk": "0132b4cb393025c9eb5b9661a9897015b353cbe9a0a65fbd93a01e5d4f0809fa",
      "sk": "1cadb5832d82a52e433c41270a6885d047c93c4f1a3e1be88fa392215486a6bf",
-     "sig": "bd08e15f9fccf834a6926e31db7f1e658360766a8553c5e612aee737835f198c",
-     "sig_len": 666,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -605,14 +537,12 @@
      "outcome": "completed",
      "pk": "0132b4cb393025c9eb5b9661a9897015b353cbe9a0a65fbd93a01e5d4f0809fa",
      "sk": "1cadb5832d82a52e433c41270a6885d047c93c4f1a3e1be88fa392215486a6bf",
-     "sig": "f80148d8357360df553b6f3025eccbeffd9822ab929fb0f8287ba35070e4402e",
-     "sig_len": 666,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -622,14 +552,12 @@
      "outcome": "completed",
      "pk": "0132b4cb393025c9eb5b9661a9897015b353cbe9a0a65fbd93a01e5d4f0809fa",
      "sk": "1cadb5832d82a52e433c41270a6885d047c93c4f1a3e1be88fa392215486a6bf",
-     "sig": "ce88dd39bc6d8b895223616933100e0e2b7952e57d822aac87faf6e0d816fc21",
-     "sig_len": 666,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     }
    },
@@ -642,10 +570,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -655,14 +581,12 @@
      "outcome": "completed",
      "pk": "569d9ed6d2c18041d835e5a6c935052c1e6be74efd4a97a7d0ad4e7103f3ae6f",
      "sk": "4a4e3f15f134f486e32987dcbfc76138a24421f722f6953411ae65689d10357b",
-     "sig": "7fb7ac85172170c85556deaecff9c497d2d9dedf07453fd0d6a67bbb19e1085a",
-     "sig_len": 666,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -672,14 +596,12 @@
      "outcome": "completed",
      "pk": "569d9ed6d2c18041d835e5a6c935052c1e6be74efd4a97a7d0ad4e7103f3ae6f",
      "sk": "4a4e3f15f134f486e32987dcbfc76138a24421f722f6953411ae65689d10357b",
-     "sig": "d814360579726ce57da3258d013dac200782d5ad47ea47cabfa96a504ff6b1c0",
-     "sig_len": 666,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -689,14 +611,12 @@
      "outcome": "completed",
      "pk": "569d9ed6d2c18041d835e5a6c935052c1e6be74efd4a97a7d0ad4e7103f3ae6f",
      "sk": "4a4e3f15f134f486e32987dcbfc76138a24421f722f6953411ae65689d10357b",
-     "sig": "6cbe207076b36c3f0d795613731af2abf578d19be66374f2fe1b906db397eea8",
-     "sig_len": 666,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     }
    },
@@ -709,10 +629,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -722,14 +640,12 @@
      "outcome": "completed",
      "pk": "50dec173ce2947053c46757400a683af7ed11374b96e7eef60845fccac8830ef",
      "sk": "426ff422e877b641d6aa5f30d8e418667a344f2fe06cb6695a40d3f7c1a45061",
-     "sig": "767815637f33accca8b3ba0e6714a6ba96bc1d53f967b13aa03fac8eff5d7ad0",
-     "sig_len": 666,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -739,14 +655,12 @@
      "outcome": "completed",
      "pk": "50dec173ce2947053c46757400a683af7ed11374b96e7eef60845fccac8830ef",
      "sk": "426ff422e877b641d6aa5f30d8e418667a344f2fe06cb6695a40d3f7c1a45061",
-     "sig": "cffe26e35a07a97b4ea9b3cbf7e49603c67cbf3d5c9ddc84d6fce44de8c0dd72",
-     "sig_len": 666,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -756,14 +670,12 @@
      "outcome": "completed",
      "pk": "50dec173ce2947053c46757400a683af7ed11374b96e7eef60845fccac8830ef",
      "sk": "426ff422e877b641d6aa5f30d8e418667a344f2fe06cb6695a40d3f7c1a45061",
-     "sig": "08a6dcdd11831541aed4cf54e8e3a6de4367a7af048a611ff3253bc752b0ba38",
-     "sig_len": 666,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     }
    },
@@ -776,10 +688,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -789,14 +699,12 @@
      "outcome": "completed",
      "pk": "672362e4b55ec3da88a74cef6a7356d63b92712339990849d0fe81db237f7a4e",
      "sk": "49d484b7d8481c0dfa65e6d5a8fccecd8fedd240cc570fac919bc064fb75c3b8",
-     "sig": "4028cb4a0dab6ae041ab6dfa11d611b948a578e5617ad43f9c88e251eec8216d",
-     "sig_len": 666,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -806,14 +714,12 @@
      "outcome": "completed",
      "pk": "672362e4b55ec3da88a74cef6a7356d63b92712339990849d0fe81db237f7a4e",
      "sk": "49d484b7d8481c0dfa65e6d5a8fccecd8fedd240cc570fac919bc064fb75c3b8",
-     "sig": "fd0d0bc108b58c1d5b1dcc01fc7ae1520c01348f2bd37c5edbf1e489f2424f1f",
-     "sig_len": 666,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -823,14 +729,12 @@
      "outcome": "completed",
      "pk": "672362e4b55ec3da88a74cef6a7356d63b92712339990849d0fe81db237f7a4e",
      "sk": "49d484b7d8481c0dfa65e6d5a8fccecd8fedd240cc570fac919bc064fb75c3b8",
-     "sig": "6ea5ee2715c62de5cd59fb9870afa2aab70427b14a47b67f4a57c3478ae4b37a",
-     "sig_len": 666,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     }
    },
@@ -843,10 +747,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -856,14 +758,12 @@
      "outcome": "completed",
      "pk": "71f9e03096fe56997148f2401d4b59d0b17ba6b2eee82b461254cfdd4c43668c",
      "sk": "8983dd604d78878d2d06714c7ce89694649fa92e98fbe3a0e7ba1ea1c7d40bed",
-     "sig": "2cbe031fdaa8055e7a9f5edb55675048dfcde557867b19e19bf65ed8eb63a7c3",
-     "sig_len": 666,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -873,14 +773,12 @@
      "outcome": "completed",
      "pk": "71f9e03096fe56997148f2401d4b59d0b17ba6b2eee82b461254cfdd4c43668c",
      "sk": "8983dd604d78878d2d06714c7ce89694649fa92e98fbe3a0e7ba1ea1c7d40bed",
-     "sig": "5edeeecc4613605c75139ff8d28404e1efb20cf5618d22a53c5d23c6f3aa65cb",
-     "sig_len": 666,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -890,14 +788,12 @@
      "outcome": "completed",
      "pk": "71f9e03096fe56997148f2401d4b59d0b17ba6b2eee82b461254cfdd4c43668c",
      "sk": "8983dd604d78878d2d06714c7ce89694649fa92e98fbe3a0e7ba1ea1c7d40bed",
-     "sig": "be25a77c58afa670bfa8f7fd08ae959d6978e53a5b01817b19583c23c8c9609d",
-     "sig_len": 666,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     }
    },
@@ -910,10 +806,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -923,14 +817,12 @@
      "outcome": "completed",
      "pk": "cbee16bc8287f6b423abaf50ef173a7ccea5899f7036a957be1352e1ac09535d",
      "sk": "6b3e361038c376142857ab6cb2539efc8933cd9b0ace8ef005d0cc4f7d6e7295",
-     "sig": "1c46b3e0da7a8453935d03fecd6f6fcdaf67c2f9c34cbb6b8315c869a5a48255",
-     "sig_len": 666,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -940,14 +832,12 @@
      "outcome": "completed",
      "pk": "cbee16bc8287f6b423abaf50ef173a7ccea5899f7036a957be1352e1ac09535d",
      "sk": "6b3e361038c376142857ab6cb2539efc8933cd9b0ace8ef005d0cc4f7d6e7295",
-     "sig": "eebcf592c6090008c243445b88d42d7f07c23e3a6cc00e603dc706efaa5a89d0",
-     "sig_len": 666,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -957,14 +847,12 @@
      "outcome": "completed",
      "pk": "cbee16bc8287f6b423abaf50ef173a7ccea5899f7036a957be1352e1ac09535d",
      "sk": "6b3e361038c376142857ab6cb2539efc8933cd9b0ace8ef005d0cc4f7d6e7295",
-     "sig": "d4da283bcbec0f8db9bde9857fb40d2254661433725d66ca39ca524f28cae901",
-     "sig_len": 666,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     }
    },
@@ -977,10 +865,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -990,14 +876,12 @@
      "outcome": "completed",
      "pk": "27fb2c9f6dafa7941ec36635c2c8ad079f8485dedff919403ad45a006b65654f",
      "sk": "c8040eb228c2c612b791aaf09320d89b6e3e253720815437ea8169ffd698e32f",
-     "sig": "01b14ddb5b8b695a9e5ed7c2dc26bf959e4ae37cf598ae33564a455a7a51d538",
-     "sig_len": 666,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -1007,14 +891,12 @@
      "outcome": "completed",
      "pk": "27fb2c9f6dafa7941ec36635c2c8ad079f8485dedff919403ad45a006b65654f",
      "sk": "c8040eb228c2c612b791aaf09320d89b6e3e253720815437ea8169ffd698e32f",
-     "sig": "6b0d44148aeb119496e6481fba973948b695a5810e6ca98fa03cb801e9f0715b",
-     "sig_len": 666,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -1024,14 +906,12 @@
      "outcome": "completed",
      "pk": "27fb2c9f6dafa7941ec36635c2c8ad079f8485dedff919403ad45a006b65654f",
      "sk": "c8040eb228c2c612b791aaf09320d89b6e3e253720815437ea8169ffd698e32f",
-     "sig": "3a8164cb424a130e4be286facf52880af7a4d21dd737f128c9687eb661fdd8a3",
-     "sig_len": 666,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     }
    },
@@ -1044,10 +924,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -1057,14 +935,12 @@
      "outcome": "completed",
      "pk": "3406ff7d04c1fbf752583f555ca5fcadb0520dd085dbd87eaed600a51c4f5750",
      "sk": "44f632aba21a7d6d97c98d0e5cd454616a9823b0e0298bbb33d108aa8afe1422",
-     "sig": "619ac4601d0cc324d971b58942196b79d88524db7e83c63008e875afb2ce52c8",
-     "sig_len": 666,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -1074,14 +950,12 @@
      "outcome": "completed",
      "pk": "3406ff7d04c1fbf752583f555ca5fcadb0520dd085dbd87eaed600a51c4f5750",
      "sk": "44f632aba21a7d6d97c98d0e5cd454616a9823b0e0298bbb33d108aa8afe1422",
-     "sig": "55fe14bc1227f76e9d3bd75d1709af572de61d3df63ee15d847ad3fe906cf70d",
-     "sig_len": 666,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -1091,14 +965,12 @@
      "outcome": "completed",
      "pk": "3406ff7d04c1fbf752583f555ca5fcadb0520dd085dbd87eaed600a51c4f5750",
      "sk": "44f632aba21a7d6d97c98d0e5cd454616a9823b0e0298bbb33d108aa8afe1422",
-     "sig": "54b982a3364ebf89b502b72eaae9968c5375d89ab3ff4513cb223ae6d013bcfd",
-     "sig_len": 666,
+     "sig": null,
+     "sig_len": null,
      "sign_rc": 0,
      "verifies_at_nearest": false,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": null,
      "mode_restored_by_library": true
     }
    }
@@ -1113,10 +985,8 @@
      "sig_len": 654,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -1127,10 +997,8 @@
      "sig_len": 654,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:downward": {
@@ -1141,10 +1009,8 @@
      "sig_len": 654,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -1155,10 +1021,8 @@
      "sig_len": 654,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:upward": {
@@ -1169,10 +1033,8 @@
      "sig_len": 654,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -1183,10 +1045,8 @@
      "sig_len": 654,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:toward_zero": {
@@ -1197,10 +1057,8 @@
      "sig_len": 654,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     }
    },
@@ -1213,10 +1071,8 @@
      "sig_len": 652,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -1227,10 +1083,8 @@
      "sig_len": 652,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:downward": {
@@ -1241,10 +1095,8 @@
      "sig_len": 652,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -1255,10 +1107,8 @@
      "sig_len": 652,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:upward": {
@@ -1269,10 +1119,8 @@
      "sig_len": 652,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -1283,10 +1131,8 @@
      "sig_len": 652,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:toward_zero": {
@@ -1297,10 +1143,8 @@
      "sig_len": 652,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     }
    },
@@ -1313,10 +1157,8 @@
      "sig_len": 656,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -1327,10 +1169,8 @@
      "sig_len": 656,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:downward": {
@@ -1341,10 +1181,8 @@
      "sig_len": 656,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -1355,10 +1193,8 @@
      "sig_len": 656,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:upward": {
@@ -1369,10 +1205,8 @@
      "sig_len": 656,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -1383,10 +1217,8 @@
      "sig_len": 656,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:toward_zero": {
@@ -1397,10 +1229,8 @@
      "sig_len": 656,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     }
    },
@@ -1413,10 +1243,8 @@
      "sig_len": 655,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -1427,10 +1255,8 @@
      "sig_len": 655,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:downward": {
@@ -1441,10 +1267,8 @@
      "sig_len": 655,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -1455,10 +1279,8 @@
      "sig_len": 655,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:upward": {
@@ -1469,10 +1291,8 @@
      "sig_len": 655,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -1483,10 +1303,8 @@
      "sig_len": 655,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:toward_zero": {
@@ -1497,10 +1315,8 @@
      "sig_len": 655,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     }
    },
@@ -1513,10 +1329,8 @@
      "sig_len": 654,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -1527,10 +1341,8 @@
      "sig_len": 654,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:downward": {
@@ -1541,10 +1353,8 @@
      "sig_len": 654,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -1555,10 +1365,8 @@
      "sig_len": 654,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:upward": {
@@ -1569,10 +1377,8 @@
      "sig_len": 654,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -1583,10 +1389,8 @@
      "sig_len": 654,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:toward_zero": {
@@ -1597,10 +1401,8 @@
      "sig_len": 654,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     }
    },
@@ -1613,10 +1415,8 @@
      "sig_len": 654,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -1627,10 +1427,8 @@
      "sig_len": 654,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:downward": {
@@ -1641,10 +1439,8 @@
      "sig_len": 654,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -1655,10 +1451,8 @@
      "sig_len": 654,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:upward": {
@@ -1669,10 +1463,8 @@
      "sig_len": 654,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -1683,10 +1475,8 @@
      "sig_len": 654,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:toward_zero": {
@@ -1697,10 +1487,8 @@
      "sig_len": 654,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     }
    },
@@ -1713,10 +1501,8 @@
      "sig_len": 656,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -1727,10 +1513,8 @@
      "sig_len": 656,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:downward": {
@@ -1741,10 +1525,8 @@
      "sig_len": 656,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -1755,10 +1537,8 @@
      "sig_len": 656,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:upward": {
@@ -1769,10 +1549,8 @@
      "sig_len": 656,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -1783,10 +1561,8 @@
      "sig_len": 656,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:toward_zero": {
@@ -1797,10 +1573,8 @@
      "sig_len": 656,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     }
    },
@@ -1813,10 +1587,8 @@
      "sig_len": 656,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -1827,10 +1599,8 @@
      "sig_len": 656,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:downward": {
@@ -1841,10 +1611,8 @@
      "sig_len": 656,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -1855,10 +1623,8 @@
      "sig_len": 656,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:upward": {
@@ -1869,10 +1635,8 @@
      "sig_len": 656,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -1883,10 +1647,8 @@
      "sig_len": 656,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:toward_zero": {
@@ -1897,10 +1659,8 @@
      "sig_len": 656,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     }
    }
@@ -1915,10 +1675,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -1929,10 +1687,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:downward": {
@@ -1943,10 +1699,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -1957,10 +1711,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:upward": {
@@ -1971,10 +1723,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -1985,10 +1735,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:toward_zero": {
@@ -1999,10 +1747,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     }
    },
@@ -2015,10 +1761,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -2029,10 +1773,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:downward": {
@@ -2043,10 +1785,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -2057,10 +1797,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:upward": {
@@ -2071,10 +1809,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -2085,10 +1821,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:toward_zero": {
@@ -2099,10 +1833,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     }
    },
@@ -2115,10 +1847,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -2129,10 +1859,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:downward": {
@@ -2143,10 +1871,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -2157,10 +1883,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:upward": {
@@ -2171,10 +1895,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -2185,10 +1907,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:toward_zero": {
@@ -2199,10 +1919,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     }
    },
@@ -2215,10 +1933,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -2229,10 +1945,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:downward": {
@@ -2243,10 +1957,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -2257,10 +1969,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:upward": {
@@ -2271,10 +1981,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -2285,10 +1993,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:toward_zero": {
@@ -2299,10 +2005,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     }
    },
@@ -2315,10 +2019,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -2329,10 +2031,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:downward": {
@@ -2343,10 +2043,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -2357,10 +2055,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:upward": {
@@ -2371,10 +2067,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -2385,10 +2079,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:toward_zero": {
@@ -2399,10 +2091,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     }
    },
@@ -2415,10 +2105,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -2429,10 +2117,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:downward": {
@@ -2443,10 +2129,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -2457,10 +2141,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:upward": {
@@ -2471,10 +2153,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -2485,10 +2165,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:toward_zero": {
@@ -2499,10 +2177,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     }
    },
@@ -2515,10 +2191,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -2529,10 +2203,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:downward": {
@@ -2543,10 +2215,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -2557,10 +2227,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:upward": {
@@ -2571,10 +2239,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -2585,10 +2251,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:toward_zero": {
@@ -2599,10 +2263,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     }
    },
@@ -2615,10 +2277,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:downward": {
@@ -2629,10 +2289,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:downward": {
@@ -2643,10 +2301,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:upward": {
@@ -2657,10 +2313,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:upward": {
@@ -2671,10 +2325,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "full:toward_zero": {
@@ -2685,10 +2337,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     },
     "archived:toward_zero": {
@@ -2699,10 +2349,8 @@
      "sig_len": 666,
      "sign_rc": 0,
      "verifies_at_nearest": true,
-     "rng_bytes": [
-      48,
-      88
-     ],
+     "keygen_rng_bytes": 48,
+     "sign_rng_bytes": 88,
      "mode_restored_by_library": true
     }
    }

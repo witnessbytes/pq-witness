@@ -71,9 +71,12 @@ def one_run(exe: Path, alg: str, km: int, sm: int, files: tuple[Path, Path]) -> 
     if d.get("keypair_rc") != 0:
         return {"outcome": "keygen_failed", "keypair_rc": d.get("keypair_rc")}
     h = lambda k: hashlib.sha256(bytes.fromhex(d[k])).hexdigest()
-    return {"outcome": "completed", "pk": h("pk"), "sk": h("sk"), "sig": h("sig") if d["sign_rc"] == 0 else None, "sig_len": d["sig_len"],
-            "sign_rc": d["sign_rc"], "verifies_at_nearest": bool(d["verifies_at_nearest"]),
-            "rng_bytes": [d["keygen_rng_bytes"], d["sign_rng_bytes"]], "mode_restored_by_library": bool(d["mode_after_sign_matches_request"])}
+    ok = bool(d["verifies_at_nearest"])
+    # A signature that does not verify is whatever the hardware computed under the directed mode (and how many random bytes the
+    # rejection loop drew); it is not reproducible across CPUs, so only its absence from the "verifies" column is recorded.
+    return {"outcome": "completed", "pk": h("pk"), "sk": h("sk"), "sig": h("sig") if ok else None, "sig_len": d["sig_len"] if ok else None,
+            "sign_rc": d["sign_rc"], "verifies_at_nearest": ok, "keygen_rng_bytes": d["keygen_rng_bytes"],
+            "sign_rng_bytes": d["sign_rng_bytes"] if ok else None, "mode_restored_by_library": bool(d["mode_after_sign_matches_request"])}
 
 
 def host() -> dict:
@@ -176,6 +179,14 @@ def main() -> None:
         fresh = run()
         exact = ("runs", "summary", "cross_build", "liboqs", "seeds", "modes")
         diffs = [k for k in exact if committed[k] != fresh[k]]
+        for k in diffs:
+            if k == "runs":
+                bad = [(key, seed, case) for key, ps in fresh["runs"].items() for seed, cs in ps.items() for case, r in cs.items()
+                       if committed["runs"].get(key, {}).get(seed, {}).get(case) != r]
+                print(f"  {len(bad)} runs differ, first: {bad[:5]}")
+                if bad:
+                    key, seed, case = bad[0]
+                    print("  committed:", committed["runs"][key][seed][case], "\n  fresh:    ", fresh["runs"][key][seed][case])
         host_same = committed["host"] == fresh["host"]
         print("falcon_rounding: " + ("exact match" if not diffs else f"differs in {diffs}") + ("" if host_same else f"; host differs: {fresh['host']}"))
         raise SystemExit(1 if diffs else 0)
