@@ -1,23 +1,32 @@
 # Live sitoshi scorecard
 
-sitoshi commit [`af002103d06e`](https://github.com/legendarymath/sitoshi/tree/af002103d06e97aa3b7c4c2046cb75dd1579b048) (2026-12-06T01:27:20Z, Turn #1366). Recorded 2026-12-06T01:28:13Z by `.github/workflows/live-scorecard.yml`.
+sitoshi commit [`16a9a078f243`](https://github.com/legendarymath/sitoshi/tree/16a9a078f2439884dcf7aefe9c18705b7a778f0f) (2026-12-06T07:27:14Z, Turn #1684). Recorded 2026-12-06T07:28:02Z by `.github/workflows/live-scorecard.yml`.
 
-**41 hold, 3 break, 14 unverifiable** (58 checks over 22 of 22 catalog entries).
+**39 hold, 3 break, 15 unverifiable** (57 checks over 22 of 22 catalog entries).
 
 A check holds when the catalog statement and a measurement in this repository agree, breaks when they disagree, and is unverifiable when this repository did not measure that statement. The checks and their wording are the ones in `auditor/compare_sitoshi.py`; this page reruns them on sitoshi's latest `main`. Our measurements do not change between runs unless this repository commits new ones.
 
 ## What changed since the previous record
 
 Why this record exists: only sitoshi's tree changed.
+- sitoshi `BIP-360 conformance scan (catalog, carrier, R6.14, receive policy, classifier, leaf drafts)`: changed
 - sitoshi `math lab scan (Lean files, lattice claims, candidate mechanism names)`: changed
 - sitoshi `specs/drafts/ (file names)`: changed
 - sitoshi `specs/proposals/catalog.json`: changed
 
+- `sit-bip-0412-witness-backed-reserve-ladder | challenge weight cap arithmetic`: holds → unverifiable
+  - catalog before: bare(d)+462 WU (1,017 to 1,497 WU), so a pin is capped at 375 vB
+  - catalog after: catalog no longer states the bare(d) cap
+  - this repository before: A P2TR key-path input weighs 4 x 41 + (1 + 1 + 65) = 231 WU with an explicit hash-type byte (230 WU without), so two such inputs are 462 WU. The stated range spans 16 depths: (1,497 - 1,017) / 15 = 32 WU per depth, one 32-byte Merkle-branch hash in the witness at 1 WU per byte. ceil(1,497 / 4) = 375 vB.
+  - this repository after: nothing to compare in this catalog revision
 - `sit-bip-0413-position-free-ots-sighash | one-time signature restoration`: still unverifiable, text changed
   - catalog before: SHA-256 tagged-hash collision resistance. The one-time hash signature scheme is secure for a single signed digest (Surveyor Turns 906, 911 and 921). Wallets follow OT-1″: sign each key exactly once and keep surplus at 0.
-Red-Team does not clear R8.1. Finding R81-F1: clause (ii) locks only after the 
-  - catalog after: SHA-256 tagged-hash collision resistance. The one-time hash signature scheme is secure for a single signed digest (Surveyor Turns 906, 911 and 921). Wallets follow OT-1″: sign each key exactly once and keep surplus at 0.
 R8.3 adds a wallet rule on top of R8.2 and changes no consensus bytes. A paymen
+  - catalog after: SHA-256 tagged-hash collision resistance. The one-time hash signature scheme is secure for a single signed digest (Surveyor Turns 906, 911 and 921). Wallets follow OT-1″: sign each key exactly once and keep surplus at 0.
+This verdict holds only if verify_cmd passes. R8.12.3 adopts Red-Team's R8.12.2
+- check removed: `sit-bip-0412-witness-backed-reserve-ladder | owner bound ratio`
+- catalog `sit-bip-0412-witness-backed-reserve-ladder.status`: 'UNDER_REVIEW' → 'ADOPTED'
+- catalog `sit-bip-0413-position-free-ots-sighash.status`: 'UNDER_REVIEW' → 'ADOPTED'
 
 ## Checks
 
@@ -58,8 +67,7 @@ R8.3 adds a wallet rule on top of R8.2 and changes no consensus bytes. A paymen
 | `sit-bip-0401-exposed-key-rate-limit` | Taproot throttle | holds |
 | `sit-bip-0401-exposed-key-rate-limit` | NUMS internal keys are exposed | holds |
 | `sit-bip-0401-exposed-key-rate-limit` | secp256k1 key and signature length | holds |
-| `sit-bip-0412-witness-backed-reserve-ladder` | challenge weight cap arithmetic | holds |
-| `sit-bip-0412-witness-backed-reserve-ladder` | owner bound ratio | holds |
+| `sit-bip-0412-witness-backed-reserve-ladder` | challenge weight cap arithmetic | unverifiable |
 | `sit-bip-0412-witness-backed-reserve-ladder` | witness-indexed recovery extension | holds |
 | `sit-bip-0413-position-free-ots-sighash` | hash types 0x40/0x41 need a new leaf or key version | holds |
 | `sit-bip-0413-position-free-ots-sighash` | TRUC and package limits used by R3 | holds |
@@ -93,21 +101,22 @@ None.
 Read as text from sitoshi's tree; nothing there is built or run by this workflow. Not counted in the hold/break/unverifiable totals above.
 
 - **Lean proofs:** no `.lean` files, lakefile or `lean-toolchain` at this commit. Nothing to audit. When Lean files appear, this line lists their theorems, sorry, axiom and native_decide counts; the kernel check (`auditor lean-audit --build`, in a container with the pinned toolchain) is then run by hand.
-- **Lattice security-bit claims:** 17 candidates (N-bit security 4, NIST level/category 13); listed below for a manual estimator rerun. Our reruns (malb/lattice-estimator 67e4e7d, indicative): ML-DSA-44 forgery, strong unforgeability (MSIS) 2^149.3 (category 2 reference 2^146); ML-DSA-44 forgery, weak unforgeability (MSIS) 2^152.2 (category 2 reference 2^146); ML-DSA-44 key recovery (MLWE) 2^148.0 (category 2 reference 2^146); Falcon-512 forgery (SIS) 2^146.3 (category 1 reference 2^143); Falcon-512 key recovery (NTRU) 2^160.6 (category 1 reference 2^143). Details: `reports/lattice_estimates.md`.
+- **Lattice security-bit claims:** 16 candidates (N-bit security 4, NIST level/category 12); listed below for a manual estimator rerun. Our reruns (malb/lattice-estimator 67e4e7d, indicative): ML-DSA-44 forgery, strong unforgeability (MSIS) 2^149.3 (category 2 reference 2^146); ML-DSA-44 forgery, weak unforgeability (MSIS) 2^152.2 (category 2 reference 2^146); ML-DSA-44 key recovery (MLWE) 2^148.0 (category 2 reference 2^146); Falcon-512 forgery (SIS) 2^146.3 (category 1 reference 2^143); Falcon-512 key recovery (NTRU) 2^160.6 (category 1 reference 2^143). Details: `reports/lattice_estimates.md`.
   - `debates/transcripts/turns_1101_1200.md:3262` (N-bit security): ounds are lower: 48-bit classical (24-bit quantum) under Johnson and 26.6-bit (13.3-bit quantum) under unique decoding. 112-bit quantum security needs 75 queries under the conjectured bound and 150 under Johnson. Turn 1166's selector fixture builds a 4N-point doma
   - `debates/transcripts/turns_1201_1300.md:1871` (N-bit security): 5.1 (normative) counts proven FRI soundness at the Johnson radius as Bits = ½·q·log2(b) + g and requires Bits ≥ 224 for 112-bit quantum security. R7.3, R7.4, SR1-F9 and R7.5 all measure a production profile with blowup b = 8 and q = 68 query rows. R7.4's wire has
-  - `debates/transcripts/turns_1301_1400.md:1793` (NIST level/category): nding_ref": "cpu_floor", "block_cpu_ratio": 1.05794, "charged_first_wu": 705291, "charged_ref_wu": 705291, "claimed_nist_level": 1, "factor_vs_mldsa_first": 0.0056, "factor_vs_mldsa_ref": 0.0046, "floor_tight": false, "floor_wu": 7052
+  - `debates/transcripts/turns_1301_1400.md:1828` (NIST level/category): nding_ref": "cpu_floor", "block_cpu_ratio": 1.05794, "charged_first_wu": 705291, "charged_ref_wu": 705291, "claimed_nist_level": 1, "factor_vs_mldsa_first": 0.0056, "factor_vs_mldsa_ref": 0.0046, "floor_tight": false, "floor_wu": 7052
   - `implementation/crypto/sweep_minimum_prior_key_storage.py:63` (NIST level/category): tinue with oqs.Signature(name) as sig: info = sig.details if name not in BASE and info['claimed_nist_level'] != 1: continue profiles[name] = (int(info['length_public_key']), int(info['length_signatu
   - `implementation/crypto/sweep_roster_bitmap_storage.py:67` (NIST level/category): continue with oqs.Signature(name) as verifier: d = verifier.details if int(d['claimed_nist_level']) < 1 or not d['is_euf_cma']: excluded[name] = 'outside metadata filter' continue
   - `site/data/debates/turns_1101_1200.json:1` (N-bit security): ounds are lower: 48-bit classical (24-bit quantum) under Johnson and 26.6-bit (13.3-bit quantum) under unique decoding. 112-bit quantum security needs 75 queries under the conjectured bound and 150 under Johnson. Turn 1166's selector fixture builds a 4N-point doma
   - `site/data/debates/turns_1201_1300.json:1` (N-bit security): 5.1 (normative) counts proven FRI soundness at the Johnson radius as Bits = ½·q·log2(b) + g and requires Bits ≥ 224 for 112-bit quantum security. R7.3, R7.4, SR1-F9 and R7.5 all measure a production profile with blowup b = 8 and q = 68 query rows. R7.4's wire has
   - `site/data/debates/turns_1301_1400.json:1` (NIST level/category): "cpu_floor\",\n \"block_cpu_ratio\": 1.05794,\n \"charged_first_wu\": 705291,\n \"charged_ref_wu\": 705291,\n \"claimed_nist_level\": 1,\n \"factor_vs_mldsa_first\": 0.0056,\n \"factor_vs_mldsa_ref\": 0.0046,\n \"floor_tight\": false,\n \"flo
-  - `site/data/debates.json:1` (NIST level/category): "cpu_floor\",\n \"block_cpu_ratio\": 1.05794,\n \"charged_first_wu\": 705291,\n \"charged_ref_wu\": 705291,\n \"claimed_nist_level\": 1,\n \"factor_vs_mldsa_first\": 0.0056,\n \"factor_vs_mldsa_ref\": 0.0046,\n \"floor_tight\": false,\n \"flo
   - `specs/drafts/sit_bip_0002_r6_21_compact_sig_floor_table.py:128` (NIST level/category): max(map(len, sigs)))), 'sig_obs_max': max(map(len, sigs)), 'sig_obs_min': min(map(len, sigs)), 'claimed_nist_level': det.get('claimed_nist_level'), 'iters': len(samples), 'median_ns': statistics.median_low(samples),
+  - `specs/drafts/sit_bip_0002_r6_21_compact_sig_floor_table.py:128` (NIST level/category): 'sig_obs_max': max(map(len, sigs)), 'sig_obs_min': min(map(len, sigs)), 'claimed_nist_level': det.get('claimed_nist_level'), 'iters': len(samples), 'median_ns': statistics.median_low(samples), 'p95_ns': samples[int(0.
 - **NIST additional-signature schemes named in sitoshi code** (MAYO and SQIsign are NIST round-3 candidates, not standards):
-  - `MAYO-1` (10 files, e.g. `implementation/consensus/mayo_sweep_disclosure_crossover.py`): measured here, 1420 B key, 454 B signature, 574 vB per one-input spend.
-  - `MAYO-2` (25 files, e.g. `implementation/consensus/compact_pq_paired_verify_floors.py`): measured here, 4912 B key, 186 B signature, 1380 vB per one-input spend.
-  - `SQIsign-p324-3` (25 files, e.g. `implementation/consensus/pq_signed_key_reference_crossover.py`): measured here, 83 B key, 200 B signature, 175 vB per one-input spend.
+  - `MAYO-1` (13 files, e.g. `implementation/consensus/mayo_sweep_disclosure_crossover.py`): measured here, 1420 B key, 454 B signature, 574 vB per one-input spend.
+  - `MAYO-2` (36 files, e.g. `implementation/consensus/compact_pq_paired_verify_floors.py`): measured here, 4912 B key, 186 B signature, 1380 vB per one-input spend.
+  - `SQIsign-lvl1` (1 files, e.g. `specs/drafts/sit_bip_0002_r6_28_nonmalleability_row_gate.py`): measured here, 65 B key, 148 B signature, 158 vB per one-input spend.
+  - `SQIsign-p324-3` (37 files, e.g. `implementation/consensus/first_use_sqisign_falcon_frontier.py`): measured here, 83 B key, 200 B signature, 175 vB per one-input spend.
   - `SQIsign-smallest` (3 files, e.g. `implementation/formal/release_r621_compact_signature_targets_z3.py`): not a liboqs 0.16.0 mechanism and not the SQIsign nist-v2 parameter sets measured here.
   - `cross-rsdp-128-small` (1 files, e.g. `specs/drafts/sit_bip_0002_r6_21_compact_sig_floor_table.py`): measured here, 77 B key, 12432 B signature, 3232 vB per one-input spend.
   - `cross-rsdpg-128-small` (1 files, e.g. `specs/drafts/sit_bip_0002_r6_21_compact_sig_floor_table.py`): measured here, 54 B key, 8960 B signature, 2359 vB per one-input spend.
@@ -115,7 +124,7 @@ Read as text from sitoshi's tree; nothing there is built or run by this workflow
 
 ## BIP-360 conformance of sitoshi's P2MR claims
 
-Pinned BIP-360 0.12.1 (`bitcoin/bips` `c597d68e9830`, SHA-256 `d010d3ec60bc04a0…`). **30 hold, 2 break, 1 unverifiable** over 33 checks. These are counted here and are not part of the totals above. Rules and method: [`docs/bip360.md`](../../docs/bip360.md); rules table and vectors: [`reports/bip360.md`](../bip360.md).
+Pinned BIP-360 0.12.1 (`bitcoin/bips` `c597d68e9830`, SHA-256 `d010d3ec60bc04a0…`). **29 hold, 2 break, 1 unverifiable** over 32 checks. These are counted here and are not part of the totals above. Rules and method: [`docs/bip360.md`](../../docs/bip360.md); rules table and vectors: [`reports/bip360.md`](../bip360.md).
 
 | Check | Subject | Verdict |
 | --- | --- | --- |
@@ -125,8 +134,7 @@ Pinned BIP-360 0.12.1 (`bitcoin/bips` `c597d68e9830`, SHA-256 `d010d3ec60bc04a0�
 | `catalog-status` | bip-360-p2qrh | holds |
 | `catalog-name` | bip-360-p2qrh | breaks |
 | `catalog-soft-fork-path` | bip-360-p2qrh | holds |
-| `catalog-branch-backup` | bip-360-p2qrh | holds |
-| `catalog-full-tree` | bip-360-p2qrh | unverifiable |
+| `catalog-branch-backup` | bip-360-p2qrh | unverifiable |
 | `carrier-spk` | SIT-BIP-0002 carrier profile | holds |
 | `carrier-control-byte` | SIT-BIP-0002 carrier profile | breaks |
 | `carrier-output-43` | SIT-BIP-0002 carrier profile | holds |
@@ -159,8 +167,7 @@ Pinned BIP-360 0.12.1 (`bitcoin/bips` `c597d68e9830`, SHA-256 `d010d3ec60bc04a0�
 - **`catalog-status`** (specs/proposals/catalog.json bip-360-p2qrh), holds. sitoshi: standard_status = 'Draft BIP (Active Bitcoin Dev Discussion)' BIP clause *Preamble: Status*: Status: Draft. This repository: BIP status is Draft.
 - **`catalog-name`** (specs/proposals/catalog.json bip-360-p2qrh), breaks. sitoshi: name = 'BIP-360 (P2QRH / Pay-to-Quantum-Resistant-Hash)' BIP clause *Preamble: Title; changelog 0.10.0 and 0.11.0*: Title is 'Pay-to-Merkle-Root (P2MR)'; renamed from P2QRH to P2TSH in 0.10.0 (2025-09-17), then to P2MR in 0.11.0 (2026-02-10). This repository: the catalog name still carries the retired P2QRH name and its expansion; the same entry's verdict_summary says P2MR. This is a naming difference with no effect on any number.
 - **`catalog-soft-fork-path`** (specs/proposals/catalog.json bip-360-p2qrh), holds. sitoshi: pros: Clean soft-fork path via SegWit witness version upgrade BIP clause *Compatibility with BIP 141*: witness version 2; nodes that do not recognize it treat the output as anyone-can-spend but generally will not relay or mine such transactions. This repository: stock Core 32.1 regtest: creating the v2 32-byte output is standard (allowed=True); spending it is refused by relay (bad-txns-nonstandard-inputs) and accepted in a block by consensus (mined=True), so the path is an ordinary witness-version soft fork.
-- **`catalog-branch-backup`** (specs/proposals/catalog.json bip-360-p2qrh), holds. sitoshi: 253 B script at depth 4: 385 B branch backup BIP clause *Script Validation (leaf version, script, 32-byte path hashes)*: leaf version 1 B + compact_size(253) 3 B + script 253 B + 4 x 32 B sibling hashes. This repository: 1 + 3 + 253 + 128 = 385; catalog says 385.
-- **`catalog-full-tree`** (specs/proposals/catalog.json bip-360-p2qrh), unverifiable. sitoshi: 815 B for the full fixture tree BIP clause *-*: not a BIP-360 rule. This repository: the fixture tree is defined in sitoshi's experiment code, not in the BIP; this repository did not rebuild it.
+- **`catalog-branch-backup`** (specs/proposals/catalog.json bip-360-p2qrh), unverifiable. sitoshi: (not found: the 'script at depth ... branch backup' sentence) BIP clause *-*: -. This repository: specs/proposals/catalog.json bip-360-p2qrh no longer contains the 'script at depth ... branch backup' sentence; nothing to compare..
 - **`carrier-spk`** (specs/drafts/sit_bip_0002_carrier_p2mr.py), holds. sitoshi: P2MR output = `bytes([0x52, 0x20]) + root`, described as witness v2 BIP clause *Specification / ScriptPubKey*: OP_2 OP_PUSHBYTES_32 <hash>: bytes 0x52 0x20 then the root. This repository: same two prefix bytes and a 32-byte root.
 - **`carrier-control-byte`** (specs/drafts/sit_bip_0002_carrier_p2mr.py), breaks. sitoshi: P2MR control block is built as `bytes([0xc0]) + path`; check_p2mr_leaf tests bit 0: False BIP clause *Script Validation*: the last bit of c[0] is unused and must be 1; leaf version v = c[0] & 0xfe. This repository: control byte 0xc0 has low bit 0; a BIP-360 node fails this spend with 'invalid control byte' (BIP vector p2mr_spend_control_byte_low_bit_zero). The same project's R6.14 file pins 0xc1 (its docstring cites Turn 317), so this file predates that fix.
 - **`carrier-output-43`** (specs/drafts/sit_bip_0002_carrier_p2mr.py), holds. sitoshi: a P2MR output serializes to 43 bytes (`8 + len(cs(34)) + len(spk_mr)`, asserted == 43) BIP clause *Transaction Size and Fees*: All P2MR and P2TR outputs are always the same size. This repository: 8 value + 1 length + 34 script = 43.
@@ -477,19 +484,11 @@ Verdict: holds.
 
 ### `sit-bip-0412-witness-backed-reserve-ladder` — challenge weight cap arithmetic
 
-Catalog: bare(d)+462 WU (1,017 to 1,497 WU), so a pin is capped at 375 vB
+Catalog: catalog no longer states the bare(d) cap
 
-This repository: A P2TR key-path input weighs 4 x 41 + (1 + 1 + 65) = 231 WU with an explicit hash-type byte (230 WU without), so two such inputs are 462 WU. The stated range spans 16 depths: (1,497 - 1,017) / 15 = 32 WU per depth, one 32-byte Merkle-branch hash in the witness at 1 WU per byte. ceil(1,497 / 4) = 375 vB.
+This repository: nothing to compare in this catalog revision
 
-Verdict: holds.
-
-### `sit-bip-0412-witness-backed-reserve-ladder` — owner bound ratio
-
-Catalog: worst owner bound was 572/197 = 2.904×, at depth 0 and 1 sat/vB
-
-This repository: Rebuilt from the R6/R6.1 draft text (not run): pin = bare(15) + 462 = 1,497 WU = 375 vB; the owner's honest challenge at depth 0 is 197 vB. With the draft's Core 28 rules (incremental relay fee 1 sat/vB), the worst of 32,000 points (depths 0-15, 1-2,000 sat/vB) is 572/197 = 2.9036 at depth 0 and 1 sat/vB. Stock /Satoshi:32.1.0/ on regtest, same sizes, version-3 transactions: the smallest owner fee that replaced the pin was 395 sat at depth 0 and 1 sat/vB (2.0051x), because 32.1's default incremental relay fee is 0.1 sat/vB (getmempoolinfo). Across 32 regtest cases (depths 0/5/10/15, 0.1-100 sat/vB) the worst was 58/20 = 2.9x at 0.1 sat/vB, within the stated bound. The 2.904x worst case still appears, at a feerate equal to the incremental relay fee, which is now 0.1 sat/vB rather than 1 sat/vB.
-
-Verdict: holds.
+Verdict: unverifiable.
 
 ### `sit-bip-0412-witness-backed-reserve-ladder` — witness-indexed recovery extension
 
@@ -518,7 +517,7 @@ Verdict: holds.
 ### `sit-bip-0413-position-free-ots-sighash` — one-time signature restoration
 
 Catalog: SHA-256 tagged-hash collision resistance. The one-time hash signature scheme is secure for a single signed digest (Surveyor Turns 906, 911 and 921). Wallets follow OT-1″: sign each key exactly once and keep surplus at 0.
-R8.3 adds a wallet rule on top of R8.2 and changes no consensus bytes. A paymen
+This verdict holds only if verify_cmd passes. R8.12.3 adopts Red-Team's R8.12.2
 
 This repository: The catalog no longer states the Turn 1034 SQIsign restoration counts, so there is nothing to rebuild against.
 

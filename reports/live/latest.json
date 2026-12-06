@@ -1,16 +1,16 @@
 {
   "record": {
-    "recorded_at_utc": "2026-12-06T01:28:13Z",
-    "sitoshi_commit": "af002103d06e97aa3b7c4c2046cb75dd1579b048",
-    "sitoshi_commit_time_utc": "2026-12-06T01:27:20Z",
-    "sitoshi_turn": "Turn #1366",
+    "recorded_at_utc": "2026-12-06T07:28:02Z",
+    "sitoshi_commit": "16a9a078f2439884dcf7aefe9c18705b7a778f0f",
+    "sitoshi_commit_time_utc": "2026-12-06T07:27:14Z",
+    "sitoshi_turn": "Turn #1684",
     "previous_commit_in_history": true,
     "catalog_entries": 22,
-    "checks_total": 58,
+    "checks_total": 57,
     "counts": {
-      "holds": 41,
+      "holds": 39,
       "breaks": 3,
-      "unverifiable": 14
+      "unverifiable": 15
     },
     "verdicts": {
       "sit-bip-0002-committed-key-pq-tapleaf | 50-unit repeat count": "holds",
@@ -48,8 +48,7 @@
       "sit-bip-0401-exposed-key-rate-limit | Taproot throttle": "holds",
       "sit-bip-0401-exposed-key-rate-limit | NUMS internal keys are exposed": "holds",
       "sit-bip-0401-exposed-key-rate-limit | secp256k1 key and signature length": "holds",
-      "sit-bip-0412-witness-backed-reserve-ladder | challenge weight cap arithmetic": "holds",
-      "sit-bip-0412-witness-backed-reserve-ladder | owner bound ratio": "holds",
+      "sit-bip-0412-witness-backed-reserve-ladder | challenge weight cap arithmetic": "unverifiable",
       "sit-bip-0412-witness-backed-reserve-ladder | witness-indexed recovery extension": "holds",
       "sit-bip-0413-position-free-ots-sighash | hash types 0x40/0x41 need a new leaf or key version": "holds",
       "sit-bip-0413-position-free-ots-sighash | TRUC and package limits used by R3": "holds",
@@ -73,16 +72,17 @@
       "sit-bip-0304-falcon-evaluation-committed-key | Turn 1085 compatibility model (4,368 transactions)": "unverifiable"
     },
     "unchecked_catalog_ids": [],
-    "inputs_sha256": "090b4e498d1b048fa8056046dc5f83a2675b42863a8ee4a68e5fd0629c00ef3f",
-    "catalog_sha256": "16bccc90575f5cc2fb6265bbaf38ba70f8d6feeac6f70f184ba0f6a845916024",
+    "inputs_sha256": "a2e6b74020dadb2a9159dfb94284d395f0e6d6b065de83d17301c042a05f6e3f",
+    "catalog_sha256": "5dac27b6a0e2cbaedef567d753a607ac327ae9be9f3986aa8644247654c46055",
     "math_lab": {
       "lean_files": 0,
       "lean_theorems": 0,
       "lean_flags": {},
-      "lattice_claims": 17,
+      "lattice_claims": 16,
       "candidate_mechanisms": [
         "MAYO-1",
         "MAYO-2",
+        "SQIsign-lvl1",
         "SQIsign-p324-3",
         "SQIsign-smallest",
         "cross-rsdp-128-small",
@@ -93,11 +93,11 @@
       "bip360_commit": "c597d68e983096f623817c9feb1692d46722eb89",
       "bip_version": "0.12.1",
       "counts": {
-        "holds": 30,
+        "holds": 29,
         "breaks": 2,
         "unverifiable": 1
       },
-      "checks": 33,
+      "checks": 32,
       "verdicts": {
         "catalog-program-bytes": "holds",
         "catalog-sig-bytes": "holds",
@@ -105,8 +105,7 @@
         "catalog-status": "holds",
         "catalog-name": "breaks",
         "catalog-soft-fork-path": "holds",
-        "catalog-branch-backup": "holds",
-        "catalog-full-tree": "unverifiable",
+        "catalog-branch-backup": "unverifiable",
         "carrier-spk": "holds",
         "carrier-control-byte": "breaks",
         "carrier-output-43": "holds",
@@ -135,19 +134,24 @@
       }
     },
     "change_summary": {
-      "verdict_changes": 0,
+      "verdict_changes": 1,
       "text_changes": 1,
       "checks_added": 0,
-      "checks_removed": 0,
+      "checks_removed": 1,
       "catalog_ids_added": 0,
       "catalog_ids_removed": 0,
-      "catalog_field_changes": 0,
-      "inputs_changed": 3
+      "catalog_field_changes": 2,
+      "inputs_changed": 4
     }
   },
   "changes": {
     "first_record": false,
     "inputs_changed": [
+      {
+        "side": "sitoshi",
+        "file": "BIP-360 conformance scan (catalog, carrier, R6.14, receive policy, classifier, leaf drafts)",
+        "state": "changed"
+      },
       {
         "side": "sitoshi",
         "file": "math lab scan (Lean files, lattice claims, candidate mechanism names)",
@@ -166,22 +170,48 @@
     ],
     "verdict_changes": [
       {
+        "check": "sit-bip-0412-witness-backed-reserve-ladder | challenge weight cap arithmetic",
+        "verdict_before": "holds",
+        "verdict_after": "unverifiable",
+        "catalog_text_changed": true,
+        "our_result_changed": true,
+        "catalog_before": "bare(d)+462 WU (1,017 to 1,497 WU), so a pin is capped at 375 vB",
+        "catalog_after": "catalog no longer states the bare(d) cap",
+        "ours_before": "A P2TR key-path input weighs 4 x 41 + (1 + 1 + 65) = 231 WU with an explicit hash-type byte (230 WU without), so two such inputs are 462 WU. The stated range spans 16 depths: (1,497 - 1,017) / 15 = 32 WU per depth, one 32-byte Merkle-branch hash in the witness at 1 WU per byte. ceil(1,497 / 4) = 375 vB.",
+        "ours_after": "nothing to compare in this catalog revision"
+      },
+      {
         "check": "sit-bip-0413-position-free-ots-sighash | one-time signature restoration",
         "verdict_before": "unverifiable",
         "verdict_after": "unverifiable",
         "catalog_text_changed": true,
         "our_result_changed": false,
-        "catalog_before": "SHA-256 tagged-hash collision resistance. The one-time hash signature scheme is secure for a single signed digest (Surveyor Turns 906, 911 and 921). Wallets follow OT-1″: sign each key exactly once and keep surplus at 0.\nRed-Team does not clear R8.1. Finding R81-F1: clause (ii) locks only after the ",
-        "catalog_after": "SHA-256 tagged-hash collision resistance. The one-time hash signature scheme is secure for a single signed digest (Surveyor Turns 906, 911 and 921). Wallets follow OT-1″: sign each key exactly once and keep surplus at 0.\nR8.3 adds a wallet rule on top of R8.2 and changes no consensus bytes. A paymen",
+        "catalog_before": "SHA-256 tagged-hash collision resistance. The one-time hash signature scheme is secure for a single signed digest (Surveyor Turns 906, 911 and 921). Wallets follow OT-1″: sign each key exactly once and keep surplus at 0.\nR8.3 adds a wallet rule on top of R8.2 and changes no consensus bytes. A paymen",
+        "catalog_after": "SHA-256 tagged-hash collision resistance. The one-time hash signature scheme is secure for a single signed digest (Surveyor Turns 906, 911 and 921). Wallets follow OT-1″: sign each key exactly once and keep surplus at 0.\nThis verdict holds only if verify_cmd passes. R8.12.3 adopts Red-Team's R8.12.2",
         "ours_before": "The catalog no longer states the Turn 1034 SQIsign restoration counts, so there is nothing to rebuild against.",
         "ours_after": "The catalog no longer states the Turn 1034 SQIsign restoration counts, so there is nothing to rebuild against."
       }
     ],
     "checks_added": [],
-    "checks_removed": [],
+    "checks_removed": [
+      "sit-bip-0412-witness-backed-reserve-ladder | owner bound ratio"
+    ],
     "catalog_ids_added": [],
     "catalog_ids_removed": [],
-    "catalog_field_changes": []
+    "catalog_field_changes": [
+      {
+        "id": "sit-bip-0412-witness-backed-reserve-ladder",
+        "field": "status",
+        "before": "UNDER_REVIEW",
+        "after": "ADOPTED"
+      },
+      {
+        "id": "sit-bip-0413-position-free-ots-sighash",
+        "field": "status",
+        "before": "UNDER_REVIEW",
+        "after": "ADOPTED"
+      }
+    ]
   },
   "catalog_fields": {
     "bip-360-p2qrh": {
@@ -333,7 +363,7 @@
       "sig_bytes": 0,
       "verify_ms_est": 0.0,
       "soft_fork": true,
-      "status": "UNDER_REVIEW",
+      "status": "ADOPTED",
       "standard_status": "Sitoshi Original Proposal"
     },
     "sit-bip-0413-position-free-ots-sighash": {
@@ -341,7 +371,7 @@
       "sig_bytes": 2,
       "verify_ms_est": 0.0,
       "soft_fork": true,
-      "status": "UNDER_REVIEW",
+      "status": "ADOPTED",
       "standard_status": "Sitoshi Original Proposal"
     },
     "sit-bip-0501-scalar-public-seed-recovery": {
@@ -363,7 +393,7 @@
   },
   "digests": {
     "sitoshi_inputs": {
-      "specs/proposals/catalog.json": "16bccc90575f5cc2fb6265bbaf38ba70f8d6feeac6f70f184ba0f6a845916024",
+      "specs/proposals/catalog.json": "5dac27b6a0e2cbaedef567d753a607ac327ae9be9f3986aa8644247654c46055",
       "implementation/formal/migration_race_z3.py": "5cacec438b4ed038bd2f524a5938330862eb7bd9788d813eda8dbdaf45281e2c",
       "benchmarks/block_weight_baseline.json": "58b3a9d6e4cd366fc724a0aa8944a04f6bc841239649baffbc534aa70df3f37c",
       "specs/drafts/sit_bip_0002_r68_static_charge.py": "35933b644812b22f67d71103566b7ffc4939b3c381f3ca798da5e0e47639f3c1",
@@ -378,9 +408,9 @@
       "specs/drafts/sit_bip_0501_r7_13_strict_descriptor_batch_ledger.py": "a10878d009cb432ff34575ccca164805bb318946c7b6f532fc5e56115e0b4957",
       "implementation/crypto/falcon_padded_rounding_restore.py": "a950f4dc1209f8cfaa706ce66abe6bab33aaecf3fedfa10049113a41bd954b42",
       "debates/transcripts/turns_1201_1300.md": "4344114f402405230c637e8961ceb666c7ffd6d498f1d73bbbcb30571836e39b",
-      "specs/drafts/ (file names)": "a5454e2b695adb1d1c132d4d3fc6db6900681c1bfd9ad1a4b51747e6d921fd7b",
-      "math lab scan (Lean files, lattice claims, candidate mechanism names)": "12ef42c6576e3d7cd6a563856526b6c1efb70e1f6e42fd60d421e478d1d9bbee",
-      "BIP-360 conformance scan (catalog, carrier, R6.14, receive policy, classifier, leaf drafts)": "b90a314ca1cee8b9dc3641b00e6694d87bfec6a6ae0914470baca76135ad3b67"
+      "specs/drafts/ (file names)": "7af3237950bdfd0f809da34f5c477d692a65259666e517dfb21bcd579242fe16",
+      "math lab scan (Lean files, lattice claims, candidate mechanism names)": "101e858c140ed57c68295207555cf7c5adc572a0e2f6a61da56a0899f8651bb1",
+      "BIP-360 conformance scan (catalog, carrier, R6.14, receive policy, classifier, leaf drafts)": "9c4eae9b9362ceee784a0922a91ba7fd17bf977b488fbce1264a97c773877b56"
     },
     "our_inputs": {
       "measurements/liboqs.json": "fd6868073901ef575561fecbdf644f3cb179fc0a7ca2074aa3cc3d1cc76b7100",
@@ -417,7 +447,7 @@
       "reports/bip360.json": "11a8aadee90577055d3e1061707ea2937d3ba90b4e8e5cf926fa7b381f2022e1",
       "measurements/bip360_regtest.json": "e8aa5c8efe8eaf47887185e44ff9e265dd2c78070bd4fc9face1e09951a279fc"
     },
-    "combined": "090b4e498d1b048fa8056046dc5f83a2675b42863a8ee4a68e5fd0629c00ef3f"
+    "combined": "a2e6b74020dadb2a9159dfb94284d395f0e6d6b065de83d17301c042a05f6e3f"
   },
   "checks": [
     {
@@ -668,16 +698,9 @@
     {
       "proposal_id": "sit-bip-0412-witness-backed-reserve-ladder",
       "check": "challenge weight cap arithmetic",
-      "their_statement": "bare(d)+462 WU (1,017 to 1,497 WU), so a pin is capped at 375 vB",
-      "our_result": "A P2TR key-path input weighs 4 x 41 + (1 + 1 + 65) = 231 WU with an explicit hash-type byte (230 WU without), so two such inputs are 462 WU. The stated range spans 16 depths: (1,497 - 1,017) / 15 = 32 WU per depth, one 32-byte Merkle-branch hash in the witness at 1 WU per byte. ceil(1,497 / 4) = 375 vB.",
-      "verdict": "holds"
-    },
-    {
-      "proposal_id": "sit-bip-0412-witness-backed-reserve-ladder",
-      "check": "owner bound ratio",
-      "their_statement": "worst owner bound was 572/197 = 2.904×, at depth 0 and 1 sat/vB",
-      "our_result": "Rebuilt from the R6/R6.1 draft text (not run): pin = bare(15) + 462 = 1,497 WU = 375 vB; the owner's honest challenge at depth 0 is 197 vB. With the draft's Core 28 rules (incremental relay fee 1 sat/vB), the worst of 32,000 points (depths 0-15, 1-2,000 sat/vB) is 572/197 = 2.9036 at depth 0 and 1 sat/vB. Stock /Satoshi:32.1.0/ on regtest, same sizes, version-3 transactions: the smallest owner fee that replaced the pin was 395 sat at depth 0 and 1 sat/vB (2.0051x), because 32.1's default incremental relay fee is 0.1 sat/vB (getmempoolinfo). Across 32 regtest cases (depths 0/5/10/15, 0.1-100 sat/vB) the worst was 58/20 = 2.9x at 0.1 sat/vB, within the stated bound. The 2.904x worst case still appears, at a feerate equal to the incremental relay fee, which is now 0.1 sat/vB rather than 1 sat/vB.",
-      "verdict": "holds"
+      "their_statement": "catalog no longer states the bare(d) cap",
+      "our_result": "nothing to compare in this catalog revision",
+      "verdict": "unverifiable"
     },
     {
       "proposal_id": "sit-bip-0412-witness-backed-reserve-ladder",
@@ -703,7 +726,7 @@
     {
       "proposal_id": "sit-bip-0413-position-free-ots-sighash",
       "check": "one-time signature restoration",
-      "their_statement": "SHA-256 tagged-hash collision resistance. The one-time hash signature scheme is secure for a single signed digest (Surveyor Turns 906, 911 and 921). Wallets follow OT-1″: sign each key exactly once and keep surplus at 0.\nR8.3 adds a wallet rule on top of R8.2 and changes no consensus bytes. A paymen",
+      "their_statement": "SHA-256 tagged-hash collision resistance. The one-time hash signature scheme is secure for a single signed digest (Surveyor Turns 906, 911 and 921). Wallets follow OT-1″: sign each key exactly once and keep surplus at 0.\nThis verdict holds only if verify_cmd passes. R8.12.3 adopts Red-Team's R8.12.2",
       "our_result": "The catalog no longer states the Turn 1034 SQIsign restoration counts, so there is nothing to rebuild against.",
       "verdict": "unverifiable"
     },
@@ -837,14 +860,14 @@
       "lean_tree_sha256": null
     },
     "lattice_claims": {
-      "files_scanned": 1212,
+      "files_scanned": 1489,
       "counts": {
         "estimator use": 0,
         "core-SVP / BKZ figure": 0,
         "N-bit security": 4,
-        "NIST level/category": 13
+        "NIST level/category": 12
       },
-      "claims_found": 17,
+      "claims_found": 16,
       "hits": [
         {
           "kind": "N-bit security",
@@ -861,7 +884,7 @@
         {
           "kind": "NIST level/category",
           "file": "debates/transcripts/turns_1301_1400.md",
-          "line": 1793,
+          "line": 1828,
           "text": "nding_ref\": \"cpu_floor\", \"block_cpu_ratio\": 1.05794, \"charged_first_wu\": 705291, \"charged_ref_wu\": 705291, \"claimed_nist_level\": 1, \"factor_vs_mldsa_first\": 0.0056, \"factor_vs_mldsa_ref\": 0.0046, \"floor_tight\": false, \"floor_wu\": 7052"
         },
         {
@@ -896,22 +919,22 @@
         },
         {
           "kind": "NIST level/category",
-          "file": "site/data/debates.json",
-          "line": 1,
-          "text": "\"cpu_floor\\\",\\n \\\"block_cpu_ratio\\\": 1.05794,\\n \\\"charged_first_wu\\\": 705291,\\n \\\"charged_ref_wu\\\": 705291,\\n \\\"claimed_nist_level\\\": 1,\\n \\\"factor_vs_mldsa_first\\\": 0.0056,\\n \\\"factor_vs_mldsa_ref\\\": 0.0046,\\n \\\"floor_tight\\\": false,\\n \\\"flo"
+          "file": "specs/drafts/sit_bip_0002_r6_21_compact_sig_floor_table.py",
+          "line": 128,
+          "text": "max(map(len, sigs)))), 'sig_obs_max': max(map(len, sigs)), 'sig_obs_min': min(map(len, sigs)), 'claimed_nist_level': det.get('claimed_nist_level'), 'iters': len(samples), 'median_ns': statistics.median_low(samples),"
         },
         {
           "kind": "NIST level/category",
           "file": "specs/drafts/sit_bip_0002_r6_21_compact_sig_floor_table.py",
           "line": 128,
-          "text": "max(map(len, sigs)))), 'sig_obs_max': max(map(len, sigs)), 'sig_obs_min': min(map(len, sigs)), 'claimed_nist_level': det.get('claimed_nist_level'), 'iters': len(samples), 'median_ns': statistics.median_low(samples),"
+          "text": "'sig_obs_max': max(map(len, sigs)), 'sig_obs_min': min(map(len, sigs)), 'claimed_nist_level': det.get('claimed_nist_level'), 'iters': len(samples), 'median_ns': statistics.median_low(samples), 'p95_ns': samples[int(0."
         }
       ]
     },
     "candidate_mechanisms": [
       {
         "mechanism": "MAYO-1",
-        "files": 10,
+        "files": 13,
         "example_file": "implementation/consensus/mayo_sweep_disclosure_crossover.py",
         "measured_here": true,
         "measured": {
@@ -923,7 +946,7 @@
       },
       {
         "mechanism": "MAYO-2",
-        "files": 25,
+        "files": 36,
         "example_file": "implementation/consensus/compact_pq_paired_verify_floors.py",
         "measured_here": true,
         "measured": {
@@ -934,9 +957,21 @@
         "note": null
       },
       {
+        "mechanism": "SQIsign-lvl1",
+        "files": 1,
+        "example_file": "specs/drafts/sit_bip_0002_r6_28_nonmalleability_row_gate.py",
+        "measured_here": true,
+        "measured": {
+          "pk": 65,
+          "sig": 148,
+          "leaf_vsize": 158
+        },
+        "note": null
+      },
+      {
         "mechanism": "SQIsign-p324-3",
-        "files": 25,
-        "example_file": "implementation/consensus/pq_signed_key_reference_crossover.py",
+        "files": 37,
+        "example_file": "implementation/consensus/first_use_sqisign_falcon_frontier.py",
         "measured_here": true,
         "measured": {
           "pk": 83,
@@ -984,7 +1019,7 @@
     "bip360_sha256": "d010d3ec60bc04a049960b62939433a75301c57d88c9e77ecc9a48f4fd0cafcd",
     "bip_version": "0.12.1",
     "counts": {
-      "holds": 30,
+      "holds": 29,
       "breaks": 2,
       "unverifiable": 1
     },
@@ -1053,20 +1088,10 @@
         "id": "catalog-branch-backup",
         "subject": "bip-360-p2qrh",
         "where": "specs/proposals/catalog.json bip-360-p2qrh",
-        "their_statement": "253 B script at depth 4: 385 B branch backup",
-        "bip_clause": "Script Validation (leaf version, script, 32-byte path hashes)",
-        "bip_says": "leaf version 1 B + compact_size(253) 3 B + script 253 B + 4 x 32 B sibling hashes",
-        "our_result": "1 + 3 + 253 + 128 = 385; catalog says 385",
-        "verdict": "holds"
-      },
-      {
-        "id": "catalog-full-tree",
-        "subject": "bip-360-p2qrh",
-        "where": "specs/proposals/catalog.json bip-360-p2qrh",
-        "their_statement": "815 B for the full fixture tree",
+        "their_statement": "(not found: the 'script at depth ... branch backup' sentence)",
         "bip_clause": "-",
-        "bip_says": "not a BIP-360 rule",
-        "our_result": "the fixture tree is defined in sitoshi's experiment code, not in the BIP; this repository did not rebuild it",
+        "bip_says": "-",
+        "our_result": "specs/proposals/catalog.json bip-360-p2qrh no longer contains the 'script at depth ... branch backup' sentence; nothing to compare.",
         "verdict": "unverifiable"
       },
       {
