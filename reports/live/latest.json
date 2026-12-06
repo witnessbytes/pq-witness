@@ -1,16 +1,16 @@
 {
   "record": {
-    "recorded_at_utc": "2026-12-05T19:44:04Z",
-    "sitoshi_commit": "a3c3a6fef21d1ee364196958a6fce9b621b1b51c",
-    "sitoshi_commit_time_utc": "2026-12-05T19:41:46Z",
-    "sitoshi_turn": "Turn #1095",
+    "recorded_at_utc": "2026-12-06T00:06:34Z",
+    "sitoshi_commit": "0d9c2db05f6e9dcf191412ea644b4605c00436b4",
+    "sitoshi_commit_time_utc": "2026-12-06T00:05:45Z",
+    "sitoshi_turn": "Turn #1298",
     "previous_commit_in_history": true,
     "catalog_entries": 22,
     "checks_total": 51,
     "counts": {
-      "holds": 30,
+      "holds": 35,
       "breaks": 3,
-      "unverifiable": 18
+      "unverifiable": 13
     },
     "verdicts": {
       "sit-bip-0002-committed-key-pq-tapleaf | 50-unit repeat count": "holds",
@@ -29,7 +29,7 @@
       "stark-sig-aggregation | proof size and verify time": "unverifiable",
       "xmss-stateful-hash | key and signature length": "unverifiable",
       "bip-360-p2qrh | already-exposed outputs": "holds",
-      "bip-360-p2qrh | P2MR spend on Core 32.1": "unverifiable",
+      "bip-360-p2qrh | P2MR spend on Core 32.1": "holds",
       "commit-reveal-migration | T_q in the migration race": "holds",
       "hybrid-ecdsa-pqc | combined sizes": "unverifiable",
       "sit-bip-0301-first-use-ml-dsa-key | fixture result named in the catalog": "unverifiable",
@@ -42,7 +42,7 @@
       "sit-bip-0103-distinct-schnorr-shared-mldsa | verify time": "holds",
       "sit-bip-0103-distinct-schnorr-shared-mldsa | Core 32.1 standardness": "holds",
       "sit-bip-0303-floored-reference-debit | check-charge floor arithmetic": "holds",
-      "sit-bip-0303-floored-reference-debit | 1.2x worst-case bound": "unverifiable",
+      "sit-bip-0303-floored-reference-debit | 1.2x worst-case bound": "holds",
       "sit-bip-0303-floored-reference-debit | no expanded-key API in liboqs": "holds",
       "sit-bip-0401-exposed-key-rate-limit | keys exposed by earlier spends": "holds",
       "sit-bip-0401-exposed-key-rate-limit | Taproot throttle": "holds",
@@ -50,49 +50,99 @@
       "sit-bip-0401-exposed-key-rate-limit | secp256k1 key and signature length": "holds",
       "sit-bip-0412-witness-backed-reserve-ladder | challenge weight cap arithmetic": "holds",
       "sit-bip-0412-witness-backed-reserve-ladder | owner bound ratio": "holds",
-      "sit-bip-0412-witness-backed-reserve-ladder | witness-indexed recovery extension": "unverifiable",
+      "sit-bip-0412-witness-backed-reserve-ladder | witness-indexed recovery extension": "holds",
       "sit-bip-0413-position-free-ots-sighash | hash types 0x40/0x41 need a new leaf or key version": "holds",
       "sit-bip-0413-position-free-ots-sighash | TRUC and package limits used by R3": "holds",
-      "sit-bip-0413-position-free-ots-sighash | one-time signature restoration": "unverifiable",
+      "sit-bip-0413-position-free-ots-sighash | one-time signature restoration": "holds",
       "sit-bip-0501-scalar-public-seed-recovery | proof size against the 30 KB target": "holds",
       "sit-bip-0501-scalar-public-seed-recovery | secret SHA-512 compressions at r=0": "holds",
       "sit-bip-0501-scalar-public-seed-recovery | reference-record secp256k1 work per charged WU": "unverifiable",
       "sit-bip-0304-falcon-evaluation-committed-key | evaluation-commitment length": "holds",
       "sit-bip-0304-falcon-evaluation-committed-key | signature width": "holds",
-      "sit-bip-0304-falcon-evaluation-committed-key | first-disclosure weight vs FD-1": "unverifiable",
+      "sit-bip-0304-falcon-evaluation-committed-key | first-disclosure weight vs FD-1": "holds",
       "sit-bip-0304-falcon-evaluation-committed-key | CPU ratio below 1×": "unverifiable",
       "sit-bip-0304-falcon-evaluation-committed-key | verify time": "unverifiable",
       "sit-bip-0304-falcon-evaluation-committed-key | 0xc4 is a soft fork": "holds",
       "sit-bip-0304-falcon-evaluation-committed-key | Turn 1085 compatibility model (4,368 transactions)": "unverifiable"
     },
     "unchecked_catalog_ids": [],
-    "inputs_sha256": "3985466a82f2c0d8c3e7531002d347e12d19c984ff3c4ae26a4bd4f2ee705da6",
-    "catalog_sha256": "57baca9929d57ba4843330218b92a4a6f40707bc09e0f3efb2ea6502b82dafad",
+    "inputs_sha256": "a22c615c4e2233579432446647d859893db15e87760b577cded08d64e70e4ffb",
+    "catalog_sha256": "5aa73dfc0c6d21b4f160cab64c17b0c60e283c55862b250fc254382d8e2ef730",
     "math_lab": {
       "lean_files": 0,
       "lean_theorems": 0,
       "lean_flags": {},
-      "lattice_claims": 0,
+      "lattice_claims": 7,
       "candidate_mechanisms": [
         "MAYO-1",
         "MAYO-2",
         "SQIsign-p324-3"
       ]
     },
+    "bip360": {
+      "bip360_commit": "c597d68e983096f623817c9feb1692d46722eb89",
+      "bip_version": "0.12.1",
+      "counts": {
+        "holds": 30,
+        "breaks": 2,
+        "unverifiable": 1
+      },
+      "checks": 33,
+      "verdicts": {
+        "catalog-program-bytes": "holds",
+        "catalog-sig-bytes": "holds",
+        "catalog-soft-fork": "holds",
+        "catalog-status": "holds",
+        "catalog-name": "breaks",
+        "catalog-soft-fork-path": "holds",
+        "catalog-branch-backup": "holds",
+        "catalog-full-tree": "unverifiable",
+        "carrier-spk": "holds",
+        "carrier-control-byte": "breaks",
+        "carrier-output-43": "holds",
+        "carrier-saving": "holds",
+        "carrier-overhead-37": "holds",
+        "r614-spk": "holds",
+        "r614-control-size": "holds",
+        "r614-leaf-version": "holds",
+        "r614-control-bit0": "holds",
+        "r614-root-compare": "holds",
+        "r614-control-byte-value": "holds",
+        "r614-merkle-order": "holds",
+        "r614-annex": "holds",
+        "r614-op-success": "holds",
+        "r614-oversized-items": "holds",
+        "r614-witness-3808": "holds",
+        "cat-0002-anyone-can-spend": "holds",
+        "leaf-version-0002-pq-tapleaf": "holds",
+        "leaf-version-0304-fe1": "holds",
+        "receive-target-version": "holds",
+        "receive-prefix": "holds",
+        "receive-depth-zero": "holds",
+        "receive-malformed-controls": "holds",
+        "receive-vector-constants": "holds",
+        "classifier-p2mr-shape": "holds"
+      }
+    },
     "change_summary": {
-      "verdict_changes": 0,
-      "text_changes": 1,
-      "checks_added": 7,
+      "verdict_changes": 5,
+      "text_changes": 5,
+      "checks_added": 0,
       "checks_removed": 0,
       "catalog_ids_added": 0,
       "catalog_ids_removed": 0,
       "catalog_field_changes": 0,
-      "inputs_changed": 5
+      "inputs_changed": 15
     }
   },
   "changes": {
     "first_record": false,
     "inputs_changed": [
+      {
+        "side": "sitoshi",
+        "file": "BIP-360 conformance scan (catalog, carrier, R6.14, receive policy, classifier, leaf drafts)",
+        "state": "newly tracked"
+      },
       {
         "side": "sitoshi",
         "file": "math lab scan (Lean files, lattice claims, candidate mechanism names)",
@@ -110,6 +160,16 @@
       },
       {
         "side": "pq-witness",
+        "file": "auditor/bip360.py",
+        "state": "newly tracked"
+      },
+      {
+        "side": "pq-witness",
+        "file": "auditor/bip360_sitoshi.py",
+        "state": "newly tracked"
+      },
+      {
+        "side": "pq-witness",
         "file": "auditor/compare_sitoshi.py",
         "state": "changed"
       },
@@ -117,9 +177,143 @@
         "side": "pq-witness",
         "file": "auditor/sitoshi_new.py",
         "state": "changed"
+      },
+      {
+        "side": "pq-witness",
+        "file": "measurements/bip360_regtest.json",
+        "state": "newly tracked"
+      },
+      {
+        "side": "pq-witness",
+        "file": "measurements/falcon_fe1.json",
+        "state": "newly tracked"
+      },
+      {
+        "side": "pq-witness",
+        "file": "measurements/honest_baseline.json",
+        "state": "newly tracked"
+      },
+      {
+        "side": "pq-witness",
+        "file": "measurements/reserve_fee.json",
+        "state": "newly tracked"
+      },
+      {
+        "side": "pq-witness",
+        "file": "measurements/reserve_roster.json",
+        "state": "newly tracked"
+      },
+      {
+        "side": "pq-witness",
+        "file": "measurements/sqisign_restore.json",
+        "state": "newly tracked"
+      },
+      {
+        "side": "pq-witness",
+        "file": "reports/bip360.json",
+        "state": "newly tracked"
       }
     ],
     "verdict_changes": [
+      {
+        "check": "bip-360-p2qrh | P2MR spend on Core 32.1",
+        "verdict_before": "unverifiable",
+        "verdict_after": "holds",
+        "catalog_text_changed": false,
+        "our_result_changed": true,
+        "catalog_before": "Pay-to-Merkle-Root removes the Taproot key path.",
+        "catalog_after": "Pay-to-Merkle-Root removes the Taproot key path.",
+        "ours_before": "Core 32.1 regtest in this tree did not execute a P2MR spend. The recorded probes reject oversized witness items under current tapscript limits.",
+        "ours_after": "BIP-360 v0.12.1 removes the key path (\"P2MR outputs ... omit the Taproot internal key\"), and its vector p2mr_misuse_v2_witness_version_with_pubkey_error rejects a key-bearing construction (reports/bip360.md). Stock Core 32.1 has no P2MR rules: on regtest the output is standard to create, every spend is refused by relay and any witness is accepted by consensus, so it executes no P2MR spend (measurements/bip360_regtest.json)."
+      },
+      {
+        "check": "sit-bip-0303-floored-reference-debit | 1.2x worst-case bound",
+        "verdict_before": "unverifiable",
+        "verdict_after": "holds",
+        "catalog_text_changed": false,
+        "our_result_changed": true,
+        "catalog_before": "Per-check verification cost is independent of whether the key was carried by the same input, because liboqs exposes no expanded-key cache. A worst-case block may force at most 1.2x honest validation work.",
+        "catalog_after": "Per-check verification cost is independent of whether the key was carried by the same input, because liboqs exposes no expanded-key cache. A worst-case block may force at most 1.2x honest validation work.",
+        "ours_before": "With this repository's liboqs 0.16.0 lengths, an input whose witness is only [signature, public key] weighs 3,903 / 1,734 / 8,057 WU, so a block fits 1,024 / 2,306 / 496 such checks — exactly the stated H. R6.8's own byte model also puts a 35-byte leaf and a 33-byte control block in every PQ spend. With them a one-check full-key input weighs 3,973 / 1,804 / 8,127 WU (the ML-DSA-44 figure matches the catalog's 3,973 WU disclosure weight) and a block fits 1,006 / 2,217 / 492. Against that baseline the floors allow 1.221 / 1.248 / 1.209 x. An honest input that packs several checks under one leaf raises the honest count instead. The 1.2x bound holds or not depending on which honest block H stands for; the entry does not say, so this repository does not give it a verdict.",
+        "ours_after": "With this repository's liboqs 0.16.0 lengths, an input whose witness is only [signature, public key] weighs 3,903 / 1,734 / 8,057 WU, so a block fits 1,024 / 2,306 / 496 such checks — exactly the stated H. R6.8's own byte model also puts a 35-byte leaf and a 33-byte control block in every PQ spend. With them a one-check full-key input weighs 3,973 / 1,804 / 8,127 WU (the ML-DSA-44 figure matches the catalog's 3,973 WU disclosure weight) and a block fits 1,006 / 2,217 / 492. Against that baseline the floors allow 1.221 / 1.248 / 1.209 x. An honest input that packs several checks under one leaf raises the honest count instead. R6.8.3 defines H as 'honest full-key checks per block' and cites Turn 33. Of the input models rebuilt in auditor/rebuild/honest_baseline.py, the bare [signature, public key] input reproduces all three stated values exactly and the leaf-and-control model does not, so that is the H the bound is measured against. At the floors a block holds at most 1,228 / 2,766 / 595 checks, 1.1992 / 1.1995 / 1.1996 x H, all within 1.2. liboqs 0.16.0 timing, 32 signatures under 32 distinct keys against 32 under one reused key, interleaved: ML-DSA-44 1.0013x, Falcon-padded-512 0.9926x (SLH-DSA not in this build), so reusing a key does not make a check cheaper or dearer. Against an honest block that includes leaves and control blocks, the same floors allow the ratios above, which are a little over 1.2."
+      },
+      {
+        "check": "sit-bip-0304-falcon-evaluation-committed-key | CPU ratio below 1×",
+        "verdict_before": "unverifiable",
+        "verdict_after": "unverifiable",
+        "catalog_text_changed": false,
+        "our_result_changed": true,
+        "catalog_before": "CPU ratio below 1×",
+        "catalog_after": "CPU ratio below 1×",
+        "ours_before": "Stock liboqs 0.16.0 Falcon-padded-512 median verify is in measurements/liboqs.json; FE-1 verification is a different algorithm (recovers E from s1, s2 and HashToPoint, then checks SHA256(0xe1 || pack14(E))). This repository has no paired FE-1 vs stock timing, so a ratio below 1× is unverifiable here.",
+        "ours_after": "auditor/rebuild/fe1_verify.c implements FE-1 verification from V1-V5 and a stock Falcon verifier on the same NTT, Keccak and SHA-256 code. Over 1,024 samples x 9 interleaved rounds on one host, the medians are FE-1 34.8 µs, the same-code stock verifier 28.9 µs (1.20x) and liboqs 0.16.0 OQS_SIG_verify 33.5 µs (1.04x). FE-1 trades the inverse transform for 512 field divisions and a SHA-256 over 897 bytes, so the ratio depends on how each is implemented. A plain implementation here does not get below 1×, but that neither confirms nor refutes the ratio measured with sitoshi's own C code (Turn 1069), which this repository does not run."
+      },
+      {
+        "check": "sit-bip-0304-falcon-evaluation-committed-key | Turn 1085 compatibility model (4,368 transactions)",
+        "verdict_before": "unverifiable",
+        "verdict_after": "unverifiable",
+        "catalog_text_changed": false,
+        "our_result_changed": true,
+        "catalog_before": "catalog no longer states the 4,368-transaction compatibility result",
+        "catalog_after": "catalog no longer states the 4,368-transaction compatibility result",
+        "ours_before": "nothing to compare in this catalog revision",
+        "ours_after": "The current entry no longer states it, so there is nothing to compare. For the record: 4,368 = 16 + 16² + 16³, every 1-, 2- and 3-input combination of 16 candidate inputs. The model compares reference-table readings against a 0xc2-only node, and the R2 draft (sit_bip_0304_r2_typed_reference_namespace.py) still describes it. A rebuild would need its 16 candidate inputs, which are generated from random liboqs keys and are not published as data."
+      },
+      {
+        "check": "sit-bip-0304-falcon-evaluation-committed-key | first-disclosure weight vs FD-1",
+        "verdict_before": "unverifiable",
+        "verdict_after": "holds",
+        "catalog_text_changed": false,
+        "our_result_changed": true,
+        "catalog_before": "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
+        "catalog_after": "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
+        "ours_before": "Same first-disclosure layout for both: 41 stripped bytes (164 WU), a 666-byte signature, a key item, a 34-byte script (32-byte commitment plus a 1-byte opcode) and a 33-byte one-leaf control block. With the proposal's 874-byte FD-1 frame the input is 1,780 WU. FE-1's shortest legal operand under the V2 coding (tag byte plus 512 coefficients at 9 bits each) is 577 bytes and 1,483 WU, which is 297 WU smaller. A 259 WU saving is an input of 1,521 WU, which is a 615-byte operand if the compact-size prefix is 3 bytes. The catalog's ~259 WU figure is a median over sitoshi's own operand sample (variable enc(s1) || tail lengths). This repository did not re-encode Falcon signatures, so the median itself is unverifiable.",
+        "ours_after": "Same first-disclosure layout for both: 41 stripped bytes (164 WU), a 666-byte signature, a key item, a 34-byte script (32-byte commitment plus a 1-byte opcode) and a 33-byte one-leaf control block. With the proposal's 874-byte FD-1 frame the input is 1,780 WU. FE-1's shortest legal operand under the V2 coding (tag byte plus 512 coefficients at 9 bits each) is 577 bytes and 1,483 WU, which is 297 WU smaller. A 259 WU saving is an input of 1,521 WU, which is a 615-byte operand if the compact-size prefix is 3 bytes. The catalog's ~259 WU figure is a median over sitoshi's own operand sample (variable enc(s1) || tail lengths). Re-encoded here from FE-1.2 (auditor/rebuild/falcon_fe1.py; their sample is 16 random keys plus three printed lengths, and the benchmark files it reads are not published, so it cannot be re-encoded): 1,024 Falcon-padded-512 keys and signatures from liboqs 0.16.0 with a fixed randomness stream. Operands are 609-622 bytes, median 615 (T1069's printed 610/615/621 fall in that range). FE-1 inputs weigh 1,515-1,528 WU, so the saving against FD-1 is 252-265 WU with median 259. Every operand was accepted by an FE-1 verifier written from V1-V5 and every signature by stock liboqs. Rule: '~259' holds within 2% (5.18 WU)."
+      },
+      {
+        "check": "sit-bip-0304-falcon-evaluation-committed-key | verify time",
+        "verdict_before": "unverifiable",
+        "verdict_after": "unverifiable",
+        "catalog_text_changed": false,
+        "our_result_changed": true,
+        "catalog_before": "catalog verify_ms_est 0.024",
+        "catalog_after": "catalog verify_ms_est 0.024",
+        "ours_before": "catalog verify_ms_est is a single number for FE-1 verification. This repository timed stock Falcon-padded-512 verify, not FE-1, and on a different host, so the 0.024 ms figure is unverifiable here.",
+        "ours_after": "This repository's own FE-1 verifier (auditor/rebuild/fe1_verify.c) takes a median 0.035 ms on this host. No FE-1 implementation exists outside sitoshi's own code, so there is no reference implementation to time the 0.024 ms estimate against. Unlike the liboqs rows, this stays unverifiable rather than breaking."
+      },
+      {
+        "check": "sit-bip-0412-witness-backed-reserve-ladder | owner bound ratio",
+        "verdict_before": "holds",
+        "verdict_after": "holds",
+        "catalog_text_changed": true,
+        "our_result_changed": true,
+        "catalog_before": "worst owner bound was 572/197 = 2.904",
+        "catalog_after": "worst owner bound was 572/197 = 2.904×, at depth 0 and 1 sat/vB",
+        "ours_before": "572/197 = 2.9036, which rounds to 2.904. The fee model that produces 572 and 197 is sitoshi's and was not rebuilt here.",
+        "ours_after": "Rebuilt from the R6/R6.1 draft text (not run): pin = bare(15) + 462 = 1,497 WU = 375 vB; the owner's honest challenge at depth 0 is 197 vB. With the draft's Core 28 rules (incremental relay fee 1 sat/vB), the worst of 32,000 points (depths 0-15, 1-2,000 sat/vB) is 572/197 = 2.9036 at depth 0 and 1 sat/vB. Stock /Satoshi:32.1.0/ on regtest, same sizes, version-3 transactions: the smallest owner fee that replaced the pin was 395 sat at depth 0 and 1 sat/vB (2.0051x), because 32.1's default incremental relay fee is 0.1 sat/vB (getmempoolinfo). Across 32 regtest cases (depths 0/5/10/15, 0.1-100 sat/vB) the worst was 58/20 = 2.9x at 0.1 sat/vB, within the stated bound. The 2.904x worst case still appears, at a feerate equal to the incremental relay fee, which is now 0.1 sat/vB rather than 1 sat/vB."
+      },
+      {
+        "check": "sit-bip-0412-witness-backed-reserve-ladder | witness-indexed recovery extension",
+        "verdict_before": "unverifiable",
+        "verdict_after": "holds",
+        "catalog_text_changed": false,
+        "our_result_changed": true,
+        "catalog_before": "Base-chain validation authenticates a confirmed native P2WSH sponsor input. A domain-separated SHA-256 commitment binds an ordered list of existing CR-R4 digests to a typed output marker. The hypothetical recovery extension requires the confirming witness, indexes each digest at the same active-chai",
+        "catalog_after": "Base-chain validation authenticates a confirmed native P2WSH sponsor input. A domain-separated SHA-256 commitment binds an ordered list of existing CR-R4 digests to a typed output marker. The hypothetical recovery extension requires the confirming witness, indexes each digest at the same active-chai",
+        "ours_before": "The recovery extension (indexing each digest at the confirming height and removing it on disconnect) is a proposed consensus rule with no implementation in Bitcoin Core 32.1, so there is nothing here to run against it.",
+        "ours_after": "Rebuilt from the carrier spec in their dormant_witness_backed_fee_ladder.py (not run) on stock /Satoshi:32.1.0/ regtest. Carriers with 2 and 9 digests were accepted and mined (754, 978 WU). A reference index written from this assumption read every digest back from the confirming block's witness and recorded all of them at that block's height. The stripped transaction holds only the 32-byte root, so a node without the witness cannot rebuild the list, as the entry says. Changed, duplicate, missing or reordered digests, an untyped marker and a wrong prevout were all refused. After invalidateblock, the 9 entries left the index with their block; the carrier then confirmed one block later and all 9 returned at height 115. One more observation, which the entry does not list: the digests sit in witness slots that the SIGHASH_ALL signature does not cover. A copy with one slot changed keeps the txid, was mined by generateblock and spent the sponsor coin, and readback refused it (0 digests indexed). Core refuses that copy only while the original is already in its mempool ('txn-same-nonwitness-data-in-mempool'). So a relay race or a miner can leave a paid publication unindexed. The marker stops a different list from being indexed, but it does not stop that. Indexing cost and consensus integration are not measured here."
+      },
+      {
+        "check": "sit-bip-0413-position-free-ots-sighash | one-time signature restoration",
+        "verdict_before": "unverifiable",
+        "verdict_after": "holds",
+        "catalog_text_changed": true,
+        "our_result_changed": true,
+        "catalog_before": "Turn 1034 restored all eight SQIsign authorizations on one Linux host from indexed 32-byte wallet seeds. All four wrong-seed and four wrong-index controls stopped. This closes same-build restoration for the tested descriptors. Cross-version restoration remains open. Turn 1031 also recorded four stra",
+        "catalog_after": "restored all eight SQIsign authorizations on one Linux host from indexed 32-byte wallet seeds. All four wrong-seed and four wrong-index controls stopped",
+        "ours_before": "This repository did not build or run SQIsign or a one-time hash signature, so the restoration results are not reproduced here.",
+        "ours_after": "Rebuilt from the profile-v1 text in their receipt script (SHAKE256 entropy stream keyed by a 32-byte seed and a 4-byte index; sitoshi code not run) against this repository's own liboqs 0.18.0-dev build (main c6afe36). 8 of 8 restores regenerated the enrolled SQIsign-p324-3 key and signed a message that verified, was rejected on the other funding branch and under the other wallet's key; 4 wrong-seed and 4 wrong-index restores stopped before signing. Each key generation drew 48 bytes from the stream. The SHA-256 of the four public keys in order is 82ae8cb4b3ad5d85…, the same digest their Turn 1034 receipt prints (82ae8cb4b3ad5d85…), so the same keys come out of a separate build of the same liboqs development line. Restoration across liboqs versions or other SQIsign implementations is still untested, as the entry says."
+      },
       {
         "check": "sit-bip-0501-scalar-public-seed-recovery | reference-record secp256k1 work per charged WU",
         "verdict_before": "unverifiable",
@@ -128,19 +322,11 @@
         "our_result_changed": true,
         "catalog_before": "catalog no longer states the reference-record cost (neither the R2 B3 figures nor the R3 charge constants)",
         "catalog_after": "catalog no longer states the reference-record cost (neither the R2 B3 figures nor the R3 charge constants)",
-        "ours_before": "nothing to compare in this catalog revision",
-        "ours_after": "Searched the catalog assumption, verdict, pros and risks for the R2 B3 figures and the R3 constants (119 WU per cache miss, 68 WU per non-hardened step, 742 WU primary floor). None of those numbers, and no rewording of them, is in this revision. The R3 draft still contains the constants, but this check only compares what the catalog states."
+        "ours_before": "Searched the catalog assumption, verdict, pros and risks for the R2 B3 figures and the R3 constants (119 WU per cache miss, 68 WU per non-hardened step, 742 WU primary floor). None of those numbers, and no rewording of them, is in this revision. The R3 draft still contains the constants, but this check only compares what the catalog states.",
+        "ours_after": "Searched the catalog assumption, verdict, pros and risks for the R2 B3 figures and the R3 constants (119 WU per cache miss, 68 WU per non-hardened step, 742 WU primary floor). None of those numbers, and no rewording of them, is in this revision. The R2 drafts still state 202/190 WU, and both weights are rebuilt here from R2's SR-2b record layout (8-step record 36 B, 202 WU; 5-step BIP-86 record 24 B, 190 WU). The R3 draft still contains the constants. But this check only compares what the catalog states, and the current entry is about proof size, so there is no claim to give a verdict on."
       }
     ],
-    "checks_added": [
-      "sit-bip-0304-falcon-evaluation-committed-key | 0xc4 is a soft fork",
-      "sit-bip-0304-falcon-evaluation-committed-key | CPU ratio below 1×",
-      "sit-bip-0304-falcon-evaluation-committed-key | Turn 1085 compatibility model (4,368 transactions)",
-      "sit-bip-0304-falcon-evaluation-committed-key | evaluation-commitment length",
-      "sit-bip-0304-falcon-evaluation-committed-key | first-disclosure weight vs FD-1",
-      "sit-bip-0304-falcon-evaluation-committed-key | signature width",
-      "sit-bip-0304-falcon-evaluation-committed-key | verify time"
-    ],
+    "checks_added": [],
     "checks_removed": [],
     "catalog_ids_added": [],
     "catalog_ids_removed": [],
@@ -326,14 +512,15 @@
   },
   "digests": {
     "sitoshi_inputs": {
-      "specs/proposals/catalog.json": "57baca9929d57ba4843330218b92a4a6f40707bc09e0f3efb2ea6502b82dafad",
+      "specs/proposals/catalog.json": "5aa73dfc0c6d21b4f160cab64c17b0c60e283c55862b250fc254382d8e2ef730",
       "implementation/formal/migration_race_z3.py": "5cacec438b4ed038bd2f524a5938330862eb7bd9788d813eda8dbdaf45281e2c",
       "benchmarks/block_weight_baseline.json": "58b3a9d6e4cd366fc724a0aa8944a04f6bc841239649baffbc534aa70df3f37c",
       "specs/drafts/sit_bip_0002_r68_static_charge.py": "35933b644812b22f67d71103566b7ffc4939b3c381f3ca798da5e0e47639f3c1",
       "specs/drafts/sit_bip_0413_r3_truc_bound_hashtype.py": "7f869c46b44501c2b52f7c22dcc9eb711b8812fb5a781d31438b4636c0fd1439",
       "specs/drafts/sit_bip_0501_r3_charged_reference_records.py": "208bddf2589a8e81117b986ad0be0270972913e8189b48120fafb6363799999b",
-      "specs/drafts/ (file names)": "f46f81cc7e1322fdb8be4eee2a565fe9b3e469879b969e1c0c31c1f7d37b97ea",
-      "math lab scan (Lean files, lattice claims, candidate mechanism names)": "e046fbbf36cb7d4a0c8d54e901d74df701f6701f9cb7aed23ece2661bb87e5a4"
+      "specs/drafts/ (file names)": "586a75b1f3c6116237ab6926dde939194637cc5a8102db8ea9297cbc02fc94d5",
+      "math lab scan (Lean files, lattice claims, candidate mechanism names)": "87685eedec633aa612e25b8497ec4fb5c302686857ccf55e21d5a2976a686ffc",
+      "BIP-360 conformance scan (catalog, carrier, R6.14, receive policy, classifier, leaf drafts)": "b90a314ca1cee8b9dc3641b00e6694d87bfec6a6ae0914470baca76135ad3b67"
     },
     "our_inputs": {
       "measurements/liboqs.json": "fd6868073901ef575561fecbdf644f3cb179fc0a7ca2074aa3cc3d1cc76b7100",
@@ -346,19 +533,28 @@
       "report/z3-results.json": "55d53fce224d7b18f7b873fb60e75fe305f6ffab78f69debcc533be3ecb4919c",
       "measurements/sitoshi_regtest.json": "09c907db19be7ac28782fccf888bc10879572cc58cc505db371b8c007b01f377",
       "measurements/ecdsa_der_lengths.json": "9fe1e4147d84a0a601280f9263984e890a33058521c70be693b5714dcf5f5a3e",
+      "measurements/sqisign_restore.json": "92a7e2beeadfbc4080b68de5ed406f04f382efcfb3c3acb5a6b696b2c3d4a9ed",
+      "measurements/reserve_fee.json": "cfbdc96bf589bb5628aebe3f44ebcb6b0f00f16f57183f9d6b4bf93d49df9af2",
+      "measurements/reserve_roster.json": "626f13fff860c6a343ae7794e5bec8b3d6c3aa2c920428d7ff61152f54ba89ae",
+      "measurements/falcon_fe1.json": "69cc57c4b5905595323f2e241ef9713a7678e3f099df8d965e30e16d0c705000",
+      "measurements/honest_baseline.json": "8b38089514e76cb5c80fc4982f9e4a2d9c5b322e9dea4f3760712617d0c28c1a",
       "sources/upstream/bitcoin-core/v32.1/policy.h": "5603c99225831190eb87b15aff2206629550e58b9d7d13f24e722a2d3923aa3b",
       "sources/upstream/bitcoin-core/v32.1/truc_policy.h": "aa7e555c575baad07c219b933352f13ffb466e2080e0dd137364cde64a24497c",
       "sources/upstream/liboqs/0.16.0/sig.h": "9d0117a246f97f79e3d76c5d6527a2a560c65addb8b82cd3712687db7717b8b9",
-      "auditor/compare_sitoshi.py": "854459ab2d753a367a9291663a66fe5c6343759aca7dcefbf9aa52bf1d3fbad1",
-      "auditor/sitoshi_new.py": "889b9c72cf9b0b7dace677e2d54bb9224d67f14605d57c0379ebbaa943dc2292",
+      "auditor/compare_sitoshi.py": "348e12edf69741ab3a1504f9fd8b10f43e182f66c0a6f61837fc35a4ea592a17",
+      "auditor/sitoshi_new.py": "c8e207b27a8b331d7b6afa176a6efaad0ca0214f7f9a16a48633607d0742623a",
       "auditor/proxy_label.py": "f0edd739b1863091a4cca6bb24262a87854f9778ed98d82affebaee74cd63828",
       "auditor/math_lab.py": "9e370b8bb76e5c9a655e65f34c28a1be80d8c2dc7c166a3267356c8fdb402059",
       "auditor/lean_audit.py": "9e7fcb34a6b7669e28140ee03a145198e56d1e8b55840fa83b27104a9e2016f3",
       "auditor/lattice/claims.py": "13307b8a4cb44d304179928d44da28468cf47be5a17b45cbb9d04872ee81225b",
       "reports/additional_sigs.json": "8745f2092d6325b575037897c859822c3e7e60b72fef298a88a81684e2f33227",
-      "reports/lattice_estimates.json": "5b873a0db48fe94f1a26375feec92e8f8958fb27a62e8cb49e8ec25d7e31a271"
+      "reports/lattice_estimates.json": "5b873a0db48fe94f1a26375feec92e8f8958fb27a62e8cb49e8ec25d7e31a271",
+      "auditor/bip360.py": "9a2aba9ac9008a26681d0c5fce3c72133b18172b9d160dea390c749dc5c0e794",
+      "auditor/bip360_sitoshi.py": "e00f0fc0505ab48060eb8bdc2c5ccb495de500bd5b4633fe735fd8256593b389",
+      "reports/bip360.json": "11a8aadee90577055d3e1061707ea2937d3ba90b4e8e5cf926fa7b381f2022e1",
+      "measurements/bip360_regtest.json": "e8aa5c8efe8eaf47887185e44ff9e265dd2c78070bd4fc9face1e09951a279fc"
     },
-    "combined": "3985466a82f2c0d8c3e7531002d347e12d19c984ff3c4ae26a4bd4f2ee705da6"
+    "combined": "a22c615c4e2233579432446647d859893db15e87760b577cded08d64e70e4ffb"
   },
   "checks": [
     {
@@ -477,8 +673,8 @@
       "proposal_id": "bip-360-p2qrh",
       "check": "P2MR spend on Core 32.1",
       "their_statement": "Pay-to-Merkle-Root removes the Taproot key path.",
-      "our_result": "Core 32.1 regtest in this tree did not execute a P2MR spend. The recorded probes reject oversized witness items under current tapscript limits.",
-      "verdict": "unverifiable"
+      "our_result": "BIP-360 v0.12.1 removes the key path (\"P2MR outputs ... omit the Taproot internal key\"), and its vector p2mr_misuse_v2_witness_version_with_pubkey_error rejects a key-bearing construction (reports/bip360.md). Stock Core 32.1 has no P2MR rules: on regtest the output is standard to create, every spend is refused by relay and any witness is accepted by consensus, so it executes no P2MR spend (measurements/bip360_regtest.json).",
+      "verdict": "holds"
     },
     {
       "proposal_id": "commit-reveal-migration",
@@ -568,8 +764,8 @@
       "proposal_id": "sit-bip-0303-floored-reference-debit",
       "check": "1.2x worst-case bound",
       "their_statement": "Per-check verification cost is independent of whether the key was carried by the same input, because liboqs exposes no expanded-key cache. A worst-case block may force at most 1.2x honest validation work.",
-      "our_result": "With this repository's liboqs 0.16.0 lengths, an input whose witness is only [signature, public key] weighs 3,903 / 1,734 / 8,057 WU, so a block fits 1,024 / 2,306 / 496 such checks — exactly the stated H. R6.8's own byte model also puts a 35-byte leaf and a 33-byte control block in every PQ spend. With them a one-check full-key input weighs 3,973 / 1,804 / 8,127 WU (the ML-DSA-44 figure matches the catalog's 3,973 WU disclosure weight) and a block fits 1,006 / 2,217 / 492. Against that baseline the floors allow 1.221 / 1.248 / 1.209 x. An honest input that packs several checks under one leaf raises the honest count instead. The 1.2x bound holds or not depending on which honest block H stands for; the entry does not say, so this repository does not give it a verdict.",
-      "verdict": "unverifiable"
+      "our_result": "With this repository's liboqs 0.16.0 lengths, an input whose witness is only [signature, public key] weighs 3,903 / 1,734 / 8,057 WU, so a block fits 1,024 / 2,306 / 496 such checks — exactly the stated H. R6.8's own byte model also puts a 35-byte leaf and a 33-byte control block in every PQ spend. With them a one-check full-key input weighs 3,973 / 1,804 / 8,127 WU (the ML-DSA-44 figure matches the catalog's 3,973 WU disclosure weight) and a block fits 1,006 / 2,217 / 492. Against that baseline the floors allow 1.221 / 1.248 / 1.209 x. An honest input that packs several checks under one leaf raises the honest count instead. R6.8.3 defines H as 'honest full-key checks per block' and cites Turn 33. Of the input models rebuilt in auditor/rebuild/honest_baseline.py, the bare [signature, public key] input reproduces all three stated values exactly and the leaf-and-control model does not, so that is the H the bound is measured against. At the floors a block holds at most 1,228 / 2,766 / 595 checks, 1.1992 / 1.1995 / 1.1996 x H, all within 1.2. liboqs 0.16.0 timing, 32 signatures under 32 distinct keys against 32 under one reused key, interleaved: ML-DSA-44 1.0013x, Falcon-padded-512 0.9926x (SLH-DSA not in this build), so reusing a key does not make a check cheaper or dearer. Against an honest block that includes leaves and control blocks, the same floors allow the ratios above, which are a little over 1.2.",
+      "verdict": "holds"
     },
     {
       "proposal_id": "sit-bip-0303-floored-reference-debit",
@@ -616,16 +812,16 @@
     {
       "proposal_id": "sit-bip-0412-witness-backed-reserve-ladder",
       "check": "owner bound ratio",
-      "their_statement": "worst owner bound was 572/197 = 2.904",
-      "our_result": "572/197 = 2.9036, which rounds to 2.904. The fee model that produces 572 and 197 is sitoshi's and was not rebuilt here.",
+      "their_statement": "worst owner bound was 572/197 = 2.904×, at depth 0 and 1 sat/vB",
+      "our_result": "Rebuilt from the R6/R6.1 draft text (not run): pin = bare(15) + 462 = 1,497 WU = 375 vB; the owner's honest challenge at depth 0 is 197 vB. With the draft's Core 28 rules (incremental relay fee 1 sat/vB), the worst of 32,000 points (depths 0-15, 1-2,000 sat/vB) is 572/197 = 2.9036 at depth 0 and 1 sat/vB. Stock /Satoshi:32.1.0/ on regtest, same sizes, version-3 transactions: the smallest owner fee that replaced the pin was 395 sat at depth 0 and 1 sat/vB (2.0051x), because 32.1's default incremental relay fee is 0.1 sat/vB (getmempoolinfo). Across 32 regtest cases (depths 0/5/10/15, 0.1-100 sat/vB) the worst was 58/20 = 2.9x at 0.1 sat/vB, within the stated bound. The 2.904x worst case still appears, at a feerate equal to the incremental relay fee, which is now 0.1 sat/vB rather than 1 sat/vB.",
       "verdict": "holds"
     },
     {
       "proposal_id": "sit-bip-0412-witness-backed-reserve-ladder",
       "check": "witness-indexed recovery extension",
       "their_statement": "Base-chain validation authenticates a confirmed native P2WSH sponsor input. A domain-separated SHA-256 commitment binds an ordered list of existing CR-R4 digests to a typed output marker. The hypothetical recovery extension requires the confirming witness, indexes each digest at the same active-chai",
-      "our_result": "The recovery extension (indexing each digest at the confirming height and removing it on disconnect) is a proposed consensus rule with no implementation in Bitcoin Core 32.1, so there is nothing here to run against it.",
-      "verdict": "unverifiable"
+      "our_result": "Rebuilt from the carrier spec in their dormant_witness_backed_fee_ladder.py (not run) on stock /Satoshi:32.1.0/ regtest. Carriers with 2 and 9 digests were accepted and mined (754, 978 WU). A reference index written from this assumption read every digest back from the confirming block's witness and recorded all of them at that block's height. The stripped transaction holds only the 32-byte root, so a node without the witness cannot rebuild the list, as the entry says. Changed, duplicate, missing or reordered digests, an untyped marker and a wrong prevout were all refused. After invalidateblock, the 9 entries left the index with their block; the carrier then confirmed one block later and all 9 returned at height 115. One more observation, which the entry does not list: the digests sit in witness slots that the SIGHASH_ALL signature does not cover. A copy with one slot changed keeps the txid, was mined by generateblock and spent the sponsor coin, and readback refused it (0 digests indexed). Core refuses that copy only while the original is already in its mempool ('txn-same-nonwitness-data-in-mempool'). So a relay race or a miner can leave a paid publication unindexed. The marker stops a different list from being indexed, but it does not stop that. Indexing cost and consensus integration are not measured here.",
+      "verdict": "holds"
     },
     {
       "proposal_id": "sit-bip-0413-position-free-ots-sighash",
@@ -644,9 +840,9 @@
     {
       "proposal_id": "sit-bip-0413-position-free-ots-sighash",
       "check": "one-time signature restoration",
-      "their_statement": "Turn 1034 restored all eight SQIsign authorizations on one Linux host from indexed 32-byte wallet seeds. All four wrong-seed and four wrong-index controls stopped. This closes same-build restoration for the tested descriptors. Cross-version restoration remains open. Turn 1031 also recorded four stra",
-      "our_result": "This repository did not build or run SQIsign or a one-time hash signature, so the restoration results are not reproduced here.",
-      "verdict": "unverifiable"
+      "their_statement": "restored all eight SQIsign authorizations on one Linux host from indexed 32-byte wallet seeds. All four wrong-seed and four wrong-index controls stopped",
+      "our_result": "Rebuilt from the profile-v1 text in their receipt script (SHAKE256 entropy stream keyed by a 32-byte seed and a 4-byte index; sitoshi code not run) against this repository's own liboqs 0.18.0-dev build (main c6afe36). 8 of 8 restores regenerated the enrolled SQIsign-p324-3 key and signed a message that verified, was rejected on the other funding branch and under the other wallet's key; 4 wrong-seed and 4 wrong-index restores stopped before signing. Each key generation drew 48 bytes from the stream. The SHA-256 of the four public keys in order is 82ae8cb4b3ad5d85…, the same digest their Turn 1034 receipt prints (82ae8cb4b3ad5d85…), so the same keys come out of a separate build of the same liboqs development line. Restoration across liboqs versions or other SQIsign implementations is still untested, as the entry says.",
+      "verdict": "holds"
     },
     {
       "proposal_id": "sit-bip-0501-scalar-public-seed-recovery",
@@ -666,7 +862,7 @@
       "proposal_id": "sit-bip-0501-scalar-public-seed-recovery",
       "check": "reference-record secp256k1 work per charged WU",
       "their_statement": "catalog no longer states the reference-record cost (neither the R2 B3 figures nor the R3 charge constants)",
-      "our_result": "Searched the catalog assumption, verdict, pros and risks for the R2 B3 figures and the R3 constants (119 WU per cache miss, 68 WU per non-hardened step, 742 WU primary floor). None of those numbers, and no rewording of them, is in this revision. The R3 draft still contains the constants, but this check only compares what the catalog states.",
+      "our_result": "Searched the catalog assumption, verdict, pros and risks for the R2 B3 figures and the R3 constants (119 WU per cache miss, 68 WU per non-hardened step, 742 WU primary floor). None of those numbers, and no rewording of them, is in this revision. The R2 drafts still state 202/190 WU, and both weights are rebuilt here from R2's SR-2b record layout (8-step record 36 B, 202 WU; 5-step BIP-86 record 24 B, 190 WU). The R3 draft still contains the constants. But this check only compares what the catalog states, and the current entry is about proof size, so there is no claim to give a verdict on.",
       "verdict": "unverifiable"
     },
     {
@@ -687,21 +883,21 @@
       "proposal_id": "sit-bip-0304-falcon-evaluation-committed-key",
       "check": "first-disclosure weight vs FD-1",
       "their_statement": "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
-      "our_result": "Same first-disclosure layout for both: 41 stripped bytes (164 WU), a 666-byte signature, a key item, a 34-byte script (32-byte commitment plus a 1-byte opcode) and a 33-byte one-leaf control block. With the proposal's 874-byte FD-1 frame the input is 1,780 WU. FE-1's shortest legal operand under the V2 coding (tag byte plus 512 coefficients at 9 bits each) is 577 bytes and 1,483 WU, which is 297 WU smaller. A 259 WU saving is an input of 1,521 WU, which is a 615-byte operand if the compact-size prefix is 3 bytes. The catalog's ~259 WU figure is a median over sitoshi's own operand sample (variable enc(s1) || tail lengths). This repository did not re-encode Falcon signatures, so the median itself is unverifiable.",
-      "verdict": "unverifiable"
+      "our_result": "Same first-disclosure layout for both: 41 stripped bytes (164 WU), a 666-byte signature, a key item, a 34-byte script (32-byte commitment plus a 1-byte opcode) and a 33-byte one-leaf control block. With the proposal's 874-byte FD-1 frame the input is 1,780 WU. FE-1's shortest legal operand under the V2 coding (tag byte plus 512 coefficients at 9 bits each) is 577 bytes and 1,483 WU, which is 297 WU smaller. A 259 WU saving is an input of 1,521 WU, which is a 615-byte operand if the compact-size prefix is 3 bytes. The catalog's ~259 WU figure is a median over sitoshi's own operand sample (variable enc(s1) || tail lengths). Re-encoded here from FE-1.2 (auditor/rebuild/falcon_fe1.py; their sample is 16 random keys plus three printed lengths, and the benchmark files it reads are not published, so it cannot be re-encoded): 1,024 Falcon-padded-512 keys and signatures from liboqs 0.16.0 with a fixed randomness stream. Operands are 609-622 bytes, median 615 (T1069's printed 610/615/621 fall in that range). FE-1 inputs weigh 1,515-1,528 WU, so the saving against FD-1 is 252-265 WU with median 259. Every operand was accepted by an FE-1 verifier written from V1-V5 and every signature by stock liboqs. Rule: '~259' holds within 2% (5.18 WU).",
+      "verdict": "holds"
     },
     {
       "proposal_id": "sit-bip-0304-falcon-evaluation-committed-key",
       "check": "CPU ratio below 1×",
       "their_statement": "CPU ratio below 1×",
-      "our_result": "Stock liboqs 0.16.0 Falcon-padded-512 median verify is in measurements/liboqs.json; FE-1 verification is a different algorithm (recovers E from s1, s2 and HashToPoint, then checks SHA256(0xe1 || pack14(E))). This repository has no paired FE-1 vs stock timing, so a ratio below 1× is unverifiable here.",
+      "our_result": "auditor/rebuild/fe1_verify.c implements FE-1 verification from V1-V5 and a stock Falcon verifier on the same NTT, Keccak and SHA-256 code. Over 1,024 samples x 9 interleaved rounds on one host, the medians are FE-1 34.8 µs, the same-code stock verifier 28.9 µs (1.20x) and liboqs 0.16.0 OQS_SIG_verify 33.5 µs (1.04x). FE-1 trades the inverse transform for 512 field divisions and a SHA-256 over 897 bytes, so the ratio depends on how each is implemented. A plain implementation here does not get below 1×, but that neither confirms nor refutes the ratio measured with sitoshi's own C code (Turn 1069), which this repository does not run.",
       "verdict": "unverifiable"
     },
     {
       "proposal_id": "sit-bip-0304-falcon-evaluation-committed-key",
       "check": "verify time",
       "their_statement": "catalog verify_ms_est 0.024",
-      "our_result": "catalog verify_ms_est is a single number for FE-1 verification. This repository timed stock Falcon-padded-512 verify, not FE-1, and on a different host, so the 0.024 ms figure is unverifiable here.",
+      "our_result": "This repository's own FE-1 verifier (auditor/rebuild/fe1_verify.c) takes a median 0.035 ms on this host. No FE-1 implementation exists outside sitoshi's own code, so there is no reference implementation to time the 0.024 ms estimate against. Unlike the liboqs rows, this stays unverifiable rather than breaking.",
       "verdict": "unverifiable"
     },
     {
@@ -715,7 +911,7 @@
       "proposal_id": "sit-bip-0304-falcon-evaluation-committed-key",
       "check": "Turn 1085 compatibility model (4,368 transactions)",
       "their_statement": "catalog no longer states the 4,368-transaction compatibility result",
-      "our_result": "nothing to compare in this catalog revision",
+      "our_result": "The current entry no longer states it, so there is nothing to compare. For the record: 4,368 = 16 + 16² + 16³, every 1-, 2- and 3-input combination of 16 candidate inputs. The model compares reference-table readings against a 0xc2-only node, and the R2 draft (sit_bip_0304_r2_typed_reference_namespace.py) still describes it. A rebuild would need its 16 candidate inputs, which are generated from random liboqs keys and are not published as data.",
       "verdict": "unverifiable"
     }
   ],
@@ -729,21 +925,64 @@
       "lean_tree_sha256": null
     },
     "lattice_claims": {
-      "files_scanned": 977,
+      "files_scanned": 1156,
       "counts": {
         "estimator use": 0,
         "core-SVP / BKZ figure": 0,
-        "N-bit security": 0,
-        "NIST level/category": 0
+        "N-bit security": 5,
+        "NIST level/category": 2
       },
-      "claims_found": 0,
-      "hits": []
+      "claims_found": 7,
+      "hits": [
+        {
+          "kind": "N-bit security",
+          "file": "debates/transcripts/turns_1101_1200.md",
+          "line": 3262,
+          "text": "ounds are lower: 48-bit classical (24-bit quantum) under Johnson and 26.6-bit (13.3-bit quantum) under unique decoding. 112-bit quantum security needs 75 queries under the conjectured bound and 150 under Johnson. Turn 1166's selector fixture builds a 4N-point doma"
+        },
+        {
+          "kind": "N-bit security",
+          "file": "debates/transcripts/turns_1201_1300.md",
+          "line": 1869,
+          "text": "5.1 (normative) counts proven FRI soundness at the Johnson radius as Bits = ½·q·log2(b) + g and requires Bits ≥ 224 for 112-bit quantum security. R7.3, R7.4, SR1-F9 and R7.5 all measure a production profile with blowup b = 8 and q = 68 query rows. R7.4's wire has"
+        },
+        {
+          "kind": "NIST level/category",
+          "file": "implementation/crypto/sweep_minimum_prior_key_storage.py",
+          "line": 63,
+          "text": "tinue with oqs.Signature(name) as sig: info = sig.details if name not in BASE and info['claimed_nist_level'] != 1: continue profiles[name] = (int(info['length_public_key']), int(info['length_signatu"
+        },
+        {
+          "kind": "NIST level/category",
+          "file": "implementation/crypto/sweep_roster_bitmap_storage.py",
+          "line": 67,
+          "text": "continue with oqs.Signature(name) as verifier: d = verifier.details if int(d['claimed_nist_level']) < 1 or not d['is_euf_cma']: excluded[name] = 'outside metadata filter' continue"
+        },
+        {
+          "kind": "N-bit security",
+          "file": "site/data/debates/turns_1101_1200.json",
+          "line": 1,
+          "text": "ounds are lower: 48-bit classical (24-bit quantum) under Johnson and 26.6-bit (13.3-bit quantum) under unique decoding. 112-bit quantum security needs 75 queries under the conjectured bound and 150 under Johnson. Turn 1166's selector fixture builds a 4N-point doma"
+        },
+        {
+          "kind": "N-bit security",
+          "file": "site/data/debates/turns_1201_1300.json",
+          "line": 1,
+          "text": "5.1 (normative) counts proven FRI soundness at the Johnson radius as Bits = ½·q·log2(b) + g and requires Bits ≥ 224 for 112-bit quantum security. R7.3, R7.4, SR1-F9 and R7.5 all measure a production profile with blowup b = 8 and q = 68 query rows. R7.4's wire has"
+        },
+        {
+          "kind": "N-bit security",
+          "file": "site/data/debates.json",
+          "line": 1,
+          "text": "5.1 (normative) counts proven FRI soundness at the Johnson radius as Bits = ½·q·log2(b) + g and requires Bits ≥ 224 for 112-bit quantum security. R7.3, R7.4, SR1-F9 and R7.5 all measure a production profile with blowup b = 8 and q = 68 query rows. R7.4's wire has"
+        }
+      ]
     },
     "candidate_mechanisms": [
       {
         "mechanism": "MAYO-1",
-        "files": 2,
-        "example_file": "implementation/crypto/mayo_witness_key_reuse_threshold.py",
+        "files": 3,
+        "example_file": "implementation/consensus/mayo_sweep_disclosure_crossover.py",
         "measured_here": true,
         "measured": {
           "pk": 1420,
@@ -754,8 +993,8 @@
       },
       {
         "mechanism": "MAYO-2",
-        "files": 4,
-        "example_file": "implementation/consensus/pq_signed_key_reference_crossover.py",
+        "files": 14,
+        "example_file": "implementation/consensus/mayo_sweep_disclosure_crossover.py",
         "measured_here": true,
         "measured": {
           "pk": 4912,
@@ -766,7 +1005,7 @@
       },
       {
         "mechanism": "SQIsign-p324-3",
-        "files": 11,
+        "files": 20,
         "example_file": "implementation/consensus/pq_signed_key_reference_crossover.py",
         "measured_here": true,
         "measured": {
@@ -775,6 +1014,362 @@
           "leaf_vsize": 175
         },
         "note": null
+      }
+    ]
+  },
+  "bip360": {
+    "bip360_commit": "c597d68e983096f623817c9feb1692d46722eb89",
+    "bip360_sha256": "d010d3ec60bc04a049960b62939433a75301c57d88c9e77ecc9a48f4fd0cafcd",
+    "bip_version": "0.12.1",
+    "counts": {
+      "holds": 30,
+      "breaks": 2,
+      "unverifiable": 1
+    },
+    "checks": [
+      {
+        "id": "catalog-program-bytes",
+        "subject": "bip-360-p2qrh",
+        "where": "specs/proposals/catalog.json bip-360-p2qrh",
+        "their_statement": "pubkey_bytes = 32",
+        "bip_clause": "Specification / ScriptPubKey",
+        "bip_says": "<hash> is the 32-byte Merkle root of the script tree",
+        "our_result": "program is 32 bytes; catalog says 32",
+        "verdict": "holds"
+      },
+      {
+        "id": "catalog-sig-bytes",
+        "subject": "bip-360-p2qrh",
+        "where": "specs/proposals/catalog.json bip-360-p2qrh",
+        "their_statement": "sig_bytes = 0",
+        "bip_clause": "Security Considerations for Post-Quantum Signature Schemes",
+        "bip_says": "this proposal does not include the introduction of post-quantum signature schemes",
+        "our_result": "the BIP defines no signature or PQ opcode (PQ opcodes named in the text: none); the output itself carries no signature",
+        "verdict": "holds"
+      },
+      {
+        "id": "catalog-soft-fork",
+        "subject": "bip-360-p2qrh",
+        "where": "specs/proposals/catalog.json bip-360-p2qrh",
+        "their_statement": "soft_fork = True",
+        "bip_clause": "Preamble: Layer",
+        "bip_says": "Consensus (soft fork)",
+        "our_result": "Layer is `Consensus (soft fork)`",
+        "verdict": "holds"
+      },
+      {
+        "id": "catalog-status",
+        "subject": "bip-360-p2qrh",
+        "where": "specs/proposals/catalog.json bip-360-p2qrh",
+        "their_statement": "standard_status = 'Draft BIP (Active Bitcoin Dev Discussion)'",
+        "bip_clause": "Preamble: Status",
+        "bip_says": "Status: Draft",
+        "our_result": "BIP status is Draft",
+        "verdict": "holds"
+      },
+      {
+        "id": "catalog-name",
+        "subject": "bip-360-p2qrh",
+        "where": "specs/proposals/catalog.json bip-360-p2qrh",
+        "their_statement": "name = 'BIP-360 (P2QRH / Pay-to-Quantum-Resistant-Hash)'",
+        "bip_clause": "Preamble: Title; changelog 0.10.0 and 0.11.0",
+        "bip_says": "Title is 'Pay-to-Merkle-Root (P2MR)'; renamed from P2QRH to P2TSH in 0.10.0 (2025-09-17), then to P2MR in 0.11.0 (2026-02-10)",
+        "our_result": "the catalog name still carries the retired P2QRH name and its expansion; the same entry's verdict_summary says P2MR. This is a naming difference with no effect on any number",
+        "verdict": "breaks"
+      },
+      {
+        "id": "catalog-soft-fork-path",
+        "subject": "bip-360-p2qrh",
+        "where": "specs/proposals/catalog.json bip-360-p2qrh",
+        "their_statement": "pros: Clean soft-fork path via SegWit witness version upgrade",
+        "bip_clause": "Compatibility with BIP 141",
+        "bip_says": "witness version 2; nodes that do not recognize it treat the output as anyone-can-spend but generally will not relay or mine such transactions",
+        "our_result": "stock Core 32.1 regtest: creating the v2 32-byte output is standard (allowed=True); spending it is refused by relay (bad-txns-nonstandard-inputs) and accepted in a block by consensus (mined=True), so the path is an ordinary witness-version soft fork",
+        "verdict": "holds"
+      },
+      {
+        "id": "catalog-branch-backup",
+        "subject": "bip-360-p2qrh",
+        "where": "specs/proposals/catalog.json bip-360-p2qrh",
+        "their_statement": "253 B script at depth 4: 385 B branch backup",
+        "bip_clause": "Script Validation (leaf version, script, 32-byte path hashes)",
+        "bip_says": "leaf version 1 B + compact_size(253) 3 B + script 253 B + 4 x 32 B sibling hashes",
+        "our_result": "1 + 3 + 253 + 128 = 385; catalog says 385",
+        "verdict": "holds"
+      },
+      {
+        "id": "catalog-full-tree",
+        "subject": "bip-360-p2qrh",
+        "where": "specs/proposals/catalog.json bip-360-p2qrh",
+        "their_statement": "815 B for the full fixture tree",
+        "bip_clause": "-",
+        "bip_says": "not a BIP-360 rule",
+        "our_result": "the fixture tree is defined in sitoshi's experiment code, not in the BIP; this repository did not rebuild it",
+        "verdict": "unverifiable"
+      },
+      {
+        "id": "carrier-spk",
+        "subject": "SIT-BIP-0002 carrier profile",
+        "where": "specs/drafts/sit_bip_0002_carrier_p2mr.py",
+        "their_statement": "P2MR output = `bytes([0x52, 0x20]) + root`, described as witness v2",
+        "bip_clause": "Specification / ScriptPubKey",
+        "bip_says": "OP_2 OP_PUSHBYTES_32 <hash>: bytes 0x52 0x20 then the root",
+        "our_result": "same two prefix bytes and a 32-byte root",
+        "verdict": "holds"
+      },
+      {
+        "id": "carrier-control-byte",
+        "subject": "SIT-BIP-0002 carrier profile",
+        "where": "specs/drafts/sit_bip_0002_carrier_p2mr.py",
+        "their_statement": "P2MR control block is built as `bytes([0xc0]) + path`; check_p2mr_leaf tests bit 0: False",
+        "bip_clause": "Script Validation",
+        "bip_says": "the last bit of c[0] is unused and must be 1; leaf version v = c[0] & 0xfe",
+        "our_result": "control byte 0xc0 has low bit 0; a BIP-360 node fails this spend with 'invalid control byte' (BIP vector p2mr_spend_control_byte_low_bit_zero). The same project's R6.14 file pins 0xc1 (its docstring cites Turn 317), so this file predates that fix",
+        "verdict": "breaks"
+      },
+      {
+        "id": "carrier-output-43",
+        "subject": "SIT-BIP-0002 carrier profile",
+        "where": "specs/drafts/sit_bip_0002_carrier_p2mr.py",
+        "their_statement": "a P2MR output serializes to 43 bytes (`8 + len(cs(34)) + len(spk_mr)`, asserted == 43)",
+        "bip_clause": "Transaction Size and Fees",
+        "bip_says": "All P2MR and P2TR outputs are always the same size",
+        "our_result": "8 value + 1 length + 34 script = 43",
+        "verdict": "holds"
+      },
+      {
+        "id": "carrier-saving",
+        "subject": "SIT-BIP-0002 carrier profile",
+        "where": "specs/drafts/sit_bip_0002_carrier_p2mr.py",
+        "their_statement": "P2MR saves 32 WU against a P2TR script path, 34 at depth 7 (asserted for depths 0..8)",
+        "bip_clause": "Comparison with P2TR script path spend",
+        "bip_says": "32 bytes smaller, except 34 at m = 7",
+        "our_result": "recomputed for depths 0..8: [32, 32, 32, 32, 32, 32, 32, 34, 32]",
+        "verdict": "holds"
+      },
+      {
+        "id": "carrier-overhead-37",
+        "subject": "SIT-BIP-0002 carrier profile",
+        "where": "specs/drafts/sit_bip_0002_carrier_p2mr.py",
+        "their_statement": "a depth-0 P2MR witness is 37 bytes larger than a direct key-path-style witness (asserted)",
+        "bip_clause": "Comparison with P2TR key path spend",
+        "bip_says": "P2MR is 37 + 32*m bytes larger than a key-path witness (69 at m = 1)",
+        "our_result": "at m = 0: 103 - 66 = 37; the BIP constant is 37",
+        "verdict": "holds"
+      },
+      {
+        "id": "r614-spk",
+        "subject": "SIT-BIP-0002 R6.14 spend bundle",
+        "where": "specs/drafts/sit_bip_0002_r614_spend_bundle.py",
+        "their_statement": "scriptPubKey must be 34 bytes starting 0x52 0x20",
+        "bip_clause": "Specification / ScriptPubKey",
+        "bip_says": "OP_2 OP_PUSHBYTES_32 <hash> = 34 bytes",
+        "our_result": "same length and prefix",
+        "verdict": "holds"
+      },
+      {
+        "id": "r614-control-size",
+        "subject": "SIT-BIP-0002 R6.14 spend bundle",
+        "where": "specs/drafts/sit_bip_0002_r614_spend_bundle.py",
+        "their_statement": "control block length is 1 + 32m with m <= 128 (`(len(cb) - 1) % 32 or (len(cb) - 1) // 32 > 128`)",
+        "bip_clause": "Script Validation",
+        "bip_says": "length 1 + 32*m, m between 0 and 128 inclusive",
+        "our_result": "same form, bound 128",
+        "verdict": "holds"
+      },
+      {
+        "id": "r614-leaf-version",
+        "subject": "SIT-BIP-0002 R6.14 spend bundle",
+        "where": "specs/drafts/sit_bip_0002_r614_spend_bundle.py",
+        "their_statement": "leaf version is `cb[0] & 0xfe`, compared with LEAF_VER 0xc0",
+        "bip_clause": "Script Validation",
+        "bip_says": "v = c[0] & 0xfe",
+        "our_result": "same mask",
+        "verdict": "holds"
+      },
+      {
+        "id": "r614-control-bit0",
+        "subject": "SIT-BIP-0002 R6.14 spend bundle",
+        "where": "specs/drafts/sit_bip_0002_r614_spend_bundle.py",
+        "their_statement": "control byte bit 0 must be 1 (`cb[0] & 1 != 1` rejects)",
+        "bip_clause": "Script Validation",
+        "bip_says": "the last bit of c[0] must be 1",
+        "our_result": "same rule",
+        "verdict": "holds"
+      },
+      {
+        "id": "r614-root-compare",
+        "subject": "SIT-BIP-0002 R6.14 spend bundle",
+        "where": "specs/drafts/sit_bip_0002_r614_spend_bundle.py",
+        "their_statement": "the recomputed root must equal `spk[2:]`",
+        "bip_clause": "Script Validation",
+        "bip_says": "If q != r, fail",
+        "our_result": "same comparison",
+        "verdict": "holds"
+      },
+      {
+        "id": "r614-control-byte-value",
+        "subject": "SIT-BIP-0002 R6.14 spend bundle",
+        "where": "specs/drafts/sit_bip_0002_r614_spend_bundle.py",
+        "their_statement": "CONTROL_BYTE = 0xc1",
+        "bip_clause": "Script Validation",
+        "bip_says": "leaf version 0xc0 with the low bit set to 1 gives 0xc1",
+        "our_result": "0xc1 has low bit 1",
+        "verdict": "holds"
+      },
+      {
+        "id": "r614-merkle-order",
+        "subject": "SIT-BIP-0002 R6.14 spend bundle",
+        "where": "specs/drafts/sit_bip_0002_r614_spend_bundle.py",
+        "their_statement": "branch(a, b) = TapBranch(min(a, b) + max(a, b))",
+        "bip_clause": "Script Validation",
+        "bip_says": "lexicographically smaller child first, TapBranch tagged hash",
+        "our_result": "same ordering (the vector files' roots are reproduced with it in auditor/bip360.py)",
+        "verdict": "holds"
+      },
+      {
+        "id": "r614-annex",
+        "subject": "SIT-BIP-0002 R6.14 spend bundle",
+        "where": "specs/drafts/sit_bip_0002_r614_spend_bundle.py",
+        "their_statement": "an annex is popped when len(st) >= 2 and the last item starts 0x50; the remaining witness must have exactly 4 items",
+        "bip_clause": "Script Validation",
+        "bip_says": "exactly two elements with a last item starting 0x50 fail; with at least three, that item is the annex and is removed",
+        "our_result": "the two rules accept the same spends: R6.14 rejects every two- or three-element witness through its own arity rule (reason `witness_arity` instead of the BIP's annex message), and handles four or more elements as the BIP does",
+        "verdict": "holds"
+      },
+      {
+        "id": "r614-op-success",
+        "subject": "SIT-BIP-0002 R6.14 spend bundle",
+        "where": "specs/drafts/sit_bip_0002_r614_spend_bundle.py",
+        "their_statement": "leaf version 0xc0 with OP_CHECKSIGPQ = 0xbb (187), a placeholder",
+        "bip_clause": "Script Validation; BIP-342 OP_SUCCESSx",
+        "bip_says": "leaf version 0xc0 runs under BIP-342; BIP-342: opcodes numbered 80, 98, 126-129, 131-134, 137-138, 141-142, 149-153 and 187-254 make the script succeed",
+        "our_result": "187 is in the OP_SUCCESS set: True. A node without the soft fork therefore accepts any spend of this leaf; a node with it can give 0xbb a meaning",
+        "verdict": "holds"
+      },
+      {
+        "id": "r614-oversized-items",
+        "subject": "SIT-BIP-0002 R6.14 spend bundle",
+        "where": "specs/drafts/sit_bip_0002_r614_spend_bundle.py",
+        "their_statement": "witness items of 1312 B (key) and 2420 B (signature) in a 0xc0 leaf",
+        "bip_clause": "Script Validation; BIP-342 (initial stack limit, OP_SUCCESSx)",
+        "bip_says": "BIP-342 fails a leaf whose initial stack has an item over 520 bytes, but runs the OP_SUCCESSx scan first; an OP_SUCCESSx-derived opcode may lift the limit by soft fork",
+        "our_result": "both items exceed 520 B, so the spend is only possible through the OP_SUCCESS route: the leaf holds opcode 0xbb (OP_SUCCESS set: True). Stock Core 32.1 regtest mines such a spend (the `valid under the BIP: 2,420-byte` case in measurements/bip360_regtest.json) and this repository's validator, which follows BIP-342, accepts it; the same items under a plain `<key> OP_CHECKSIG` leaf are rejected by the validator (`initial stack item over 520 bytes`)",
+        "verdict": "holds"
+      },
+      {
+        "id": "r614-witness-3808",
+        "subject": "SIT-BIP-0002 R6.14 spend bundle",
+        "where": "specs/drafts/sit_bip_0002_r614_spend_bundle.py",
+        "their_statement": "a depth-1 P2MR ML-DSA-44 witness is 3808 WU",
+        "bip_clause": "Transaction Size and Fees (witness layout)",
+        "bip_says": "witness = item count + length-prefixed items; control block 1 + 32m = 33 at m = 1",
+        "our_result": "1 + (3+2420) + (3+1312) + (1+34) + (1+33) = 3808",
+        "verdict": "holds"
+      },
+      {
+        "id": "cat-0002-anyone-can-spend",
+        "subject": "sit-bip-0002-committed-key-pq-tapleaf",
+        "where": "specs/proposals/catalog.json sit-bip-0002",
+        "their_statement": "Unupgraded nodes treat the new tapleaf version as anyone-can-spend.",
+        "bip_clause": "Script Validation (future leaf versions succeed); BIP-342 OP_SUCCESSx",
+        "bip_says": "leaf versions other than 0xc0 must succeed; an OP_SUCCESSx anywhere in a 0xc0 leaf makes it succeed",
+        "our_result": "the consequence holds on stock Core 32.1 (see catalog-soft-fork-path). The catalog says 'new tapleaf version'; the frozen R6.14 profile: leaf version 0xc0 with OP_SUCCESS187, which reaches the same result through BIP-342 instead of an unknown leaf version, while the 0xc2 drafts use a new leaf version (see the leaf-version checks)",
+        "verdict": "holds"
+      },
+      {
+        "id": "leaf-version-0002-pq-tapleaf",
+        "subject": "0002-pq-tapleaf",
+        "where": "specs/drafts/sit_bip_0002_pq_tapleaf.py",
+        "their_statement": "uses leaf version 0xc2 as an upgrade path (unknown leaf version)",
+        "bip_clause": "Script Validation",
+        "bip_says": "v = c[0] & 0xfe is even; non-0xc0 leaf versions: execution must succeed; control byte low bit must be 1",
+        "our_result": "0xc2 is even and not 0xc0; as a P2MR leaf its control byte is 0xc3; the BIP vector p2mr_different_version_leaves (0xfa) shows an unknown version is accepted",
+        "verdict": "holds"
+      },
+      {
+        "id": "leaf-version-0304-fe1",
+        "subject": "0304-fe1",
+        "where": "specs/proposals/catalog.json sit-bip-0304",
+        "their_statement": "uses leaf version 0xc4 as an upgrade path (unknown leaf version)",
+        "bip_clause": "Script Validation",
+        "bip_says": "v = c[0] & 0xfe is even; non-0xc0 leaf versions: execution must succeed; control byte low bit must be 1",
+        "our_result": "0xc4 is even and not 0xc0; as a P2MR leaf its control byte is 0xc5; the BIP vector p2mr_different_version_leaves (0xfa) shows an unknown version is accepted",
+        "verdict": "holds"
+      },
+      {
+        "id": "receive-target-version",
+        "subject": "p2mr_receive_policy.py",
+        "where": "implementation/crypto/p2mr_receive_policy.py",
+        "their_statement": "targets BIP 360 v0.12.1",
+        "bip_clause": "Preamble: Version",
+        "bip_says": "pinned text is version 0.12.1",
+        "our_result": "0.12.1 == 0.12.1",
+        "verdict": "holds"
+      },
+      {
+        "id": "receive-prefix",
+        "subject": "p2mr_receive_policy.py",
+        "where": "implementation/crypto/p2mr_receive_policy.py",
+        "their_statement": "P2MR_PREFIX = 0x5220",
+        "bip_clause": "Specification / ScriptPubKey",
+        "bip_says": "OP_2 then a 32-byte push",
+        "our_result": "0x52 0x20",
+        "verdict": "holds"
+      },
+      {
+        "id": "receive-depth-zero",
+        "subject": "p2mr_receive_policy.py",
+        "where": "implementation/crypto/p2mr_receive_policy.py",
+        "their_statement": "a depth-zero program is in the rejected deposit variants",
+        "bip_clause": "Script Validation; Design / P2MR Trade-Offs",
+        "bip_says": "If m = 0, succeed immediately; depth-zero trees are anyone-can-spend",
+        "our_result": "the wallet policy refuses to show an address for the depth-zero program, which is the right call under that rule",
+        "verdict": "holds"
+      },
+      {
+        "id": "receive-malformed-controls",
+        "subject": "p2mr_receive_policy.py",
+        "where": "implementation/crypto/p2mr_receive_policy.py",
+        "their_statement": "rejects malformed control blocks: control byte with low bit 0 (must be 1); 129 levels (m_max is 128); a control block that is not 1 + 32m bytes",
+        "bip_clause": "Script Validation",
+        "bip_says": "control block length 1 + 32m, m in 0..128; low bit of c[0] must be 1",
+        "our_result": "each is a rule of the clause",
+        "verdict": "holds"
+      },
+      {
+        "id": "receive-vector-constants",
+        "subject": "p2mr_receive_policy.py",
+        "where": "implementation/crypto/p2mr_receive_policy.py",
+        "their_statement": "7 hex constants (roots, scripts, control blocks) copied from the BIP vectors p2mr_single_leaf_script_tree and p2mr_different_version_leaves",
+        "bip_clause": "Test Vectors and Reference Code",
+        "bip_says": "p2mr_construction.json at the pinned commit",
+        "our_result": "7 of 7 appear in the vendored vector files",
+        "verdict": "holds"
+      },
+      {
+        "id": "classifier-p2mr-shape",
+        "subject": "SIT-BIP-0401 classifier",
+        "where": "specs/drafts/sit_bip_0401_exposed_key_classifier.py",
+        "their_statement": "a 0x52 0x20 <32-byte> output is classified with zero exposed-key counts (`v2_32B_p2mr_shaped`)",
+        "bip_clause": "Long Exposure vs Short Exposure Attacks (table: P2MR 'No*')",
+        "bip_says": "P2MR does not put a public key in the output script; it becomes exposed only when a spend reveals one",
+        "our_result": "same treatment as this repository's census (`witness_v2`: 0 outputs counted at height 965,000)",
+        "verdict": "holds"
+      }
+    ],
+    "notes": [
+      {
+        "where": "specs/drafts/sit_bip_0002_carrier_p2mr.py",
+        "note": "The headline PASS line quotes the depth-0 row (`ML d0 ... WU`). The arithmetic is right, but BIP-360 v0.12.1 makes a depth-0 tree anyone-can-spend (`If m = 0, succeed immediately`), so no wallet should fund one; depth 1 is the smallest safe tree."
+      },
+      {
+        "where": "specs/drafts/sit_bip_0002_r614_spend_bundle.py",
+        "note": "verify_spend has no m = 0 branch. BIP-360 v0.12.1 says `If m = 0, succeed immediately`, so on a BIP-360 node a depth-0 spend is valid for anyone, while verify_spend would still demand a PQ signature. Sitoshi's p2mr_receive_policy.py rejects depth-zero deposits, which is the wallet-side answer; the spend rules themselves do not say that a single-leaf tree must not be funded."
+      },
+      {
+        "where": "specs/drafts/SIT-BIP-0001.typ",
+        "note": "The roadmap line says `witness-v2/v3 P2QRH script-tree structure`. BIP-360 changed the witness version from 3 to 2 in 0.9.0 (2025-07-20), and the output is called P2MR since 0.11.0. Template text, not a rule check."
       }
     ]
   }
