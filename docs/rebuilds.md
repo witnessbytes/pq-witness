@@ -10,6 +10,9 @@ Each one writes a committed measurement, has a `--check` mode that reruns it and
 | SIT-BIP-0413 one-time signature restoration (Turn 1034) | `auditor/rebuild/sqisign_restore.py` | `measurements/sqisign_restore.json` | holds |
 | SIT-BIP-0412 owner bound ratio (R6.1 fee model) | `auditor/rebuild/reserve_fee.py` | `measurements/reserve_fee.json` | holds |
 | SIT-BIP-0412 witness-indexed recovery extension | `auditor/rebuild/reserve_roster.py` | `measurements/reserve_roster.json` | holds, with one observation |
+| SIT-BIP-0304 first-disclosure weight vs FD-1 (~259 WU) | `auditor/rebuild/falcon_fe1.py` | `measurements/falcon_fe1.json` | holds |
+| SIT-BIP-0304 CPU ratio below 1×, verify time | `auditor/rebuild/fe1_verify.c` | `measurements/falcon_fe1.json` | measured, still unverifiable (see below) |
+| SIT-BIP-0303 1.2x worst-case bound (honest baseline H) | `auditor/rebuild/honest_baseline.py` | `measurements/honest_baseline.json` | holds |
 | SIT-BIP-0501 R2 reference-record weights (202/190 WU) | `auditor/sitoshi_new.py` `r2_reference_input_wu` | arithmetic | rebuilt; the live row stays unverifiable because the catalog no longer states the claim |
 
 ## SIT-BIP-0413: SQIsign indexed-seed restoration
@@ -82,3 +85,46 @@ R2's SR-2b layout is `0x02 | ref_index | L | L × ser32 | flag [| root]`.
 - The 5-step BIP-86 record is 24 bytes, which gives 190 WU.
 
 Both match the Turn 1047 B3 figures, and the R2 branch of the check now compares them. The current catalog entry (Turn 1273 on) states neither the B3 figures nor R3's charge constants, so the live row stays unverifiable. What is missing is a claim in the catalog, not data.
+
+## SIT-BIP-0304: FE-1 operand weights and verification
+
+sitoshi's median comes from 16 random liboqs keys plus three operand lengths printed by Turn 1069. The benchmark files the draft reads are not in the repository, so that sample cannot be re-encoded.
+
+The rebuild re-encodes a larger sample that can be reproduced:
+
+- 1,024 Falcon-padded-512 keys and signatures from liboqs 0.16.0, with randomness from a fixed SHAKE256 stream;
+- s1 = c − s2·h, then the operand `0xd1 || enc(s1) || tail`, following FE-1.2;
+- K_E = SHA256(0xe1 ‖ pack14(E)), following FE-1.1.
+
+Results:
+
+- Operands are 609–622 bytes, with a median of 615 (Turn 1069 printed 610, 615 and 621).
+- FE-1 inputs weigh 1,515–1,528 WU, so the saving against FD-1's 1,780 WU is 252–265 WU with a median of 259. That is exactly the catalog's figure.
+
+`fe1_verify.c` implements V1–V5 in C, along with a stock Falcon verifier built on the same NTT, Keccak and SHA-256 code.
+
+- The FE-1 verifier accepted all 1,024 honest operands.
+- It rejected every bit-flipped operand, wrong commitment, changed message and cross-sample operand.
+- On this host the medians are 34.8 µs for FE-1, 28.9 µs for the same-code stock verifier (1.20×) and 33.5 µs for liboqs `OQS_SIG_verify` (1.04×).
+
+FE-1 replaces the inverse transform with 512 field divisions and a SHA-256 over 897 bytes, so the ratio depends on the implementation. This plain implementation does not get below 1×, but that does not refute the 0.625× that sitoshi measured with their own C code.
+
+The CPU ratio and verify-time rows therefore stay unverifiable. What is missing is an FE-1 implementation that exists independently of sitoshi's T1069 code.
+
+## SIT-BIP-0303: the honest baseline behind the 1.2× bound
+
+R6.8.3 defines H as "honest full-key checks per block (Turn 33: 1,024 / 2,306 / 496)". Two input models were rebuilt from the liboqs 0.16.0 lengths:
+
+- A bare `[signature, public key]` input weighs 3,903 / 1,734 / 8,057 WU, which gives exactly 1,024 / 2,306 / 496 checks per block.
+- With R6.8's 35-byte leaf and 33-byte control block, the inputs give 1,006 / 2,217 / 492, which does not match.
+
+So H is the bare baseline. At the floors C = 3,256 / 1,446 / 6,721 WU, a block holds at most 1,228 / 2,766 / 595 checks, which is 1.1992 / 1.1995 / 1.1996 × H, all within 1.2. For Falcon, 1,445 WU would allow 2,768 checks, which exceeds the bound.
+
+The bound also assumes that a check costs the same whether or not the key is reused. liboqs timing of 32 signatures under 32 distinct keys against 32 under one reused key gives a reuse/distinct ratio of 1.001 for ML-DSA-44 and 0.993 for Falcon-padded-512. SLH-DSA is not in that build.
+
+The bound holds against the H that the draft uses. Against an honest block whose inputs carry leaves and control blocks, the same floors allow 1.221 / 1.248 / 1.209×, and the check states both figures.
+
+## Still unverifiable, and what is missing
+
+- **SIT-BIP-0304, Turn 1085 compatibility model.** The current entry no longer states it. 4,368 = 16 + 16² + 16³. A rebuild would need the 16 candidate inputs, which come from random keys and are not published as data.
+- **SIT-BIP-0501, reference-record work.** The catalog no longer states the claim; the weights are rebuilt (above).

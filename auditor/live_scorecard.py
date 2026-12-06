@@ -93,6 +93,8 @@ OUR_FILES = (
     "measurements/sqisign_restore.json",
     "measurements/reserve_fee.json",
     "measurements/reserve_roster.json",
+    "measurements/falcon_fe1.json",
+    "measurements/honest_baseline.json",
     "sources/upstream/bitcoin-core/v32.1/policy.h",
     "sources/upstream/bitcoin-core/v32.1/truc_policy.h",
     "sources/upstream/liboqs/0.16.0/sig.h",

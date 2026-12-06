@@ -164,7 +164,8 @@ def honest_checks_per_block(sig: int, pk: int, extra_items: tuple[int, ...] = ()
 CheckFn = Callable[[str, str, str, str, str], dict]
 
 
-def checks_0303(entry: dict, check: CheckFn, liboqs_sizes: dict[str, tuple[int, int]], sitoshi_repo: Path | None) -> list[dict]:
+def checks_0303(entry: dict, check: CheckFn, liboqs_sizes: dict[str, tuple[int, int]], sitoshi_repo: Path | None,
+                baseline: dict | None = None) -> list[dict]:
     pid = entry["id"]
     text = _text(entry)
     rows = []
@@ -204,10 +205,31 @@ def checks_0303(entry: dict, check: CheckFn, liboqs_sizes: dict[str, tuple[int, 
             f"With them a one-check full-key input weighs {full[0][0]:,} / {full[1][0]:,} / {full[2][0]:,} WU (the ML-DSA-44 figure matches the catalog's 3,973 WU disclosure weight) "
             f"and a block fits {full[0][1]:,} / {full[1][1]:,} / {full[2][1]:,}. Against that baseline the floors allow "
             f"{float(ratios[0]):.3f} / {float(ratios[1]):.3f} / {float(ratios[2]):.3f} x. An honest input that packs several checks under one leaf "
-            "raises the honest count instead. The 1.2x bound holds or not depending on which honest block H stands for; the entry does not say, so this "
-            "repository does not give it a verdict."
+            "raises the honest count instead."
         )
-        rows.append(check(pid, "1.2x worst-case bound", (entry.get("assumption") or "")[:300], ours, "unverifiable"))
+        verdict = "unverifiable"
+        if baseline and baseline.get("status") == "measured":
+            b, t = baseline["bound"], baseline["timing"]
+            bare_model = next((m for k, m in baseline["models"].items() if k.startswith("bare")), {})
+            names_b = ("ML-DSA-44", "Falcon-padded-512", "SLH-DSA-SHA2-128s")
+            same_draft = tuple(baseline["stated_H"][n] for n in names_b) == tuple(honest)
+            indep = all(abs(v["reused_over_distinct"] - 1) <= 0.03 for v in t.values())
+            within = all(b[n]["within_1_2"] for n in names_b)
+            ours += (f" R6.8.3 defines H as 'honest full-key checks per block' and cites Turn 33. Of the input models rebuilt in auditor/rebuild/honest_baseline.py, "
+                     + ("the bare [signature, public key] input reproduces all three stated values exactly and the leaf-and-control model does not, "
+                        "so that is the H the bound is measured against." if bare_model.get("equals_stated_H") else
+                        "none reproduces all three stated values.")
+                     + " At the floors a block holds at most "
+                     + " / ".join(f"{b[n]['worst_case_checks']:,}" for n in names_b) + " checks, "
+                     + " / ".join(f"{b[n]['ratio_decimal']}" for n in names_b) + " x H, all within 1.2. "
+                     f"liboqs 0.16.0 timing, 32 signatures under 32 distinct keys against 32 under one reused key, interleaved: "
+                     + ", ".join(f"{a} {v['reused_over_distinct']}x" for a, v in t.items())
+                     + " (SLH-DSA not in this build), so reusing a key does not make a check cheaper or dearer. Against an honest block that "
+                     "includes leaves and control blocks, the same floors allow the ratios above, which are a little over 1.2.")
+            verdict = "holds" if bare_model.get("equals_stated_H") and same_draft and within and indep else "breaks"
+        else:
+            ours += " The 1.2x bound holds or not depending on which honest block H stands for; measurements/honest_baseline.json is absent, so no verdict."
+        rows.append(check(pid, "1.2x worst-case bound", (entry.get("assumption") or "")[:300], ours, verdict))
     # liboqs exposes no expanded-key cache.
     sig_h = ROOT / "sources" / "upstream" / "liboqs" / "0.16.0" / "sig.h"
     if "expanded-key cache" in text and sig_h.is_file():
@@ -591,7 +613,7 @@ def tapscript_first_disclosure_wu(key_item: int, sig: int = FALCON_PADDED_SIG_B,
     return NON_WITNESS_INPUT_WU + 1 + item(sig) + item(key_item) + item(script) + item(control)
 
 
-def checks_0304(entry: dict, check: CheckFn, liboqs: dict, falcon_length: dict, regtest: dict) -> list[dict]:
+def checks_0304(entry: dict, check: CheckFn, liboqs: dict, falcon_length: dict, regtest: dict, fe1: dict | None = None) -> list[dict]:
     """SIT-BIP-0304 (FE-1): Falcon evaluation-committed key, tapleaf 0xc4. Nothing from the sitoshi tree is executed."""
     pid = entry["id"]
     text = _text(entry)
@@ -631,20 +653,45 @@ def checks_0304(entry: dict, check: CheckFn, liboqs: dict, falcon_length: dict, 
               f"the input is {fd1:,} WU. FE-1's shortest legal operand under the V2 coding (tag byte plus 512 coefficients at 9 bits each) "
               f"is {FE1_MIN_OPERAND_B} bytes and {fe_min:,} WU, which is {fd1 - fe_min} WU smaller. A 259 WU saving is an input of {fd1 - 259:,} WU, "
               f"which is a {implied}-byte operand if the compact-size prefix is 3 bytes. The catalog's ~259 WU figure is a median over sitoshi's "
-              "own operand sample (variable enc(s1) || tail lengths). This repository did not re-encode Falcon signatures, so the median itself is unverifiable.")
-    claim = re.search(r"~?\s*259\s*WU smaller than FD-1[^\n]*", text)
-    theirs = claim.group(0).strip() if claim else "catalog no longer states a 259 WU saving against FD-1"
-    rows.append(check(pid, "first-disclosure weight vs FD-1", theirs, ours_w, "unverifiable"))
+              "own operand sample (variable enc(s1) || tail lengths).")
+    claim = re.search(r"(~?)\s*(\d+)\s*WU smaller than FD-1[^\n]*", text)
+    theirs = claim.group(0).strip() if claim else "catalog no longer states a saving against FD-1"
+    if claim and fe1 and fe1.get("status") == "measured":
+        stated = int(claim.group(2))
+        sv, ob, smp = fe1["saving_vs_fd1_wu"], fe1["operand_bytes"], fe1["sample"]
+        tol = stated * 2 / 100 if claim.group(1) else 0
+        ok = abs(sv["median"] - stated) <= tol and smp["all_within_norm_bound"] and fe1["verify"]["fe1_accepts"] == fe1["verify"]["samples"]
+        ours_w += (f" Re-encoded here from FE-1.2 (auditor/rebuild/falcon_fe1.py; their sample is 16 random keys plus three printed lengths, and the "
+                   f"benchmark files it reads are not published, so it cannot be re-encoded): {smp['keys']:,} Falcon-padded-512 keys and signatures from liboqs 0.16.0 "
+                   f"with a fixed randomness stream. Operands are {ob['min']}-{ob['max']} bytes, median {ob['median']:g} (T1069's printed 610/615/621 fall in that range). "
+                   f"FE-1 inputs weigh {fe1['fe1_input_wu']['min']:,}-{fe1['fe1_input_wu']['max']:,} WU, so the saving against FD-1 is {sv['min']}-{sv['max']} WU with median "
+                   f"{sv['median']:g}. Every operand was accepted by an FE-1 verifier written from V1-V5 and every signature by stock liboqs. "
+                   f"Rule: '~{stated}' holds within 2% ({tol:g} WU).")
+        rows.append(check(pid, "first-disclosure weight vs FD-1", theirs, ours_w, "holds" if ok else "breaks"))
+    else:
+        rows.append(check(pid, "first-disclosure weight vs FD-1", theirs, ours_w + " measurements/falcon_fe1.json absent, so the median is not re-encoded.", "unverifiable"))
 
     cpu = re.search(r"CPU ratio below 1\s*×", text, re.I)
     ours_cpu = (f"Stock liboqs 0.16.0 Falcon-padded-512 median verify is in measurements/liboqs.json; FE-1 verification is a different algorithm "
                 f"(recovers E from s1, s2 and HashToPoint, then checks SHA256(0xe1 || pack14(E))). This repository has no paired FE-1 vs stock timing, "
                 "so a ratio below 1× is unverifiable here.")
+    if fe1 and fe1.get("status") == "measured":
+        mv = fe1["verify"]["median_ns"]
+        ours_cpu = (f"auditor/rebuild/fe1_verify.c implements FE-1 verification from V1-V5 and a stock Falcon verifier on the same NTT, Keccak and SHA-256 code. "
+                    f"Over {fe1['verify']['samples']:,} samples x {fe1['verify']['rounds']} interleaved rounds on one host, the medians are FE-1 {mv['fe1'] / 1000:.1f} µs, "
+                    f"the same-code stock verifier {mv['own_stock'] / 1000:.1f} µs ({mv['fe1'] / mv['own_stock']:.2f}x) and liboqs 0.16.0 OQS_SIG_verify "
+                    f"{mv['liboqs_stock'] / 1000:.1f} µs ({mv['fe1'] / mv['liboqs_stock']:.2f}x). FE-1 trades the inverse transform for 512 field divisions "
+                    "and a SHA-256 over 897 bytes, so the ratio depends on how each is implemented. A plain implementation here does not get below 1×, but that "
+                    "neither confirms nor refutes the ratio measured with sitoshi's own C code (Turn 1069), which this repository does not run.")
     rows.append(check(pid, "CPU ratio below 1×", cpu.group(0) if cpu else "catalog no longer states a CPU ratio below 1×", ours_cpu, "unverifiable"))
 
     their_ms = entry.get("verify_ms_est")
     ours_ms = ("catalog verify_ms_est is a single number for FE-1 verification. This repository timed stock Falcon-padded-512 verify, not FE-1, and on a different host, "
                "so the 0.024 ms figure is unverifiable here.")
+    if fe1 and fe1.get("status") == "measured":
+        ours_ms = (f"This repository's own FE-1 verifier (auditor/rebuild/fe1_verify.c) takes a median {fe1['verify']['median_ns']['fe1'] / 1e6:.3f} ms on this host. "
+                   "No FE-1 implementation exists outside sitoshi's own code, so there is no reference implementation to time the 0.024 ms estimate against. "
+                   "Unlike the liboqs rows, this stays unverifiable rather than breaking.")
     rows.append(check(pid, "verify time", f"catalog verify_ms_est {their_ms}" if their_ms is not None else "catalog has no verify_ms_est", ours_ms, "unverifiable"))
 
     cases = {c["case"]: c for c in (regtest.get("cases") or [])}
@@ -667,5 +714,8 @@ def checks_0304(entry: dict, check: CheckFn, liboqs: dict, falcon_length: dict, 
                           "unverifiable"))
     else:
         rows.append(check(pid, "Turn 1085 compatibility model (4,368 transactions)", "catalog no longer states the 4,368-transaction compatibility result",
-                          "nothing to compare in this catalog revision", "unverifiable"))
+                          "The current entry no longer states it, so there is nothing to compare. For the record: 4,368 = 16 + 16² + 16³, every 1-, 2- and 3-input "
+                          "combination of 16 candidate inputs. The model compares reference-table readings against a 0xc2-only node, and the R2 draft "
+                          "(sit_bip_0304_r2_typed_reference_namespace.py) still describes it. A rebuild would need its 16 candidate inputs, which are generated "
+                          "from random liboqs keys and are not published as data.", "unverifiable"))
     return rows

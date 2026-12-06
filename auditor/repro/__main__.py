@@ -345,6 +345,10 @@ def item_rebuilds():
     mods = [
         ("rebuild_sqisign_restore", "SIT-BIP-0413 SQIsign indexed-seed restoration", "auditor.rebuild.sqisign_restore",
          (WORK / ".deps" / "liboqs-main" / "lib").exists(), ".deps/liboqs-main from scripts/build_additional.sh"),
+        ("rebuild_falcon_fe1", "SIT-BIP-0304 FE-1 operand weights and verifier controls (sizes exact; timing reported)",
+         "auditor.rebuild.falcon_fe1", (WORK / ".deps" / "liboqs-ext" / "lib").exists(), ".deps/liboqs-ext from scripts/build_additional.sh"),
+        ("rebuild_honest_baseline", "SIT-BIP-0303 honest baseline H and the 1.2x bound (exact; key-reuse timing reported)",
+         "auditor.rebuild.honest_baseline", (WORK / ".deps" / "liboqs-ext" / "lib").exists(), ".deps/liboqs-ext from scripts/build_additional.sh"),
         ("rebuild_reserve_fee", "SIT-BIP-0412 R6.1 owner fee bound: model and Core 32.1 replacement", "auditor.rebuild.reserve_fee",
          have_bitcoind, "bitcoind"),
         ("rebuild_reserve_roster", "SIT-BIP-0412 roster carrier and reference recovery index on Core 32.1", "auditor.rebuild.reserve_roster",

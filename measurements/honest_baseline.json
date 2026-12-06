@@ -1,0 +1,88 @@
+{
+ "status": "measured",
+ "generated_at_utc": "2026-12-05T23:59:32Z",
+ "what": "Rebuild of R6.8.3's honest baseline H from liboqs 0.16.0 lengths, the 1.2x bound in checks per block, and a liboqs timing of per-check cost with distinct keys against one reused key. sitoshi code is read, never run.",
+ "stated_H": {
+  "ML-DSA-44": 1024,
+  "Falcon-padded-512": 2306,
+  "SLH-DSA-SHA2-128s": 496
+ },
+ "models": {
+  "bare [signature, public key]": {
+   "ML-DSA-44": {
+    "input_wu": 3903,
+    "checks_per_block": 1024
+   },
+   "Falcon-padded-512": {
+    "input_wu": 1734,
+    "checks_per_block": 2306
+   },
+   "SLH-DSA-SHA2-128s": {
+    "input_wu": 8057,
+    "checks_per_block": 496
+   },
+   "equals_stated_H": true
+  },
+  "with R6.8 35-byte leaf and 33-byte control block": {
+   "ML-DSA-44": {
+    "input_wu": 3973,
+    "checks_per_block": 1006
+   },
+   "Falcon-padded-512": {
+    "input_wu": 1804,
+    "checks_per_block": 2217
+   },
+   "SLH-DSA-SHA2-128s": {
+    "input_wu": 8127,
+    "checks_per_block": 492
+   },
+   "equals_stated_H": false
+  }
+ },
+ "bound": {
+  "ML-DSA-44": {
+   "H": 1024,
+   "C": 3256,
+   "worst_case_checks": 1228,
+   "ratio": "307/256",
+   "ratio_decimal": 1.1992,
+   "within_1_2": true,
+   "one_less_exceeds": false
+  },
+  "Falcon-padded-512": {
+   "H": 2306,
+   "C": 1446,
+   "worst_case_checks": 2766,
+   "ratio": "1383/1153",
+   "ratio_decimal": 1.1995,
+   "within_1_2": true,
+   "one_less_exceeds": true
+  },
+  "SLH-DSA-SHA2-128s": {
+   "H": 496,
+   "C": 6721,
+   "worst_case_checks": 595,
+   "ratio": "595/496",
+   "ratio_decimal": 1.1996,
+   "within_1_2": true,
+   "one_less_exceeds": false
+  }
+ },
+ "timing": {
+  "ML-DSA-44": {
+   "keys": 32,
+   "rounds": 41,
+   "median_ns_per_verify_distinct_keys": 17248,
+   "median_ns_per_verify_one_reused_key": 17270,
+   "reused_over_distinct": 1.0013
+  },
+  "Falcon-padded-512": {
+   "keys": 32,
+   "rounds": 41,
+   "median_ns_per_verify_distinct_keys": 34754,
+   "median_ns_per_verify_one_reused_key": 34497,
+   "reused_over_distinct": 0.9926
+  }
+ },
+ "timing_tolerance": "per-check cost counts as independent of key reuse if reused/distinct is within 3% (timing on one shared host)"
+}

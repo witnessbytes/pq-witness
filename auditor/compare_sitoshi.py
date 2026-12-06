@@ -404,7 +404,8 @@ def build_checks(catalog: list[dict], repo: Path) -> list[dict]:
             sizes[row["algorithm"]] = (max(sigs), row["length_public_key"])
     sit_regtest = _load(ROOT / "measurements" / "sitoshi_regtest.json") or {}
     if "sit-bip-0303-floored-reference-debit" in by_id:
-        checks.extend(sitoshi_new.checks_0303(by_id["sit-bip-0303-floored-reference-debit"], _check, sizes, repo))
+        checks.extend(sitoshi_new.checks_0303(by_id["sit-bip-0303-floored-reference-debit"], _check, sizes, repo,
+                                                  _load(ROOT / "measurements" / "honest_baseline.json")))
     if "sit-bip-0401-exposed-key-rate-limit" in by_id:
         entry = by_id["sit-bip-0401-exposed-key-rate-limit"]
         checks.extend(sitoshi_new.checks_0401(entry, _check, exposure))
@@ -426,7 +427,8 @@ def build_checks(catalog: list[dict], repo: Path) -> list[dict]:
     if "sit-bip-0501-scalar-public-seed-recovery" in by_id:
         checks.extend(sitoshi_new.checks_0501(by_id["sit-bip-0501-scalar-public-seed-recovery"], _check, 400_000, repo))
     if "sit-bip-0304-falcon-evaluation-committed-key" in by_id:
-        checks.extend(sitoshi_new.checks_0304(by_id["sit-bip-0304-falcon-evaluation-committed-key"], _check, liboqs, falcon, sit_regtest))
+        checks.extend(sitoshi_new.checks_0304(by_id["sit-bip-0304-falcon-evaluation-committed-key"], _check, liboqs, falcon, sit_regtest,
+                                                  _load(ROOT / "measurements" / "falcon_fe1.json")))
 
     return checks
 

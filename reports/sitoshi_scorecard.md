@@ -51,7 +51,7 @@ The budget arithmetic does not change between those Core versions. Verify times 
 | `sit-bip-0103-distinct-schnorr-shared-mldsa` | verify time | holds |
 | `sit-bip-0103-distinct-schnorr-shared-mldsa` | Core 32.1 standardness | holds |
 | `sit-bip-0303-floored-reference-debit` | check-charge floor arithmetic | holds |
-| `sit-bip-0303-floored-reference-debit` | 1.2x worst-case bound | unverifiable |
+| `sit-bip-0303-floored-reference-debit` | 1.2x worst-case bound | holds |
 | `sit-bip-0303-floored-reference-debit` | no expanded-key API in liboqs | holds |
 | `sit-bip-0401-exposed-key-rate-limit` | keys exposed by earlier spends | holds |
 | `sit-bip-0401-exposed-key-rate-limit` | Taproot throttle | holds |
@@ -294,9 +294,9 @@ Verdict: holds.
 
 Catalog: Per-check verification cost is independent of whether the key was carried by the same input, because liboqs exposes no expanded-key cache. A worst-case block may force at most 1.2x
 
-This repository: With this repository's liboqs 0.16.0 lengths, an input whose witness is only [signature, public key] weighs 3,903 / 1,734 / 8,057 WU, so a block fits 1,024 / 2,306 / 496 such checks — exactly the stated H. R6.8's own byte model also puts a 35-byte leaf and a 33-byte control block in every PQ spend. With them a one-check full-key input weighs 3,973 / 1,804 / 8,127 WU (the ML-DSA-44 figure matches the catalog's 3,973 WU disclosure weight) and a block fits 1,006 / 2,217 / 492. Against that baseline the floors allow 1.221 / 1.248 / 1.209 x. An honest input that packs several checks under one leaf raises the honest count instead. The 1.2x bound holds or not depending on which honest block H stands for; the entry does not say, so this repository does not give it a verdict.
+This repository: With this repository's liboqs 0.16.0 lengths, an input whose witness is only [signature, public key] weighs 3,903 / 1,734 / 8,057 WU, so a block fits 1,024 / 2,306 / 496 such checks — exactly the stated H. R6.8's own byte model also puts a 35-byte leaf and a 33-byte control block in every PQ spend. With them a one-check full-key input weighs 3,973 / 1,804 / 8,127 WU (the ML-DSA-44 figure matches the catalog's 3,973 WU disclosure weight) and a block fits 1,006 / 2,217 / 492. Against that baseline the floors allow 1.221 / 1.248 / 1.209 x. An honest input that packs several checks under one leaf raises the honest count instead. R6.8.3 defines H as 'honest full-key checks per block' and cites Turn 33. Of the input models rebuilt in auditor/rebuild/honest_baseline.py, the bare [signature, public key] input reproduces all three stated values exactly and the leaf-and-control model does not, so that is the H the bound is measured against. At the floors a block holds at most 1,228 / 2,766 / 595 checks, 1.1992 / 1.1995 / 1.1996 x H, all within 1.2. liboqs 0.16.0 timing, 32 signatures under 32 distinct keys against 32 under one reused key, interleaved: ML-DSA-44 1.0013x, Falcon-padded-512 0.9926x (SLH-DSA not in this build), so reusing a key does not make a check cheaper or dearer. Against an honest block that includes leaves and control blocks, the same floors allow the ratios above, which are a little over 1.2.
 
-Verdict: unverifiable.
+Verdict: holds.
 
 ### `sit-bip-0303-floored-reference-debit` — no expanded-key API in liboqs
 

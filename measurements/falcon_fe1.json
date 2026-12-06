@@ -1,0 +1,68 @@
+{
+ "status": "measured",
+ "what": "Independent rebuild of SIT-BIP-0304 FE-1 operand weights and verification from the normative text; sitoshi code is read, never run.",
+ "liboqs": "0.16.0 (.deps/liboqs-ext, scripts/build_additional.sh)",
+ "sample": {
+  "keys": 1024,
+  "signatures_per_key": 1,
+  "randomness": "SHAKE256(tag || key index) stream via OQS_randombytes_custom_algorithm",
+  "public_keys_and_signatures_sha256": "d279b671f39741ff922c4233d1d828ec04292520385d69e54bf0dbc4bc890e3c",
+  "all_within_norm_bound": true,
+  "keys_with_zero_ntt_s2_slots": 31
+ },
+ "operand_bytes": {
+  "min": 609,
+  "median": 615.0,
+  "max": 622,
+  "histogram": {
+   "609": 4,
+   "610": 17,
+   "611": 28,
+   "612": 67,
+   "613": 111,
+   "614": 167,
+   "615": 179,
+   "616": 184,
+   "617": 122,
+   "618": 72,
+   "619": 43,
+   "620": 22,
+   "621": 7,
+   "622": 1
+  }
+ },
+ "fe1_input_wu": {
+  "min": 1515,
+  "median": 1521.0,
+  "max": 1528
+ },
+ "fd1_input_wu": 1780,
+ "saving_vs_fd1_wu": {
+  "min": 252,
+  "median": 259.0,
+  "max": 265
+ },
+ "min_legal_operand": {
+  "bytes": 577,
+  "input_wu": 1483
+ },
+ "verify": {
+  "samples": 1024,
+  "rounds": 9,
+  "fe1_accepts": 1024,
+  "own_stock_accepts": 1024,
+  "liboqs_accepts": 1024,
+  "operand_bit_flip_rejected": 1024,
+  "wrong_commitment_rejected": 1024,
+  "changed_message_rejected": 1024,
+  "cross_sample_rejected": 1024,
+  "median_ns": {
+   "fe1": 34763.5,
+   "own_stock": 28908.5,
+   "liboqs_stock": 33529.0
+  },
+  "max_per_sample_median_ratio_fe1_over_own_stock": 1.2564,
+  "sink": 1
+ },
+ "scope": "Sizes are exact for this sample. Timing compares this repository's own FE-1 and stock verifiers (same primitives, unoptimised C) on one host; it is not sitoshi's T1069 implementation. Adversarially chosen keys and signatures are not covered."
+}

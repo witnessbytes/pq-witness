@@ -93,6 +93,10 @@ jobs:
         run: python -m auditor.bench.additional --check
       - name: SIT-BIP-0413 SQIsign indexed-seed restoration rebuild matches the committed measurement
         run: python -m auditor.rebuild.sqisign_restore --check
+      - name: SIT-BIP-0304 FE-1 rebuild (1,024 Falcon operands, verifier controls) matches the committed measurement
+        run: python -m auditor.rebuild.falcon_fe1 --check
+      - name: SIT-BIP-0303 honest baseline H and 1.2x bound rebuild matches the committed measurement
+        run: python -m auditor.rebuild.honest_baseline --check
 
   lattice:
     # malb/lattice-estimator at the pinned commit in the official SageMath image (by digest), no network inside.
