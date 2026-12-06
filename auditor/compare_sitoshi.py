@@ -11,7 +11,7 @@ import json
 import subprocess
 from pathlib import Path
 
-from auditor import sitoshi_new
+from auditor import sitoshi_new, sitoshi_sr1
 from auditor.proxy_label import PROXY_LABEL, PROXY_SHORT
 from auditor.sitoshi_pin import SITOSHI_COMMIT, SITOSHI_URL
 from auditor.util import ROOT, percentile_linear
@@ -426,6 +426,9 @@ def build_checks(catalog: list[dict], repo: Path) -> list[dict]:
                                                   _load(ROOT / "measurements" / "sqisign_restore.json")))
     if "sit-bip-0501-scalar-public-seed-recovery" in by_id:
         checks.extend(sitoshi_new.checks_0501(by_id["sit-bip-0501-scalar-public-seed-recovery"], _check, 400_000, repo))
+        checks.extend(sitoshi_sr1.checks_sr1_claims(by_id["sit-bip-0501-scalar-public-seed-recovery"]["id"], _check, repo,
+                                                    _load(ROOT / "measurements" / "sr1_floors.json"), _load(ROOT / "measurements" / "falcon_rounding.json"),
+                                                    sitoshi_new._text(by_id["sit-bip-0501-scalar-public-seed-recovery"])))
     if "sit-bip-0304-falcon-evaluation-committed-key" in by_id:
         checks.extend(sitoshi_new.checks_0304(by_id["sit-bip-0304-falcon-evaluation-committed-key"], _check, liboqs, falcon, sit_regtest,
                                                   _load(ROOT / "measurements" / "falcon_fe1.json")))

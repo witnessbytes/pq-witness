@@ -34,6 +34,7 @@ from pathlib import Path
 from auditor import bip360_sitoshi, math_lab
 from auditor.compare_sitoshi import build_checks
 from auditor.sitoshi_pin import SITOSHI_URL
+from auditor.sitoshi_sr1 import SITOSHI_SR1_FILES
 from auditor.util import ROOT
 
 LIVE_DIR = ROOT / "reports" / "live"
@@ -78,6 +79,8 @@ SITOSHI_FILES = (
     Path("specs/drafts/sit_bip_0002_r68_static_charge.py"),
     Path("specs/drafts/sit_bip_0413_r3_truc_bound_hashtype.py"),
     Path("specs/drafts/sit_bip_0501_r3_charged_reference_records.py"),
+    # Read as text by auditor/sitoshi_sr1.py (never imported or executed).
+    *SITOSHI_SR1_FILES,
 )
 OUR_FILES = (
     "measurements/liboqs.json",
@@ -95,6 +98,9 @@ OUR_FILES = (
     "measurements/reserve_roster.json",
     "measurements/falcon_fe1.json",
     "measurements/honest_baseline.json",
+    "measurements/sr1_floors.json",
+    "measurements/falcon_rounding.json",
+    "auditor/sitoshi_sr1.py",
     "sources/upstream/bitcoin-core/v32.1/policy.h",
     "sources/upstream/bitcoin-core/v32.1/truc_policy.h",
     "sources/upstream/liboqs/0.16.0/sig.h",
