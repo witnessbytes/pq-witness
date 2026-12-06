@@ -36,7 +36,7 @@ accelerated SHA-256 patch, CPU proving only.
 ## Update
 
 Items 1 and 2 below now have measurements: see `docs/slh-dsa-stark-aggregation.md` and
-`measurements/slh_stark_multi.json` (succinct receipt 223,538 B at N = 4; N = 16 and 64 cycles measured by the executor).
+`measurements/slh_stark_multi.json` (succinct receipt 223,538 B at N = 4 and 223,634 B at N = 16, same 222,668 B seal; N = 64 cycles measured by the executor, proof projected).
 
 ## Plan (estimates, not run)
 
