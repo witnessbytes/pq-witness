@@ -2,7 +2,7 @@
   "status": "measured",
   "scope": "partial",
   "is_proxy": false,
-  "generated_at_utc": "2026-12-06T01:02:12Z",
+  "generated_at_utc": "2026-12-06T08:55:02Z",
   "statement": "RISC Zero zkVM proves that slh-dsa 0.1.0 verifies N SLH-DSA-SHA2-128s signatures (FIPS 205, empty context), each under its own 32-byte public key and 32-byte message, in one execution; the journal carries N, SHA-256(pk_0 || msg_0 || ... || pk_{N-1} || msg_{N-1}), all_ok and the per-signature results",
   "scope_note": "A general-purpose zkVM running an unaudited Rust verifier: not a hand-written SLH-DSA AIR, not a consensus-grade verifier, and not a Bitcoin script. Proving cost grows linearly with N; only the succinct receipt is constant-size. Every value under `projections` is a projection, not a measurement.",
   "algorithm": "SLH-DSA-SHA2-128s",
@@ -31,7 +31,8 @@
     "note": "shared host; other jobs were running, so prove times are single runs and not benchmark medians"
   },
   "n_proved": [
-    4
+    4,
+    16
   ],
   "n_executed": [
     1,
@@ -146,6 +147,45 @@
       ],
       "succinct_verify_ms_median": 12.434344,
       "succinct_journal_equal": true
+    },
+    {
+      "n": 16,
+      "total_cycles": 78643200,
+      "user_cycles": 71383345,
+      "segments": 150,
+      "journal_bytes": 204,
+      "inputs_digest": "8974a972cd81c787e66ced7fff090b9d920e2adcbafa6ba8f152cc844ac3c4d5",
+      "composite_receipt_bytes": 40218228,
+      "composite_seal_bytes": 40189800,
+      "composite_prove_ms": 16269756.017709,
+      "composite_verify_ms_samples": [
+        2250.655646,
+        2196.04571,
+        2223.452718,
+        2202.997377,
+        2233.3186020000003,
+        2291.806829,
+        2219.8599419999996
+      ],
+      "composite_verify_ms_median": 2223.452718,
+      "succinct_ok": true,
+      "peak_tree_rss_kib": 4849624,
+      "prove_runs": 1,
+      "image_id": "85e7236c57aa2e3ecdaa01987e36da3e8c0bfb537e11dfe4e25c7a3771b5531f",
+      "succinct_receipt_bytes": 223634,
+      "succinct_seal_bytes": 222668,
+      "succinct_compress_ms": 3775726.563126,
+      "succinct_verify_ms_samples": [
+        20.319608,
+        13.302258,
+        13.061936999999999,
+        13.163746,
+        13.007513999999999,
+        12.959038000000001,
+        12.747967000000001
+      ],
+      "succinct_verify_ms_median": 13.061936999999999,
+      "succinct_journal_equal": true
     }
   ],
   "per_signature": [
@@ -168,6 +208,29 @@
         "ratio_to_raw_slh_signature": 7.114,
         "ratio_to_slh_p2mr_spend_vb": 6.727,
         "ratio_to_p2tr_keypath_spend_vb": 125.87,
+        "fits_standard_tx_weight": true,
+        "fits_block_weight": true
+      }
+    },
+    {
+      "n": 16,
+      "composite": {
+        "receipt_bytes": 40218228,
+        "bytes_per_signature": 2513639.2,
+        "witness_vb_per_signature": 628409.8,
+        "ratio_to_raw_slh_signature": 319.964,
+        "ratio_to_slh_p2mr_spend_vb": 302.556,
+        "ratio_to_p2tr_keypath_spend_vb": 5661.35,
+        "fits_standard_tx_weight": false,
+        "fits_block_weight": false
+      },
+      "succinct": {
+        "receipt_bytes": 223634,
+        "bytes_per_signature": 13977.1,
+        "witness_vb_per_signature": 3494.3,
+        "ratio_to_raw_slh_signature": 1.779,
+        "ratio_to_slh_p2mr_spend_vb": 1.682,
+        "ratio_to_p2tr_keypath_spend_vb": 31.48,
         "fits_standard_tx_weight": true,
         "fits_block_weight": true
       }
@@ -205,84 +268,49 @@
       "64": 596
     },
     "prove_s_per_segment": {
-      "4": 98.39
+      "4": 98.39,
+      "16": 108.47
     },
     "composite_bytes_per_segment": {
-      "4": 268129.7
+      "4": 268129.7,
+      "16": 268121.5
     },
     "succinct_compress_s_per_segment": {
-      "4": 24.43
+      "4": 24.43,
+      "16": 25.17
     }
   },
   "projections": [
     {
-      "n": 16,
-      "kind": "projection",
-      "basis": "segments and cycles from the measured executor run at N=16; per-segment prove time, seal size and receipt overhead from the measured N=4 proof, scaled linearly by segment count",
-      "segments_measured_by_executor": 150,
-      "padded_total_cycles_measured_by_executor": 78643200,
-      "composite_prove_s": 14758,
-      "composite_prove_hours": 4.1,
-      "composite_receipt_bytes": 40219023,
-      "peak_tree_rss_kib": 4832536,
-      "peak_rss_note": "segments are proved one at a time at a fixed po2, so peak memory is set by the segment size, not by N",
-      "succinct_receipt_bytes": 223586,
-      "succinct_note": "the succinct seal is one recursion receipt whose size does not depend on N; projected as the measured N=4 receipt plus the journal growth (48 bytes)",
-      "succinct_compress_s": 3664,
-      "per_signature": {
-        "n": 16,
-        "composite": {
-          "receipt_bytes": 40219023,
-          "bytes_per_signature": 2513688.9,
-          "witness_vb_per_signature": 628422.2,
-          "ratio_to_raw_slh_signature": 319.971,
-          "ratio_to_slh_p2mr_spend_vb": 302.562,
-          "ratio_to_p2tr_keypath_spend_vb": 5661.46,
-          "fits_standard_tx_weight": false,
-          "fits_block_weight": false
-        },
-        "succinct": {
-          "receipt_bytes": 223586,
-          "bytes_per_signature": 13974.1,
-          "witness_vb_per_signature": 3493.5,
-          "ratio_to_raw_slh_signature": 1.779,
-          "ratio_to_slh_p2mr_spend_vb": 1.682,
-          "ratio_to_p2tr_keypath_spend_vb": 31.47,
-          "fits_standard_tx_weight": true,
-          "fits_block_weight": true
-        }
-      }
-    },
-    {
       "n": 64,
       "kind": "projection",
-      "basis": "segments and cycles from the measured executor run at N=64; per-segment prove time, seal size and receipt overhead from the measured N=4 proof, scaled linearly by segment count",
+      "basis": "segments and cycles from the measured executor run at N=64; per-segment prove time, seal size and receipt overhead from the measured N=16 proof, scaled linearly by segment count",
       "segments_measured_by_executor": 596,
       "padded_total_cycles_measured_by_executor": 312475648,
-      "composite_prove_s": 58640,
-      "composite_prove_hours": 16.3,
-      "composite_receipt_bytes": 159803170,
-      "peak_tree_rss_kib": 4832536,
+      "composite_prove_s": 64645,
+      "composite_prove_hours": 18.0,
+      "composite_receipt_bytes": 159800011,
+      "peak_tree_rss_kib": 4849624,
       "peak_rss_note": "segments are proved one at a time at a fixed po2, so peak memory is set by the segment size, not by N",
-      "succinct_receipt_bytes": 223778,
-      "succinct_note": "the succinct seal is one recursion receipt whose size does not depend on N; projected as the measured N=4 receipt plus the journal growth (240 bytes)",
-      "succinct_compress_s": 14558,
+      "succinct_receipt_bytes": 223826,
+      "succinct_note": "the succinct seal is one recursion receipt whose size does not depend on N; projected as the measured N=16 receipt plus the journal growth (192 bytes)",
+      "succinct_compress_s": 15002,
       "per_signature": {
         "n": 64,
         "composite": {
-          "receipt_bytes": 159803170,
-          "bytes_per_signature": 2496924.5,
-          "witness_vb_per_signature": 624231.1,
-          "ratio_to_raw_slh_signature": 317.837,
-          "ratio_to_slh_p2mr_spend_vb": 300.545,
-          "ratio_to_p2tr_keypath_spend_vb": 5623.7,
+          "receipt_bytes": 159800011,
+          "bytes_per_signature": 2496875.2,
+          "witness_vb_per_signature": 624218.8,
+          "ratio_to_raw_slh_signature": 317.83,
+          "ratio_to_slh_p2mr_spend_vb": 300.539,
+          "ratio_to_p2tr_keypath_spend_vb": 5623.59,
           "fits_standard_tx_weight": false,
           "fits_block_weight": false
         },
         "succinct": {
-          "receipt_bytes": 223778,
-          "bytes_per_signature": 3496.5,
-          "witness_vb_per_signature": 874.1,
+          "receipt_bytes": 223826,
+          "bytes_per_signature": 3497.3,
+          "witness_vb_per_signature": 874.3,
           "ratio_to_raw_slh_signature": 0.445,
           "ratio_to_slh_p2mr_spend_vb": 0.421,
           "ratio_to_p2tr_keypath_spend_vb": 7.88,
@@ -294,15 +322,14 @@
   ],
   "break_even": {
     "kind": "arithmetic on measured sizes",
-    "succinct_receipt_bytes_basis": 223538,
-    "basis_n": 4,
+    "succinct_receipt_bytes_basis": 223634,
+    "basis_n": 16,
     "n_below_raw_slh_signature_7856_bytes": 29,
     "n_below_slh_p2mr_spend_2077_vb_as_witness": 27,
     "n_below_p2tr_keypath_spend_111_vb_as_witness": 509,
     "note": "the keys and messages still have to be carried and hashed on chain; only the signatures are replaced"
   },
   "not_measured": [
-    "a proof at N=16 (see projections)",
     "a proof at N=64 (see projections)",
     "more than one prove run per N",
     "a proof of the tampered input (executor only)",
